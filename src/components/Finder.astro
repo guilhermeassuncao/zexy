@@ -1,0 +1,21 @@
+---
+import Icon from "./Icon.astro";
+import { budgets } from "../lib/ui.mjs";
+---
+<section id="fragrancia">
+<div class="finder"><small><Icon name="sparkles" /> Descoberta Zexy</small><h2>Encontre sua fragrância</h2><p>Escolha um perfume que você ama e descubra outros com um perfil parecido.</p>
+<form id="finder"><div class="scent-field"><span id="scent-label">Qual perfume você ama?</span>
+<button type="button" id="scent" aria-haspopup="dialog" aria-controls="scent-dialog" aria-labelledby="scent-label scent-name"><Icon name="search" /><span id="scent-name">Escolher perfume</span><Icon name="chevron-down" /></button></div>
+<label>Seu orçamento<select id="cap">{[...budgets,500,0].map(n => <option selected={n===150} value={n}>{n ? "Até R$ "+n : "Sem limite"}</option>)}</select></label><button class="btn">Descobrir</button></form></div>
+<dialog id="scent-dialog" aria-labelledby="scent-title">
+<div class="scent-panel">
+  <div class="scent-head">
+    <small><Icon name="sparkles" /> Descoberta Zexy</small>
+    <button id="scent-close" type="button" aria-label="Fechar"><Icon name="x" /></button>
+    <h2 id="scent-title">Qual perfume você ama?</h2>
+    <div class="scent-search"><Icon name="search" /><input id="scent-query" type="search" placeholder="Buscar perfume ou marca" aria-label="Buscar perfume ou marca" autocomplete="off" maxlength="80" autofocus /></div>
+    <div class="scent-count" role="status"></div>
+  </div>
+  <div id="scent-list"></div>
+</div></dialog>
+<div id="matches" aria-live="polite"></div></section>

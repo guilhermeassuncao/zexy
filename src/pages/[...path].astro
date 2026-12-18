@@ -1,0 +1,49 @@
+---
+import { brands, brand, budgets, products, demo, drops, shortcuts, categoryProducts } from "../lib/ui.mjs";
+import { lists } from "../lib/navigation.mjs";
+import Grid from "../components/Grid.astro";
+import Layout from "../layouts/Layout.astro";
+
+export function getStaticPaths() {
+  const pages = [
+    ...lists,
+    ["/catalogo/", "Todos os produtos", products],
+    ["/ofertas/", "Ofertas a partir de 15% de desconto", drops("Todos", Infinity)],
+    ["/favoritos/", "Favoritos", []],
+    ["/busca/", "Resultados da busca", products],
+    ["/presentes/", "Ideias para presentear", categoryProducts("Presentes")],
+    ...brands.map(name => [brand(name), name, products.filter(x => x.b === name)]),
+    ...budgets.map(limit => [
+      "/ate-"+limit+"/", "Produtos até R$ "+limit,
+      products.filter(x => x.p <= limit).sort((a,b) => a.p - b.p)
+    ]),
+  ];
+  return pages.map(([url, title, items]) => ({
+    params: {path: url.slice(1,-1)},
+    props: {title, items}
+  }));
+}
+const { title, items } = Astro.props;
+const path = Astro.params.path;
+const filterByCategory = path.startsWith("ate-") || ["catalogo","ofertas"].includes(path);
+const names = [...new Set(items.map(x => x.b))].sort();
+---
+<Layout title={title}>
+  <h1>{title}</h1>
+  <Fragment set:html={demo} />
+  <div class="row filters" data-ids={items.map(x => x.id).join(",")}>
+    {filterByCategory && <select id="dept" aria-label="Categoria">
+      <option value="">Todas as categorias</option>
+      {shortcuts.map(([key,name]) => <option value={key}>{name}</option>)}
+    </select>}
+    <select aria-label="Marca" id="marca">
+      <option value="">Todas as marcas</option>
+      {names.map(name => <option>{name}</option>)}
+    </select>
+    <select id="sort" aria-label="Ordenar">
+      <option>Relevância</option><option>Menor preço</option><option>Maior preço</option><option>Maior desconto</option>
+    </select>
+    <span id="count"></span>
+  </div>
+  <Grid id="list" items={items} />
+</Layout>

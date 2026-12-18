@@ -1,0 +1,98 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Budget from "../components/Budget.astro";
+import Finder from "../components/Finder.astro";
+import Grid from "../components/Grid.astro";
+import Icon from "../components/Icon.astro";
+import Matchups from "../components/Matchups.astro";
+import Stories from "../components/Stories.astro";
+import { brand, hero, slides, shortcuts, slug, demo, get, drops } from "../lib/ui.mjs";
+import { familyLinks } from "../lib/navigation.mjs";
+import { pairs } from "../lib/comparisons.mjs";
+const tabs = ["Todos", ...shortcuts.map(([,name]) => name)];
+const familyIcons = [
+  "cake-slice",
+  "flower-2",
+  "trees",
+  "citrus",
+  "moon",
+  "wind",
+  "cherry",
+  "cookie",
+  "leaf",
+  "waves",
+  "feather",
+  "bean",
+];
+const logos = [
+  "Lancôme",
+  "Wella Professionals",
+  "CeraVe",
+  "Carolina Herrera",
+  "Eudora",
+  "Kérastase",
+  "Yves Saint Laurent",
+  "Bioderma",
+  "Revlon",
+  "O Boticário",
+  "La Roche-Posay",
+  "Cetaphil",
+];
+const svgLogos = ["Lancôme", "Carolina Herrera", "O Boticário"];
+---
+<Layout title="Compare preços de perfumes e produtos de beleza">
+  <section class="hero" aria-label="Destaques">
+    <div id="slide" set:html={hero(0)} />
+    <div class="dots">
+      {slides.map((_,i) => <button data-slide={i} aria-label={"Destaque "+(i+1)} aria-pressed={String(!i)}></button>)}
+    </div>
+    <div class="controls">
+      <button id="rotation" hidden aria-label="Pausar destaques"><Icon name="pause" /></button>
+      <button aria-label="Anterior" data-step="-1"><Icon name="chevron-left" /></button>
+      <button aria-label="Próximo" data-step="1"><Icon name="chevron-right" /></button>
+    </div>
+  </section>
+  <section class="categories">
+    <div class="heading row"><h2>Explore por categoria</h2><a class="link" href="/catalogo/">Ver tudo</a></div>
+    <div class="circles">{shortcuts.map(([path,name],i) => <a href={"/"+path+"/"}><img alt="" src={"/img/cat"+i+".webp"} />{name}</a>)}</div>
+  </section>
+  <section>
+    <div class="heading row"><h2><Icon name="trending-down" />Preços que caíram</h2><a class="link" id="allOffers" href="/ofertas/">Ver ofertas</a></div>
+    <div class="tabs row">
+      {tabs.map((t,i) => <button class={i ? "pill" : "pill on"} aria-pressed={String(!i)} data-tab={t}>{t}</button>)}
+    </div>
+    <Fragment set:html={demo} />
+    <Grid items={drops("Todos")} id="hot" aria-live="polite" />
+  </section>
+  <Finder />
+  <section class="families">
+    <h2>Descubra seu próximo perfume</h2>
+    <div>{familyLinks.map(([path,t],i) => <a href={"/"+path+"/"}><span><Icon name={familyIcons[i]} /></span>{t}</a>)}</div>
+  </section>
+  <section>
+    <div class="heading row"><h2>Marcas em destaque</h2><a class="link" href="/marcas/">Ver todas</a></div>
+    <div class="logos">
+      {logos.map(b => <a href={brand(b)}><img loading="lazy" src={"/img/brands/"+slug(b)+(svgLogos.includes(b) ? ".svg" : ".webp")} alt={b} /></a>)}
+    </div>
+  </section>
+  <section id="comparativos">
+    <div class="heading row"><h2>Compare antes de comprar</h2><a class="link" href="/comparativos/">Ver todos</a></div>
+    <Matchups items={[pairs[0], pairs[1], pairs[4], pairs[2]]} />
+  </section>
+  <Budget />
+  <section>
+    <div class="heading row"><h2>Guias de compra</h2><a class="link" href="/guias/">Todos os guias</a></div>
+    <Stories />
+  </section>
+  <section>
+    <div class="heading row"><h2>Novidades no catálogo</h2><a class="link" href="/catalogo/">Ver tudo</a></div>
+    <Fragment set:html={demo} />
+    <Grid items={[44, 38, 32, 27, 18].map(get)} />
+  </section>
+  <section><h2>Dicas e tutoriais</h2><Stories section="tutorial" /></section>
+  <section id="recent" hidden>
+    <div class="heading row"><h2>Vistos recentemente</h2><button class="link" id="clear">Limpar histórico</button></div>
+    <Fragment set:html={demo} />
+    <div class="grid"></div>
+  </section>
+</Layout>

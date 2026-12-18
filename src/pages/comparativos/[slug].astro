@@ -1,0 +1,34 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { pairs } from "../../lib/comparisons.mjs";
+import { get, demo, money, img } from "../../lib/ui.mjs";
+export function getStaticPaths() {
+  return pairs.map(([slug,a,b,question,tip]) => ({
+    params: {slug}, props: {items: [get(a),get(b)], question, tip}
+  }));
+}
+const { items, question, tip } = Astro.props;
+const title = items.map(x => x.b + " " + x.n).join(" ou ")+"?";
+---
+<Layout title={title}>
+  <article class="read">
+    <small>Comparativo · {items[0].cat}</small>
+    <h1>{title}</h1><h2>{question}</h2><p>{tip}</p>
+    <Fragment set:html={demo} />
+    <div class="pairs">
+      {items.map(x => (
+        <div>
+          <a href={x.url}>
+            <Fragment set:html={img(x)} />
+            <h3>{x.n}</h3>
+            <p>{x.v} · {money(x.p)}</p>
+            <p>{money(x.p / parseFloat(x.v))} / {x.v.split(" ")[1]}</p>
+            <span class="link">Ver lojas e preços</span>
+          </a>
+          <p>{x.desc}</p>
+        </div>
+      ))}
+    </div>
+    <p class="note">Comparação editorial elaborada com auxílio de IA, sem teste de uso.</p>
+  </article>
+</Layout>

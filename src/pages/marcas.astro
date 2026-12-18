@@ -1,0 +1,8 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { brands, brand } from "../lib/ui.mjs";
+---
+<Layout title="Marcas">
+  <h1>Marcas de A a Z</h1>
+  <div class="brands">{brands.map(b => <a href={brand(b)}>{b}</a>)}</div>
+</Layout>

@@ -1,0 +1,36 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import Grid from "../../components/Grid.astro";
+import Stories from "../../components/Stories.astro";
+import { products, img, offers, slug, brand } from "../../lib/ui.mjs";
+export function getStaticPaths() {
+  return products.map(x => ({ params: {slug: slug(x.n)}, props: {x} }));
+}
+const { x } = Astro.props;
+const guides = ["Perfumes","Skincare"].includes(x.cat);
+const related = products.filter(y => y.cat === x.cat && y.id !== x.id).slice(0,5);
+---
+<Layout title={x.n+" • "+x.b}>
+  <div class="detail" data-id={x.id}>
+    <div>
+      <div class="big">
+        <button class="magnifier" aria-label={"Ampliar foto de "+x.n} aria-pressed="false">
+          <Fragment set:html={img(x)} /><span class="lens" aria-hidden="true" hidden></span>
+        </button>
+        <button class="heart" data-fav={x.id} aria-label="Favoritar"><Icon name="heart" /></button>
+      </div>
+      <button class="pill" data-add={x.id}><Icon name="scale" /> Comparar</button>
+    </div>
+    <div>
+      <a class="link" href={brand(x.b)}>{x.b}</a>
+      <h1>{x.n}</h1><p>{x.type}</p><p>{x.desc}</p>
+      <div id="prices" set:html={offers(x)} />
+    </div>
+  </div>
+  <section><h2>Explore também</h2><Grid items={related} /></section>
+  <section>
+    <h2>{guides ? "Guias de compra" : "Dicas e tutoriais"}</h2>
+    <Stories section={guides ? "guia" : "tutorial"} />
+  </section>
+</Layout>

@@ -15,7 +15,7 @@ import {
   similar,
   shops,
   brands,
-} from "./dist/ui.mjs";
+} from "./src/lib/ui.mjs";
 for (const key of ["url", "id"])
   assert.equal(new Set(products.map((x) => x[key])).size, products.length);
 const home = fs.readFileSync("dist/index.html", "utf8");

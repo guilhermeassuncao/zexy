@@ -1,14 +1,29 @@
 # Zexy
 
-Site de perfumaria e beleza hospedado no GitHub Pages em [zexy.com.br](https://zexy.com.br/).
+Site estático de beleza e perfumaria em [zexy.com.br](https://zexy.com.br/), feito com Astro e publicado no GitHub Pages.
 
 ## Desenvolvimento
 
-Use Node.js 24 e Python 3. Execute `npm ci`, `npm run build`, `npm test` e `npm start`. Abra [localhost:4173](http://localhost:4173/).
+Use Node.js 24 e npm. Execute `npm ci --ignore-scripts` para instalar as dependências e `npm run dev` para editar com prévia local. Para conferir a versão de produção, execute `npm run build`, `npm test` e `npm start`. A prévia fica em [localhost:4173](http://localhost:4173/).
 
-O gerador `build.mjs` monta as páginas. A pasta `dist/` contém também os arquivos-fonte da interface, os dados, as fontes e as imagens. Preserve essa pasta. Os módulos `catalog.mjs` e `ui.mjs` definem os produtos e componentes. As interações ficam em `app.mjs` e o visual em `style.css`.
+- As rotas estão em `src/pages/`. O layout compartilhado fica em `src/layouts/` e os componentes em `src/components/`.
+- O catálogo e as funções de apresentação ficam em `src/lib/catalog.mjs` e `src/lib/ui.mjs`. O navegador usa `src/lib/app.mjs`.
+- A pasta `public/` contém imagens, fontes, ícones, CSS e licenças. O Astro recria `dist/` a cada build.
 
-O workflow do GitHub Actions valida e publica apenas a pasta `dist/` ao atualizar `main`. O domínio é configurado no GitHub Pages. Os links internos usam caminhos relativos à raiz do domínio.
+## Publicar um guia
+
+Copie um arquivo de `src/content/guias/` e use um nome sem acentos, em minúsculas, com hífens. O nome do arquivo define o endereço. Por exemplo, `arabes.md` gera `/guias/arabes/`. Mantenha o cabeçalho YAML e escreva o texto em Markdown. O título já aparece na página. Use `##` para os subtítulos.
+
+- `title` e `category` definem o título e a categoria editorial.
+- `section` aceita `guia`, `tutorial` ou `destaque`. A ordem é crescente por `order`.
+- `products` recebe os identificadores numéricos dos produtos relacionados.
+- `image` recebe o caminho público da capa, como `/img/h0.webp`.
+
+## Deploy
+
+O [workflow Publicar Zexy](.github/workflows/pages.yml) é acionado a cada push na branch `main`. Ele instala as dependências, gera as páginas e verifica links e dados antes de enviar `dist/` ao GitHub Pages. Para repetir uma publicação, use **Actions → Publicar Zexy → Run workflow**.
+
+O repositório usa **Settings → Pages → Source → GitHub Actions** e o domínio personalizado `zexy.com.br`. O fluxo usa o token automático do GitHub. Mantenha o domínio em `astro.config.mjs` sincronizado com o Pages.
 
 ## Demonstração
 

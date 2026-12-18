@@ -1,0 +1,31 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Grid from "../../components/Grid.astro";
+import { demo, get } from "../../lib/ui.mjs";
+export async function getStaticPaths() {
+  const entries = await getCollection("guias");
+  return entries.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, category, section, products } = entry.data;
+const tutorial = section === "tutorial";
+const related = { guia: "Produtos do guia", tutorial: "Produtos relacionados", destaque: "Onde comprar" };
+const items = products.map(id => {
+  const product = get(id);
+  if (!product) throw new Error("Produto "+id+" ausente no guia "+entry.id);
+  return product;
+});
+---
+<Layout title={title}>
+  <article class="read">
+    <small>{tutorial ? "Tutorial" : "Guia de compra"} · {section === "guia" ? "Zexy" : category}</small>
+    <h1>{title}</h1>
+    <Content />
+    <p class="note">{tutorial ? "Texto elaborado" : "Guia editorial elaborado"} com auxílio de IA, sem teste de uso.</p>
+  </article>
+  <h2>{related[section]}</h2>
+  <Fragment set:html={demo} />
+  <Grid items={items} />
+</Layout>
