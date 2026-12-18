@@ -123,3 +123,28 @@ console.log(
   count,
   "referências internas verificadas.",
 );
+
+const readPage = (path) =>
+  fs.readFileSync("dist" + path + "index.html", "utf8");
+const guideIndex = readPage("/guias/");
+for (const filename of fs.readdirSync("src/content/guias")) {
+  if (!filename.endsWith(".md")) continue;
+  const path = "/guias/" + filename.slice(0, -3) + "/";
+  assert(guideIndex.includes('href="' + path + '"'), path);
+  assert(readPage(path).includes('id="produtos"'), path);
+}
+for (const x of products) {
+  const detail = readPage(x.url);
+  for (const target of ["lojas", "historico", "prices"]) {
+    assert(detail.includes('id="' + target + '"'), x.url + target);
+  }
+  assert(detail.includes('class="magnifier"'), x.url);
+  assert(
+    detail.includes('href="/guias/') && detail.includes('class="stories"'),
+    x.url,
+  );
+}
+assert.equal(
+  (readPage("/marcas/").match(/data-initial=/g) || []).length,
+  brands.length,
+);

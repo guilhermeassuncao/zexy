@@ -1,9 +1,38 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Icon from "../components/Icon.astro";
 import { demo } from "../lib/ui.mjs";
 ---
+
 <Layout title="Comparar produtos">
-  <h1>Comparar produtos</h1>
+  <div class="index-head">
+    <div>
+      <small>
+        <Icon name="scale" />
+        Comparador
+      </small>
+      <h1>Comparar produtos</h1>
+      <p>Escolha até três produtos para comparar tamanhos e preços por unidade.</p>
+    </div>
+    <a class="pill" href="/comparativos/">
+      Ver comparativos <Icon name="chevron-right" />
+    </a>
+  </div>
   <Fragment set:html={demo} />
   <div id="comparison"></div>
+  <div id="choices">
+    <div class="index-head">
+      <h2>Adicionar à comparação</h2>
+      <label class="local-search">
+        <Icon name="search" />
+        <input
+          type="search"
+          id="compare-search"
+          placeholder="Buscar produto ou marca"
+          aria-label="Buscar para comparar"
+        />
+      </label>
+    </div>
+    <div class="grid"></div>
+  </div>
 </Layout>

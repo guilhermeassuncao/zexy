@@ -1,9 +1,21 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Matchups from "../../components/Matchups.astro";
+import Icon from "../../components/Icon.astro";
 ---
+
 <Layout title="Comparativos">
-  <h1>Comparativos</h1>
+  <div class="index-head">
+    <div>
+      <small>
+        <Icon name="scale" />
+        Comparativos
+      </small>
+      <h1>Compare antes de comprar</h1>
+    </div>
+    <a class="btn" href="/comparar/">
+      Montar minha comparação <Icon name="arrow-right" />
+    </a>
+  </div>
   <Matchups />
-  <p><a class="link" href="/comparar/">Montar minha comparação</a></p>
 </Layout>

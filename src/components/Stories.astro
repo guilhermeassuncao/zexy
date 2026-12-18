@@ -1,25 +1,49 @@
 ---
 import { getCollection } from "astro:content";
 import { get, img } from "../lib/ui.mjs";
-const { section = "guia" } = Astro.props;
-const entries = (await getCollection("guias", ({data}) => data.section === section))
-  .sort((a, b) => a.data.order - b.data.order);
+const { section = "guia", product, limit, exclude } = Astro.props;
+const score = ({ data }) =>
+  data.products.includes(product.id) ? 2 : Number(data.products.some((id) => get(id)?.cat === product.cat));
+const entries = (
+  await getCollection("guias", ({ data, id }) =>
+    exclude ? id !== exclude && data.image : product ? true : data.section === section,
+  )
+)
+  .filter((entry) => !product || score(entry) > 0)
+  .sort((a, b) => (product && score(b) - score(a)) || a.data.order - b.data.order)
+  .slice(0, product ? 3 : limit);
 ---
+
 {section === "destaque" ? (
   <section aria-label="Guias em destaque" class="features">
-    {entries.map(({id, data}) => (
-      <a href={"/guias/"+id+"/"}>
-        <div><small>{data.category}</small><h3>{data.title}</h3><span class="link">Ler guia</span></div>
-        <div class="duo" set:html={data.products.slice(0,2).map(id => img(get(id))).join("")} />
+    {entries.map(({ id, data }) => (
+      <a href={"/guias/" + id + "/"}>
+        <div>
+          <small>{data.category}</small>
+          <h3>{data.title}</h3>
+          <span class="link">Ler guia</span>
+        </div>
+        <div
+          class="duo"
+          set:html={data.products
+            .slice(0, 2)
+            .map((id) => img(get(id)))
+            .join("")}
+        />
       </a>
     ))}
   </section>
 ) : (
   <div class="stories">
-    {entries.map(({id,data}) => (
-      <a href={"/guias/"+id+"/"}>
-        <img loading={section === "tutorial" ? "lazy" : undefined} src={data.image ?? "/img/h0.webp"} alt="" />
-        <small>{data.category}</small><h3>{data.title}</h3>
+    {entries.map(({ id, data }) => (
+      <a href={"/guias/" + id + "/"}>
+        <img
+          loading={data.section === "tutorial" ? "lazy" : undefined}
+          src={data.image ?? (data.category === "Cuidados com a pele" ? "/img/h1.webp" : "/img/h0.webp")}
+          alt=""
+        />
+        <small>{data.category}</small>
+        <h3>{data.title}</h3>
       </a>
     ))}
   </div>

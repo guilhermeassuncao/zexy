@@ -289,20 +289,48 @@ export function offers(x, i = 0) {
       .concat(previous({ ...x, p }), p),
     min = Math.min(...a),
     max = Math.max(...a);
-  return `<div class="row">${[x.v, x.v2]
-    .filter(Boolean)
+  const sizes = [x.v, x.v2].filter(Boolean);
+  const points = a.map((n, j) => [
+    10 + 50 * j,
+    80 - (60 * (n - min)) / Math.max(max - min, 1),
+  ]);
+  const unitPrice = money(p / parseFloat(v.replace(",", ".")));
+  return `<div class="row sizes"><b>Tamanho</b>${sizes
     .map(
       (s, j) =>
-        `<button class="pill ${j == i ? "on" : ""}" data-vol="${j}">${s}</button>`,
+        `<button class="pill ${j === i ? "on" : ""}" aria-pressed="${j === i}" data-vol="${j}">${s}</button>`,
     )
-    .join("")}</div><h2>Onde comprar</h2>${demo}${shops
-    .map(
-      ([s, l], j) =>
-        `<div class="store"><div>${j ? "" : "<small>Menor preço</small>"}${s}</div><b>${money(p + Math.round(p * j * 0.08))}</b><a rel="noopener nofollow" target="_blank" href="${l + q}">Buscar na loja ${icon("external-link")}</a></div>`,
-    )
-    .join(
-      "",
-    )}<p class="note">Links de busca, sem comissão nesta prévia. Confira vendedor, versão e frete.</p><h2>Histórico de preços</h2><p>Últimos 30 dias · ${v} · ${money(min)} a ${money(max)}</p><svg class="chart" viewBox="0 0 370 100" role="img" aria-label="Valores simulados em reais: ${a.join(", ")}"><polyline fill="none" stroke="#7732da" stroke-width="2" points="${a.map((n, j) => [10 + 50 * j, 80 - (60 * (n - min)) / (max - min)].join(",")).join(" ")}"/>${a.map((n, j) => `<circle cx="${10 + 50 * j}" cy="${80 - (60 * (n - min)) / (max - min)}" r="4" fill="#7732da"><title>${money(n)}</title></circle>`).join("")}</svg><div class="row apart note"><span>Há 30 dias</span>Hoje</div>`;
+    .join("")}</div>
+    <div class="price-summary">
+      <div><small>Menor preço simulado</small>
+        <strong>${money(p)}</strong><span>${unitPrice} / ${v.split(" ")[1]}</span>
+      </div>
+      <a class="btn" href="#lojas">Ver ${shops.length} lojas ${icon("chevron-down")}</a>
+    </div>
+    <div id="lojas">
+      <h2>Onde comprar</h2>${demo}
+      ${shops
+        .map(
+          ([s, l], j) =>
+            `<div class="store"><div>${s}${j ? "" : "<small>Menor preço</small>"}</div>
+        <b>${money(p + Math.round(p * j * 0.08))}</b>
+        <a rel="noopener nofollow" target="_blank" aria-label="Buscar ${x.n} em ${s}" href="${l + q}">Buscar na loja ${icon("external-link")}</a></div>`,
+        )
+        .join("")}
+      <p class="note">Links de busca, sem comissão nesta prévia. Confira vendedor, versão e frete.</p>
+    </div>
+    <div id="historico">
+      <h2>Histórico de preços</h2><p class="note">Últimos 30 dias · ${v} · Simulação</p>
+      <div class="price-stats"><span>Mínimo <b>${money(min)}</b></span><span>Máximo <b>${money(max)}</b></span></div>
+      <svg class="chart" viewBox="0 0 370 100" role="img" aria-label="Valores simulados em reais: ${a.join(", ")}">
+        <defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#dcc1ff"/><stop offset="1" stop-color="#ffffff" /></linearGradient></defs>
+        <polygon points="10,100 ${points.join(" ")} 360,100" fill="url(#area)" />
+        <polyline fill="none" stroke="#7732da" stroke-width="2" points="${points.join(" ")}"/>
+        ${points.map(([cx, cy], j) => `<circle cx="${cx}" cy="${cy}" r="3.5" fill="#7732da"><title>${money(a[j])}</title></circle>`).join("")}
+      </svg>
+      <div class="row apart note"><span>Há 30 dias</span>Hoje</div>
+      <details><summary>Ver valores da simulação</summary>${a.map((n, j) => `<div class="row apart"><span>${j === 7 ? "Hoje" : "Há " + Math.round((30 * (7 - j)) / 7) + " dias"}</span><b>${money(n)}</b></div>`).join("")}</details>
+    </div>`;
 }
 
 export const shops = [

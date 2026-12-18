@@ -1,23 +1,32 @@
 ---
+import Breadcrumbs from "../components/Breadcrumbs.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-const { title } = Astro.props;
+const { title, parents, current = title } = Astro.props;
 ---
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{title} | Zexy</title>
-    <meta name="description" content={title + ". Explore perfumes e produtos de beleza, compare preços e descubra guias de compra na Zexy."} />
+    <meta
+      name="description"
+      content={
+        title +
+        ". Explore perfumes e produtos de beleza, compare preços e descubra guias de compra na Zexy."
+      }
+    />
     <meta name="robots" content="noindex" />
     <link rel="stylesheet" href="/style.css?v=4.8" />
+    {Astro.url.pathname !== "/" && <link rel="stylesheet" href="/internas.css?v=1" />}
     <script src="../lib/app.mjs"></script>
   </head>
   <body>
     <Header />
     <main class="wrap">
-      {Astro.url.pathname !== "/" && <div class="crumb"><a href="/">Início</a> / {title}</div>}
+      {Astro.url.pathname !== "/" && <Breadcrumbs title={current} parents={parents} />}
       <slot />
     </main>
     <Footer />

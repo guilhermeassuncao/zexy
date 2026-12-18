@@ -1,34 +1,77 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import Icon from "../../components/Icon.astro";
+import Matchups from "../../components/Matchups.astro";
 import { pairs } from "../../lib/comparisons.mjs";
-import { get, demo, money, img } from "../../lib/ui.mjs";
+import { get, demo, money, img, brand } from "../../lib/ui.mjs";
 export function getStaticPaths() {
-  return pairs.map(([slug,a,b,question,tip]) => ({
-    params: {slug}, props: {items: [get(a),get(b)], question, tip}
+  return pairs.map(([slug, a, b, question, tip]) => ({
+    params: { slug },
+    props: { items: [get(a), get(b)], question, tip },
   }));
 }
 const { items, question, tip } = Astro.props;
-const title = items.map(x => x.b + " " + x.n).join(" ou ")+"?";
+const title = items.map((x) => x.b + " " + x.n).join(" ou ") + "?";
+const shortTitle = items.map((x) => x.n).join(" ou ") + "?";
+const others = pairs.filter(([key]) => key !== Astro.params.slug).slice(0, 2);
 ---
-<Layout title={title}>
-  <article class="read">
-    <small>Comparativo · {items[0].cat}</small>
-    <h1>{title}</h1><h2>{question}</h2><p>{tip}</p>
+
+<Layout title={title} current={shortTitle}>
+  <div class="versus-head">
+    <small>
+      <Icon name="scale" />
+      Comparativo · {items[0].cat}
+    </small>
+    <h1>{shortTitle}</h1>
     <Fragment set:html={demo} />
-    <div class="pairs">
-      {items.map(x => (
+  </div>
+  <div class="duel">
+    {items.map((x) => (
+      <div>
+        <a href={x.url} class="duel-img" set:html={img(x)} />
+        <a href={brand(x.b)}>
+          <small>{x.b}</small>
+        </a>
+        <h2>
+          <a href={x.url}>{x.n}</a>
+        </h2>
+        <span>
+          {x.type} · {x.v}
+        </span>
+        <strong>{money(x.p)}</strong>
+        <span>
+          {money(x.p / parseFloat(x.v.replace(",", ".")))} / {x.v.split(" ")[1]}
+        </span>
+        <a class="btn" href={x.url}>
+          Ver preços <Icon name="arrow-right" />
+        </a>
+      </div>
+    ))}
+  </div>
+  <div class="verdict">
+    <small>
+      <Icon name="sparkles" />
+      Como escolher
+    </small>
+    <h2>{question}</h2>
+    <p>{tip}</p>
+    <div class="differences">
+      {items.map((x) => (
         <div>
-          <a href={x.url}>
-            <Fragment set:html={img(x)} />
-            <h3>{x.n}</h3>
-            <p>{x.v} · {money(x.p)}</p>
-            <p>{money(x.p / parseFloat(x.v))} / {x.v.split(" ")[1]}</p>
-            <span class="link">Ver lojas e preços</span>
-          </a>
+          <b>{x.n}</b>
           <p>{x.desc}</p>
         </div>
       ))}
     </div>
     <p class="note">Comparação editorial elaborada com auxílio de IA, sem teste de uso.</p>
-  </article>
+  </div>
+  <section>
+    <div class="heading row">
+      <h2>Outros comparativos</h2>
+      <a class="link" href="/comparativos/">
+        Ver todos
+      </a>
+    </div>
+    <Matchups items={others} />
+  </section>
 </Layout>

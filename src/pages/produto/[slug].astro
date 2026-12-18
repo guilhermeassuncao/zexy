@@ -3,34 +3,117 @@ import Layout from "../../layouts/Layout.astro";
 import Icon from "../../components/Icon.astro";
 import Grid from "../../components/Grid.astro";
 import Stories from "../../components/Stories.astro";
-import { products, img, offers, slug, brand } from "../../lib/ui.mjs";
+import Matchups from "../../components/Matchups.astro";
+import { pairs } from "../../lib/comparisons.mjs";
+import { products, departments, offers, slug, brand, similar } from "../../lib/ui.mjs";
 export function getStaticPaths() {
-  return products.map(x => ({ params: {slug: slug(x.n)}, props: {x} }));
+  return products.map((x) => ({ params: { slug: slug(x.n) }, props: { x } }));
 }
 const { x } = Astro.props;
-const guides = ["Perfumes","Skincare"].includes(x.cat);
-const related = products.filter(y => y.cat === x.cat && y.id !== x.id).slice(0,5);
+const category = departments.find(([, name]) => name === x.cat)[0];
+const matches = pairs.filter(([, a, b]) => x.id === a || x.id === b);
+const related = x.tags.length
+  ? similar(x, Infinity)
+      .slice(0, 5)
+      .map(({ x }) => x)
+  : products
+      .filter((y) => y.cat === x.cat && y.id !== x.id)
+      .sort((a, b) => Number(b.t === x.t) - Number(a.t === x.t))
+      .slice(0, 5);
 ---
-<Layout title={x.n+" • "+x.b}>
+
+<Layout
+  title={x.n + " • " + x.b}
+  current={x.n}
+  parents={[
+    [x.cat, "/" + category + "/"],
+    [x.b, brand(x.b)],
+  ]}
+>
   <div class="detail" data-id={x.id}>
-    <div>
+    <div class="gallery">
       <div class="big">
-        <button class="magnifier" aria-label={"Ampliar foto de "+x.n} aria-pressed="false">
-          <Fragment set:html={img(x)} /><span class="lens" aria-hidden="true" hidden></span>
+        <button class="magnifier" aria-label={"Ampliar foto de " + x.n} aria-pressed="false">
+          <img src={"/img/" + x.id + ".webp"} alt={x.n} fetchpriority="high" />
+          <span class="lens" aria-hidden="true" hidden></span>
         </button>
-        <button class="heart" data-fav={x.id} aria-label="Favoritar"><Icon name="heart" /></button>
+        <button class="heart" data-fav={x.id} aria-label={"Favoritar " + x.n}>
+          <Icon name="heart" />
+        </button>
+        <span class="zoom-hint">
+          <Icon name="search" />
+          Ampliar foto
+        </span>
       </div>
-      <button class="pill" data-add={x.id}><Icon name="scale" /> Comparar</button>
+      <div class="gallery-actions">
+        <button class="pill" data-add={x.id}>
+          <Icon name="scale" /> Comparar
+        </button>
+        <a class="pill" href="#historico">
+          <Icon name="trending-down" /> Histórico
+        </a>
+      </div>
     </div>
-    <div>
-      <a class="link" href={brand(x.b)}>{x.b}</a>
-      <h1>{x.n}</h1><p>{x.type}</p><p>{x.desc}</p>
+    <div class="product-info">
+      <a class="link" href={brand(x.b)}>
+        {x.b} <Icon name="chevron-right" />
+      </a>
+      <h1>{x.n}</h1>
+      <p>{x.type}</p>
       <div id="prices" set:html={offers(x)} />
     </div>
   </div>
-  <section><h2>Explore também</h2><Grid items={related} /></section>
+  <div class="product-profile">
+    <div>
+      <small>
+        <Icon name="sparkles" />
+        Sobre o produto
+      </small>
+      <h2>{x.n}</h2>
+      <p>{x.desc}</p>
+      {x.tags.length > 0 && (
+        <div class="row">
+          {x.tags.map((t) => (
+            <a class="pill" href={"/perfumes/" + slug(t) + "/"}>
+              {t}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+    <a href={brand(x.b)} class="link">
+      Mais de {x.b} <Icon name="arrow-right" />
+    </a>
+  </div>
+  {matches.length > 0 && (
+    <section>
+      <div class="heading row">
+        <h2>Compare antes de comprar</h2>
+        <a href="/comparativos/" class="link">
+          Ver todos
+        </a>
+      </div>
+      <Matchups items={matches} />
+    </section>
+  )}
+  {related.length > 0 && (
+    <section>
+      <div class="heading row">
+        <h2>{x.tags.length ? "Perfumes com perfil parecido" : "Explore também"}</h2>
+        <a href={"/" + category + "/"} class="link">
+          Ver tudo
+        </a>
+      </div>
+      <Grid items={related} />
+    </section>
+  )}
   <section>
-    <h2>{guides ? "Guias de compra" : "Dicas e tutoriais"}</h2>
-    <Stories section={guides ? "guia" : "tutorial"} />
+    <div class="heading row">
+      <h2>Para ajudar na escolha</h2>
+      <a href="/guias/" class="link">
+        Ver guias
+      </a>
+    </div>
+    <Stories product={x} />
   </section>
 </Layout>

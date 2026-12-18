@@ -1,0 +1,30 @@
+---
+import { brand, slug } from "../lib/ui.mjs";
+const logos = [
+  "Lancôme",
+  "Wella Professionals",
+  "CeraVe",
+  "Carolina Herrera",
+  "Eudora",
+  "Kérastase",
+  "Yves Saint Laurent",
+  "Bioderma",
+  "Revlon",
+  "O Boticário",
+  "La Roche-Posay",
+  "Cetaphil",
+];
+const svgLogos = ["Lancôme", "Carolina Herrera", "O Boticário"];
+---
+
+<div class="logos">
+  {logos.map((b) => (
+    <a href={brand(b)}>
+      <img
+        loading="lazy"
+        src={"/img/brands/" + slug(b) + (svgLogos.includes(b) ? ".svg" : ".webp")}
+        alt={b}
+      />
+    </a>
+  ))}
+</div>

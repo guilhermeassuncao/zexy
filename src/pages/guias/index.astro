@@ -1,11 +1,24 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Stories from "../../components/Stories.astro";
+import Icon from "../../components/Icon.astro";
 ---
+
 <Layout title="Guias de compra">
-  <h1>Guias de compra</h1>
+  <div class="index-head">
+    <div>
+      <small>
+        <Icon name="book-open" />
+        Editorial Zexy
+      </small>
+      <h1>Guias de compra</h1>
+    </div>
+    <a class="pill" href="#tutoriais">
+      Dicas e tutoriais <Icon name="chevron-down" />
+    </a>
+  </div>
   <Stories section="destaque" />
   <Stories />
-  <h2>Dicas e tutoriais</h2>
+  <h2 id="tutoriais">Dicas e tutoriais</h2>
   <Stories section="tutorial" />
 </Layout>

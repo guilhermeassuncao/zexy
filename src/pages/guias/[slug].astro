@@ -1,31 +1,76 @@
 ---
 import { getCollection, render } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
-import Grid from "../../components/Grid.astro";
-import { demo, get } from "../../lib/ui.mjs";
+import Icon from "../../components/Icon.astro";
+import Stories from "../../components/Stories.astro";
+import { demo, get, money, img } from "../../lib/ui.mjs";
 export async function getStaticPaths() {
   const entries = await getCollection("guias");
-  return entries.map(entry => ({ params: { slug: entry.id }, props: { entry } }));
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { title, category, section, products } = entry.data;
 const tutorial = section === "tutorial";
 const related = { guia: "Produtos do guia", tutorial: "Produtos relacionados", destaque: "Onde comprar" };
-const items = products.map(id => {
+const items = products.map((id) => {
   const product = get(id);
-  if (!product) throw new Error("Produto "+id+" ausente no guia "+entry.id);
+  if (!product) throw new Error("Produto " + id + " ausente no guia " + entry.id);
   return product;
 });
+const image = entry.data.image;
 ---
+
 <Layout title={title}>
-  <article class="read">
-    <small>{tutorial ? "Tutorial" : "Guia de compra"} · {section === "guia" ? "Zexy" : category}</small>
-    <h1>{title}</h1>
-    <Content />
-    <p class="note">{tutorial ? "Texto elaborado" : "Guia editorial elaborado"} com auxílio de IA, sem teste de uso.</p>
-  </article>
-  <h2>{related[section]}</h2>
-  <Fragment set:html={demo} />
-  <Grid items={items} />
+  <div class="article-cover" data-art={image?.split("/").pop()?.split(".")[0]}>
+    {image ? (
+      <img src={image} alt="" />
+    ) : (
+      <div class="cover-samples" aria-hidden="true" set:html={items.slice(0, 2).map(img).join("")} />
+    )}
+    <div>
+      <small>
+        <Icon name="book-open" />
+        {tutorial ? "Tutorial" : "Guia de compra"} · {category}
+      </small>
+      <h1>{title}</h1>
+      <a href="#produtos" class="link">
+        Ver produtos <Icon name="chevron-down" />
+      </a>
+    </div>
+  </div>
+  <div class="reading">
+    <article class="read">
+      <Content />
+      <p class="note">
+        {tutorial ? "Texto elaborado" : "Guia editorial elaborado"} com auxílio de IA, sem teste de uso.
+      </p>
+    </article>
+    <aside id="produtos">
+      <h2>{related[section]}</h2>
+      {items.map((x) => (
+        <a href={x.url}>
+          <div set:html={img(x)} />
+          <div>
+            <small>{x.b}</small>
+            <b>{x.n}</b>
+            <span>
+              {x.v} · {money(x.p)}
+            </span>
+          </div>
+          <Icon name="chevron-right" />
+        </a>
+      ))}
+      <Fragment set:html={demo} />
+    </aside>
+  </div>
+  <section>
+    <div class="heading row">
+      <h2>Continue lendo</h2>
+      <a href="/guias/" class="link">
+        Ver guias
+      </a>
+    </div>
+    <Stories exclude={entry.id} limit={3} />
+  </section>
 </Layout>

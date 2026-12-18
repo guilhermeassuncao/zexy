@@ -4,22 +4,38 @@ import { pairs } from "../lib/comparisons.mjs";
 import { get, img, money } from "../lib/ui.mjs";
 const { items = pairs } = Astro.props;
 ---
+
 <div class="matchups">
-  {items.map(([key,a,b]) => {
-    const left = get(a), right = get(b);
+  {items.map(([key, a, b]) => {
+    const left = get(a),
+      right = get(b);
     return (
-      <a class="matchup" href={"/comparativos/"+key+"/"} aria-label={"Comparar "+left.b+" "+left.n+" e "+right.b+" "+right.n}>
-        {[left,right].map((x,i) => (
+      <a
+        class="matchup"
+        href={"/comparativos/" + key + "/"}
+        aria-label={"Comparar " + left.b + " " + left.n + " e " + right.b + " " + right.n}
+      >
+        {[left, right].map((x, i) => (
           <>
-            {i === 1 && <span class="versus" aria-hidden="true">VS</span>}
+            {i === 1 && (
+              <span class="versus" aria-hidden="true">
+                VS
+              </span>
+            )}
             <div class="side" data-product={x.id}>
               <div class="side-photo" set:html={img(x)} />
-              <small>{x.b}</small><h3>{x.n}</h3>
-              <div class="side-price"><b>{money(x.p)}</b><span>{x.v}</span></div>
+              <small>{x.b}</small>
+              <h3>{x.n}</h3>
+              <div class="side-price">
+                <b>{money(x.p)}</b>
+                <span>{x.v}</span>
+              </div>
             </div>
           </>
         ))}
-        <span class="compare-link">Ver comparativo <Icon name="arrow-right" /></span>
+        <span class="compare-link">
+          Ver comparativo <Icon name="arrow-right" />
+        </span>
       </a>
     );
   })}

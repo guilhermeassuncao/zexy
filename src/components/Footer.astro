@@ -1,37 +1,41 @@
 ---
 import { departments, shops, slug, demo } from "../lib/ui.mjs";
-  const groups = [
-    ["Categorias", departments],
+const groups = [
+  ["Categorias", departments],
+  [
+    "Descubra",
     [
-      "Descubra",
-      [
-        ["marcas", "Marcas de A a Z"],
-        ["ofertas", "Ofertas"],
-        ["guias", "Guias e tutoriais"],
-        ["comparativos", "Comparativos"],
-        ["presentes", "Presentes"],
-      ],
+      ["marcas", "Marcas de A a Z"],
+      ["ofertas", "Ofertas"],
+      ["guias", "Guias e tutoriais"],
+      ["comparativos", "Comparativos"],
+      ["presentes", "Presentes"],
     ],
-    ["Lojas", shops.map(([name]) => ["lojas/" + slug(name), name])],
+  ],
+  ["Lojas", shops.map(([name]) => ["lojas/" + slug(name), name])],
+  [
+    "Sobre a Zexy",
     [
-      "Sobre a Zexy",
-      [
-        ["sobre", "Quem somos"],
-        ["sobre/#metodo", "Como comparamos"],
-        ["sobre/#editorial", "Política editorial"],
-        ["sobre/#afiliados", "Aviso de afiliados"],
-        ["sobre/#privacidade", "Privacidade"],
-      ],
+      ["sobre", "Quem somos"],
+      ["sobre/#metodo", "Como comparamos"],
+      ["sobre/#editorial", "Política editorial"],
+      ["sobre/#afiliados", "Aviso de afiliados"],
+      ["sobre/#privacidade", "Privacidade"],
     ],
-  ];
+  ],
+];
 ---
+
 <footer>
   <div class="wrap">
     <div class="foot">
       <a class="logo" aria-label="Zexy • Início" href="/"></a>
       {groups.map(([label, links]) => (
-        <div><b>{label}</b>
-          {links.map(([key, name]) => <a href={"/"+key+(key.includes("#") ? "" : "/")}>{name}</a>)}
+        <div>
+          <b>{label}</b>
+          {links.map(([key, name]) => (
+            <a href={"/" + key + (key.includes("#") ? "" : "/")}>{name}</a>
+          ))}
         </div>
       ))}
     </div>

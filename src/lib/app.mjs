@@ -96,6 +96,7 @@ function sync() {
   );
   each("[data-add]", (b) => {
     let active = cmp.includes(+b.dataset.add);
+    if (b.closest(".compare")) return;
     b.setAttribute("aria-pressed", active);
     b.lastChild.textContent = active ? " Remover da comparação" : " Comparar";
   });
@@ -106,7 +107,7 @@ function notice(t) {
   $("#toast").hidden = false;
   timer = setTimeout(() => ($("#toast").hidden = true), 3400);
 }
-const input = $("input"),
+const input = $(".top input"),
   results = $("#results");
 const search = (q) =>
   products.filter((x) =>
@@ -147,7 +148,8 @@ if (location.pathname === "/busca/") {
 }
 function filter() {
   if (!$("#list")) return;
-  let a = location.pathname === "/favoritos/" ? fav.map(get) : base;
+  let a =
+    location.pathname === "/favoritos/" ? fav.map(get).filter(Boolean) : base;
   if (location.pathname === "/favoritos/") $("#marca").hidden = true;
   a = a.filter((x) => !$("#marca").value || x.b === $("#marca").value);
   if ($("#dept")?.value) {
@@ -159,14 +161,29 @@ function filter() {
   let s = $("#sort").selectedIndex;
   if (s)
     a.sort((x, y) => (s === 1 ? x.p - y.p : s === 2 ? y.p - x.p : y.d - x.d));
+  $("#reset-filters").hidden = !($("#marca").value || $("#dept")?.value || s);
+  each("[data-limit]", (link) => {
+    link.search = $("#dept")?.value
+      ? "?categoria=" + encodeURIComponent($("#dept").value)
+      : "";
+  });
   $("#count").textContent =
     a.length + " " + (a.length === 1 ? "produto" : "produtos");
+  const samples = $(".collection-cover:not([data-brand]) .cover-samples");
+  if (samples) samples.innerHTML = a.slice(0, 3).map(img).join("");
+  const empty = $("#suggestions");
+  if (empty) {
+    empty.hidden = a.length > 0;
+    $(".filters").hidden = !a.length && $("#reset-filters").hidden;
+    $(".filters + .note").hidden = !a.length;
+  }
   $("#list").innerHTML =
     a.map(card).join("") ||
     '<div class="empty">' +
+      icon(location.pathname === "/favoritos/" ? "heart" : "search") +
       (location.pathname === "/favoritos/"
-        ? "Use o coração para salvar seus produtos."
-        : "Nenhum produto encontrado.") +
+        ? "<b>Seus favoritos ficam aqui</b>Toque no coração de um produto para salvá-lo neste navegador."
+        : "<b>Nenhum produto encontrado</b>Tente outra marca ou ajuste os filtros.") +
       ' <a class="link" href="/catalogo/">Explorar catálogo</a></div>';
   sync();
 }
@@ -182,23 +199,26 @@ function variant(x) {
 }
 function comparison() {
   if (!$("#comparison")) return;
-  $("#comparison").innerHTML =
-    `<div class="compare">${cmp
-      .map(get)
-      .map(variant)
-      .map(
-        (x) =>
-          `<article><a href="${x.url}">${img(x)}<small>${x.b}</small><h3>${x.n}</h3></a><p>${x.t}</p><p>${x.v}</p><strong>${money(x.p)}</strong><p>${money(x.p / parseFloat(x.v.replace(",", ".")))} / ${x.v.split(" ")[1]}</p><a class="link" href="${x.url}">Ver lojas</a><button data-add="${x.id}">Remover</button></article>`,
-      )
-      .join("")}</div>` +
-    (cmp.length < 3
-      ? '<h2>Adicionar à comparação</h2><div class="grid">' +
-        products
-          .filter((x) => !cmp.includes(x.id))
-          .map(card)
-          .join("") +
-        "</div>"
-      : "");
+  $("#choices").hidden = cmp.length >= 3;
+  $("#comparison").hidden = !cmp.length;
+  const field = $("#compare-search");
+  field.oninput = () => {
+    const choices = search(field.value).filter((x) => !cmp.includes(x.id));
+    $("#choices .grid").innerHTML =
+      choices.map(card).join("") ||
+      '<div class="empty">Nenhum produto encontrado.</div>';
+    sync();
+  };
+  field.oninput();
+  $("#comparison").innerHTML = `<div class="compare">${cmp
+    .map(get)
+    .filter(Boolean)
+    .map(variant)
+    .map(
+      (x) =>
+        `<article><a href="${x.url}">${img(x)}<small>${x.b}</small><h3>${x.n}</h3></a><p>${x.t}</p><p>${x.v}</p><strong>${money(x.p)}</strong><p>${money(x.p / parseFloat(x.v.replace(",", ".")))} / ${x.v.split(" ")[1]}</p><a class="link" href="${x.url}">Ver lojas</a><button data-add="${x.id}">Remover</button></article>`,
+    )
+    .join("")}</div>`;
 }
 const menu = () => {
   $("nav").classList.toggle("open");
@@ -272,7 +292,11 @@ document.onclick = (e) => {
       return notice(
         'Limite de 3 produtos. <a href="/comparar/">Editar comparação</a>',
       );
+    if ($("#compare-search")) $("#compare-search").value = "";
     comparison();
+    if ($("#comparison") && cmp.includes(id)) {
+      $("#comparison").scrollIntoView({ block: "start" });
+    }
     notice(
       cmp.length
         ? '<a href="/comparar/">Ver comparação (' + cmp.length + ")</a>"
@@ -302,6 +326,14 @@ function closeNav() {
   });
 }
 const dept = $("#dept");
+const activeLink = $(".subcategories [aria-current]");
+if (activeLink) {
+  const rail = activeLink.parentElement;
+  rail.scrollLeft =
+    activeLink.offsetLeft -
+    rail.offsetLeft -
+    (rail.clientWidth - activeLink.clientWidth) / 2;
+}
 if (dept) {
   const cat = new URLSearchParams(location.search).get("categoria");
   if (shortcuts.some((d) => d[0] === cat)) dept.value = cat;
@@ -314,12 +346,22 @@ if (dept) {
     $("#marca").value = "";
   };
 }
+const reset = $("#reset-filters");
+if (reset)
+  reset.onclick = () => {
+    $("#marca").value = "";
+    $("#sort").selectedIndex = 0;
+    if (dept) {
+      dept.value = "";
+      dept.dispatchEvent(new Event("change", { bubbles: true }));
+    } else filter();
+  };
 document.onchange = filter;
 comparison();
 filter();
 sync();
 
-if (location.search === "?volume=2")
+if (new URLSearchParams(location.search).get("volume") === "2")
   document.querySelector('[data-vol="1"]')?.click();
 
 function initHighlights(section) {
