@@ -1,22 +1,6 @@
 name: Zexy Games
 on:
-  push:
-    branches: [main]
-  pull_request:
-  schedule:
-    - cron: '27 */6 * * *'
   workflow_dispatch:
-    inputs:
-      atualizar:
-        description: Consultar a eShop Brasil antes de gerar o site
-        type: boolean
-        required: true
-        default: false
-      publicar:
-        description: Publicar o site estático do Zexy Games no GitHub Pages
-        type: boolean
-        required: true
-        default: false
 permissions:
   contents: read
 concurrency:
@@ -24,19 +8,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: github.event_name != 'schedule' || vars.VITRINE_ATUALIZACAO_ATIVA == 'true'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    outputs:
-      atualizar: ${{ steps.modo.outputs.atualizar }}
-      publicar: ${{ steps.modo.outputs.publicar }}
     steps:
-      - id: modo
-        env:
-          ATUALIZAR: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.atualizar) }}
-          PUBLICAR: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publicar)) }}
-        run: |
-          printf 'atualizar=%s\npublicar=%s\n' "$ATUALIZAR" "$PUBLICAR" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
@@ -45,11 +20,8 @@ jobs:
           node-version: 24
       - run: npm ci --ignore-scripts
       - run: npm test
-      - if: steps.modo.outputs.atualizar == 'true'
-        run: npm run atualizar
       - name: Importar dados para as fichas pelo IGDB
-        if: vars.IGDB_PUBLICO_ATIVO == 'true' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || steps.modo.outputs.publicar == 'true')
-        continue-on-error: ${{ github.event_name == 'schedule' }}
+        if: vars.IGDB_PUBLICO_ATIVO == 'true'
         run: npm run curadoria:igdb
         env:
           IGDB_CLIENT_ID: ${{ secrets.IGDB_CLIENT_ID }}
@@ -75,45 +47,11 @@ jobs:
           }
           console.log('E-mail público confirmado no HTML da página de privacidade.');
           NODE
-      - if: steps.modo.outputs.publicar == 'true'
-        uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
-      - if: steps.modo.outputs.publicar == 'true' && steps.modo.outputs.atualizar == 'true'
-        uses: actions/upload-artifact@v7
-        with:
-          name: precos-nintendo
-          path: |
-            src/data/offers.json
-            src/data/sugestoes.json
-            src/data/historico.json
-          if-no-files-found: error
-          retention-days: 1
-  salvar-precos:
-    needs: build
-    if: needs.build.outputs.publicar == 'true' && needs.build.outputs.atualizar == 'true'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/download-artifact@v8
-        with:
-          name: precos-nintendo
-          path: src/data
-      - name: Salvar a coleta na main
-        run: |
-          git add -- src/data/offers.json src/data/sugestoes.json src/data/historico.json
-          if git diff --cached --quiet; then
-            exit 0
-          fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Atualiza preços da Nintendo eShop Brasil'
-          git push origin HEAD:refs/heads/main
   deploy:
-    needs: [build, salvar-precos]
-    if: >-
-      !cancelled() && needs.build.result == 'success' && needs.build.outputs.publicar == 'true' &&
-      (needs.salvar-precos.result == 'success' || needs.salvar-precos.result == 'skipped')
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: read

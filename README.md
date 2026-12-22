@@ -16,17 +16,14 @@ A pasta do projeto é `~/Documentos/Github/zexy/zexy-site`. O caminho antigo `~/
 - As notas, análises e estimativas da curadoria manual continuam guardadas em `src/data/curadoria-jogos.json`.
 - A vitrine usa a opção 9 escolhida na galeria local: filtros em uma lateral recolhível no computador e em uma gaveta no celular. Console, gênero, tipo e preço combinam com busca e ordenação. A gaveta só aplica mudanças ao tocar em **Ver ofertas**; fechar ou pressionar Escape cancela a edição. O componente `OfferFilters.astro` compartilha as opções entre as duas apresentações.
 
-## Antes de publicar
-
-A edição Games está em prévia local. O domínio `zexy.com.br` ainda serve a edição de moda.
+## Publicação do Zexy Games
 
 1. Selecione o projeto Zexy Games no Supabase e aplique as migrações em `supabase/migrations/` na ordem dos arquivos.
 2. Configure o [login com Google](https://supabase.com/docs/guides/auth/social-sign-in/auth-google) usando a URL de callback exibida pelo Supabase no cliente OAuth do Google. No Supabase, defina `https://zexy.com.br/` como Site URL e permita o retorno para `http://127.0.0.1:4738/` durante os testes.
 3. Defina `PUBLIC_SUPABASE_URL` e `PUBLIC_SUPABASE_PUBLISHABLE_KEY` no `.env` local e nas variáveis do repositório em **Settings → Secrets and variables → Actions → Variables**. O Astro usa somente a chave pública. O segredo OAuth do Google fica no Supabase.
 4. Rode `npm run build` e `npm start`. Entre com a mesma conta em dois navegadores e verifique a inclusão e a remoção de jogos seguidos.
 5. Defina `PUBLIC_ZEXY_RESPONSAVEL` com o nome de quem responde pelos dados do Zexy e `PUBLIC_ZEXY_EMAIL_CONTATO` com o e-mail público de atendimento. Configure as duas variáveis no `.env` para a prévia e em **Actions → Variables** para o build público. Confira `/privacidade/` e o link de contato antes de abrir as contas ao público.
-6. Após a validação, execute o workflow **Zexy Games** na `main` com `atualizar` e `publicar` marcados. O workflow coleta os preços, gera o site, salva os arquivos de preços na `main` e publica a versão correspondente. Para testar a coleta no Actions antes do lançamento, marque apenas `atualizar`.
-7. Depois de validar o domínio, defina `VITRINE_ATUALIZACAO_ATIVA=true` nas variáveis do repositório para atualizar e publicar a cada seis horas. Se a coleta falhar, o workflow preserva os dados publicados.
+6. Execute o workflow **Zexy Games** na `main` para gerar e publicar o site. A automação local em `zexy-coleta/` salva os dados confirmados na `main` e solicita a publicação quando há uma atualização.
 
 O Astro gera os arquivos estáticos para o GitHub Pages. O Supabase faz login e guarda as listas. Na versão estática, a consulta de preço ao vivo do servidor local é substituída pelos dados da última coleta e pelo link da eShop nos demais resultados.
 
@@ -34,15 +31,15 @@ O Astro gera os arquivos estáticos para o GitHub Pages. O Supabase faz login e 
 
 O acesso à API é gratuito para projetos não comerciais. Se o Zexy gerar ou pretender gerar receita com publicidade, afiliação ou outro modelo, solicite a parceria comercial gratuita do IGDB para o aplicativo. [Documentação da API](https://api-docs.igdb.com/#getting-started) · [Parceria comercial](https://www.igdb.com/partners)
 
-Quando o uso estiver coberto pelos termos, cadastre `IGDB_CLIENT_ID` e `IGDB_CLIENT_SECRET` como segredos do GitHub Actions e defina `IGDB_PUBLICO_ATIVO=true` nas variáveis. O workflow **Zexy Games** importa os dados antes dos builds manuais na `main` e das atualizações agendadas da vitrine. O arquivo intermediário fica fora do Git e o site estático recebe apenas os campos exibidos nas fichas. Um erro de importação interrompe o build manual. Nas atualizações agendadas, a vitrine ainda pode ser publicada com os dados da Nintendo e do Zexy.
+Quando o uso estiver coberto pelos termos, cadastre `IGDB_CLIENT_ID` e `IGDB_CLIENT_SECRET` como segredos do GitHub Actions e defina `IGDB_PUBLICO_ATIVO=true` nas variáveis. O workflow **Zexy Games** importa os dados durante a preparação das fichas. O arquivo intermediário fica fora do Git e o site estático recebe apenas os campos exibidos nas fichas.
 
 ## Avisos no Telegram
 
 1. Registre o bot no [BotFather](https://t.me/BotFather). Defina `PUBLIC_TELEGRAM_BOT_USERNAME` no `.env` local e como variável do GitHub Actions. Informe o nome sem `@`. Essa variável habilita o controle de conexão na conta.
 2. Publique a função `telegram` pelo Supabase CLI com `supabase functions deploy telegram --project-ref <ref-do-projeto>`. A função valida o segredo do webhook antes de ler a atualização enviada pelo bot.
 3. Configure o mesmo `TELEGRAM_WEBHOOK_SECRET` no Supabase e no ambiente do comando `npm run avisos -- --vincular-webhook`. Execute esse comando com `PUBLIC_SUPABASE_URL` e `TELEGRAM_BOT_TOKEN` configurados.
-4. Configure `SUPABASE_SECRET_KEY` e `TELEGRAM_BOT_TOKEN` como segredos do Actions. Defina `TELEGRAM_AVISOS_ATIVOS=true` nas variáveis do repositório para habilitar as execuções a cada 30 minutos na branch principal.
-5. Na conta do Zexy, conecte o Telegram e toque em **Iniciar** no bot. Siga uma edição com oferta ativa e execute `npm run avisos` com as mesmas credenciais do Actions para validar o primeiro aviso. Rode novamente para verificar a deduplicação.
+4. Configure `PUBLIC_SUPABASE_URL`, `SUPABASE_SECRET_KEY` e `TELEGRAM_BOT_TOKEN` no ambiente privado do serviço local `zexy-avisos.service`. O timer local roda a cada 30 minutos.
+5. Na conta do Zexy, conecte o Telegram e toque em **Iniciar** no bot. Siga uma edição com oferta ativa e execute o serviço local para validar o primeiro aviso. Rode novamente para verificar a deduplicação.
 
 O agendamento verifica apenas os jogos seguidos por contas com Telegram conectado. A coleta usa a vitrine da Nintendo e consulta individualmente os jogos seguidos que ficaram fora dela. A reserva por conta, jogo e promoção evita envios repetidos. Uma tentativa sem confirmação permanece reservada para evitar reenvio automático em caso de resposta perdida. O agendamento de avisos é independente da publicação da vitrine.
 
