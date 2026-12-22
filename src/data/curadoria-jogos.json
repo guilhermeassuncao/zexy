@@ -1,0 +1,758 @@
+{
+  "bloomtown-a-different-story-switch": {
+    "id": "70010000071047",
+    "summary": "Nas férias de verão, Emily e Chester investigam o sumiço de crianças em uma cidade dos anos 60. Explore o outro lado de Bloomtown, capture monstros e lute em turnos.",
+    "fileSize": "831 MB",
+    "earlierHistory": "https://ntdeals.net/br-store/game/816726/bloomtown-a-different-story",
+    "priceArchive": [
+      {
+        "date": "2024-12-23",
+        "price": 5919,
+        "regular": 7399,
+        "source": "Universo Nintendo",
+        "url": "https://universonintendo.com/campanha-de-ofertas-sucessos-de-fim-de-ano-e-iniciada-na-eshop-brasileira-com-descontos-em-mario-odyssey-animal-crossing-e-mais/"
+      },
+      {
+        "date": "2025-12-29",
+        "price": 4439,
+        "source": "ContilNet",
+        "url": "https://contilnetnoticias.com.br/esports/promocao-da-nintendo-reune-60-jogos-pelo-menor-preco-historico/"
+      },
+      {
+        "date": "2026-05-27",
+        "price": 2959,
+        "source": "PSprices",
+        "url": "https://psprices.com/region-br/game/7380452/bloomtown-a-different-story"
+      },
+      {
+        "date": "2026-09-10",
+        "price": 2959,
+        "regular": 7399,
+        "source": "PreçoSwitch",
+        "url": "https://precoswitch.com/game/bloomtown-a-different-story/"
+      },
+      {
+        "date": "2026-10-31",
+        "price": 2959,
+        "regular": 7399,
+        "source": "PreçoSwitch",
+        "url": "https://precoswitch.com/game/bloomtown-a-different-story/"
+      }
+    ],
+    "duration": {
+      "url": "https://howlongtobeat.com/game/129988",
+      "main": 945,
+      "extras": 1287,
+      "completion": 1553
+    },
+    "ratings": [
+      {
+        "source": "Metacritic",
+        "scope": "Nintendo Switch",
+        "url": "https://www.metacritic.com/game/bloomtown-a-different-story/critic-reviews/?platform=nintendo-switch",
+        "metrics": [{ "label": "Metascore", "value": 76, "unit": "/100", "sample": "5 críticas" }]
+      },
+      {
+        "source": "OpenCritic",
+        "scope": "Várias plataformas",
+        "url": "https://opencritic.com/game/17342/bloomtown-a-different-story",
+        "metrics": [
+          { "label": "Média da crítica", "value": 75, "unit": "/100" },
+          { "label": "Recomendam", "value": 74, "unit": "%", "sample": "23 análises" }
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "source": "Nintendo Life",
+        "author": "Em Stonham",
+        "score": "8/10",
+        "url": "https://www.nintendolife.com/reviews/switch-eshop/bloomtown-a-different-story",
+        "takeaway": "Elogia o combate por turnos, a direção de arte e a progressão da equipe. A análise também aponta quedas ocasionais de desempenho e controles de movimento pouco precisos."
+      },
+      {
+        "source": "Nintendo Everything",
+        "author": "Dawn",
+        "url": "https://nintendoeverything.com/bloomtown-a-different-story-review-switch/",
+        "takeaway": "Destaca como a rotina na cidade funciona junto com as masmorras. Os testes de sorte e a duração de algumas batalhas pesam contra o jogo."
+      }
+    ]
+  },
+  "resident-evil-requiem-switch-2": {
+    "id": "70010000101675",
+    "summary": "A analista do FBI Grace Ashcroft e o agente Leon S. Kennedy investigam um mistério ligado a Raccoon City. A campanha alterna o terror de sobrevivência de Grace com os trechos de ação de Leon.",
+    "fileSize": "28,7 GB",
+    "priceArchive": [
+      {
+        "date": "2025-10-29",
+        "price": 33900,
+        "regular": 33900,
+        "source": "REVIL · Pré-venda",
+        "url": "https://residentevil.com.br/noticias/resident-evil-requiem-entra-em-pre-venda-a-partir-de-r-299-com-duas-versoes-para-o-brasil/"
+      },
+      {
+        "date": "2026-07-23",
+        "price": 33900,
+        "regular": 33900,
+        "source": "Deals4All",
+        "url": "https://deals4all.com.br/games/resident-evil-requiem"
+      },
+      {
+        "date": "2026-08-09",
+        "price": 27120,
+        "regular": 33900,
+        "source": "NerdConnect",
+        "url": "https://www.nerdconnect.com.br/2026/08/09/ofertas-nintendo-switch-09-08-2026-2/"
+      },
+      {
+        "date": "2026-10-09",
+        "price": 23730,
+        "regular": 33900,
+        "source": "Deals4All",
+        "url": "https://deals4all.com.br/games/resident-evil-requiem"
+      }
+    ],
+    "duration": {
+      "url": "https://howlongtobeat.com/game/169267",
+      "main": 660,
+      "extras": 840,
+      "completion": 1920
+    },
+    "ratings": [
+      {
+        "source": "Metacritic",
+        "scope": "Nintendo Switch 2",
+        "url": "https://www.metacritic.com/game/resident-evil-requiem/critic-reviews/?platform=nintendo-switch-2",
+        "metrics": [{ "label": "Metascore", "value": 90, "unit": "/100", "sample": "22 críticas" }]
+      },
+      {
+        "source": "OpenCritic",
+        "scope": "Várias plataformas",
+        "url": "https://opencritic.com/game/18716/resident-evil-requiem",
+        "metrics": [
+          { "label": "Média da crítica", "value": 89, "unit": "/100" },
+          { "label": "Recomendam", "value": 95, "unit": "%", "sample": "240 análises" }
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "source": "Nintendo Life",
+        "author": "Ollie Reynolds",
+        "score": "9/10",
+        "url": "https://www.nintendolife.com/reviews/nintendo-switch-2/resident-evil-requiem",
+        "takeaway": "Elogia o ritmo da campanha, que alterna terror e ação, além da iluminação dos cenários. A análise aponta oscilações de desempenho nas cenas mais movimentadas."
+      },
+      {
+        "source": "Video Games Chronicle",
+        "author": "Andy Robinson",
+        "url": "https://www.videogameschronicle.com/features/i-played-all-of-resident-evil-requiem-on-nintendo-switch-2-and-came-away-pleasantly-surprised/",
+        "takeaway": "Após jogar a campanha na TV e no portátil, o autor aprovou o desempenho no Switch 2. As texturas e os cabelos dos personagens perdem definição nas áreas abertas e iluminadas."
+      }
+    ]
+  },
+  "cyberpunk-2077-ultimate-edition-switch-2": {
+    "id": "70010000095547",
+    "summary": "Como V, explore Night City e escolha como enfrentar as corporações que controlam a cidade. Esta edição inclui o jogo base e Phantom Liberty, uma trama de espionagem no distrito de Dogtown.",
+    "priceArchive": [
+      {
+        "date": "2025-06-25",
+        "price": 33999,
+        "regular": 33999,
+        "source": "Showmetech",
+        "url": "https://www.showmetech.com.br/review-cyberpunk-2077-ultimate-edition-nintendo-switch-2/"
+      },
+      {
+        "date": "2025-10-20",
+        "price": 19599,
+        "regular": 33999,
+        "source": "Universo Nintendo",
+        "url": "https://universonintendo.com/campanha-promocional-para-ofertas-de-arrepiar-e-iniciada-na-nintendo-eshop/"
+      },
+      {
+        "date": "2025-12-22",
+        "price": 8499,
+        "regular": 33999,
+        "source": "Universo Nintendo",
+        "url": "https://universonintendo.com/campanha-promocao-sucessos-de-fim-de-ano-e-iniciada-com-dezenas-de-ofertas-na-eshop/",
+        "correctionUrl": "https://www.omelete.com.br/games/cyberpunk-2077-promocao-corrigida-switch-2"
+      },
+      {
+        "date": "2025-12-24",
+        "price": 19719,
+        "regular": 33999,
+        "source": "Omelete",
+        "url": "https://www.omelete.com.br/games/cyberpunk-2077-promocao-corrigida-switch-2"
+      },
+      {
+        "date": "2026-08-30",
+        "price": 14279,
+        "regular": 33999,
+        "source": "NerdConnect",
+        "url": "https://www.nerdconnect.com.br/2026/08/31/ofertas-nintendo-switch-30-08-2026/"
+      },
+      {
+        "date": "2026-11-01",
+        "price": 13599,
+        "regular": 33999,
+        "source": "NerdConnect",
+        "url": "https://www.nerdconnect.com.br/2026/11/01/ofertas-nintendo-switch-01-11-2026/"
+      }
+    ],
+    "duration": { "url": "https://howlongtobeat.com/game/141056", "main": 2430, "extras": 4980, "completion": 7710 },
+    "reviews": [
+      {
+        "source": "Nintendo Life",
+        "author": "Alex Olney",
+        "score": "9/10",
+        "url": "https://www.nintendolife.com/reviews/nintendo-switch-2/cyberpunk-2077-ultimate-edition",
+        "takeaway": "Destaca a escrita das missões secundárias e o desempenho no portátil. O autor encontrou pequenas travadas ao dirigir e falhas visuais ocasionais em Dogtown."
+      },
+      {
+        "source": "Showmetech",
+        "author": "Luis Costa",
+        "score": "9/10",
+        "url": "https://www.showmetech.com.br/review-cyberpunk-2077-ultimate-edition-nintendo-switch-2/",
+        "takeaway": "Elogia a versão portátil e a mira com o Joy-Con 2 no modo mouse. Aponta quedas de desempenho em áreas densas e a ausência de ray tracing."
+      }
+    ]
+  },
+  "hollow-knight-silksong-nintendo-switch-2-edition-switch-2": {
+    "id": "70010000105851",
+    "summary": "Hornet chega ao reino de Pharloom e precisa abrir caminho até a cidadela. Explore passagens secretas, aprenda habilidades de seda e enfrente chefes que exigem precisão e atenção aos padrões.",
+    "priceArchive": [
+      {
+        "date": "2025-09-04",
+        "price": 5999,
+        "regular": 5999,
+        "source": "GameBlast",
+        "url": "https://www.gameblast.com.br/2025/09/hollow-knight-silksong-disponivel-confira-preco-cada-plataforma.html"
+      }
+    ],
+    "duration": { "url": "https://howlongtobeat.com/game/65945", "main": 1710, "extras": 2850, "completion": 3960 },
+    "reviews": [
+      {
+        "source": "Nintendo Life",
+        "author": "Alana Hagues",
+        "score": "10/10",
+        "url": "https://www.nintendolife.com/reviews/nintendo-switch-2/hollow-knight-silksong-nintendo-switch-2-edition",
+        "takeaway": "Elogia a movimentação de Hornet, os segredos do mapa e as lutas contra chefes. O custo para repor recursos pesa mais nas fases finais."
+      }
+    ]
+  },
+  "super-mario-odyssey-switch": {
+    "id": "70010000001130",
+    "summary": "Mario viaja por diferentes reinos com Cappy para impedir o casamento de Bowser com Peach. O chapéu permite controlar criaturas e objetos para descobrir caminhos e coletar luas.",
+    "priceArchive": [
+      {
+        "date": "2024-12-23",
+        "price": 20033,
+        "regular": 29900,
+        "source": "Universo Nintendo",
+        "url": "https://universonintendo.com/campanha-de-ofertas-sucessos-de-fim-de-ano-e-iniciada-na-eshop-brasileira-com-descontos-em-mario-odyssey-animal-crossing-e-mais/"
+      },
+      {
+        "date": "2025-12-22",
+        "price": 23383,
+        "regular": 34900,
+        "source": "Universo Nintendo",
+        "url": "https://universonintendo.com/campanha-promocao-sucessos-de-fim-de-ano-e-iniciada-com-dezenas-de-ofertas-na-nintendo-eshop/"
+      }
+    ],
+    "duration": { "url": "https://howlongtobeat.com/game/42833", "main": 750, "extras": 1620, "completion": 3720 },
+    "ratings": [
+      {
+        "source": "Metacritic",
+        "scope": "Nintendo Switch",
+        "url": "https://www.metacritic.com/game/super-mario-odyssey/",
+        "metrics": [{ "label": "Metascore", "value": 97, "unit": "/100" }]
+      }
+    ],
+    "reviews": [
+      {
+        "source": "Nintendo Life",
+        "author": "Thomas Whitehead",
+        "score": "10/10",
+        "url": "https://www.nintendolife.com/reviews/nintendo-switch/super_mario_odyssey",
+        "takeaway": "Destaca a variedade dos reinos, as possibilidades abertas por Cappy e o quanto ainda há para descobrir depois dos créditos."
+      }
+    ]
+  },
+  "nine-sols-switch": {
+    "id": "70010000073072",
+    "summary": "Yi parte em busca dos Nove Sols em um mundo que mistura mitologia e tecnologia. O combate exige precisão nas defesas e explora o uso de talismãs.",
+    "earlierHistory": "https://ntdeals.net/br-store/price-analysis/851842/nine-sols",
+    "priceArchive": [
+      {
+        "date": "2026-05-11",
+        "price": 4799,
+        "source": "NT Deals",
+        "url": "https://ntdeals.net/br-store/price-analysis/851842/nine-sols"
+      },
+      {
+        "date": "2026-08-27",
+        "price": 5999,
+        "regular": 11999,
+        "source": "Universo Nintendo",
+        "url": "https://universonintendo.com/nintendo-store-inicia-campanha-para-jogos-de-sucesso-no-switch-2-switch-confira-a-lista/"
+      }
+    ],
+    "reviews": [
+      {
+        "source": "Nintendo Life",
+        "author": "Echo Apsey",
+        "score": "8/10",
+        "url": "https://www.nintendolife.com/reviews/switch-eshop/nine-sols",
+        "takeaway": "Elogia a história de vingança, a variedade de defesas e o desempenho fluido no Switch. O mapa dificulta a exploração em alguns trechos."
+      },
+      {
+        "source": "Nintendo World Report",
+        "author": "Alex Orona",
+        "score": "9/10",
+        "url": "https://www.nintendoworldreport.com/review/69286/nine-sols-switch-review",
+        "takeaway": "Destaca a trilha, a história do conselho e a satisfação de vencer combates difíceis. Sentiu falta de marcadores no mapa para facilitar o retorno a áreas antigas."
+      }
+    ]
+  },
+  "animal-well-switch": {
+    "id": "70010000065090",
+    "summary": "Explore um poço escuro cheio de criaturas e passagens escondidas. Experimente diferentes usos para cada ferramenta e descubra os segredos do mapa.",
+    "earlierHistory": "https://ntdeals.net/br-store/price-analysis/604629/animal-well",
+    "priceArchive": [
+      {
+        "date": "2026-05-09",
+        "price": 4499,
+        "source": "NT Deals",
+        "url": "https://ntdeals.net/br-store/price-analysis/604629/animal-well"
+      },
+      {
+        "date": "2026-08-27",
+        "price": 5249,
+        "regular": 7499,
+        "source": "Universo Nintendo",
+        "url": "https://universonintendo.com/nintendo-store-inicia-campanha-para-jogos-de-sucesso-no-switch-2-switch-confira-a-lista/"
+      }
+    ],
+    "reviews": [
+      {
+        "source": "Nintendo Life",
+        "author": "Nile Bowie",
+        "score": "10/10",
+        "url": "https://www.nintendolife.com/reviews/switch-eshop/animal-well",
+        "takeaway": "Destaca a atmosfera, os quebra-cabeças e a exploração guiada pela curiosidade. O mapa poderia oferecer mais níveis de zoom."
+      },
+      {
+        "source": "Nintendo World Report",
+        "author": "Willem Hilhorst",
+        "score": "8,5/10",
+        "url": "https://www.nintendoworldreport.com/review/67058/animal-well-switch-review",
+        "takeaway": "Elogia a liberdade para descobrir caminhos sem instruções e o visual na tela OLED. Considera alguns chefes pouco alinhados com o ritmo da exploração."
+      }
+    ]
+  },
+  "cocoon-switch": {
+    "id": "70010000014130",
+    "summary": "Viaje entre mundos guardados em orbes. Cada esfera altera o ambiente e pode ser levada para outro mundo, onde suas propriedades ajudam a resolver quebra-cabeças.",
+    "priceArchive": [
+      {
+        "date": "2024-08-30",
+        "price": 5999,
+        "source": "Universo Nintendo",
+        "url": "https://universonintendo.com/guia-de-ofertas-eshop-campanha-de-larga-escala-promocao-jogos-de-sucesso-e-iniciada-na-eshop/"
+      }
+    ],
+    "reviews": [
+      {
+        "source": "Nintendo Life",
+        "author": "Michelle See-Tho",
+        "score": "8/10",
+        "url": "https://www.nintendolife.com/reviews/switch-eshop/cocoon",
+        "takeaway": "Elogia as ideias dos quebra-cabeças e o desempenho no Switch. A aventura curta e alguns desafios de reflexo podem pesar para quem procura uma experiência mais longa."
+      },
+      {
+        "source": "Nintendo World Report",
+        "author": "Alex Orona",
+        "score": "9,5/10",
+        "url": "https://www.nintendoworldreport.com/review/65098/cocoon-switch-review",
+        "takeaway": "Destaca como os mundos dentro dos orbes se tornam parte dos enigmas e como o jogo ensina suas regras sem interromper a exploração."
+      }
+    ]
+  },
+  "final-fantasy-vii-rebirth-switch-2": {
+    "id": "70010000112477",
+    "summary": "Depois de deixar Midgar, Cloud e o grupo atravessam regiões abertas em busca de Sephiroth. Pelo caminho, encontram cidades, missões opcionais e o jogo de cartas Queen’s Blood.",
+    "priceArchive": [
+      {
+        "date": "2026-05-29",
+        "price": 28490,
+        "regular": 28490,
+        "source": "Nintendo Blast · preço anunciado",
+        "url": "https://www.nintendoblast.com.br/2026/05/nintendo-downloads-final-fantasy-7-rebirth-mina-the-hollower.html"
+      },
+      {
+        "date": "2026-11-03",
+        "price": 4273,
+        "regular": 28490,
+        "source": "R7 · Outer Space",
+        "url": "https://entretenimento.r7.com/nitro/games/outer-space/final-fantasy-vii-remake-e-rebirth-tem-ate-85-de-desconto-no-eshop-do-switch-2-03112026/"
+      }
+    ],
+    "reviews": [
+      {
+        "source": "Nintendo Life",
+        "author": "Mitch Vogel",
+        "score": "8/10",
+        "url": "https://www.nintendolife.com/reviews/nintendo-switch-2/final-fantasy-vii-rebirth",
+        "takeaway": "Elogia os personagens, o combate e a variedade de atividades opcionais. A adaptação para Switch 2 perde qualidade visual em alguns trechos."
+      },
+      {
+        "source": "Nintendo World Report",
+        "author": "Neal Ronaghan",
+        "score": "9/10",
+        "url": "https://www.nintendoworldreport.com/review/75799/final-fantasy-7-rebirth-switch-2-review",
+        "takeaway": "Destaca a evolução do combate de Remake e a ambição da aventura. Sentiu que alguns minijogos quebram o ritmo e aponta limitações técnicas no console."
+      }
+    ]
+  },
+  "lies-of-p-complete-edition-switch-2": {
+    "id": "70010000103577",
+    "summary": "Investigue o colapso da cidade de Krat em uma releitura de Pinóquio. A edição completa reúne a campanha original e a expansão Overture.",
+    "duration": {
+      "source": "Briggo",
+      "url": "https://briggo.com/en/reviews/review-lies-of-p-complete-edition-switch-2",
+      "range": { "label": "Campanha e expansão", "min": 2400, "max": 3000 }
+    },
+    "priceArchive": [
+      {
+        "date": "2026-10-28",
+        "price": 21241,
+        "regular": 24990,
+        "source": "GameHunter",
+        "url": "https://gamehunter.com.br/jogo/lies-of-p-complete"
+      },
+      {
+        "date": "2026-12-09",
+        "price": 24990,
+        "regular": 24990,
+        "source": "Ndrop",
+        "url": "https://ndrop.gg/promocao/lies-of-p-complete-edition/"
+      }
+    ],
+    "reviews": [
+      {
+        "source": "Nintendo Life",
+        "author": "Ollie Reynolds",
+        "score": "9/10",
+        "url": "https://www.nintendolife.com/reviews/nintendo-switch-2/lies-of-p-complete-edition",
+        "takeaway": "Elogia os chefes da campanha e da expansão, a personalização de armas e as opções de dificuldade. Prefere jogar no modo desempenho quando usa o Switch 2 como portátil."
+      },
+      {
+        "source": "TechRadar",
+        "author": "Rhys Wood",
+        "url": "https://www.techradar.com/gaming/nintendo-switch/lies-of-p-complete-edition-review",
+        "takeaway": "Considera Overture um bom complemento à campanha. Destaca as opções gráficas e avalia que o jogo funciona bem no Switch 2, com algumas concessões visuais."
+      }
+    ]
+  },
+  "balatro-switch-2": {
+    "id": "70010000119171",
+    "summary": "Monte mãos de pôquer para bater metas cada vez maiores. Coringas e cartas especiais mudam as regras de pontuação e abrem estratégias diferentes em cada partida.",
+    "priceArchive": [
+      {
+        "date": "2026-02-25",
+        "price": 3599,
+        "regular": 4499,
+        "source": "Nintendo Blast",
+        "url": "https://www.nintendoblast.com.br/2026/02/balatro-recebe-versao-para-switch-2.html"
+      }
+    ],
+    "reviews": [
+      {
+        "source": "eShopperReviews",
+        "score": "A−",
+        "url": "https://eshopperreviews.com/2024/05/09/balatro-for-nintendo-switch-review/",
+        "takeaway": "A análise atualizada cobre o jogo no Switch 2. Destaca como os coringas transformam as regras do pôquer e comenta a falta de transferência de progresso da versão anterior."
+      }
+    ]
+  },
+  "mario-kart-8-deluxe-switch": {
+    "id": "70010000000153",
+    "summary": "Dispute corridas com personagens da Nintendo e use itens para mudar a ordem do pelotão. A edição Deluxe inclui corridas locais e online e um modo batalha com arenas próprias.",
+    "earlierHistory": "https://ntdeals.net/br-store/price-analysis/63626/mario-kart-8-deluxe",
+    "priceArchive": [
+      {
+        "date": "2022-03-06",
+        "price": 20033,
+        "regular": 29900,
+        "source": "Nintendo Blast",
+        "url": "https://www.nintendoblast.com.br/2022/03/nintendo-eshop-de-switch-inicia-promocao-para-comemorar-o-dia-do-mario.html"
+      },
+      {
+        "date": "2023-03-25",
+        "price": 20033,
+        "source": "Universo Nintendo",
+        "url": "https://universonintendo.com/ofertas-nintendo-eshop-brasil-dia-do-mar10-tem-segunda-leva-de-ofertas-iniciada-24-mar-2023/"
+      }
+    ],
+    "duration": {
+      "url": "https://howlongtobeat.com/game/43480",
+      "mainLabel": "Percurso principal",
+      "extrasLabel": "Percurso principal e extras",
+      "main": 390,
+      "extras": 1380,
+      "completion": 3210
+    },
+    "ratings": [
+      {
+        "source": "Metacritic",
+        "scope": "Nintendo Switch",
+        "url": "https://www.metacritic.com/game/mario-kart-8-deluxe/",
+        "metrics": [{ "label": "Metascore", "value": 92, "unit": "/100" }]
+      }
+    ],
+    "reviews": [
+      {
+        "source": "Nintendo Life",
+        "author": "Thomas Whitehead",
+        "score": "10/10",
+        "url": "https://www.nintendolife.com/reviews/nintendo-switch/mario_kart_8_deluxe",
+        "takeaway": "Elogia a variedade de pistas, o jogo em grupo e as arenas dedicadas ao modo batalha, que resolvem uma das principais limitações da versão de Wii U."
+      },
+      {
+        "source": "Nintendo World Report",
+        "author": "Neal Ronaghan",
+        "score": "8,5/10",
+        "url": "https://www.nintendoworldreport.com/review/44517/mario-kart-8-deluxe-switch-review",
+        "takeaway": "Destaca a tela dividida e os recursos que ajudam iniciantes. Considera que quem já jogou no Wii U pode encontrar poucas novidades além do modo batalha."
+      }
+    ]
+  },
+  "the-legend-of-zelda-tears-of-the-kingdom-switch": {
+    "id": "70010000063714",
+    "summary": "Link explora o céu, a superfície e as profundezas de Hyrule para descobrir o que aconteceu com Zelda. Novas habilidades permitem combinar objetos e construir engenhocas para atravessar o mapa.",
+    "earlierHistory": "https://ntdeals.net/br-store/game/523258/the-legend-of-zelda-tears-of-the-kingdom",
+    "priceArchive": [
+      {
+        "date": "2024-11-29",
+        "price": 25775,
+        "regular": 35799,
+        "source": "Omelete",
+        "url": "https://www.omelete.com.br/the-legend-of-zelda-tears-of-the-kingdom/zelda-tears-of-the-kingdom-em-promocao-black-friday"
+      },
+      {
+        "date": "2026-04-01",
+        "price": 38990,
+        "regular": 38990,
+        "source": "Adrenaline",
+        "url": "https://www.adrenaline.com.br/games/nintendo-diminui-precos-de-jogos-digitais-para-switch-e-switch-2-no-brasil/"
+      }
+    ],
+    "duration": { "url": "https://howlongtobeat.com/game/72589", "main": 3570, "extras": 7080, "completion": 14850 },
+    "ratings": [
+      {
+        "source": "Metacritic",
+        "scope": "Nintendo Switch",
+        "url": "https://www.metacritic.com/game/the-legend-of-zelda-tears-of-the-kingdom/",
+        "metrics": [{ "label": "Metascore", "value": 96, "unit": "/100" }]
+      }
+    ],
+    "reviews": [
+      {
+        "source": "Nintendo Life",
+        "author": "Alana Hagues",
+        "score": "10/10",
+        "url": "https://www.nintendolife.com/reviews/nintendo-switch/the-legend-of-zelda-tears-of-the-kingdom",
+        "takeaway": "Destaca a liberdade para testar soluções, as novas habilidades de Link e a variedade das masmorras. A análise aponta quedas ocasionais de desempenho no Switch."
+      },
+      {
+        "source": "Nintendo World Report",
+        "author": "John Rairdin",
+        "score": "9,5/10",
+        "url": "https://www.nintendoworldreport.com/review/63817/the-legend-of-zelda-tears-of-the-kingdom-switch-review",
+        "takeaway": "Elogia como as áreas novas ampliam a exploração e a construção dá liberdade ao jogador. Algumas escolhas da história parecem próximas demais do jogo anterior."
+      }
+    ]
+  },
+  "mario-kart-world-switch-2": {
+    "id": "70010000095431",
+    "summary": "Corra em pistas ligadas por estradas, explore o mapa no modo livre e tente sobreviver ao modo Eliminatória, que corta os últimos colocados a cada etapa.",
+    "priceArchive": [
+      {
+        "date": "2025-06-04",
+        "price": 49990,
+        "regular": 49990,
+        "source": "Nintendo Blast · pré-venda",
+        "url": "https://www.nintendoblast.com.br/2025/06/mario-kart-world-produtor-kosuke-yabuki-evita-chamar-o-jogo-de-mundo-aberto.html"
+      },
+      {
+        "date": "2026-04-01",
+        "price": 43990,
+        "regular": 43990,
+        "source": "Canaltech · reajuste",
+        "url": "https://canaltech.com.br/games/jogos-da-nintendo-estao-mais-baratos-no-brasil-a-partir-de-hoje/"
+      }
+    ],
+    "duration": { "url": "https://howlongtobeat.com/game/162277", "mainLabel": "Percurso principal", "extrasLabel": "Percurso principal e extras", "main": 240, "extras": 990, "completion": 3390 },
+    "reviews": [
+      {
+        "source": "Nintendo Life",
+        "author": "Alana Hagues",
+        "score": "9/10",
+        "url": "https://www.nintendolife.com/reviews/nintendo-switch-2/mario-kart-world",
+        "takeaway": "Destaca o modo Eliminatória e o prazer de explorar o mapa. Sentiu falta de recompensas melhores no modo livre e estranhou as corridas entre pistas no Grand Prix."
+      },
+      {
+        "source": "Nintendo World Report",
+        "author": "Neal Ronaghan",
+        "score": "8/10",
+        "url": "https://nintendoworldreport.com/review/71382/mario-kart-world-switch-2-review",
+        "takeaway": "Elogia como o jogo acomoda tanto a competição online quanto partidas casuais, com um mundo conectado que permite dirigir no próprio ritmo."
+      }
+    ]
+  },
+  "pokemon-pokopia-switch-2": {
+    "id": "70010000107421",
+    "summary": "Jogue como um Ditto e reconstrua uma região abandonada. Plante, fabrique objetos e prepare habitats para atrair Pokémon que ajudam a transformar o cenário.",
+    "priceArchive": [
+      {
+        "date": "2026-03-05",
+        "price": 43990,
+        "regular": 43990,
+        "source": "Nintendo Blast",
+        "url": "https://www.nintendoblast.com.br/2026/03/nintendo-downloads-pokemon-pokopia-planet-of-lana-2.html"
+      },
+      {
+        "date": "2026-04-01",
+        "price": 38990,
+        "regular": 38990,
+        "source": "Canaltech · reajuste",
+        "url": "https://canaltech.com.br/games/jogos-da-nintendo-estao-mais-baratos-no-brasil-a-partir-de-hoje/"
+      }
+    ],
+    "duration": { "url": "https://howlongtobeat.com/game/174354", "main": 2190, "extras": 3210, "completion": 8940 },
+    "reviews": [
+      {
+        "source": "Nintendo Life",
+        "author": "Alana Hagues",
+        "score": "8/10",
+        "url": "https://www.nintendolife.com/reviews/nintendo-switch-2/pokemon-pokopia",
+        "takeaway": "Elogia a construção intuitiva, os itens colecionáveis e a personalidade dos Pokémon. A espera por materiais e obras atrasa o progresso em alguns momentos."
+      },
+      {
+        "source": "NintendoBoy",
+        "url": "https://nintendoboy.com.br/2026/03/review-pokemon-pokopia/",
+        "takeaway": "Destaca a maneira como as áreas aliam objetivos de história e liberdade para construir, com espaço para experimentar abordagens diferentes."
+      }
+    ]
+  },
+  "the-legend-of-zelda-tears-of-the-kingdom-nintendo-switch-2-edition-switch-2": {
+    "id": "70010000096821",
+    "summary": "A versão para Switch 2 traz a aventura de Link em Hyrule com resolução e desempenho maiores, carregamentos mais rápidos e integração com o Zelda Notes.",
+    "priceArchive": [
+      {
+        "date": "2026-04-01",
+        "price": 43990,
+        "source": "PSprices",
+        "url": "https://psprices.com/region-br/game/8660389/the-legend-of-zelda-tears-of-the-kingdom-nintendo-switch-2-edition"
+      }
+    ],
+    "duration": { "url": "https://howlongtobeat.com/game/72589", "source": "HowLongToBeat · campanha do jogo base", "main": 3570, "extras": 7080, "completion": 14850 },
+    "reviews": [
+      {
+        "source": "Nintendo Life",
+        "author": "Jim Norman",
+        "score": "9/10",
+        "url": "https://www.nintendolife.com/reviews/nintendo-switch-2/the-legend-of-zelda-tears-of-the-kingdom-nintendo-switch-2-edition",
+        "takeaway": "Elogia a fluidez, os carregamentos e a orientação do Zelda Notes. As melhorias ajudam na exploração, enquanto a campanha continua com o mesmo conteúdo."
+      }
+    ]
+  },
+  "middle-earth-shadow-of-war-definitive-edition-switch-2": {
+    "id": "70010000134057",
+    "summary": "Talion e Celebrimbor levantam um exército para tomar as fortalezas de Mordor. O sistema Nêmesis cria rivais que reagem aos encontros anteriores. A edição inclui as expansões.",
+    "priceArchive": [
+      {
+        "date": "2026-10-07",
+        "price": 27990,
+        "regular": 27990,
+        "source": "LAG XP",
+        "url": "https://lagxp.com.br/noticias/middle-earth-shadow-bundle-switch-2"
+      }
+    ],
+    "duration": { "url": "https://howlongtobeat.com/game/44022", "source": "HowLongToBeat · jogo base", "main": 1260, "extras": 2190, "completion": 3420 },
+    "reviews": [
+      {
+        "source": "Universo Nintendo",
+        "author": "Ary Luz",
+        "score": "6,5/10",
+        "url": "https://universonintendo.com/analise-middle-earth-shadow-of-war-definitive-edition/",
+        "takeaway": "Elogia o sistema Nêmesis e a dublagem em português. Considera a adaptação de Shadow of War abaixo da de Shadow of Mordor no Switch 2."
+      },
+      {
+        "source": "SENSES",
+        "url": "https://www.senses.se/en/review-middle-earth-shadow-of-war-definitive-edition/",
+        "takeaway": "Destaca os confrontos em larga escala e as rivalidades entre orcs. A edição funciona como porta de entrada para a série, com limitações visuais e técnicas no Switch 2."
+      }
+    ]
+  },
+  "middle-earth-shadow-bundle-switch-2": {
+    "id": "70070000040132",
+    "summary": "A coletânea reúne Shadow of Mordor e Shadow of War com suas expansões. Acompanhe a jornada de Talion e veja como as rivalidades do sistema Nêmesis passam de encontros isolados a guerras por fortalezas.",
+    "duration": {
+      "source": "NplusX",
+      "url": "https://nplusx.de/articles/5484-middle-earth-shadow-bundle",
+      "range": { "label": "Dois jogos e expansões", "min": 3000, "max": 6000 }
+    },
+    "priceArchive": [
+      {
+        "date": "2026-10-07",
+        "price": 38980,
+        "regular": 38980,
+        "source": "LAG XP",
+        "url": "https://lagxp.com.br/noticias/middle-earth-shadow-bundle-switch-2"
+      }
+    ],
+    "reviews": [
+      {
+        "source": "Pizza Fria",
+        "author": "Filipe Villela",
+        "url": "https://pizzafria.ig.com.br/analises/middle-earth-shadow-bundle-review/",
+        "takeaway": "Destaca o pacote de expansões, o sistema Nêmesis e a experiência portátil. As duas versões incluem dublagem e legendas em português do Brasil."
+      },
+      {
+        "source": "Gamers & Games",
+        "author": "Marcelo Rodrigues",
+        "url": "https://www.gamersegames.com.br/2026/10/19/middle-earth-shadow-bundle-mordor-na-palma-da-sua-mao-analise/",
+        "takeaway": "Elogia a quantidade de conteúdo e o retorno do sistema Nêmesis. Avalia que as adaptações preservam a experiência dos consoles anteriores e trazem poucos aprimoramentos técnicos."
+      }
+    ]
+  },
+  "tunic-switch": {
+    "id": "70010000045589",
+    "summary": "Uma pequena raposa chega a uma ilha cheia de ruínas. Explore caminhos escondidos, enfrente guardiões e junte as páginas de um manual para decifrar o mundo ao seu redor.",
+    "priceArchive": [
+      {
+        "date": "2025-09-05",
+        "price": 7299,
+        "source": "Voxel",
+        "url": "https://www.tecmundo.com.br/voxel/502272-nintendo-jogos-para-switch-com-ate-90-off-na-eshop.htm"
+      }
+    ],
+    "duration": { "url": "https://howlongtobeat.com/game/52546", "main": 750, "extras": 1020, "completion": 1290 },
+    "reviews": [
+      {
+        "source": "Nintendo Life",
+        "author": "Lowell Bell",
+        "score": "8/10",
+        "url": "https://www.nintendolife.com/reviews/switch-eshop/tunic",
+        "takeaway": "O manual dentro do jogo e os segredos da exploração são os destaques. A análise aponta picos de dificuldade e perda de nitidez na versão de Switch."
+      },
+      {
+        "source": "Pocket Tactics",
+        "score": "9/10",
+        "url": "https://www.pockettactics.com/tunic/review",
+        "takeaway": "Destaca o quanto a exploração recompensa a paciência, com um mundo cheio de passagens e segredos."
+      }
+    ]
+  }
+}

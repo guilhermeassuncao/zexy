@@ -1,0 +1,71 @@
+---
+import Icon from './Icon.astro';
+import type { GameEditorial } from '../lib/editorial';
+
+interface Props {
+  cover: string | null;
+  screenshots: string[];
+  title: string;
+  trailer?: GameEditorial['trailer'];
+}
+const { cover, screenshots, title, trailer: sourceVideo } = Astro.props;
+const trailer = sourceVideo && /^[a-zA-Z0-9_-]{11}$/.test(sourceVideo.videoId) ? sourceVideo : undefined;
+const youtubeUrl = trailer && `https://www.youtube.com/watch?v=${trailer.videoId}`;
+const images = [
+  ...(cover ? [{ src: cover, thumbnail: cover, alt: `Capa de ${title}` }] : []),
+  ...screenshots.map((path, index) => ({
+    src: `https://assets.nintendo.com/image/upload/c_limit,w_960/q_auto/f_auto/${path}`,
+    thumbnail: `https://assets.nintendo.com/image/upload/c_limit,w_180/q_auto/f_auto/${path}`,
+    alt: `Captura ${index + 1} de ${title}`,
+  })),
+];
+const multiple = images.length > 1;
+---
+<div class="game-art" id="midia" role="group" aria-label={trailer ? 'Imagens e trailer do jogo' : 'Imagens da Nintendo eShop'}>
+  <div class:list={['game-image-stage', { 'has-trailer': Boolean(trailer) }]}>
+    <div class="game-media-images">
+      <div class="game-slides" id="game-slides" tabindex={multiple ? 0 : undefined} hidden={!images.length}>
+        {images.map(({ src, alt }, index) => (
+          <img class="game-cover" src={src} alt={alt} width="960" height="540" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'low'} />
+        ))}
+      </div>
+      <div class="placeholder-cover" hidden={Boolean(images.length)} aria-hidden="true"><Icon name="pad" size={76} /></div>
+      {multiple && <div class="game-carousel-controls" hidden>
+        <button type="button" data-step="-1" aria-label="Imagem anterior" aria-controls="game-slides"><Icon name="chevron" size={19} /></button>
+        <button type="button" data-step="1" aria-label="Próxima imagem" aria-controls="game-slides"><Icon name="chevron" size={19} /></button>
+      </div>}
+    </div>
+    {trailer && <div class="game-trailer" id="game-trailer" hidden>
+      <div class="game-video-frame"></div>
+      <template>
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${trailer.videoId}?autoplay=1`}
+          title={`Trailer de ${title}`}
+          allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </template>
+      <div class="game-trailer-links">
+        <a class="detail-source" href={youtubeUrl} target="_blank" rel="noopener noreferrer">Abrir no YouTube <Icon name="link" size={13} /></a>
+        <a class="detail-source" href={trailer.url} target="_blank" rel="noopener noreferrer">Fonte IGDB</a>
+      </div>
+    </div>}
+  </div>
+  {(multiple || trailer) && <div class="game-gallery-toolbar" hidden>
+    {trailer && <button class="game-trailer-button" type="button" aria-controls="game-trailer" aria-pressed="false">
+      <Icon name="play" size={17} /> Trailer
+    </button>}
+    {multiple && <>
+      <div class="game-thumbs" role="group" aria-label="Escolher imagem">
+        {images.map(({ thumbnail, alt }, index) => (
+          <button type="button" aria-label={alt} aria-controls="game-slides" aria-pressed={index === 0}>
+            <img src={thumbnail} alt="" width="180" height="102" loading="lazy" fetchpriority="low" />
+          </button>
+        ))}
+      </div>
+      <span class="game-slide-position" role="status">1 / {images.length}</span>
+    </>}
+  </div>}
+  {trailer && <noscript><a class="detail-source" href={youtubeUrl} target="_blank" rel="noopener noreferrer">Assistir ao trailer no YouTube <Icon name="link" size={13} /></a></noscript>}
+</div>

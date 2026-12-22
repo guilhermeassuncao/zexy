@@ -1,0 +1,97 @@
+/* Monitoramento separado dos favoritos e da vitrine. */
+.i-bell { color: #ffcc37 }
+#following { display: flex; align-items: center; gap: 9px; height: 44px; position: relative }
+#following:hover, #following[aria-pressed=true] { color: #ffda6b }
+#unread { background: var(--lime); color: var(--bg); font: 700 12px/18px Space, sans-serif; min-width: 18px; border-radius: 6px }
+#offers-title .i-bell, .watching #offers-title .i-fire { display: none }
+.watching #offers-title .i-bell { display: block }
+.watch-card { position: relative; z-index: 2; align-self: end; margin-left: auto; margin-right: 4px; display: grid; place-items: center; width: 37px; height: 37px; border-radius: 6px }
+.watch-card[aria-pressed=false] svg { color: #bbaacf }
+.watch-card:hover, .watch-card:focus-visible { background: #402667 }
+.watch-card:hover svg { color: #ffcc37 }
+.alert-strip { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 16px; background: #36166a; font-size: 15px; width: 100%; text-align: left }
+.alert-strip strong { color: var(--lime); flex-shrink: 0 }
+#watch-intro { background: linear-gradient(112deg,#3c1765,#201135); border: 1px solid #683aa0; padding: 24px; border-radius: 10px; margin-bottom: 32px }
+#watch-intro h3, .watch-results h3 { font: 400 34px/1.1 var(--arcade) }
+#watch-intro p { max-width: 640px; color: #e4d6fc; margin-top: 6px; font-size: 15px }
+#grid:has(.card) ~ .watch-results { margin-top: 34px }
+.watch-hint { margin-top: 6px; color: var(--muted); font-size: 14px }
+.watch-items { display: grid; margin-top: 17px; gap: 10px }
+.watch-row { display: flex; align-items: center; gap: 18px; border: 1px solid var(--line); background: var(--panel); padding: 12px 20px 12px 12px; border-radius: 9px }
+.watch-row a { display: flex; align-items: center; gap: 18px; flex: 1; min-width: 0 }
+.watch-row a:hover strong { color: #d2aeff }
+.thumb { position: relative; background: #32204e; color: #ab87e9; display: grid; place-items: center; flex-shrink: 0; width: 128px; aspect-ratio: 16/9; border-radius: 5px; overflow: hidden }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover }
+.thumb:has(img:not([hidden])) > svg { display: none }
+.thumb .system-flag { --symbol: 15px; padding: 3px 4px; border-bottom-right-radius: 3px }
+.retry-price { font-size: 12px; text-decoration: underline; color: #dbc0ff }
+.row-info { display: grid; gap: 5px; font-weight: 700; font-size: 18px; line-height: 1.28; overflow-wrap: anywhere }
+.row-meta, .row-meta time { display: flex; align-items: center; gap: 5px }
+.row-meta { flex-wrap: wrap; gap: 4px 14px }
+.row-meta small { font-size: 12px; color: #c9a8ff }
+.row-meta time, .price-amount small { font-size: 12px; font-weight: 500; color: var(--muted) }
+.row-price { display: flex; align-items: center; gap: 16px; margin-right: 12px }
+.price-amount { display: grid; justify-items: end; gap: 3px; font-size: 18px; font-weight: 700; line-height: 1.18; font-variant-numeric: tabular-nums }
+.price-amount s { color: #bfb1d4; font-size: 14px; font-weight: 500 }
+.discounted .price-amount { min-width: 118px; font-size: 25px; letter-spacing: -.035em }
+.discounted .price-amount s { letter-spacing: 0 }
+.discount-tag {
+  display: flex; align-items: center; justify-content: center; gap: 7px; flex: none;
+  min-width: 84px; padding: 3px 10px 6px 12px; color: #1d1130;
+  background: var(--lime); box-shadow: inset 0 -4px #77b608, inset 0 2px #deff77;
+  font: 400 30px/1 var(--arcade);
+  clip-path: polygon(0 12px,4px 12px,4px 8px,8px 8px,8px 4px,12px 4px,12px 0,
+    calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),
+    calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,12px 100%,
+    12px calc(100% - 4px),8px calc(100% - 4px),8px calc(100% - 8px),4px calc(100% - 8px),4px calc(100% - 12px),0 calc(100% - 12px));
+}
+.discount-tag::before { content: ""; width: 5px; height: 5px; background: var(--panel) }
+.follow { background: #8031e5; border: 1px solid #a35afa; min-width: 130px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; justify-content: center; font-weight: 700; font-size: 14px; border-radius: 6px; box-shadow: inset 0 -3px #5819a9 }
+.follow[aria-pressed=false] .i-bell { color: white }
+.follow[aria-pressed=true] { background: #2c2040; box-shadow: none; border-color: #644c8a }
+.follow:hover { border-color: #dbbcff; background: #6330a8 }
+#more-games { margin: 22px auto 0; display: block; font-weight: 700; color: var(--lime); padding: 10px 22px }
+@media (max-width: 1120px) {
+  #following span { display: none }
+  #following { justify-content: center; width: 36px }
+  #unread { position: absolute; top: -2px; right: -5px }
+}
+@media (max-width: 760px) {
+  .watch-row { padding: 12px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px }
+  .watch-row a { grid-column: 1/-1; gap: 12px }
+  .row-info { font-size: 16px }
+  .row-price { margin-right: 0; gap: 10px }
+  .price-amount { justify-items: start }
+  .discounted .price-amount { min-width: 0; font-size: 21px }
+  .price-amount s { font-size: 12px }
+  .discount-tag { min-width: 68px; font-size: 24px; padding-inline: 10px 8px; gap: 5px }
+  .thumb { width: 100px }
+  .thumb .system-flag { --symbol: 13px; padding: 2px 3px }
+  #watch-intro { align-items: flex-start; flex-direction: column; padding: 18px; margin-bottom: 22px }
+  #watch-intro p { font-size: 14px }
+  #watch-intro h3, .watch-results h3 { font-size: 30px }
+  .alert-strip { font-size: 13px }
+}
+@media (max-width: 580px) {
+  nav { gap: 3px }
+  .watch-card { width: 25px; height: 28px; margin-right: 0 }
+  .watch-card svg { width: 15px }
+  .watch-card::after { content: ''; position:absolute; inset: -5px -2px }
+  .buy { gap: 3px }
+  .prices strong { font-size: clamp(16px,4.6vw,20px) }
+}
+@media (max-width: 399px) {
+  .watch-row { gap: 12px 6px }
+  .follow { min-width: 106px; padding-inline: 9px; gap: 6px; font-size: 13px }
+  .discounted .price-amount { font-size: 19px }
+  .brand { width: min(39vw,155px) }
+  nav { gap: 1px }
+  #following, #favorites, #focus-search { width: 32px }
+}
+@media (max-width: 360px) {
+  .discount-tag { min-width: 0; font-size: 21px; padding-inline: 9px 6px; gap: 4px }
+  .row-price { gap: 6px }
+  .discounted .price-amount { font-size: 17px }
+  .follow { min-width: 94px; font-size: 12px; gap: 4px; padding-inline: 6px }
+  .prices strong { font-size: 16px }
+}

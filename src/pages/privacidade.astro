@@ -1,0 +1,93 @@
+---
+import { getImage } from 'astro:assets';
+import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import brand from '../assets/zexy-games-pixel-v2.png';
+import controller from '../assets/zexy-games-icone.png';
+import Icon from '../components/Icon.astro';
+
+const logo = await getImage({ src: brand, width: 450, format: 'webp' });
+const favicon = await getImage({ src: controller, width: 64, format: 'png' });
+const local = (src: string) => src.replace(/^\//, '../');
+const contactName = import.meta.env.PUBLIC_ZEXY_RESPONSAVEL?.trim();
+const email = import.meta.env.PUBLIC_ZEXY_EMAIL_CONTATO?.trim() ?? '';
+const contactEmail = /^[a-z0-9_.+-]+@(?:[a-z0-9-]+\.)+[a-z0-9-]+$/i.test(email) ? email : undefined;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#100b1d" />
+    <meta name="description" content="Veja como o Zexy Games usa os dados de login, favoritos e jogos seguidos e como solicitar informações sobre sua conta." />
+    <title>Privacidade e contato | Zexy Games</title>
+    <link rel="canonical" href={new URL('/privacidade/', Astro.site)} />
+    <link rel="icon" href={local(favicon.src)} />
+    <link rel="stylesheet" href="../portal.css" is:inline />
+    <style is:inline set:html={`
+      @font-face{font-family:Arcade;src:url("${local(arcade)}") format("woff2");font-display:swap}
+      @font-face{font-family:Space;src:url("${local(space)}") format("woff2");font-weight:300 700;font-display:swap}
+    `} />
+  </head>
+  <body>
+    <a class="skip" href="#privacidade">Ir para o conteúdo</a>
+    <header>
+      <div class="frame top">
+        <a href="../index.html"><img class="logo" src={local(logo.src)} width="155" height="52" alt="Zexy Games" /></a>
+        <a class="back-link" href="../index.html#ofertas"><Icon name="chevron" size={14} />Voltar às ofertas</a>
+      </div>
+    </header>
+    <main id="privacidade" class="frame privacy-page">
+      <h1>Privacidade e contato</h1>
+      <article aria-label="Aviso de privacidade">
+        <section aria-labelledby="conta-title">
+          <h2 id="conta-title">Sua conta e suas listas</h2>
+          <p>Você pode consultar ofertas, buscar jogos e abrir fichas sem conta. Ao entrar com Google, usamos o identificador da sua conta para sincronizar os favoritos e os jogos que você segue. O e-mail aparece no menu da conta para você identificar a sessão.</p>
+          <p>Os itens ficam associados à sua conta até você removê-los ou encerrar a conta. Para remover um favorito, toque de novo no coração. Para remover um jogo seguido, escolha <strong>Deixar de seguir</strong>.</p>
+        </section>
+        <section aria-labelledby="navegador-title">
+          <h2 id="navegador-title">Dados no navegador</h2>
+          <p>O navegador guarda suas listas locais e, quando você entra, a sessão e dados usados para exibir os jogos seguidos. Ao entrar, você pode escolher se quer importar suas listas locais para a conta.</p>
+          <p>Para sair da conta neste navegador, use <strong>Sair da conta</strong>. Você pode apagar os dados locais nas configurações do navegador. Para remover as listas sincronizadas, remova os itens com a conta conectada ou solicite a exclusão da conta.</p>
+        </section>
+        <section aria-labelledby="servicos-title">
+          <h2 id="servicos-title">Serviços usados pelo Zexy</h2>
+          <ul>
+            <li>O Google autentica a conta. O Supabase gerencia a sessão e guarda as listas sincronizadas.</li>
+            <li>O GitHub Pages hospeda a versão pública e registra os endereços IP dos visitantes para segurança. <a href="https://docs.github.com/pt/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">Coleta de dados no GitHub Pages</a></li>
+            <li>As imagens das fichas podem carregar dos servidores da Nintendo.</li>
+            <li>O player do YouTube só é carregado ao abrir um trailer. Ao visitar a Nintendo eShop ou outro link externo, valem as políticas daquele serviço.</li>
+          </ul>
+        </section>
+        <section id="contato" aria-labelledby="contato-title">
+          <h2 id="contato-title">Contato e seus direitos</h2>
+          {contactName && <p>O tratamento de dados do Zexy Games é de responsabilidade de <strong>{contactName}</strong>.</p>}
+          <p>Você pode pedir confirmação sobre o uso dos seus dados, acesso, correção ou exclusão, entre outros direitos previstos na LGPD. Ao solicitar ajuda com a conta, informe o e-mail que você usa no Zexy. O atendimento dispensa o envio de senhas e códigos de login.</p>
+          {contactEmail
+            ? <p><a href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
+            : <p>O canal de contato desta prévia está em preparação.</p>}
+          <p><a href="https://www.gov.br/anpd/pt-br/assuntos/titular-de-dados/direito-dos-titulares">Direitos sobre seus dados na ANPD</a></p>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>
+
+<style>
+  .top { min-height: 74px; gap: 12px }
+  .top .logo { width: min(155px, 38vw) }
+  .back-link { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700 }
+  .back-link svg { rotate: 90deg; color: #c398ff }
+  .back-link:hover { color: var(--lime) }
+  .privacy-page { max-width: 760px; padding-block: clamp(26px, 5vw, 62px) 64px }
+  h1 { font: 400 clamp(38px, 6vw, 58px)/.95 var(--arcade); letter-spacing: 0; text-transform: none; transform: none; margin-bottom: 24px }
+  article { background: var(--panel); border: 1px solid var(--line); border-radius: 12px }
+  section { padding: clamp(18px, 3vw, 28px); scroll-margin-top: 12px }
+  section + section { border-top: 1px solid var(--line) }
+  h2 { display: block; font: 700 20px/1.2 Space, system-ui, sans-serif; margin-bottom: 11px }
+  p, ul { color: #dcd1ea; line-height: 1.62; overflow-wrap: anywhere }
+  p + p, li + li { margin-top: 11px }
+  ul { margin: 0; padding-inline-start: 20px }
+  section a { color: #ddbcff; text-decoration: underline; text-underline-offset: 3px }
+  section a:hover { color: var(--lime) }
+</style>

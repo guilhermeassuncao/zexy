@@ -1,0 +1,4 @@
+project_id = "zexy-games"
+
+[functions.telegram]
+verify_jwt = false

@@ -1,0 +1,185 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import logoArt from '../../assets/zexy-games-pixel-v2.png';
+import iconArt from '../../assets/zexy-games-icone.png';
+import Icon from '../../components/Icon.astro';
+import GameGallery from '../../components/GameGallery.astro';
+import GameDetails from '../../components/GameDetails.astro';
+import PriceHistory from '../../components/PriceHistory.astro';
+import history from '../../data/historico.json';
+import storeDetails from '../../data/fichas-nintendo.json';
+import editorialData from '../../data/curadoria-jogos.json';
+import catalogue from '../../data/offers.json';
+import type { GameEditorial, PriceObservation } from '../../lib/editorial';
+import { store } from '../../../scripts/eshop.mjs';
+import { compareOfferPrice, priceTimeline, productSlug } from '../../../scripts/historico.mjs';
+
+type Edition = { id: string; title: string; cover: string | null; category: string; publisher: string | null;
+  checkedAt: number; prices: number[][]; details?: { released?: string; ageRating?: string } };
+
+export async function getStaticPaths() {
+  const igdbFiles = import.meta.glob<Record<string, GameEditorial>>('../../data/igdb.local.json', { eager: true, import: 'default' });
+  const igdb = Object.values(igdbFiles)[0] ?? {};
+  const activeOffers = new Map(catalogue.games
+    .filter(game => Date.parse(game.endsAt) > Date.now())
+    .map(game => [productSlug(game), game]));
+  const logo = await getImage({ src: logoArt, width: 600, format: 'webp', quality: 95 });
+  const icon = await getImage({ src: iconArt, width: 64, format: 'png' });
+  const covers = import.meta.glob<{ default: ImageMetadata }>('../../assets/capas/*.jpg', { eager: true });
+  const coverPaths = new Map(await Promise.all(Object.entries(covers).map(async ([path, { default: image }]) => [
+    path.split('/').at(-1)?.replace('.jpg', ''), (await getImage({ src: image, width: 1080, format: 'webp', quality: 88 })).src,
+  ] as const)));
+  const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' });
+  const editions = Object.entries(history as Record<string, Edition>).map(([slug, edition]) => {
+    const extra = storeDetails[slug as keyof typeof storeDetails];
+    const official = extra?.id === edition.id ? extra : undefined;
+    const release = official?.released || edition.details?.released;
+    const releaseTime = Date.parse(`${release}T00:00:00Z`);
+    const fields = {
+      'Editora': official?.publisher || edition.publisher,
+      'Lançamento': Number.isFinite(releaseTime) ? dateFormat.format(releaseTime) : null,
+      'Classificação indicativa': official?.ageRating || edition.details?.ageRating,
+    };
+    const deal = activeOffers.get(slug);
+    return { slug, edition, fields, screenshots: official?.screenshots ?? [], offer: deal?.id === edition.id ? deal : undefined };
+  });
+  const commonFields = (['Editora', 'Lançamento', 'Classificação indicativa'] as const)
+    .filter(label => editions.every(({ fields }) => Boolean(fields[label])));
+  return editions.map(({ slug, edition, fields, screenshots, offer }) => ({
+    params: { slug },
+    props: {
+      edition,
+      screenshots,
+      offer,
+      igdb: igdb[slug]?.id === edition.id ? igdb[slug] : undefined,
+      facts: commonFields.map(label => ({ label, value: fields[label]! })),
+      cover: coverPaths.get(edition.id) || edition.cover,
+      logo: logo.src,
+      icon: icon.src,
+    },
+  }));
+}
+
+const { edition, facts, cover, screenshots, logo, icon, igdb, offer } = Astro.props;
+const { slug } = Astro.params;
+const consoleName = slug?.endsWith('-switch-2') ? 'Nintendo Switch 2' : 'Nintendo Switch';
+const typeLabels: Record<string, string> = { game: 'Jogo', dlc: 'Conteúdo extra (DLC)', bundle: 'Pacote', upgrade: 'Pacote de melhoria' };
+const productType = typeLabels[edition.category] ?? 'Produto';
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const shortDate = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeZone: 'America/Sao_Paulo' });
+const preciseDate = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
+const relative = (src: string) => src.replace(/^\//, '../../');
+const latest = edition.prices.at(-1)!;
+const curated: Record<string, GameEditorial> = editorialData;
+const entry = curated[slug!];
+const archive = entry?.id === edition.id ? entry.priceArchive ?? [] : [];
+const corrections = archive.filter(item => item.correctionUrl);
+const timeline: PriceObservation[] = priceTimeline(edition.prices, edition.checkedAt, archive);
+const activePrice = offer ? Math.round(offer.price * 100) : latest[1];
+const comparison = offer && compareOfferPrice(timeline, activePrice, Date.parse(offer.startsAt));
+const badge = comparison?.kind === 'new-low' ? 'Menor preço histórico'
+  : comparison?.kind === 'back-to-low' ? 'De volta ao menor preço' : null;
+const previousPrice = comparison?.point;
+const discount = offer ? Math.round(100 * (1 - offer.price / offer.regularPrice)) : 0;
+const eshop = `${store}${slug}/`;
+const art = cover ? relative(cover).replace('c_limit,w_320/', 'c_limit,w_960/') : null;
+const displayName = edition.title.replace(/: ([AaOo]) /, ': $1\u00a0');
+const canonical = new URL(`/jogos/${slug}/`, Astro.site);
+const title = `${edition.title} · Preço e histórico no ${consoleName} | Zexy Games`;
+const description = `Veja os preços registrados de ${edition.title} para ${consoleName} na Nintendo eShop Brasil.`;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#100b1d" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {cover && <meta property="og:image" content={new URL(cover, Astro.site)} />}
+    <link rel="icon" href={relative(icon)} />
+    <link rel="stylesheet" href="../../portal.css" is:inline />
+    <link rel="stylesheet" href="../../jogo.css" is:inline />
+    <style is:inline set:html={`
+      @font-face{font-family:Arcade;src:url("${relative(arcade)}") format("woff2");font-display:swap}
+      @font-face{font-family:Space;src:url("${relative(space)}") format("woff2");font-weight:300 700;font-display:swap}
+    `} />
+    <script src="../../jogo.js" defer is:inline></script>
+  </head>
+  <body class="game-page">
+    <header>
+      <div class="frame top">
+        <a href="../../index.html"><img class="logo" src={relative(logo)} alt="Zexy Games" width="155" height="52" /></a>
+        <nav class="detail-nav" aria-label="Nesta ficha">
+          <a href="#historico">Preços</a>
+          <a href="#informacoes">Ficha do jogo</a>
+        </nav>
+        <a class="back-offers" href="../../index.html#ofertas"><Icon name="down" size={14}/> Voltar às ofertas</a>
+      </div>
+    </header>
+    <main>
+      <section class="game-hero" aria-labelledby="game-title">
+        {art && <img class="game-backdrop" src={art} alt="" />}
+        <div class="frame game-overview">
+          <GameGallery cover={art} screenshots={screenshots} title={edition.title} trailer={igdb?.trailer} />
+          <div class="game-heading">
+            <p class="game-console">
+              <span><Icon name="switch" size={16} />{consoleName}</span>
+              {productType}
+            </p>
+            <h1 id="game-title" class:list={{'long-name': edition.title.length > 46}}>{displayName}</h1>
+          </div>
+          <div class="game-purchase">
+            <div class="shop-panel" data-sale-expires={offer ? Date.parse(offer.endsAt) : undefined}>
+              <div class="shop-name">
+                <b><Icon name="bag" size={19} /> Nintendo eShop Brasil</b>
+                {offer && <span class="offer-deadline" data-active-deal><Icon name="clock" size={14} />Até <time datetime={offer.endsAt}>{preciseDate.format(new Date(offer.endsAt))}</time></span>}
+              </div>
+              <small class="price-label" data-price-label>{offer ? 'Preço em oferta' : 'Último preço registrado'}</small>
+              <div class="offer-value">
+                <div class="offer-amounts">
+                  <strong data-current-price data-last-price={money.format(latest[1] / 100)}>{money.format(activePrice / 100)}</strong>
+                  {offer && <s data-active-deal>{money.format(offer.regularPrice)}</s>}
+                </div>
+                {offer && <div class="offer-badges" data-active-deal>
+                  <span class="offer-discount">−{discount}%</span>
+                  {badge && <a class:list={['offer-history-badge', comparison?.kind]} href="#historico">{badge}</a>}
+                </div>}
+              </div>
+              {previousPrice && <p class="deal-comparison" data-active-deal>
+                {comparison.kind === 'was-lower' ? 'Já esteve por ' : 'Menor preço anterior de '}
+                <strong>{money.format(previousPrice.price / 100)}</strong>{' em '}
+                <time datetime={previousPrice.reference?.date ?? new Date(previousPrice.time).toISOString()}>{shortDate.format(previousPrice.time)}</time>.
+              </p>}
+              {corrections.length > 0 && <a class="detail-source deal-correction" href="#price-corrections">O preço de {money.format(corrections[0].price / 100)} foi corrigido pela editora</a>}
+              <div class="shop-actions">
+                <a class="primary" href={eshop} target="_blank" rel="noopener noreferrer">Ver na Nintendo eShop <Icon name="link" size={18} /></a>
+                <button class="copy-link" type="button" aria-label="Copiar link da ficha" title="Copiar link da ficha" hidden><Icon name="copy" size={20} /></button>
+                <span class="copy-feedback" role="status"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="frame game-main">
+        <PriceHistory points={timeline} checkedAt={edition.checkedAt} corrections={corrections} />
+        <GameDetails eshop={eshop} platform={consoleName} productType={productType} facts={facts} igdb={igdb} />
+      </div>
+    </main>
+    <footer><div class="frame">
+      <p>Zexy Games · Projeto independente</p>
+      {igdb && <a class="igdb-credit" href="https://www.igdb.com/" target="_blank" rel="noopener noreferrer">Dados do IGDB.com</a>}
+      <nav class="footer-links" aria-label="Sobre o Zexy">
+        <a href="../../privacidade/index.html">Privacidade e contato</a>
+        <a href="../../index.html#ofertas">Ver outras ofertas</a>
+      </nav>
+    </div></footer>
+  </body>
+</html>

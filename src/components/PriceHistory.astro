@@ -1,0 +1,86 @@
+---
+import Icon from './Icon.astro';
+import type { ArchiveRecord, PriceObservation } from '../lib/editorial';
+
+interface Props {
+  points: PriceObservation[];
+  checkedAt: number;
+  corrections: ArchiveRecord[];
+}
+const { points, checkedAt, corrections } = Astro.props;
+const low = points.reduce((best, point) => point.price <= best.price ? point : best);
+const high = points.reduce((best, point) => point.price >= best.price ? point : best);
+const samePrice = low.price === high.price;
+const hasArchive = points.some(point => point.reference);
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const shortDate = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeZone: 'America/Sao_Paulo' });
+const preciseDate = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
+const iso = (time: number) => new Date(time).toISOString();
+---
+<section class="price-history" id="historico" aria-labelledby="history-title">
+  <div class="history-heading">
+    <h2 id="history-title"><Icon name="chart" size={23}/>Preços na eShop</h2>
+    <p>Última coleta do Zexy em <time datetime={iso(checkedAt)}>{preciseDate.format(checkedAt)}</time></p>
+  </div>
+  <div class="history-body">
+    <div class="history-summary">
+      <div>
+        <span data-history-low-label>{samePrice ? 'Preço registrado' : 'Menor preço registrado'}</span>
+        <strong data-history-low>{money.format(low.price / 100)}</strong>
+        <time data-history-low-date datetime={iso(low.time)} hidden={samePrice}>{shortDate.format(low.time)}</time>
+      </div>
+      <div data-history-high-card hidden={samePrice}>
+        <span>Maior preço registrado</span>
+        <strong data-history-high>{money.format(high.price / 100)}</strong>
+        <time data-history-high-date datetime={iso(high.time)}>{shortDate.format(high.time)}</time>
+      </div>
+    </div>
+    <div class="history-periods" role="group" aria-label="Período do histórico" hidden>
+      {[['3', '3 meses'], ['6', '6 meses'], ['12', '1 ano'], ['all', 'Tudo']].map(([value, label]) => <button type="button" data-period={value} aria-pressed={value === 'all'}>{label}</button>)}
+    </div>
+    <p class="history-note" role="status" data-history-status>{samePrice && points.length > 1
+      ? `O mesmo preço foi confirmado em ${points.length} coletas.` : ''}</p>
+    <figure class="history-plot" hidden>
+      <div class="history-chart-area">
+        <canvas class="history-chart" aria-hidden="true"></canvas>
+        <div class="history-points" role="group" aria-label="Preços no gráfico"></div>
+        <div class="history-tooltip" aria-hidden="true" hidden>
+          <strong></strong>
+          <div></div>
+        </div>
+      </div>
+      <figcaption>
+        <span>● Coleta do Zexy na Nintendo eShop Brasil</span>
+        {hasArchive && <span data-history-archive-key>● Preço antigo com fonte</span>}
+        <span class="history-line-key" data-history-line-key hidden>Tracejado entre preços registrados</span>
+      </figcaption>
+    </figure>
+    <details class="history-log">
+      <summary>Ver datas, preços e fontes</summary>
+      <table class="history-table">
+        <thead>
+          <tr><th scope="col">Data e fonte</th><th scope="col">Preço na eShop</th><th scope="col">Desconto</th></tr>
+        </thead>
+        <tbody>
+          {points.toReversed().map(({time, price, regular, reference}) => (
+            <tr data-price={price} data-checked={time} data-archive={reference ? '' : undefined}>
+              <td>
+                <time datetime={reference?.date ?? iso(time)}>{reference ? shortDate.format(time) : preciseDate.format(time)}</time>
+                {reference ? <a href={reference.url} target="_blank" rel="noopener noreferrer">{reference.source} ↗</a> : <small>Zexy · Nintendo eShop</small>}
+              </td>
+              <td>{money.format(price / 100)}</td>
+              <td>{regular ? (price < regular ? `−${Math.round(100 * (1 - price / regular))}%` : 'Preço cheio') : '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
+    {corrections.length > 0 && <div class="history-corrections" id="price-corrections">
+      {corrections.map(item => <p>
+        O preço de <strong>{money.format(item.price / 100)}</strong> em <time datetime={item.date}>{shortDate.format(Date.parse(item.date + 'T12:00:00Z'))}</time>
+        {' '}foi <a href={item.correctionUrl} target="_blank" rel="noopener noreferrer">corrigido pela editora</a>. O menor preço acima considera as ofertas regulares.{' '}
+        <a href={item.url} target="_blank" rel="noopener noreferrer">{item.source} ↗</a>
+      </p>)}
+    </div>}
+  </div>
+</section>

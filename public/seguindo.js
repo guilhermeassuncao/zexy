@@ -1,0 +1,328 @@
+function eShopProductSlug(term) {
+  return term.match(/^https:\/\/www\.nintendo\.com\/pt-br\/store\/products\/([a-z0-9-]+)\/?(?:[?#].*)?$/)?.[1];
+}
+
+// The name index is local. Ask the server for the current results and tracked games.
+function createWatchlist({ find, notify, update, knownGames }) {
+  const panel = find('.watch-results');
+  const items = find('.watch-items');
+  const template = find('#watch-template');
+  const more = find('#more-games');
+  const known = new Map(knownGames.map(game => [game.slug, game]));
+  const withDetails = new Set(known.keys());
+  const store = 'https://www.nintendo.com/pt-br/store/products/';
+  const guestKey = 'jogo-em-oferta-seguindo';
+  let key = guestKey;
+  let account = null;
+  const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+  const deadline = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
+  const currency = value => money.format(value);
+  const platformOf = slug => slug.endsWith('-switch-2') ? 'Switch 2' : 'Switch';
+  const onSale = game => game?.price < game?.regularPrice && (!game.endsAt || Date.parse(game.endsAt) > Date.now());
+  const local = location.protocol === 'file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+  const api = location.protocol === 'file:' ? 'http://127.0.0.1:4738/api/preco' : './api/preco';
+  const waiting = new Set();
+  const failed = new Set();
+  const queue = new Set();
+  let searchTimer;
+  let tracked = new Map();
+  let index;
+  let loading = false;
+  let indexError = false;
+  let limit = 8;
+  let lastView;
+
+  function readLocal() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || '[]');
+      return new Map(saved.filter(([slug, state]) => /^[a-z0-9-]+-switch(-2)?$/.test(slug) && state));
+    } catch { return new Map(); }
+  }
+  tracked = readLocal();
+
+  function setAccount(user, slugs) {
+    account = user;
+    key = user ? 'zexy-seguindo-' + user.id : guestKey;
+    const previous = readLocal();
+    tracked = user ? new Map(slugs.map(slug => [slug, previous.get(slug) || known.get(slug) || {}])) : previous;
+    for (const slug of tracked.keys()) if (known.has(slug)) applyPrice(slug, known.get(slug));
+    save();
+    refresh();
+  }
+
+  function save() {
+    try { localStorage.setItem(key, JSON.stringify([...tracked])); }
+    catch { notify('A lista só ficará salva nesta aba.'); }
+  }
+
+  function titleOf(slug) {
+    return tracked.get(slug)?.title || known.get(slug)?.title ||
+      slug.replace(/(-7\d{13})?-switch(-2)?$/, '').split('-').filter(Boolean)
+        .map((word,i) => {
+          if (i && ['a','of','the','and','in','to','for','de','da','do'].includes(word)) return word;
+          if (word === 'pokemon') return 'Pokémon';
+          if (/^(ii|iii|iv|vi|vii|viii|ix|dlc|hd|rpg|dx|vr)$/.test(word)) return word.toUpperCase();
+          return word[0].toUpperCase() + word.slice(1);
+        }).join(' ');
+  }
+
+  function loadIndex() {
+    if (loading || index) return;
+    loading = true;
+    const script = document.createElement('script');
+    script.src = './catalogo.js';
+    script.onload = () => {
+      index = window.eshopIndex || [];
+      for (const position of window.eshopDetails || []) if (index[position]) withDetails.add(index[position]);
+      indexError = !index.length;
+      update();
+    };
+    script.onerror = () => { indexError = true; update(); };
+    document.head.append(script);
+  }
+
+  function matches(term, platform) {
+    const slug = eShopProductSlug(term);
+    const words = term.split(/[^a-z0-9]+/).filter(Boolean);
+    const inPlatform = slug => platform === 'all' || platformOf(slug) === platform;
+    const candidates = index || [...known.keys()];
+    if (slug) return candidates.includes(slug) && inPlatform(slug) ? [slug] : [];
+    if (!words.length) return [];
+    const phrase = words.join('-');
+    const score = slug => (slug.startsWith(phrase + '-') ? 0 : slug.includes(phrase) ? 1 : 2);
+    return candidates.filter(slug => inPlatform(slug) && words.every(word => slug.includes(word)))
+      .sort((a,b) => score(a) - score(b) || a.length - b.length);
+  }
+
+  function showAlerts(viewing) {
+    const unseen = [...tracked].filter(([, state]) => state.unread && onSale(state));
+    const strip = find('.alert-strip');
+    const badge = find('#unread');
+    strip.hidden = badge.hidden = !unseen.length || viewing;
+    badge.textContent = unseen.length;
+    if (unseen.length) find('.alert-strip span').textContent = unseen.length === 1
+      ? `${titleOf(unseen[0][0])} entrou em oferta por ${currency(unseen[0][1].price)}!`
+      : `${unseen.length} jogos que você segue entraram em oferta!`;
+  }
+
+  function row(slug) {
+    const node = template.content.firstElementChild.cloneNode(true);
+    const following = tracked.has(slug);
+    const game = tracked.get(slug) || known.get(slug);
+    const title = titleOf(slug);
+    const button = node.querySelector('.follow');
+    const cover = known.get(slug)?.cover || game?.cover;
+    node.dataset.slug = slug;
+    const productLink = node.querySelector('a');
+    const hasDetails = withDetails.has(slug);
+    productLink.href = hasDetails ? `./jogos/${slug}/index.html` : store + slug + '/';
+    if (hasDetails) productLink.removeAttribute('target');
+    node.querySelector('.row-info small').textContent = platformOf(slug);
+    node.querySelector('.system-flag b').hidden = platformOf(slug) !== 'Switch 2';
+    node.querySelector('.row-info strong').textContent = title;
+    if (cover) {
+      const img = node.querySelector('img');
+      img.onload = () => { img.hidden = false; };
+      img.onerror = () => { img.hidden = true; };
+      img.src = cover;
+    }
+    const value = node.querySelector('.price-amount span');
+    const detail = node.querySelector('.row-price small');
+    if (game?.price != null && (!game.endsAt || Date.parse(game.endsAt) > Date.now())) {
+      value.textContent = currency(game.price);
+      if (onSale(game) && !failed.has(slug)) {
+        node.classList.add('discounted');
+        const tag = node.querySelector('.discount-tag');
+        const original = node.querySelector('.price-amount s');
+        const percent = Math.round(100 * (1 - game.price / game.regularPrice));
+        tag.textContent = `-${percent}%`;
+        tag.setAttribute('aria-label', `${percent}% de desconto`);
+        original.textContent = currency(game.regularPrice);
+        tag.hidden = original.hidden = false;
+        detail.classList.add('sr-only');
+        detail.textContent = 'Em oferta';
+        if (game.endsAt) {
+          const time = node.querySelector('time');
+          time.dateTime = game.endsAt;
+          time.querySelector('span').textContent = `Até ${deadline.format(new Date(game.endsAt))}`;
+          time.hidden = false;
+        }
+      } else {
+        detail.textContent = 'Preço cheio';
+      }
+      value.title = 'Consultado em ' + new Date(game.checkedAt).toLocaleDateString('pt-BR', { timeZone:'UTC' });
+    } else {
+      detail.textContent = local ? 'Consultando…' : 'Ver preço na eShop';
+    }
+    if (failed.has(slug)) {
+      detail.textContent = value.textContent ? 'Último preço conhecido' : 'Preço indisponível';
+      const retry = document.createElement('button');
+      retry.className = 'retry-price';
+      retry.textContent = 'Tentar novamente';
+      node.querySelector('.price-amount').append(retry);
+    }
+    button.setAttribute('aria-pressed', String(following));
+    button.setAttribute('aria-label', `${following ? 'Deixar de seguir' : 'Seguir'} ${title} · ${platformOf(slug)}`);
+    button.title = following ? 'Deixar de seguir' : 'Seguir este jogo';
+    button.querySelector('span').textContent = following ? 'Seguindo' : 'Seguir';
+    return node;
+  }
+
+  function render({ term, platform, onlySaved, watching, total, categorized, offerSlugs }) {
+    const view = [term, platform, onlySaved, watching].join('|');
+    if (lastView !== view) limit = 8;
+    lastView = view;
+    clearTimeout(searchTimer);
+    for (const slug of queue) if (!tracked.has(slug)) queue.delete(slug);
+    showAlerts(watching && !term);
+    find('#watch-intro').hidden = !watching || !!term;
+    find('.snapshot').hidden = watching || !total;
+    panel.hidden = onlySaved || (!watching && (!term || categorized));
+    if (panel.hidden) {
+      items.replaceChildren();
+      return;
+    }
+    const heading = find('#watch-title');
+    const hint = find('.watch-hint');
+    let results;
+    if (term) {
+      loadIndex();
+      results = matches(term, platform);
+      if (!watching) results = results.filter(slug => !offerSlugs.has(slug));
+      heading.textContent = total ? 'Outros resultados na eShop' : 'Jogos na eShop';
+      hint.textContent = 'Siga um jogo para ver aqui quando ele entrar em promoção.';
+      if (results.length || !index) find('#empty').hidden = true;
+      if (!results.length) {
+        if (indexError) hint.textContent = 'O índice da eShop está indisponível. Tente recarregar a página.';
+        else if (!index) hint.textContent = 'Buscando no catálogo…';
+        else panel.hidden = true;
+      }
+    } else {
+      const first = !tracked.size;
+      results = (first ? [...known.keys()].slice(0,6) : [...tracked.keys()])
+        .filter(slug => platform === 'all' || platformOf(slug) === platform)
+        .sort((a,b) => Number(onSale(tracked.get(b))) - Number(onSale(tracked.get(a))));
+      heading.textContent = first ? 'Sugestões para seguir' : 'Seus jogos';
+      hint.textContent = local ? 'Conferimos os preços ao abrir o site e a cada hora com a página aberta.'
+        : 'Os preços refletem a última coleta. Confira o valor atual na eShop.';
+      if (!results.length) hint.textContent = 'Nenhum jogo seguido neste console. Tente o filtro Todos.';
+      if (results.some(slug => tracked.get(slug)?.unread)) {
+        for (const slug of results) if (tracked.has(slug)) tracked.get(slug).unread = false;
+        save();
+      }
+    }
+    more.hidden = results.length <= limit;
+    const focused = items.contains(document.activeElement) && document.activeElement.closest('article')?.dataset.slug;
+    const shown = results.slice(0, limit);
+    items.replaceChildren(...shown.map(row));
+    if (focused) items.querySelector(`[data-slug="${focused}"] button`)?.focus({preventScroll:true});
+    if (location.protocol === 'file:' && shown.some(slug => failed.has(slug))) {
+      hint.textContent = 'Para consultar preços, confira se o servidor local está ligado (npm start).';
+    }
+    // Never request the whole index or start a lookup for every keystroke.
+    searchTimer = setTimeout(() => {
+      for (const slug of shown) {
+        const game = known.get(slug);
+        const expired = game?.endsAt && Date.parse(game.endsAt) <= Date.now();
+        if (!failed.has(slug) && (!game || expired || Date.now() - game.checkedAt >= 3600000)) schedule(slug);
+      }
+    }, 300);
+  }
+
+  function applyPrice(slug, data) {
+    const previous = tracked.get(slug);
+    if (!previous || !Number.isFinite(data?.price) || !Number.isFinite(data.regularPrice)
+        || data.checkedAt < previous.checkedAt) return;
+    const newSale = onSale(data) && (!onSale(previous) || data.price < previous.price);
+    const unread = onSale(data) && (previous.unread || newSale);
+    tracked.set(slug, { ...data, unread });
+    if (newSale) notify(`${data.title} em promoção por ${currency(data.price)}!`);
+    save();
+  }
+
+  function schedule(slug) {
+    if (!local) return;
+    if (waiting.has(slug)) return;
+    queue.add(slug);
+    drain();
+  }
+
+  function drain() {
+    while (waiting.size < 3 && queue.size) {
+      const slug = queue.values().next().value;
+      queue.delete(slug);
+      check(slug);
+    }
+  }
+
+  async function check(slug) {
+    waiting.add(slug);
+    try {
+      const res = await fetch(api + '?jogo=' + encodeURIComponent(slug), {
+        signal: AbortSignal.timeout(15000), credentials: 'omit',
+      });
+      if (!res.ok) throw new Error();
+      const price = await res.json();
+      if (!Number.isFinite(price.price) || !Number.isFinite(price.regularPrice)
+          || !Number.isFinite(price.checkedAt) || (price.endsAt && Date.parse(price.endsAt) <= Date.now())) {
+        throw new Error('Preço indisponível');
+      }
+      const localCover = known.get(slug)?.cover;
+      if (localCover && (!price.cover || localCover.startsWith('./'))) price.cover = localCover;
+      known.set(slug, price);
+      failed.delete(slug);
+      applyPrice(slug, price);
+    } catch { failed.add(slug); }
+    finally {
+      waiting.delete(slug);
+      // Update just this row. Other results may have changed while the request ran.
+      const current = items.querySelector(`[data-slug="${slug}"]`);
+      if (current) {
+        const focused = current.contains(document.activeElement);
+        const next = row(slug);
+        current.replaceWith(next);
+        if (focused) next.querySelector('.follow').focus({ preventScroll: true });
+        if (location.protocol === 'file:' && failed.has(slug)) {
+          find('.watch-hint').textContent = 'Para consultar preços, confira se o servidor local está ligado (npm start).';
+        }
+      }
+      if (tracked.has(slug)) update();
+      drain();
+    }
+  }
+
+  function refresh() {
+    for (const slug of tracked.keys()) schedule(slug);
+  }
+  function toggle(slug) {
+    const removing = tracked.has(slug);
+    if (removing) tracked.delete(slug);
+    else {
+      const base = known.get(slug);
+      tracked.set(slug, base ? { ...base, unread: false } : {});
+      schedule(slug);
+    }
+    if (account) account.change('seguindo', slug, !removing);
+    notify(removing ? 'Você deixou de seguir este jogo.' : 'Jogo seguido! Veja os avisos em Seguindo.');
+    save();
+    update();
+  }
+  items.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const slug = button.closest('article').dataset.slug;
+    if (button.matches('.retry-price')) {
+      failed.delete(slug);
+      schedule(slug);
+      update();
+    } else if (button.matches('.follow')) toggle(slug);
+  });
+  more.addEventListener('click', () => { limit += 12; update(); });
+  for (const [slug, state] of tracked) {
+    const snapshot = known.get(slug);
+    if (snapshot && (!state.checkedAt || snapshot.checkedAt > state.checkedAt)) applyPrice(slug, snapshot);
+  }
+  refresh();
+  setInterval(refresh, 3600000);
+  return { render, toggle, setAccount, has: slug => tracked.has(slug), size: () => tracked.size };
+}

@@ -1,30 +1,53 @@
-# Zexy
+# Zexy Games
 
-Site estático de beleza e perfumaria em [zexy.com.br](https://zexy.com.br/), feito com Astro e publicado no GitHub Pages.
+Portal de ofertas da Nintendo eShop Brasil para Switch e Switch 2, feito em Astro. A vitrine mostra preço em reais, porcentagem de desconto e data de término. A busca permite seguir jogos que ainda estão a preço cheio. Sem login, favoritos e jogos seguidos ficam salvos no navegador.
 
-## Desenvolvimento
+## Onde continuar
 
-Use Node.js 24 e npm. Execute `npm ci --ignore-scripts` para instalar as dependências e `npm run dev` para editar com prévia local. Para conferir a versão de produção, execute `npm run build`, `npm test` e `npm start`. A prévia fica em [localhost:4173](http://localhost:4173/).
+A pasta do projeto é `~/Documentos/Github/zexy/zexy-site`. O caminho antigo `~/Documentos/Github/nintention` abre a mesma pasta por um link simbólico. O checkout aponta para `guilhermeassuncao/zexy` no GitHub.
 
-- As rotas estão em `src/pages/`. O layout compartilhado fica em `src/layouts/` e os componentes em `src/components/`.
-- O catálogo e as funções de apresentação ficam em `src/lib/catalog.mjs` e `src/lib/ui.mjs`. O navegador usa `src/lib/app.mjs`.
-- A pasta `public/` contém imagens, fontes, ícones, CSS e licenças. O Astro recria `dist/` a cada build.
+- A prévia local está em `http://127.0.0.1:4738/`. Use Node.js 24 e rode `npm ci`, `npm run build` e `npm start` na pasta do projeto.
+- `npm run atualizar` percorre o filtro público **Ofertas** do catálogo brasileiro da Nintendo e revalida os destaques que não aparecem no índice. Antes de salvar, confere a contagem e a unicidade das entradas coletadas. `npm run catalogo` atualiza o índice da busca. `npm test` executa as verificações do catálogo.
+- A página principal e o guia de jogos até R$ 50 têm títulos próprios, endereços canônicos e sitemap. O guia usa a mesma coleta da vitrine.
+- Os cartões abrem a ficha da edição em `/jogos/<slug>/`. `npm run atualizar` alimenta `src/data/historico.json` com preços confirmados em reais, registra mudanças e mantém fichas que saíram da vitrine. O menor preço se refere ao período observado pelo Zexy. O número de pontos cresce com as próximas coletas. A busca abre a eShop para itens do índice que ainda não têm ficha.
+- Todas as fichas usam uma capa oficial, o histórico observado pelo Zexy e os campos técnicos que a Nintendo eShop Brasil fornece para o catálogo inteiro. Capturas oficiais da mesma edição aparecem em um carrossel quando disponíveis. `npm run fichas -- --catalogo` coleta as galerias pelo índice de ofertas e consulta as páginas que faltarem. `npm run fichas` consulta os destaques e `npm run fichas -- <slug>` atualiza uma ficha específica.
+- Cada ficha mostra os preços observados com filtros de período. Com um único registro, o gráfico mostra um ponto. Uma nova leitura do mesmo preço em outro dia marca a última confirmação sem criar uma mudança de preço falsa. `npm run atualizar` também consulta os produtos ausentes da vitrine em lotes por ID para registrar o preço cheio ou uma nova oferta. Respostas indisponíveis não substituem o último valor confirmado.
+- `npm run curadoria:igdb` importa médias da crítica, notas dos jogadores, estimativas de duração e referências de trailers após configurar `IGDB_CLIENT_ID` e `IGDB_CLIENT_SECRET`. A associação usa o link da edição na loja ou o título exato com o console e a data de lançamento. As fichas exibem os campos disponíveis e o crédito ao IGDB quando o ID da edição coincide. O player do YouTube é carregado ao abrir o trailer.
+- As notas, análises e estimativas da curadoria manual continuam guardadas em `src/data/curadoria-jogos.json`.
+- A vitrine usa a opção 9 escolhida na galeria local: filtros em uma lateral recolhível no computador e em uma gaveta no celular. Console, gênero, tipo e preço combinam com busca e ordenação. A gaveta só aplica mudanças ao tocar em **Ver ofertas**; fechar ou pressionar Escape cancela a edição. O componente `OfferFilters.astro` compartilha as opções entre as duas apresentações.
 
-## Publicar um guia
+## Antes de publicar
 
-Copie um arquivo de `src/content/guias/` e use um nome sem acentos, em minúsculas, com hífens. O nome do arquivo define o endereço. Por exemplo, `arabes.md` gera `/guias/arabes/`. Mantenha o cabeçalho YAML e escreva o texto em Markdown. O título já aparece na página. Use `##` para os subtítulos.
+A edição Games está em prévia local. O domínio `zexy.com.br` ainda serve a edição de moda.
 
-- `title` e `category` definem o título e a categoria editorial.
-- `section` aceita `guia`, `tutorial` ou `destaque`. A ordem é crescente por `order`.
-- `products` recebe os identificadores numéricos dos produtos relacionados.
-- `image` recebe o caminho público da capa, como `/img/h0.webp`.
+1. Selecione o projeto Zexy Games no Supabase e aplique as migrações em `supabase/migrations/` na ordem dos arquivos.
+2. Configure o [login com Google](https://supabase.com/docs/guides/auth/social-sign-in/auth-google) usando a URL de callback exibida pelo Supabase no cliente OAuth do Google. No Supabase, defina `https://zexy.com.br/` como Site URL e permita o retorno para `http://127.0.0.1:4738/` durante os testes.
+3. Defina `PUBLIC_SUPABASE_URL` e `PUBLIC_SUPABASE_PUBLISHABLE_KEY` no `.env` local e nas variáveis do repositório em **Settings → Secrets and variables → Actions → Variables**. O Astro usa somente a chave pública. O segredo OAuth do Google fica no Supabase.
+4. Rode `npm run build` e `npm start`. Entre com a mesma conta em dois navegadores e verifique a inclusão e a remoção de favoritos e jogos seguidos.
+5. Defina `PUBLIC_ZEXY_RESPONSAVEL` com o nome de quem responde pelos dados do Zexy e `PUBLIC_ZEXY_EMAIL_CONTATO` com o e-mail público de atendimento. Configure as duas variáveis no `.env` para a prévia e em **Actions → Variables** para o build público. Confira `/privacidade/` e o link de contato antes de abrir as contas ao público.
+6. Após a validação, execute o workflow **Zexy Games** na `main` com `atualizar` e `publicar` marcados. O workflow coleta os preços, gera o site, salva os arquivos de preços na `main` e publica a versão correspondente. Para testar a coleta no Actions antes do lançamento, marque apenas `atualizar`.
+7. Depois de validar o domínio, defina `VITRINE_ATUALIZACAO_ATIVA=true` nas variáveis do repositório para atualizar e publicar a cada seis horas. Se a coleta falhar, o workflow preserva os dados publicados.
 
-## Deploy
+O Astro gera os arquivos estáticos para o GitHub Pages. O Supabase faz login e guarda as listas. Na versão estática, a consulta de preço ao vivo do servidor local é substituída pelos dados da última coleta e pelo link da eShop nos demais resultados.
 
-O [workflow Publicar Zexy](.github/workflows/pages.yml) é acionado a cada push na branch `main`. Ele instala as dependências, gera as páginas e verifica links e dados antes de enviar `dist/` ao GitHub Pages. Para repetir uma publicação, use **Actions → Publicar Zexy → Run workflow**.
+### Dados do IGDB na versão pública
 
-O repositório usa **Settings → Pages → Source → GitHub Actions** e o domínio personalizado `zexy.com.br`. O fluxo usa o token automático do GitHub. Mantenha o domínio em `astro.config.mjs` sincronizado com o Pages.
+O acesso à API é gratuito para projetos não comerciais. Se o Zexy gerar ou pretender gerar receita com publicidade, afiliação ou outro modelo, solicite a parceria comercial gratuita do IGDB para o aplicativo. [Documentação da API](https://api-docs.igdb.com/#getting-started) · [Parceria comercial](https://www.igdb.com/partners)
 
-## Demonstração
+Quando o uso estiver coberto pelos termos, cadastre `IGDB_CLIENT_ID` e `IGDB_CLIENT_SECRET` como segredos do GitHub Actions e defina `IGDB_PUBLICO_ATIVO=true` nas variáveis. O workflow **Zexy Games** importa os dados antes dos builds manuais na `main` e das atualizações agendadas da vitrine. O arquivo intermediário fica fora do Git e o site estático recebe apenas os campos exibidos nas fichas. Se a importação estiver indisponível, o build ainda publica as fichas com os dados da Nintendo e do Zexy.
 
-O catálogo usa valores e históricos simulados. Os links levam a buscas nas lojas e não geram comissão. As páginas mantêm `noindex` nesta fase. Antes do lançamento comercial, validar as fichas e permissões de uso das imagens, integrar ofertas reais e revisar a transparência de afiliados.
+## Avisos no Telegram
+
+1. Registre o bot no [BotFather](https://t.me/BotFather). Defina `PUBLIC_TELEGRAM_BOT_USERNAME` no `.env` local e como variável do GitHub Actions. Informe o nome sem `@`. Essa variável habilita o controle de conexão na conta.
+2. Publique a função `telegram` pelo Supabase CLI com `supabase functions deploy telegram --project-ref <ref-do-projeto>`. A função valida o segredo do webhook antes de ler a atualização enviada pelo bot.
+3. Configure o mesmo `TELEGRAM_WEBHOOK_SECRET` no Supabase e no ambiente do comando `npm run avisos -- --vincular-webhook`. Execute esse comando com `PUBLIC_SUPABASE_URL` e `TELEGRAM_BOT_TOKEN` configurados.
+4. Configure `SUPABASE_SECRET_KEY` e `TELEGRAM_BOT_TOKEN` como segredos do Actions. Defina `TELEGRAM_AVISOS_ATIVOS=true` nas variáveis do repositório para habilitar as execuções a cada 30 minutos na branch principal.
+5. Na conta do Zexy, conecte o Telegram e toque em **Iniciar** no bot. Siga uma edição com oferta ativa e execute `npm run avisos` com as mesmas credenciais do Actions para validar o primeiro aviso. Rode novamente para verificar a deduplicação.
+
+O agendamento verifica apenas os jogos seguidos por contas com Telegram conectado. A coleta usa a vitrine da Nintendo e consulta individualmente os jogos seguidos que ficaram fora dela. A reserva por conta, jogo e promoção evita envios repetidos. Uma tentativa sem confirmação permanece reservada para evitar reenvio automático em caso de resposta perdida. O agendamento de avisos é independente da publicação da vitrine.
+
+## Projetos guardados
+
+O backup local `backup-moda-2026-12-21` foi movido para a lixeira do computador. Os serviços locais de moda foram pausados.
+
+`../zexy-engine/` contém o motor privado da Shopee. `../zexy-engine/reserva-shopee/` guarda o protótipo de consulta para mídia física. A integração fica para depois do lançamento da eShop.

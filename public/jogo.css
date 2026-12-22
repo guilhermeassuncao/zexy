@@ -1,0 +1,196 @@
+.game-page { --surface: #1c152d; --edge: #392a51; --accent: #c398ff; background: #100b1d }
+.game-page .top { min-height: 75px; gap: 26px }
+.game-page .top .logo { width: min(152px, 37vw) }
+.detail-nav, .back-offers { font-size: 14px; font-weight: 600 }
+.detail-nav { margin-left: auto; gap: 30px; color: #dbd2eb }
+.detail-nav a { padding: 10px 0 }
+.back-offers { display: flex; align-items: center; gap: 9px; padding: 10px 14px; border-radius: 7px; border: 1px solid #50366c; background: #231736 }
+.back-offers .icon { transform: rotate(90deg); color: var(--accent) }
+.back-offers:hover, .detail-nav a:hover, .game-page footer a:hover { color: var(--lime) }
+.game-hero { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(#291744, #100b1d) }
+.game-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: -2; opacity: .52; filter: blur(17px) saturate(1.35); transform: scale(1.12) }
+.game-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg,#100b1d,transparent 65%),linear-gradient(90deg,#15082c44,#160c27ba) }
+.game-overview {
+  display: grid;
+  grid-template-columns: minmax(0,1.22fr) minmax(0,1fr);
+  grid-template-areas: "gallery heading" "gallery purchase";
+  grid-template-rows: auto auto;
+  gap: 14px clamp(28px,3.5vw,55px);
+  padding-block: clamp(34px,3.5vw,55px) 42px;
+}
+.game-heading { grid-area: heading; align-self: end }
+.game-heading h1 { margin: 14px 0; font: 400 clamp(45px,4.25vw,64px)/.93 var(--arcade); letter-spacing: -.01em; text-transform: none; text-shadow: 0 3px #44216e; -webkit-text-stroke: 0; transform: none; overflow-wrap: anywhere; text-wrap: balance }
+.game-heading h1.long-name { font-size: clamp(36px,3.3vw,48px) }
+.game-console { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; font-size: 13px; font-weight: 600; color: #ddd1ee; overflow-wrap: anywhere }
+.game-console span { display: flex; gap: 7px; align-items: center; background: #d60c26; color: white; border-radius: 5px; padding: 5px 9px; font-weight: 700; font-size: 12px }
+.game-purchase { grid-area: purchase; align-self: start }
+.game-art { grid-area: gallery; align-self: center; min-width: 0 }
+.game-image-stage { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 36px #0a051d61,0 0 0 1px #dfc5ff42 }
+.game-image-stage.has-trailer { width: 100%; aspect-ratio: 16/9; min-height: 232px; background: #0d0915 }
+.game-image-stage.has-trailer :is(.game-media-images, .game-trailer) { position: absolute; inset: 0 }
+.game-slides { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory }
+.game-slides:focus-visible { outline-offset: -3px }
+.game-cover, .placeholder-cover { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover }
+.game-cover { display: block; scroll-snap-align: start }
+.placeholder-cover { display: grid; place-items: center; color: #b57ee9; background: radial-gradient(ellipse at center,#42225a,#1d142b 80%) }
+.game-image-stage.has-trailer :is(.game-slides, .game-cover, .placeholder-cover) { height: 100% }
+.game-image-stage.has-trailer .game-slides { grid-template-rows: minmax(0,1fr) }
+.game-image-stage.has-trailer .game-cover { object-fit: contain }
+.game-carousel-controls { display: flex; position: absolute; inset: 0; align-items: center; justify-content: space-between; padding-inline: 10px; pointer-events: none }
+.game-carousel-controls button, .game-slide-position { color: #fff; background: #120b1eed; border: 1px solid #e6d6fa96 }
+.game-carousel-controls button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; pointer-events: auto }
+.game-carousel-controls button:enabled:hover { background: #55347a }
+.game-carousel-controls button:disabled { opacity: .45 }
+.game-carousel-controls [data-step="-1"] svg { transform: rotate(90deg) }
+.game-carousel-controls [data-step="1"] svg { transform: rotate(-90deg) }
+.game-gallery-toolbar { display: flex; align-items: center; gap: 8px 12px; margin-top: 10px }
+.game-trailer-button { flex: none; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 10px; border: 1px solid #6a478c; border-radius: 7px; background: #2e1e45; color: #efe4fb; font-size: 13px; font-weight: 700 }
+.game-trailer-button .icon { color: var(--lime) }
+.game-trailer-button:hover, .game-trailer-button[aria-pressed="true"] { border-color: var(--accent); background: #442d66 }
+.game-trailer { display: grid; grid-template-rows: minmax(0,1fr) auto }
+.game-video-frame iframe { display: block; width: 100%; height: 100%; border: 0; background: #0d0915 }
+.game-trailer-links { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 7px 11px; line-height: 16px; background: #1c152d }
+.game-trailer-links a { font-size: 12px }
+.game-thumbs { flex: 1; min-width: 0; display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none }
+.game-thumbs button { flex: 0 0 clamp(61px,7.5vw,92px); display: block; overflow: hidden; border: 2px solid transparent; border-radius: 7px; background: #2d2040; opacity: .8 }
+.game-thumbs button img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover }
+.game-thumbs button:hover, .game-thumbs button[aria-pressed="true"] { opacity: 1 }
+.game-thumbs button[aria-pressed="true"] { border-color: var(--accent) }
+.game-thumbs button:focus-visible { outline-offset: -3px }
+.game-slide-position { flex: none; padding: 4px 9px; border-radius: 16px; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap }
+@media (prefers-reduced-motion: no-preference) {
+  .game-slides { scroll-behavior: smooth }
+}
+
+.shop-panel { padding: 18px 21px 21px; background: linear-gradient(120deg,#2b1e42f5,#1a132bf5); border: 1px solid #634685; border-radius: 13px; box-shadow: 0 12px 33px #09051a45 }
+.shop-name, .shop-name b, .offer-value, .offer-amounts, .offer-badges, .shop-actions { display: flex; align-items: center; gap: 8px }
+.shop-name { flex-wrap: wrap; justify-content: space-between; font-size: 14px }
+.shop-name .i-bag { color: #ffab40 }
+.offer-deadline { display: inline-flex; align-items: center; gap: 5px; color: #d5c9e9; font-size: 12px }
+.price-label { display: block; margin-top: 14px; color: #d5c9e9 }
+.offer-value { gap: 5px 14px; flex-wrap: wrap; padding: 9px 0 15px }
+.offer-amounts { gap: 5px 12px; flex-wrap: wrap }
+.offer-amounts strong { color: var(--lime); font-size: clamp(24px,3vw,34px); line-height: 1.1 }
+.offer-value s { color: #c5b5d9; font-size: 14px }
+.offer-discount, .offer-history-badge { padding: 3px 7px; border: 1px solid; border-radius: 4px; font-size: 13px; font-weight: 700; white-space: nowrap }
+.offer-discount { color: #192900; border-color: transparent; background: var(--lime); font-weight: 800 }
+.offer-history-badge { color: #bcf69d; border-color: #6bb74c; background: #233523 }
+.offer-history-badge.back-to-low { color: #c3dcff; border-color: #678cce; background: #242f53 }
+.offer-history-badge:hover { text-decoration: underline; text-underline-offset: 2px }
+.deal-comparison { color: #d5c9e9; margin: -4px 0 12px; font-size: 13px }
+.deal-comparison strong { color: #f0e7f8 }
+.deal-correction { margin: 0 0 12px }
+.shop-actions { position: relative; gap: 10px }
+.shop-actions .primary { flex: 1; min-height: 50px; padding-inline: 8px }
+.copy-link { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 8px; border: 1px solid #695285; color: #e1c7ff; background: #38264f }
+.copy-link:hover { background: #533673 }
+.copy-feedback:not(:empty) { position: absolute; right: 0; bottom: calc(100% + 6px); background: #100b1d; padding: 9px 13px; border-radius: 6px; font-size: 13px; border: 1px solid var(--line) }
+
+.game-main { padding-bottom: 55px }
+.game-main h2 { font-size: clamp(34px,3vw,42px); letter-spacing: -.01em; margin-bottom: 17px }
+.game-main h2 :where(.icon) { color: var(--accent) }
+.game-main h2 .i-chart { color: var(--lime) }
+.history-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 12px }
+.history-heading p { color: var(--muted); font-size: 12px; margin-bottom: 14px }
+.history-body, .fact-panel { background: var(--surface); border: 1px solid var(--edge); border-radius: 12px; padding: clamp(17px,1.9vw,27px) }
+.history-log { border-top: 1px solid var(--edge); padding-top: 14px; margin-top: 16px; font-size: 13px; color: #c8bbdb }
+.history-log summary { cursor: pointer }
+.history-log summary:hover { color: white }
+.history-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-bottom: 16px }
+.history-summary:has([data-history-high-card][hidden]) { grid-template-columns: minmax(0, 1fr) }
+.history-summary > div { display: grid; gap: 3px; padding: 13px 16px; border-left: 2px solid #a574cf; border-radius: 0 6px 6px 0; background: #271a39 }
+.history-summary > div:first-child { border-color: var(--lime) }
+.history-summary strong { font-size: 23px }
+.history-summary span, .history-summary time { color: #cdb8e1; font-size: 12px }
+.history-note { margin: 0 0 15px; max-width: 64ch }
+.history-note:empty { display: none }
+.history-periods { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 13px }
+.history-periods button { min-height: 36px; padding: 0 11px; border-radius: 6px; color: #dfd1ec; font-size: 13px; border: 1px solid var(--line) }
+.history-periods button:hover { border-color: #a47cca }
+.history-periods button[aria-pressed="true"] { background: #3a2853; color: #f4e7ff; border-color: #8a5eb5 }
+.history-plot { margin: 0 0 15px; background: #110d1e; border: 1px solid #322443; border-radius: 7px }
+.history-chart-area { position: relative }
+.history-chart { display: block; width: 100%; height: clamp(185px,28vw,265px) }
+.history-points { position: absolute; inset: 0; pointer-events: none }
+.history-point { position: absolute; transform: translate(-50%,-50%); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; pointer-events: auto }
+.history-point:focus-visible { z-index: 1 }
+.history-point > span { display: grid; place-items: center; min-width: 10px; min-height: 10px; border-radius: 50%; background: var(--lime); color: #1b2605; font-weight: 700; font-size: 10px }
+.history-point.is-archive > span { background: var(--accent); color: #210d36 }
+.history-point.has-many > span { min-width: 17px; min-height: 17px; padding: 0 2px }
+.history-point:hover > span, .history-point:focus-visible > span { box-shadow: 0 0 0 2px #110d1e, 0 0 0 3px #f4e7ff }
+.history-tooltip { position: absolute; z-index: 2; width: max-content; max-width: calc(100% - 16px); padding: 7px 9px; border: 1px solid #5c437e; border-radius: 7px; background: #251737; color: #f4e7ff; box-shadow: 0 5px 16px #08041580; font-size: 12px; pointer-events: none }
+.history-tooltip > div { display: grid; gap: 2px; margin-top: 3px; color: #d6c8e9; font-size: 11px }
+.history-plot figcaption { display: flex; flex-wrap: wrap; gap: 5px 15px; padding: 0 12px 13px; color: #d7f880; font-size: 11px }
+.history-plot [data-history-archive-key] { color: var(--accent) }
+.history-line-key:not([hidden]) { display: inline-flex; align-items: center; gap: 5px; color: var(--muted) }
+.history-line-key::before { content: ""; width: 15px; border-top: 1px dashed #ab9cbc }
+.history-table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums }
+.history-table th, .history-table td { padding: 11px 10px; border-bottom: 1px solid #39294a; font-size: 13px }
+.history-table th { color: var(--muted); font-weight: 600 }
+.history-table td:nth-child(2) { font-weight: 700 }
+.history-table th:last-child, .history-table td:last-child { text-align: right }
+.history-table td:first-child :is(a,small) { display: block; color: #c5b5d9; font-size: 11px }
+.history-table td:first-child a, .history-corrections a { text-decoration: underline; text-underline-offset: 2px }
+.history-corrections { margin-top: 13px; color: #d5c9e9; font-size: 13px }
+.detail-source { display: inline-flex; align-items: center; gap: 7px; color: #d9b6fa; font-size: 13px; font-weight: 700; overflow-wrap: anywhere }
+.detail-source:hover { color: var(--lime) }
+.history-note { color: var(--muted); font-size: 13px }
+.game-section { margin-top: 36px }
+.detail-rows { width: 100% }
+.detail-rows { margin: 0 0 11px }
+.detail-rows > div { display: grid; grid-template-columns: minmax(90px,.8fr) minmax(0,1fr); gap: 7px 14px; padding: 9px 0; border-bottom: 1px solid #382847; font-size: 13px; overflow-wrap: anywhere }
+.detail-rows dt { color: #bdaed1 }
+.detail-rows dd { margin: 0; color: #f2eafb; text-align: right }
+.igdb-panel { margin-top: 14px }
+.igdb-panel h3 { font-size: 17px; margin: 0 0 7px }
+.igdb-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 30px; margin: 14px 0 }
+.igdb-score { display: flex; align-items: center; gap: 15px; max-width: 100%; font-size: 14px }
+.igdb-score p { margin: 4px 0 0; color: var(--muted); font-size: 13px }
+.igdb-dial { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 85px; aspect-ratio: 1; border-radius: 50%; color: var(--lime); background: radial-gradient(closest-side,#21182f 82%,transparent 84%),conic-gradient(var(--lime) var(--igdb-score),#433356 var(--igdb-score)); box-shadow: 0 0 20px #bcff0014 }
+.igdb-dial strong { font-size: 33px; letter-spacing: -.06em; line-height: 1 }
+.igdb-dial small { color: #e1d4ef; margin-top: 3px; font-size: 11px }
+.igdb-time { flex: 1 1 250px; min-width: 0; margin: 0 }
+.game-page footer .frame { flex-wrap: wrap; gap: 8px 16px }
+.game-page footer a { color: #dbc0ff }
+.game-page footer .igdb-credit { margin-left: 0 }
+
+@media (max-width: 1100px) {
+  .game-overview { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px 25px }
+  .shop-panel { padding: 15px }
+  .history-heading p { flex-basis: 100%; margin-top: -9px }
+  .detail-nav { gap: 17px; font-size: 13px }
+  .game-page .top { gap: 14px }
+}
+@media (max-width: 850px) {
+  .game-main section { scroll-margin-top: 28px }
+  .game-overview { grid-template-areas: "heading heading" "gallery purchase"; padding-block: 28px; row-gap: 22px }
+  .game-heading h1 { margin: 10px 0 }
+  .history-heading p { flex-basis: auto; margin-top: 0 }
+  .game-page .top { flex-wrap: wrap; gap: 8px; padding-block: 9px }
+  .detail-nav { order: 3; width: 100%; justify-content: space-between; gap: 6px }
+  .detail-nav a { padding: 5px 0 }
+}
+@media (max-width: 700px) {
+  .game-overview { grid-template-areas: "heading" "gallery" "purchase"; grid-template-columns: minmax(0,1fr); gap: 18px; padding-block: 21px 30px }
+  .game-heading h1 { font-size: clamp(38px,8.8vw,51px); text-wrap: balance }
+  .game-heading h1.long-name { font-size: 34px }
+  .back-offers { font-size: 12px; padding: 8px 10px }
+  .detail-nav { font-size: 12px }
+  .game-console { gap: 6px 9px; font-size: 12px }
+  .game-console span { font-size: 11px; padding: 3px 7px }
+  .shop-name { font-size: 13px }
+  .shop-actions .primary { font-size: 14px }
+  .history-table th, .history-table td { padding-inline: 4px; font-size: 12px }
+  .game-section { margin-top: 28px }
+  .history-heading p { flex-basis: 100%; margin-top: -8px }
+  .game-page .frame { max-width: 540px }
+}
+@media (max-width: 410px) {
+  .detail-nav { font-size: 11px }
+  .shop-panel { padding: 13px }
+  .shop-actions .primary { font-size: 13px; gap: 7px }
+  .offer-value { column-gap: 10px }
+  .history-summary > div { padding: 10px }
+  .history-summary strong { font-size: 19px }
+  .history-periods button { padding-inline: 7px; font-size: 12px }
+}

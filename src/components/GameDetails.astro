@@ -1,0 +1,59 @@
+---
+import Icon from './Icon.astro';
+import type { GameEditorial } from '../lib/editorial';
+
+interface Props {
+  eshop: string;
+  platform: string;
+  productType: string;
+  facts: { label: string; value: string }[];
+  igdb?: GameEditorial;
+}
+const { eshop, platform, productType, facts, igdb } = Astro.props;
+const rating = igdb?.ratings?.find(entry => entry.source === 'IGDB');
+const scores = rating?.metrics ?? [];
+const time = igdb?.duration?.source === 'IGDB' ? igdb.duration : undefined;
+const durations = [
+  ['História principal', time?.main],
+  ['História e extras', time?.extras],
+  ['Conclusão a 100%', time?.completion],
+] as const;
+const hasDurations = durations.some(([, minutes]) => minutes);
+const igdbUrl = rating?.url ?? time?.url;
+
+function formatDuration(minutes: number) {
+  const hours = Math.floor(minutes / 60);
+  const remainder = minutes % 60;
+  return [hours ? `${hours} h` : '', remainder ? `${remainder} min` : ''].filter(Boolean).join(' ');
+}
+---
+<section class="game-section" id="informacoes" aria-labelledby="information-title">
+  <h2 id="information-title"><Icon name="pad" size={26}/>Ficha do jogo</h2>
+  <div class="fact-panel">
+    <dl class="detail-rows">
+      <div><dt>Plataforma</dt><dd>{platform}</dd></div>
+      <div><dt>Tipo de produto</dt><dd>{productType}</dd></div>
+      {facts.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+    </dl>
+    <a class="detail-source" href={eshop} target="_blank" rel="noopener noreferrer">Dados da Nintendo eShop <Icon name="link" size={13} /></a>
+  </div>
+  {igdbUrl && (scores.length > 0 || hasDurations) && <section class="fact-panel igdb-panel" aria-labelledby="igdb-title">
+    <h3 id="igdb-title">Dados do IGDB</h3>
+    <div class="igdb-summary">
+      {scores.map(score => <div class="igdb-score">
+        <div class="igdb-dial" style={`--igdb-score:${score.value}%`} role="img" aria-label={`${score.value} de 100`}>
+          <strong>{score.value}</strong>
+          <small>/ 100</small>
+        </div>
+        <div>
+          <strong>{score.label}</strong>
+          {score.sample && <p>{score.sample}</p>}
+        </div>
+      </div>)}
+      {hasDurations && <dl class="detail-rows igdb-time">
+        {durations.map(([label, minutes]) => minutes ? <div><dt>{label}</dt><dd>{formatDuration(minutes)}</dd></div> : null)}
+      </dl>}
+    </div>
+    <a class="detail-source" href={igdbUrl} target="_blank" rel="noopener noreferrer">Ver no IGDB <Icon name="link" size={13} /></a>
+  </section>}
+</section>

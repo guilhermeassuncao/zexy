@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  genres: string[];
+  categories: string[][];
+  location: 'sidebar' | 'drawer';
+}
+const { genres, categories, location } = Astro.props;
+const groups = [
+  { key: 'platform', label: 'Console', choices: true, options: [['all', 'Todos os consoles'], ['Switch', 'Nintendo Switch'], ['Switch 2', 'Nintendo Switch 2']] },
+  { key: 'genre', label: 'Gênero', choices: location === 'sidebar', options: [['', 'Todos os gêneros'], ...genres.map(genre => [genre, genre])] },
+  { key: 'category', label: 'Tipo de produto', choices: false, options: [['', 'Todos os tipos'], ...categories] },
+  { key: 'price', label: 'Preço', choices: false, options: [['', 'Qualquer preço'], ['50', 'Até R$ 50'], ['100', 'Até R$ 100'], ['200', 'Até R$ 200'], ['200+', 'Acima de R$ 200']] },
+];
+const Group = location === 'sidebar' ? 'details' : 'section';
+---
+{groups.map((group, index) => (
+  <Group class="filter-group" open={location === 'sidebar' && index < 2}>
+    {location === 'sidebar' ? (
+      <summary>{group.label}<Icon name="chevron" size={12} /></summary>
+    ) : <h3>{group.label}</h3>}
+    {group.choices ? (
+      <fieldset class:list={['filter-choices', { 'genre-choices': group.key === 'genre' }]}>
+        <legend class="sr-only">{group.label}</legend>
+        {group.options.map(([value, label], optionIndex) => (
+          <label class="filter-choice">
+            <input type="radio" name={`${location}-${group.key}`} data-offer-filter={group.key} value={value} checked={optionIndex === 0} />
+            <span>{label}</span>
+          </label>
+        ))}
+      </fieldset>
+    ) : (
+      <div class="filter-select">
+        <select data-offer-filter={group.key} aria-label={group.label}>
+          {group.options.map(([value, label]) => <option value={value}>{label}</option>)}
+        </select>
+        <Icon name="chevron" size={12} />
+      </div>
+    )}
+  </Group>
+))}

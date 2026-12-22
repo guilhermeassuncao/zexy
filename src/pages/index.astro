@@ -1,152 +1,261 @@
 ---
-import BrandLogos from "../components/BrandLogos.astro";
-import Layout from "../layouts/Layout.astro";
-import Budget from "../components/Budget.astro";
-import Finder from "../components/Finder.astro";
-import Grid from "../components/Grid.astro";
-import Icon from "../components/Icon.astro";
-import Matchups from "../components/Matchups.astro";
-import Stories from "../components/Stories.astro";
-import { hero, slides, shortcuts, demo, get, drops } from "../lib/ui.mjs";
-import { familyLinks } from "../lib/navigation.mjs";
-import { pairs } from "../lib/comparisons.mjs";
-const tabs = ["Todos", ...shortcuts.map(([, name]) => name)];
-const familyIcons = [
-  "cake-slice",
-  "flower-2",
-  "trees",
-  "citrus",
-  "moon",
-  "wind",
-  "cherry",
-  "cookie",
-  "leaf",
-  "waves",
-  "feather",
-  "bean",
-];
----
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import arcadeFont from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import bodyFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import brandArt from '../assets/zexy-games-pixel-v2.png';
+import controller from '../assets/zexy-games-icone.png';
+import scene from '../assets/bau-de-ofertas.png';
+import Icon from '../components/Icon.astro';
+import Conta from '../components/Conta.astro';
+import OfferCard from '../components/OfferCard.astro';
+import OfferFilters from '../components/OfferFilters.astro';
+import SwitchBadge from '../components/SwitchBadge.astro';
+import catalogue from '../data/offers.json';
+import suggestions from '../data/sugestoes.json';
+import { offerCategory } from '../../scripts/promocoes.mjs';
 
-<Layout title="Compare preços de perfumes e produtos de beleza">
-  <section class="hero" aria-label="Destaques">
-    <div id="slide" set:html={hero(0)} />
-    <div class="dots">
-      {slides.map((_, i) => (
-        <button data-slide={i} aria-label={"Destaque " + (i + 1)} aria-pressed={String(!i)}></button>
-      ))}
-    </div>
-    <div class="controls">
-      <button id="rotation" hidden aria-label="Pausar destaques">
-        <Icon name="pause" />
-      </button>
-      <button aria-label="Anterior" data-step="-1">
-        <Icon name="chevron-left" />
-      </button>
-      <button aria-label="Próximo" data-step="1">
-        <Icon name="chevron-right" />
-      </button>
-    </div>
-  </section>
-  <section class="categories">
-    <div class="heading row">
-      <h2>Explore por categoria</h2>
-      <a class="link" href="/catalogo/">
-        Ver tudo
+const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/capas/*.jpg', { eager: true });
+// Keep the built page usable directly from dist/index.html as well as over HTTP.
+const local = (src: string) => src.replace(/^\//, './');
+const logo = await getImage({ src: brandArt, width: 600, format: 'webp', quality: 95 });
+const favicon = await getImage({ src: controller, width: 64, format: 'png' });
+const hero = await getImage({ src: scene, format: 'webp', quality: 93 });
+const offers = await Promise.all(catalogue.games.filter(game => Date.parse(game.endsAt) > Date.now()).map(async game => {
+  const { id, title, url, platform, price, regularPrice, endsAt } = game;
+  const src = covers[`../assets/capas/${id}.jpg`]?.default;
+  const cover = src ? local((await getImage({ src, width: 768, format: 'webp', quality: 88 })).src) : game.cover || local(favicon.src);
+  const discount = Math.round(100 * (1 - price / regularPrice));
+  const genres = game.genres || [];
+  const category = 'category' in game ? game.category : offerCategory(id);
+  return { id, title, url, platform, price, regularPrice, endsAt, cover, discount, genres, category, slug: url.split('/').at(-2)! };
+}));
+const genreOptions = [...new Set(offers.flatMap(game => game.genres))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+const categories = [
+  ['game', 'Jogo'], ['dlc', 'Conteúdo extra (DLC)'], ['bundle', 'Pacote'], ['upgrade', 'Pacote de melhoria'],
+].filter(([value]) => offers.some(game => game.category === value));
+const examples = await Promise.all(suggestions.map(async game => {
+  const src = covers[`../assets/capas/${game.id}.jpg`]?.default;
+  const cover = src ? local((await getImage({ src, width: 320, format: 'webp', quality: 86 })).src)
+    : ('cover' in game && typeof game.cover === 'string' ? game.cover : null);
+  return { ...game, cover };
+}));
+const gamesJson = JSON.stringify({ offers, examples, checkedAt: catalogue.checkedAt }).replace(/</g, '\\u003c');
+const pageSize = 36;
+const platforms = [
+  { name: 'Nintendo', icon: 'switch', color: '#ff414f', live: true },
+  { name: 'PlayStation', icon: 'playstation', color: '#5087ff', live: false },
+  { name: 'Xbox', icon: 'xbox', color: '#36bc69', live: false },
+] as const;
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#100b1d" />
+  <meta name="description" content="Compare descontos de jogos de Nintendo Switch e Switch 2 na eShop Brasil e salve suas ofertas favoritas." />
+  <title>Ofertas de Nintendo Switch e Switch 2 na eShop Brasil | Zexy Games</title>
+  <link rel="canonical" href={Astro.site} />
+  <meta property="og:title" content="Zexy Games · Promoções da Nintendo eShop Brasil" />
+  <meta property="og:description" content="Compare preços em reais, veja quando termina cada desconto e siga jogos de Switch e Switch 2." />
+  <meta property="og:image" content={new URL(hero.src, Astro.site).href} />
+  <meta property="og:url" content={Astro.site} />
+  <link rel="icon" type="image/png" sizes="64x64" href={local(favicon.src)} />
+  <style is:inline set:html={`
+    @font-face {font-family:Arcade;src:url("${local(arcadeFont)}") format("woff2");font-display:swap}
+    @font-face {font-family:Space;src:url("${local(bodyFont)}") format("woff2");font-weight:300 700;font-display:swap}
+  `} />
+  <link rel="stylesheet" href="./portal.css" is:inline />
+  <link rel="stylesheet" href="./seguindo.css" is:inline />
+  <script id="offer-data" type="application/json" is:inline set:html={gamesJson}></script>
+  <script src="./seguindo.js" is:inline defer></script>
+  <script src="./portal.js" is:inline defer></script>
+</head>
+<body id="inicio">
+  <a href="#ofertas" class="skip">Ir para as ofertas</a>
+  <header>
+    <div class="frame top">
+      <a class="brand" href="#inicio" aria-label="Zexy Games, início">
+        <img class="logo" src={local(logo.src)} alt="Zexy Games" width="186" height="62" />
       </a>
-    </div>
-    <div class="circles">
-      {shortcuts.map(([path, name], i) => (
-        <a href={"/" + path + "/"}>
-          <img alt="" src={"/img/cat" + i + ".webp"} />
-          {name}
-        </a>
-      ))}
-    </div>
-  </section>
-  <section>
-    <div class="heading row">
-      <h2>
-        <Icon name="trending-down" />
-        Preços que caíram
-      </h2>
-      <a class="link" id="allOffers" href="/ofertas/">
-        Ver ofertas
-      </a>
-    </div>
-    <div class="tabs row">
-      {tabs.map((t, i) => (
-        <button class={i ? "pill" : "pill on"} aria-pressed={String(!i)} data-tab={t}>
-          {t}
+      <nav aria-label="Atalhos">
+        <button type="button" id="focus-search" aria-label="Ir para a busca de jogos" title="Buscar jogos"><Icon name="search" /></button>
+        <button id="favorites" aria-label="Favoritos" aria-pressed="false">
+          <Icon name="heart" size={22} /><span>Favoritos</span><b id="count" hidden></b>
         </button>
-      ))}
+        <button id="following" aria-label="Seguindo" aria-pressed="false">
+          <Icon name="bell" size={21}/><span>Seguindo</span><b id="unread" hidden></b>
+        </button>
+        <span class="divider"></span>
+        <button id="choose" aria-haspopup="dialog" aria-controls="platforms" aria-label="Plataforma atual Nintendo, escolher plataforma">
+          <span class="switch-mark"><Icon name="switch" size={21} /></span>
+          <span>Nintendo</span><Icon name="chevron" size={15} />
+        </button>
+      <Conta />
+      </nav>
     </div>
-    <Fragment set:html={demo} />
-    <Grid items={drops("Todos")} id="hot" aria-live="polite" />
-  </section>
-  <Finder />
-  <section class="families">
-    <h2>Descubra seu próximo perfume</h2>
-    <div>
-      {familyLinks.map(([path, t], i) => (
-        <a href={"/" + path + "/"}>
-          <span>
-            <Icon name={familyIcons[i]} />
-          </span>
-          {t}
-        </a>
-      ))}
+  </header>
+  <main>
+    <button class="alert-strip" hidden>
+      <Icon name="bell" size={18}/><span role="status"></span><strong>Ver agora</strong>
+    </button>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="scene" aria-hidden="true">
+        <img src={local(hero.src)} alt="" width={scene.width} height={scene.height} fetchpriority="high"/>
+        <span class="glint"></span><span class="glint"></span><span class="glint"></span>
+      </div>
+      <div class="frame hero-copy">
+        <h1 id="hero-title">Mais jogo.<br/><em>Menos gasto.</em><span class="sr-only"> Ofertas da Nintendo eShop para Switch e Switch 2</span></h1>
+        <p>As melhores ofertas da Nintendo eShop Brasil.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#ofertas">Explorar ofertas <Icon name="down" size={19} /></a>
+          <a class="guide-link" href="./guias/jogos-switch-ate-50-reais/index.html">Jogos até R$ 50</a>
+        </div>
+      </div>
+    </section>
+    <section class="frame offers" id="ofertas" aria-labelledby="offers-title">
+      <div class="offer-heading">
+        <h2 id="offers-title">
+          <Icon name="fire" size={34} /><Icon name="heart" size={31} /><Icon name="bell" size={30} />
+          <span>Jogos em oferta</span>
+        </h2>
+        <form role="search" id="search-form" aria-label="Catálogo da Nintendo eShop">
+          <label class="search" for="search">
+            <Icon name="search" size={21} />
+            <input id="search" type="search" autocomplete="off" placeholder="Buscar jogos na eShop" aria-label="Buscar jogos" aria-keyshortcuts="/" />
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+          <button type="button" id="clear" aria-label="Limpar busca" hidden><Icon name="close" size={16} /></button>
+        </form>
+      </div>
+      <div class="offer-toolbar">
+        <button type="button" id="toggle-filters" class="filter-toggle" aria-expanded="true" aria-controls="offer-sidebar">
+          <Icon name="filter" size={15} /><span>Ocultar filtros</span>
+        </button>
+        <button type="button" id="open-filters" class="filter-toggle" aria-haspopup="dialog" aria-controls="offer-filter-drawer">
+          <Icon name="filter" size={15} />Filtros<b id="filter-count" hidden></b>
+        </button>
+        <div class="console-tabs" role="group" aria-label="Console">
+          <button type="button" data-console="all" aria-pressed="true">Todos</button>
+          <button type="button" data-console="Switch" aria-pressed="false"><Icon name="switch" size={15} />Switch</button>
+          <button type="button" data-console="Switch 2" aria-pressed="false"><Icon name="switch" size={15} />Switch 2</button>
+        </div>
+      </div>
+      <div class="offer-layout">
+        <aside id="offer-sidebar" aria-label="Filtros de ofertas">
+          <OfferFilters genres={genreOptions} categories={categories} location="sidebar" />
+        </aside>
+        <div class="offer-results">
+          <div class="offer-results-heading">
+            <p id="summary" role="status">{offers.length === 1 ? '1 oferta' : `${offers.length.toLocaleString('pt-BR')} ofertas`}</p>
+            <label class="sort filter-select">
+              <select id="sort" aria-label="Ordenar ofertas">
+                <option value="position">Destaques</option>
+                <option value="discount">Maior desconto</option>
+                <option value="price">Menor preço</option>
+                <option value="end">Termina antes</option>
+              </select>
+              <Icon name="chevron" size={12} />
+            </label>
+          </div>
+          <div class="active-filters" id="active-filters" role="group" aria-label="Filtros ativos" hidden>
+            {['platform', 'genre', 'category', 'price'].map(key => (
+              <button data-clear-filter={key} type="button" hidden><span></span><Icon name="close" size={12} /></button>
+            ))}
+            <button id="reset" type="button" hidden>Limpar filtros</button>
+          </div>
+      <div id="watch-intro" hidden>
+        <h3>De olho no desconto</h3>
+        <p>Busque pelo nome ou cole o link da eShop. Siga um jogo mesmo a preço cheio e veja o aviso aqui quando ele entrar em promoção.</p>
+      </div>
+      <div id="empty" hidden>
+        <img src={local(favicon.src)} width="64" height="64" alt="" />
+        <h3></h3>
+        <p></p>
+      </div>
+      <div class="grid" id="grid">
+        {offers.slice(0, pageSize).map((game, i) => <OfferCard game={game} eager={i < 4}/>) }
+      </div>
+      <nav id="offer-pages" data-size={pageSize} aria-label="Páginas de ofertas" hidden>
+        <button type="button" id="previous-offers">Anterior</button>
+        <span id="offer-page" aria-live="polite"></span>
+        <button type="button" id="next-offers">Próxima</button>
+      </nav>
+      <template id="offer-card"><OfferCard /></template>
+      <section class="watch-results" hidden aria-labelledby="watch-title">
+        <h3 id="watch-title"></h3>
+        <p class="watch-hint"></p>
+        <div class="watch-items"></div>
+        <button id="more-games" hidden>Mostrar mais jogos</button>
+      </section>
+      <template id="watch-template">
+        <article class="watch-row">
+          <a target="_blank" rel="noopener noreferrer">
+            <span class="thumb"><Icon name="switch" size={27}/><img alt="" hidden /><SwitchBadge /></span>
+            <span class="row-info">
+              <span class="row-meta">
+                <small></small>
+                <time hidden><Icon name="clock" size={13}/><span></span></time>
+              </span>
+              <strong></strong>
+            </span>
+          </a>
+          <div class="row-price">
+            <b class="discount-tag" hidden></b>
+            <div class="price-amount">
+              <s hidden></s>
+              <span></span>
+              <small></small>
+            </div>
+          </div>
+          <button class="follow"><Icon name="bell" size={16}/><span>Seguir</span></button>
+        </article>
+      </template>
+        </div>
+      </div>
+      <p class="snapshot">Preços consultados em <time datetime={catalogue.updatedAt}>{catalogue.updatedAt.split('-').reverse().join('/')}</time>. Confira o valor final na Nintendo eShop.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="frame">
+      <img class="logo" src={local(logo.src)} alt="Zexy Games" width="138" height="46"/>
+      <span>Projeto independente</span>
+      <nav class="footer-links" aria-label="Sobre o Zexy">
+        <a href="./privacidade/index.html">Privacidade</a>
+        <a href="./privacidade/index.html#contato">Contato</a>
+        <a href="#inicio">Voltar ao topo <Icon name="down" size={15}/></a>
+      </nav>
     </div>
-  </section>
-  <section>
-    <div class="heading row">
-      <h2>Marcas em destaque</h2>
-      <a class="link" href="/marcas/">
-        Ver todas
-      </a>
+  </footer>
+  <dialog id="offer-filter-drawer" aria-labelledby="filter-drawer-title">
+    <div class="filter-drawer-heading">
+      <h2 id="filter-drawer-title">Filtrar jogos</h2>
+      <button type="button" id="close-filters" aria-label="Fechar filtros"><Icon name="close" size={17} /></button>
     </div>
-    <BrandLogos />
-  </section>
-  <section id="comparativos">
-    <div class="heading row">
-      <h2>Compare antes de comprar</h2>
-      <a class="link" href="/comparativos/">
-        Ver todos
-      </a>
+    <div class="filter-drawer-body">
+      <OfferFilters genres={genreOptions} categories={categories} location="drawer" />
     </div>
-    <Matchups items={[pairs[0], pairs[1], pairs[4], pairs[2]]} />
-  </section>
-  <Budget />
-  <section>
-    <div class="heading row">
-      <h2>Guias de compra</h2>
-      <a class="link" href="/guias/">
-        Todos os guias
-      </a>
+    <div class="filter-drawer-actions">
+      <button type="button" id="clear-draft-filters">Limpar</button>
+      <button type="button" id="apply-filters">Ver ofertas</button>
     </div>
-    <Stories limit={3} />
-  </section>
-  <section>
-    <div class="heading row">
-      <h2>Novidades no catálogo</h2>
-      <a class="link" href="/catalogo/">
-        Ver tudo
-      </a>
-    </div>
-    <Fragment set:html={demo} />
-    <Grid items={[44, 38, 32, 27, 18].map(get)} />
-  </section>
-  <section>
-    <h2>Dicas e tutoriais</h2>
-    <Stories section="tutorial" limit={3} />
-  </section>
-  <section id="recent" hidden>
-    <div class="heading row">
-      <h2>Vistos recentemente</h2>
-      <button class="link" id="clear">
-        Limpar histórico
-      </button>
-    </div>
-    <Fragment set:html={demo} />
-    <div class="grid"></div>
-  </section>
-</Layout>
+  </dialog>
+  <dialog id="platforms" aria-labelledby="dialog-title">
+    <form method="dialog">
+      <button class="close" aria-label="Fechar"><Icon name="close" size={17}/></button>
+      <img src={local(logo.src)} class="logo" width="168" height="56" alt="Zexy Games"/>
+      <h2 id="dialog-title">Escolha seu lado</h2>
+      <div class="platform-grid">
+        {platforms.map(platform => (
+          <button class="platform-tile" disabled={!platform.live} style={`--console:${platform.color}`}>
+            <span><Icon name={platform.icon} size={32}/></span>
+            <strong>{platform.name}</strong><small>{platform.live ? 'Ver ofertas' : 'Em breve'}</small>
+          </button>
+        ))}
+      </div>
+    </form>
+  </dialog>
+  <div class="toast" role="status" hidden></div>
+</body>
+</html>

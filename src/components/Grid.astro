@@ -1,6 +1,0 @@
----
-import { card } from "../lib/ui.mjs";
-const { items, ...attrs } = Astro.props;
----
-
-<div class="grid" {...attrs} set:html={items.map(card).join("")} />

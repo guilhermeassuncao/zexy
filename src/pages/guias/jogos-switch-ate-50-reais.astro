@@ -1,0 +1,92 @@
+---
+import { getImage } from 'astro:assets';
+import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import art from '../../assets/zexy-games-pixel-v2.png';
+import icon from '../../assets/zexy-games-icone.png';
+import catalogue from '../../data/offers.json';
+const logo = await getImage({src:art,width:552,format:'webp'});
+const favicon = await getImage({src:icon,width:64,format:'png'});
+const local = (src:string) => src.replace(/^\//,'../../');
+const currency = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+const date = new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'2-digit',timeZone:'America/Sao_Paulo'});
+const offers = catalogue.games.filter(g=>g.price<=50 && g.price < g.regularPrice && Date.parse(g.endsAt)>Date.now()).sort((a,b)=>a.price-b.price || a.title.localeCompare(b.title,'pt-BR'));
+const title = 'Jogos de Switch e Switch 2 até R$ 50 na Nintendo eShop Brasil';
+const list = [...new Set(offers.map(game=>game.id))];
+const picks = [
+  {title:'Balatro',text:'Para partidas curtas, comece por Balatro. A cada rodada você combina cartas e coringas para tentar ultrapassar uma pontuação crescente. Escolha a versão do seu console na lista.'},
+  {title:'Cocoon',text:'Se você prefere quebra-cabeças, Cocoon usa mundos que cabem dentro de esferas. Parte do desafio é descobrir qual delas levar de um cenário ao outro.'},
+  {title:'Hollow Knight: Silksong',text:'Para quem quer um desafio de ação, Silksong combina exploração, saltos de precisão e lutas que exigem aprender o ritmo dos ataques.'}
+].filter(p=>offers.some(g=>g.title===p.title));
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} | Zexy Games</title>
+  <meta name="description" content="Jogos em oferta na eShop brasileira por até R$ 50, em ordem de preço. Confira o console, a economia em reais e a data final de cada promoção."/>
+  <link rel="icon" href={local(favicon.src)}/>
+  <link rel="canonical" href={new URL('/guias/jogos-switch-ate-50-reais/',Astro.site)} />
+  <link rel="stylesheet" href="../../portal.css" />
+  <style is:inline set:html={`
+    @font-face{font-family:Arcade;src:url("${local(arcade)}") format("woff2");font-display:swap}
+    @font-face{font-family:Space;src:url("${local(space)}") format("woff2");font-weight:300 700;font-display:swap}
+  `}/>
+</head>
+<body>
+  <header><div class="frame top"><a href="../../index.html"><img src={local(logo.src)} width="165" height="55" alt="Zexy Games"/></a><a href="../../index.html#ofertas">Ver ofertas</a></div></header>
+  <main>
+    <article>
+      <small>Guias de compra · {catalogue.updatedAt.split('-').reverse().join('/')}</small>
+      <h1>{title}</h1>
+      <p>Para montar uma lista com orçamento de R$ 50, olhe primeiro o preço final. Um desconto de 80% em um jogo de R$ 300 ainda custa R$ 60. Já 25% em um de R$ 60 deixa o preço em R$ 45.</p>
+      {picks.length>0 && <section><h2>Por onde começar</h2>{picks.map(pick=><p>{pick.text}</p>)}</section>}
+      <h2>Do menor preço ao maior</h2>
+      <p>Confira se a edição é de Switch ou Switch 2. Quando o mesmo jogo aparece duas vezes, cada linha leva à página da edição indicada. O valor em verde é o que você paga.</p>
+      <div class="list">
+        {offers.map(game=><a data-end={Date.parse(game.endsAt)} href={game.url}>
+          <div><b>{game.title}</b><small>{game.platform} · Até {date.format(new Date(game.endsAt))}</small></div>
+          <div><strong>{currency.format(game.price)}</strong><small>Economia de {currency.format(game.regularPrice-game.price)}</small></div>
+        </a>)}
+      </div>
+      <p id="no-deals" hidden={list.length>0}>Nenhuma promoção até R$ 50 confirmada na última atualização.</p>
+      <h2>Como selecionamos</h2>
+      <p>O Zexy Games consulta o filtro de ofertas do catálogo da <a href="https://www.nintendo.com/pt-br/store/sales-and-deals/">Nintendo eShop Brasil</a> e verifica também jogos selecionados nas páginas individuais. A lista inclui edições com preço promocional de até R$ 50 e data de término informada. A economia é a diferença em relação ao preço cheio da mesma edição.</p>
+      <p>Confira o preço final na loja. A seleção muda a cada coleta e pode deixar de fora outras ofertas da eShop.</p>
+      <a class="primary" href="../../index.html#ofertas">Ver todas as ofertas</a>
+    </article>
+  </main>
+  <footer>
+    <div class="frame">
+      <span>Zexy Games · Projeto independente</span>
+      <a href="../../privacidade/index.html">Privacidade e contato</a>
+    </div>
+  </footer>
+  <script is:inline>
+    function removeExpired(){
+      document.querySelectorAll('[data-end]').forEach(el=>{el.hidden=Number(el.dataset.end)<=Date.now()});
+      document.getElementById('no-deals').hidden=!!document.querySelector('[data-end]:not([hidden])')
+    }
+    removeExpired(); setInterval(removeExpired,60000);
+  </script>
+</body>
+</html>
+<style>
+  header .top{gap:8px;font-weight:700;font-size:14px}
+  main{background:linear-gradient(#27104c,transparent 480px)}
+  article{width:min(92%,810px);margin:44px auto 64px}
+  h1{font:400 clamp(42px,7vw,74px)/.91 var(--arcade);text-transform:none;transform:none;color:white;margin:16px 0 28px;letter-spacing:0;text-shadow:none}
+  h2{margin:36px 0 14px;font-size:35px}
+  p{font-size:17px;color:#d9cfe8;line-height:1.65;margin:0 0 16px}
+  p a,.top a:last-child{color:var(--lime)}
+  small{display:block;color:#c7acd9;font-size:14px}
+  .list{display:grid;gap:8px;margin-top:24px}
+  .list a{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--panel);padding:14px 18px;border-radius:8px;border:1px solid var(--line)}
+  .list a:hover{border-color:#a363f6}
+  .list div:first-child{min-width:0;overflow-wrap:anywhere}
+  .list div:last-child{text-align:right;flex-shrink:0}
+  .list strong{font-size:22px;color:var(--lime)}
+  .list small{margin-top:4px;font-size:13px}
+  @media(max-width:520px){.list a{padding:12px;gap:8px;font-size:14px}.list small{font-size:12px}.list div:last-child{max-width:110px}.list strong{font-size:18px}}
+</style>

@@ -1,3 +1,11 @@
 node_modules/
-dist/
 .astro/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+__pycache__/
+
+# Cache de dados do IGDB fornecidos sob os termos da API
+src/data/igdb.local.*

@@ -1,21 +1,24 @@
 {
-  "name": "zexy",
-  "version": "1.0.0",
+  "name": "zexy-games",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "start": "astro preview --port 4173",
-    "test": "node check.mjs"
+    "catalogo": "node scripts/catalogo.mjs",
+    "fichas": "node scripts/fichas-nintendo.mjs",
+    "start": "node scripts/servidor.mjs",
+    "test": "node --test",
+    "atualizar": "node scripts/atualizar.mjs",
+    "avisos": "node --env-file-if-exists=.env scripts/avisos-telegram.mjs",
+    "curadoria:igdb": "node --env-file-if-exists=.env scripts/curadoria-igdb.mjs"
   },
   "dependencies": {
-    "astro": "^7.5.2"
-  },
-  "overrides": {
-    "svgo": {
-      "css-what": "^8.1.0"
-    }
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/jersey-10": "^5.3.1",
+    "@supabase/supabase-js": "^2.121.0",
+    "astro": "^7.5.3",
+    "sirv": "^3.0.2"
   }
 }

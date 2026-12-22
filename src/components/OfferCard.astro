@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import SwitchBadge from './SwitchBadge.astro';
+
+interface Props {
+  game?: { id: string; slug: string; title: string; platform: string; price: number;
+    regularPrice: number; discount: number; endsAt: string; cover: string; url: string };
+  eager?: boolean;
+}
+const { game, eager = false } = Astro.props;
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
+---
+<article class="card" data-id={game?.id} data-slug={game?.slug}>
+  <div class="cover">
+    <img src={game?.cover} alt="" width="768" height="432" loading={eager ? 'eager' : 'lazy'} />
+    <SwitchBadge platform={game?.platform} />
+    <span class="deal">{game && `-${game.discount}%`}</span>
+    <button class="save" aria-label={game && `Favoritar ${game.title}`} aria-pressed="false">
+      <Icon name="heart" size={20}/>
+    </button>
+  </div>
+  <div class="card-body">
+    <div class="meta">
+      <span><Icon name="switch" size={15}/><span class="console-name">{game?.platform}</span></span>
+      <span><Icon name="clock" size={13}/><time datetime={game?.endsAt}>{game && `Até ${date.format(new Date(game.endsAt))}`}</time></span>
+    </div>
+    <h3><a class="card-game" href={game && `./jogos/${game.slug}/index.html`}>{game?.title}</a></h3>
+    <div class="buy">
+      <div class="prices">
+        <s>{game && money.format(game.regularPrice)}</s>
+        <strong>{game && money.format(game.price)}</strong>
+      </div>
+      <button class="watch-card" aria-label={game && `Seguir ${game.title}`} aria-pressed="false" title="Seguir este jogo">
+        <Icon name="bell" size={17}/>
+      </button>
+      <a href={game?.url} target="_blank" rel="noopener noreferrer" aria-label={game && `Ver ${game.title} na Nintendo eShop`} title="Ver na Nintendo eShop">
+        <Icon name="link" size={18}/>
+      </a>
+    </div>
+  </div>
+</article>
