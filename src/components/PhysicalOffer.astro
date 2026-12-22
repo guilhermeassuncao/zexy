@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import type { physicalOffer } from '../lib/shopee.js';
+
+interface Props { offer: NonNullable<ReturnType<typeof physicalOffer>> }
+const { offer } = Astro.props;
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
+const details = [
+  offer.format === 'Cartão-chave' && 'O cartão libera o jogo, que é baixado pela internet.',
+  offer.notes.length > 0 && `${offer.notes.join(' · ')}.`,
+  `Preço sem frete, visto em ${date.format(offer.seenAt)}.`,
+].filter(Boolean).join(' ');
+---
+<section class="shop-panel physical-offer" aria-labelledby="physical-title" data-physical-expires={offer.expiresAt}>
+  <div class="shop-name">
+    <h2 id="physical-title"><Icon name="bag" size={19} /> {offer.format} na Shopee</h2>
+    <span>{offer.seller}</span>
+  </div>
+  <div class="offer-value"><div class="offer-amounts"><strong>{money.format(offer.price)}</strong></div></div>
+  <p>{details}</p>
+  <div class="shop-actions">
+    <a class="primary" href={offer.url} target="_blank" rel="sponsored noopener">Ver na Shopee <Icon name="link" size={18} /></a>
+  </div>
+  <p class="affiliate-note">Link de afiliado. O Zexy pode receber uma comissão se você comprar por ele.</p>
+</section>
+<style>
+  .physical-offer { margin-top: 14px; }
+  h2 { display: flex; align-items: center; gap: 8px; margin: 0; font: 700 14px/1.3 Space, sans-serif; }
+  .shop-name span { color: #d5c9e9; overflow-wrap: anywhere; }
+  .offer-value { padding-bottom: 6px; }
+  p { margin: 0 0 14px; color: #d5c9e9; font-size: 13px; line-height: 1.5; }
+  .affiliate-note { margin: 12px 0 0; }
+</style>
+<script is:inline>
+  {
+    const panel = document.querySelector('[data-physical-expires]');
+    const hideExpired = () => { panel.hidden = Date.now() >= Number(panel.dataset.physicalExpires); };
+    hideExpired();
+    setInterval(hideExpired, 60000);
+  }
+</script>

@@ -23,7 +23,7 @@ A pasta do projeto é `~/Documentos/Github/zexy/zexy-site`. O caminho antigo `~/
 3. Defina `PUBLIC_SUPABASE_URL` e `PUBLIC_SUPABASE_PUBLISHABLE_KEY` no `.env` local e nas variáveis do repositório em **Settings → Secrets and variables → Actions → Variables**. O Astro usa somente a chave pública. O segredo OAuth do Google fica no Supabase.
 4. Rode `npm run build` e `npm start`. Entre com a mesma conta em dois navegadores e verifique a inclusão e a remoção de jogos seguidos.
 5. Defina `PUBLIC_ZEXY_RESPONSAVEL` com o nome de quem responde pelos dados do Zexy e `PUBLIC_ZEXY_EMAIL_CONTATO` com o e-mail público de atendimento. Configure as duas variáveis no `.env` para a prévia e em **Actions → Variables** para o build público. Confira `/privacidade/` e o link de contato antes de abrir as contas ao público.
-6. Execute o workflow **Zexy Games** na `main` para gerar e publicar o site. A automação local em `zexy-coleta/` salva os dados confirmados na `main` e solicita a publicação quando há uma atualização.
+6. Uma mudança no código ou nos dados editados à mão publica o site sozinha quando chega à `main`. Toda PR passa antes pelos testes e pela geração do site. Para publicar à mão, execute o workflow **Zexy Games**. A automação local em `zexy-coleta/` salva os dados confirmados na `main` e solicita a publicação quando há uma atualização.
 
 O Astro gera os arquivos estáticos para o GitHub Pages. O Supabase faz login e guarda as listas. Na versão estática, a consulta de preço ao vivo do servidor local é substituída pelos dados da última coleta e pelo link da eShop nos demais resultados.
 
@@ -54,6 +54,10 @@ O GitHub Pages não aceita sites voltados a transações comerciais. Antes do pr
 5. Ligue o domínio ao projeto **zexy-games** no painel da Cloudflare. Confira a vitrine, uma ficha e o login com Google.
 6. Troque a publicação do `zexy-coleta/coletar.sh`, que hoje aciona o GitHub Actions, pelos passos 3 e 4.
 
+## Mídia física na Shopee
+
+A ficha mostra a oferta de `src/data/shopee.json` quando ela está dentro do prazo. O Zexy Collector grava esse arquivo com os anúncios aprovados no Zexy Engine, e só depois que a autorização da Shopee é registrada lá. Até isso acontecer, o arquivo fica vazio e nada aparece no site. A leitura fica em `src/lib/shopee.js`.
+
 ## Avisos no Telegram
 
 1. Registre o bot no [BotFather](https://t.me/BotFather). Defina `PUBLIC_TELEGRAM_BOT_USERNAME` no `.env` local e como variável do GitHub Actions. Informe o nome sem `@`. Essa variável habilita o controle de conexão na conta.
@@ -62,10 +66,10 @@ O GitHub Pages não aceita sites voltados a transações comerciais. Antes do pr
 4. Configure `PUBLIC_SUPABASE_URL`, `SUPABASE_SECRET_KEY` e `TELEGRAM_BOT_TOKEN` no ambiente privado do serviço local `zexy-avisos.service`. O timer local roda a cada 30 minutos.
 5. Na conta do Zexy, conecte o Telegram e toque em **Iniciar** no bot. Siga uma edição com oferta ativa e execute o serviço local para validar o primeiro aviso. Rode novamente para verificar a deduplicação.
 
-O agendamento verifica apenas os jogos seguidos por contas com Telegram conectado. A coleta usa a vitrine da Nintendo e consulta individualmente os jogos seguidos que ficaram fora dela. A reserva por conta, jogo e promoção evita envios repetidos. Uma tentativa sem confirmação permanece reservada para evitar reenvio automático em caso de resposta perdida. O agendamento de avisos é independente da publicação da vitrine.
+O agendamento verifica apenas os jogos seguidos por contas com Telegram conectado. Os jogos que já têm ficha são consultados em lotes de 50 pelo ID. Os outros exigem abrir a página de cada um, por até 10 minutos por execução. A reserva por conta, jogo e promoção evita envios repetidos. Um envio sem confirmação do Telegram ganha uma única nova tentativa depois de 10 minutos. Cada conta pode seguir até 300 jogos. O agendamento de avisos é independente da publicação da vitrine.
 
 ## Projetos guardados
 
 O backup local `backup-moda-2026-12-21` foi movido para a lixeira do computador. Os serviços locais de moda foram pausados.
 
-`../zexy-engine/` contém o motor privado da Shopee. `../zexy-engine/reserva-shopee/` guarda o protótipo de consulta para mídia física. A integração fica para depois do lançamento da eShop.
+`../zexy-engine/` contém o motor privado da Shopee. `../zexy-engine/reserva-shopee/` guarda o protótipo de consulta para mídia física. A integração já existe e fica desligada até a autorização da Shopee ser registrada no Engine. Registre só depois de mudar o site para uma hospedagem que aceite uso comercial, porque o código não confere isso.

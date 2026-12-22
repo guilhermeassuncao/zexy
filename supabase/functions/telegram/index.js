@@ -34,11 +34,13 @@ Deno.serve(async request => {
       signal: AbortSignal.timeout(8000),
     });
     if (!response.ok) return new Response(null, { status: 503 });
-    if (await response.json() !== true) return new Response(null, { status: 204 });
+    const connected = await response.json() === true;
     return Response.json({
       method: 'sendMessage',
       chat_id: chat.id,
-      text: 'Telegram conectado ao Zexy Games. Você receberá avisos quando seus jogos seguidos entrarem em promoção.',
+      text: connected
+        ? 'Telegram conectado ao Zexy Games. Você receberá avisos quando seus jogos seguidos entrarem em promoção.'
+        : 'Este link já foi usado ou venceu, ou este Telegram está ligado a outra conta do Zexy. Confira a conexão ou gere outro link em https://zexy.com.br/minha-conta/',
     });
   } catch {
     return new Response(null, { status: 503 });

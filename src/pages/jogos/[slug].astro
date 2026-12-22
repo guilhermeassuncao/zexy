@@ -10,11 +10,14 @@ import Conta from '../../components/Conta.astro';
 import GameGallery from '../../components/GameGallery.astro';
 import GameDetails from '../../components/GameDetails.astro';
 import PriceHistory from '../../components/PriceHistory.astro';
+import PhysicalOffer from '../../components/PhysicalOffer.astro';
 import history from '../../data/historico.json';
 import storeDetails from '../../data/fichas-nintendo.json';
 import editorialData from '../../data/curadoria-jogos.json';
 import catalogue from '../../data/offers.json';
+import shopee from '../../data/shopee.json';
 import type { GameEditorial, PriceObservation } from '../../lib/editorial';
+import { physicalOffer } from '../../lib/shopee.js';
 import { store } from '../../../scripts/eshop.mjs';
 import { compareOfferPrice, priceTimeline, productSlug } from '../../../scripts/historico.mjs';
 
@@ -66,6 +69,7 @@ export async function getStaticPaths() {
 
 const { edition, facts, cover, screenshots, logo, icon, igdb, offer } = Astro.props;
 const { slug } = Astro.params;
+const physical = physicalOffer((shopee.ofertas as Record<string, unknown>)[slug!], Date.now());
 const consoleName = slug?.endsWith('-switch-2') ? 'Nintendo Switch 2' : 'Nintendo Switch';
 const typeLabels: Record<string, string> = { game: 'Jogo', dlc: 'Conteúdo extra (DLC)', bundle: 'Pacote', upgrade: 'Pacote de melhoria' };
 const productType = typeLabels[edition.category] ?? 'Produto';
@@ -181,6 +185,7 @@ const gameScript = release ? `../../jogo.js?v=${release}` : '../../jogo.js';
                 </div>
               </section>
             </div>
+            {physical && <PhysicalOffer offer={physical} />}
           </div>
         </div>
       </section>
@@ -195,6 +200,7 @@ const gameScript = release ? `../../jogo.js?v=${release}` : '../../jogo.js';
       {igdb && <a class="igdb-credit" href="https://www.igdb.com/" target="_blank" rel="noopener noreferrer">Dados do IGDB.com</a>}
       <nav class="footer-links" aria-label="Sobre o Zexy">
         <a href="../../privacidade/index.html">Privacidade e contato</a>
+        <a href="../../catalogo/a/index.html">Jogos de A a Z</a>
         <a href="../../index.html#ofertas">Ver outras ofertas</a>
       </nav>
     </div></footer>

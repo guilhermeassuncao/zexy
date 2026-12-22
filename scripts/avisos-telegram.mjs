@@ -1,7 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { createClient } from '@supabase/supabase-js';
 import { getPrice, indexPath } from './eshop.mjs';
-import { dealsFrom } from './promocoes.mjs';
+import { readPriceHistory } from './historico.mjs';
+import { collectTrackedPrices } from './precos-nintendo.mjs';
 import { promotionSender, promotionTemplate } from './modelo-aviso-telegram.mjs';
 
 const { PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET } = process.env;
@@ -53,30 +54,46 @@ if (!watches.size) {
   process.exit(0);
 }
 
-try {
-  const response = await fetch('https://www.nintendo.com/pt-br/store/sales-and-deals/', {
-    signal: AbortSignal.timeout(12000), redirect: 'error',
-  });
-  if (response.ok) {
-    for (const game of dealsFrom(await response.text())) {
-      const slug = game.url.split('/').at(-2);
-      if (watches.has(slug)) watches.set(slug, game);
-    }
-  }
-} catch {
-  console.warn('Vitrine indisponível. Os jogos seguidos serão consultados individualmente.');
-}
+// Os jogos que já passaram pela vitrine têm ID conhecido e são consultados em lotes de 50.
+const history = await readPriceHistory();
+const known = [...watches.keys()].filter(slug => history[slug])
+  .map(slug => ({ slug, id: history[slug].id, title: history[slug].title, cover: history[slug].cover }));
+for (const game of await collectTrackedPrices(known)) watches.set(game.slug, game);
 
-const missing = [...watches].filter(([, deal]) => !deal).map(([slug]) => slug);
+// Os outros exigem abrir a página do jogo. O prazo garante que os avisos já confirmados saiam, e a
+// ordem sorteada faz cada execução alcançar jogos diferentes.
+const missing = [...watches].filter(([, deal]) => !deal).map(([slug]) => slug).sort(() => Math.random() - 0.5);
+const pagesDeadline = Date.now() + 10 * 60000;
 let unavailable = 0;
 await Promise.all(Array.from({ length: 4 }, async () => {
   for (let slug; (slug = missing.pop());) {
-    try { watches.set(slug, await getPrice(slug)); }
-    catch { unavailable++; }
+    try {
+      if (Date.now() > pagesDeadline) throw new Error('Prazo esgotado');
+      watches.set(slug, await getPrice(slug));
+    } catch { unavailable++; }
   }
 }));
 
 const notices = db.from('telegram_avisos');
+// Um envio pode ficar sem resposta do Telegram ou ser cortado no meio. Ele ganha uma única nova
+// tentativa: um aviso repetido é raro, e um aviso perdido ninguém percebe. A data zero em
+// reservado_em marca o aviso encerrado, que não deve ser tentado outra vez.
+const closed = new Date(0).toISOString();
+const noticeKey = notice => [notice.user_id, notice.jogo, Date.parse(notice.promocao_em)].join(' ');
+const { data: unconfirmed, error: unconfirmedError } = await notices.select('user_id,jogo,promocao_em')
+  .is('enviado_em', null).gt('reservado_em', closed)
+  .lt('reservado_em', new Date(Date.now() - 10 * 60000).toISOString())
+  .order('reservado_em', { ascending: false }).limit(500);
+if (unconfirmedError) throw new Error('Falha ao consultar os avisos sem confirmação.');
+const retries = new Set(unconfirmed.map(noticeKey));
+
+async function closeNotice(notice) {
+  const { data, error } = await notices.update({ reservado_em: closed }).match(notice)
+    .is('enviado_em', null).gt('reservado_em', closed).select('user_id');
+  if (error) throw new Error('Falha ao encerrar o aviso.');
+  return data.length > 0;
+}
+
 let sent = 0;
 let rejected = 0;
 let uncertain = 0;
@@ -100,7 +117,7 @@ for (const [slug, game] of watches) {
         ignoreDuplicates: true, onConflict: 'user_id,jogo,promocao_em',
       }).select('user_id');
       if (reserveError) throw new Error('Falha ao reservar o aviso.');
-      if (!data.length) continue;
+      if (!data.length && !(retries.has(noticeKey(notice)) && await closeNotice(notice))) continue;
 
       const result = await sendPromotion(chat_id);
       if (result?.ok) {
@@ -108,6 +125,11 @@ for (const [slug, game] of watches) {
         if (markError) throw new Error('Aviso enviado, mas a confirmação não pôde ser salva.');
         sent++;
       } else if (result?.ok === false && result.error_code < 500) {
+        // O Telegram responde assim quando o token do bot não vale mais. Nenhum aviso pode ser dado como encerrado.
+        if ([401, 404].includes(result.error_code)) {
+          await notices.delete().match(notice);
+          throw new Error('Falha: o Telegram recusou o token do bot. Os avisos ficam para a próxima execução.');
+        }
         rejected++;
         if (result.error_code === 429) {
           const { error: releaseError } = await notices.delete().match(notice);
@@ -115,6 +137,7 @@ for (const [slug, game] of watches) {
           console.log(`${sent} avisos enviados. Limite do Telegram atingido, a próxima coleta continuará.`);
           process.exit(0);
         }
+        await closeNotice(notice);
       } else {
         uncertain++;
       }

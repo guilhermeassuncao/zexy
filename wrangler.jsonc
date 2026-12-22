@@ -2,5 +2,5 @@
   // Publicação do site estático na Cloudflare. Veja "Mudar para a Cloudflare" no README.
   "name": "zexy-games",
   "compatibility_date": "2026-12-22",
-  "assets": { "directory": "./dist" }
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
 }

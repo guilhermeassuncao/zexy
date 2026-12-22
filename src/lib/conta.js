@@ -99,8 +99,10 @@ export async function startAccount(url, key, botName) {
       const { error } = await operation(id);
       if (error) throw error;
       return rev === generation;
-    }).catch(() => {
-      if (rev === generation) {
+    }).catch(error => {
+      if (rev === generation && error?.message?.startsWith('Limite de 300')) {
+        lists?.notify('Você já segue 300 jogos, o máximo por conta. Deixe de seguir um para incluir outro.');
+      } else if (rev === generation) {
         status.textContent = 'Falha ao sincronizar. Confira sua conexão e abra a conta novamente.';
         lists?.notify('A lista não foi sincronizada. Confira sua conexão.');
       }

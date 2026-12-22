@@ -1,6 +1,18 @@
 name: Zexy Games
 on:
   workflow_dispatch:
+  # Os arquivos da coleta ficam de fora: ela mesma pede a publicação e acompanha até o fim.
+  push:
+    branches: [main]
+    paths-ignore:
+      - src/data/eshop.txt
+      - src/data/fichas-nintendo.json
+      - src/data/historico.json
+      - src/data/offers.json
+      - src/data/shopee.json
+      - src/data/sugestoes.json
+      - 'supabase/**'
+      - '**.md'
 permissions:
   contents: read
 concurrency:

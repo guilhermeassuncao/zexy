@@ -1,0 +1,105 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { afterEach, test } from 'node:test';
+
+const read = file => readFileSync(new URL(`../src/data/${file}`, import.meta.url), 'utf8');
+const listed = new Set(read('eshop.txt').trim().split('\n'));
+const [slug, { id }] = Object.entries(JSON.parse(read('historico.json'))).find(([key]) => listed.has(key));
+const day = 86400000;
+const start = new Date(Date.now() - day).toISOString();
+const end = new Date(Date.now() + day).toISOString();
+const realFetch = globalThis.fetch;
+afterEach(() => { globalThis.fetch = realFetch; });
+
+// Um PostgREST mínimo, com os filtros que o envio usa, e um Telegram com respostas combinadas.
+function services(answers) {
+  const notices = [];
+  const sent = [];
+  const pages = [];
+  const tests = {
+    eq: (value, other) => String(value) === other, is: value => value === null,
+    gt: (value, other) => value > other, lt: (value, other) => value < other,
+  };
+  globalThis.fetch = async (input, options = {}) => {
+    const url = new URL(input);
+    if (url.hostname === 'api.telegram.org') {
+      const answer = answers.shift();
+      if (answer === null) throw new Error('sem resposta');
+      sent.push(url.pathname);
+      return Response.json(answer);
+    }
+    if (url.hostname === 'api.ec.nintendo.com') {
+      return Response.json({ country: 'BR', personalized: false, prices: [{
+        title_id: id, sales_status: 'onsale', regular_price: { currency: 'BRL', raw_value: '100' },
+        discount_price: { currency: 'BRL', raw_value: '50', start_datetime: start, end_datetime: end },
+      }] });
+    }
+    if (url.hostname !== 'banco.test') {
+      if (url.hostname === 'www.nintendo.com') pages.push(url.pathname);
+      return new Response(null, { status: 404 });
+    }
+    if (url.pathname.endsWith('/telegram_seguimentos')) return Response.json([{ jogo: slug, user_id: 'u1', chat_id: 7 }]);
+    const matches = row => [...url.searchParams].every(([field, filter]) => {
+      const [, operator, value] = filter.match(/^(eq|is|gt|lt)\.(.*)$/) || [];
+      return !operator || tests[operator](row[field], value);
+    });
+    if (options.method === 'POST') {
+      const row = JSON.parse(options.body);
+      if (notices.some(notice => notice.promocao_em === row.promocao_em)) return Response.json([]);
+      notices.push({ ...row, reservado_em: new Date().toISOString(), enviado_em: null });
+      return Response.json([row], { status: 201 });
+    }
+    const found = notices.filter(matches);
+    if (options.method === 'PATCH') found.forEach(row => Object.assign(row, JSON.parse(options.body)));
+    if (options.method === 'DELETE') found.forEach(row => notices.splice(notices.indexOf(row), 1));
+    return Response.json(found);
+  };
+  return { notices, sent, pages };
+}
+
+let runs = 0;
+async function run() {
+  Object.assign(process.env, { PUBLIC_SUPABASE_URL: 'https://banco.test', SUPABASE_SECRET_KEY: 'teste', TELEGRAM_BOT_TOKEN: 'teste' });
+  await import(`../scripts/avisos-telegram.mjs?execucao=${++runs}`);
+  const code = process.exitCode;
+  process.exitCode = undefined;
+  return code;
+}
+const minutesPass = (notices, minutes) => notices.forEach(notice => {
+  if (Date.parse(notice.reservado_em)) notice.reservado_em = new Date(Date.now() - minutes * 60000).toISOString();
+});
+
+test('um aviso sem resposta do Telegram ganha uma única nova tentativa', async () => {
+  const { notices, sent, pages } = services([null, { ok: false, error_code: 502 }]);
+  assert.equal(await run(), 1);
+  assert.equal(await run(), undefined, 'a reserva recente ainda pode ter sido entregue');
+  minutesPass(notices, 30);
+  assert.equal(await run(), 1);
+  assert.equal(sent.length, 1);
+  minutesPass(notices, 30);
+  await run();
+  assert.equal(sent.length, 1, 'não insiste depois da segunda tentativa');
+  assert.deepEqual(pages, [], 'um jogo com ID conhecido não exige abrir a página da loja');
+});
+
+test('a nova tentativa entregue e o envio recusado encerram o aviso', async () => {
+  for (const answers of [[null, { ok: true }], [{ ok: false, error_code: 403 }]]) {
+    const { notices, sent } = services(answers);
+    await run();
+    minutesPass(notices, 30);
+    await run();
+    minutesPass(notices, 30);
+    await run();
+    assert.equal(sent.length, 1);
+  }
+});
+
+test('um token recusado não encerra os avisos', async () => {
+  for (const error_code of [401, 404]) {
+    const { notices, sent } = services([{ ok: false, error_code }, { ok: true }]);
+    await assert.rejects(run(), /recusou o token/);
+    assert.deepEqual(notices, []);
+    await run();
+    assert.equal(sent.length, 2, 'o aviso sai quando o token volta a valer');
+  }
+});

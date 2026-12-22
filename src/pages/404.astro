@@ -1,0 +1,55 @@
+---
+import { getImage } from 'astro:assets';
+import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import brand from '../assets/zexy-games-pixel-v2.png';
+import controller from '../assets/zexy-games-icone.png';
+
+// A hospedagem mostra esta página em qualquer endereço. Todos os links partem da raiz.
+const logo = await getImage({ src: brand, width: 450, format: 'webp' });
+const favicon = await getImage({ src: controller, width: 64, format: 'png' });
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#100b1d" />
+    <meta name="robots" content="noindex" />
+    <title>Página não encontrada | Zexy Games</title>
+    <link rel="icon" href={favicon.src} />
+    <link rel="stylesheet" href="/portal.css" is:inline />
+    <style is:inline set:html={`
+      @font-face{font-family:Arcade;src:url("${arcade}") format("woff2");font-display:swap}
+      @font-face{font-family:Space;src:url("${space}") format("woff2");font-weight:300 700;font-display:swap}
+    `} />
+  </head>
+  <body>
+    <header><div class="frame top">
+      <a href="/"><img class="logo" src={logo.src} width="155" height="52" alt="Zexy Games" /></a>
+    </div></header>
+    <main class="frame lost-page">
+      <h1>Página não encontrada</h1>
+      <p>O endereço pode ter mudado. Busque o jogo pelo nome ou volte às ofertas.</p>
+      <form action="/" method="get" role="search">
+        <label for="lost-search">Nome do jogo</label>
+        <div><input id="lost-search" name="busca" type="search" autocomplete="off" required /><button type="submit">Buscar</button></div>
+      </form>
+      <p class="lost-links"><a href="/#ofertas">Ver as ofertas</a><a href="/catalogo/a/">Jogos de A a Z</a></p>
+    </main>
+    <footer><div class="frame"><p>Zexy Games · Projeto independente</p><a href="/privacidade/">Privacidade e contato</a></div></footer>
+  </body>
+</html>
+<style>
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  .lost-page { flex: 1; padding-block: clamp(40px, 9vw, 96px); }
+  h1 { max-width: 14ch; margin: 0 0 16px; font: 400 clamp(46px, 8vw, 84px)/.92 var(--arcade); letter-spacing: 0; text-transform: none; transform: none; text-shadow: none; -webkit-text-stroke: 0; }
+  p { max-width: 46ch; color: #d9cfe8; font-size: 17px; line-height: 1.6; }
+  form { max-width: 520px; margin: 28px 0; }
+  label { display: block; margin-bottom: 8px; font-weight: 700; }
+  form div { display: flex; gap: 8px; }
+  input { flex: 1; min-width: 0; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; color: white; background: var(--panel); font: inherit; }
+  button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 6px; color: #100b1d; background: var(--lime); font: inherit; font-weight: 700; cursor: pointer; }
+  .lost-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0; }
+  .lost-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--lime); font-weight: 700; }
+</style>

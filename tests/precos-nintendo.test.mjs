@@ -14,7 +14,9 @@ test('a consulta em lote confirma o preço cheio e aceita apenas promoções ati
   const ids = [String(product.title_id)];
   const lookup = data => batchPrices(payload(data), ids, checkedAt).get(ids[0]);
   assert.deepEqual(lookup([product]), { price: 73.99, regularPrice: 73.99, checkedAt });
-  assert.deepEqual(lookup([{ ...product, discount_price: sale }]), { price: 29.59, regularPrice: 73.99, checkedAt });
+  assert.deepEqual(lookup([{ ...product, discount_price: sale }]), {
+    price: 29.59, regularPrice: 73.99, checkedAt, startsAt: sale.start_datetime, endsAt: sale.end_datetime,
+  });
   assert.equal(lookup([{ ...product, discount_price: { ...sale, end_datetime: '2026-12-23T11:00:00Z' } }]), undefined);
   assert.equal(lookup([{ ...product, discount_price: { ...sale, currency: 'USD' } }]), undefined);
   assert.equal(lookup([{ ...product, sales_status: 'not_found' }]), undefined);

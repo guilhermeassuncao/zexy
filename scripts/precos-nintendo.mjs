@@ -35,7 +35,7 @@ export function batchPrices(payload, ids, checkedAt) {
     const ends = Date.parse(discount.end_datetime);
     if (price === null || price >= regularPrice || !Number.isFinite(starts) ||
       !Number.isFinite(ends) || starts > checkedAt || ends <= checkedAt) continue;
-    prices.set(id, { price, regularPrice, checkedAt });
+    prices.set(id, { price, regularPrice, checkedAt, startsAt: discount.start_datetime, endsAt: discount.end_datetime });
   }
   return prices;
 }
