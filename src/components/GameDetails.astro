@@ -7,9 +7,10 @@ interface Props {
   platform: string;
   productType: string;
   facts: { label: string; value: string }[];
+  themes: { slug: string; label: string }[];
   igdb?: GameEditorial;
 }
-const { eshop, platform, productType, facts, igdb } = Astro.props;
+const { eshop, platform, productType, facts, themes, igdb } = Astro.props;
 const rating = igdb?.ratings?.find(entry => entry.source === 'IGDB');
 const scores = rating?.metrics ?? [];
 const time = igdb?.duration?.source === 'IGDB' ? igdb.duration : undefined;
@@ -33,6 +34,7 @@ function formatDuration(minutes: number) {
     <dl class="detail-rows">
       <div><dt>Plataforma</dt><dd>{platform}</dd></div>
       <div><dt>Tipo de produto</dt><dd>{productType}</dd></div>
+      {themes.length > 0 && <div><dt>Gênero</dt><dd class="genre-links">{themes.map(({ slug, label }) => <a href={`../../promocoes/${slug}/index.html`}>{label}</a>)}</dd></div>}
       {facts.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
     </dl>
     <a class="detail-source" href={eshop} target="_blank" rel="noopener noreferrer">Dados da Nintendo eShop <Icon name="link" size={13} /></a>

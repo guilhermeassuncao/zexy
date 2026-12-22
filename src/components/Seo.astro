@@ -1,10 +1,12 @@
 ---
 // Título, descrição, endereço oficial e cartão de compartilhamento de toda página que o buscador pode ler.
-interface Props { path: string; title: string; description: string; shareTitle?: string; image?: string | null; imageAlt?: string }
+interface Props { path: string; title: string; description: string; shareTitle?: string; image?: string | null; imageAlt?: string;
+  /** Dados no formato schema.org. */ schema?: (object | null)[] | object | null }
 
-const { path, title, description, shareTitle = title.replace(/ \| Zexy Games$/, ''), image, imageAlt } = Astro.props;
+const { path, title, description, shareTitle = title.replace(/ \| Zexy Games$/, ''), image, imageAlt, schema } = Astro.props;
 const url = new URL(path, Astro.site);
 const picture = new URL(image ?? '/midia/compartilhar.jpg', Astro.site);
+const data = [schema].flat().filter(Boolean);
 const alt = (image && imageAlt) || 'Zexy Games: promoções de Nintendo Switch e Switch 2 na eShop Brasil';
 ---
 <title>{title}</title>
@@ -22,3 +24,4 @@ const alt = (image && imageAlt) || 'Zexy Games: promoções de Nintendo Switch e
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={alt} />
 <meta name="twitter:card" content="summary_large_image" />
+{data.map(item => <script type="application/ld+json" is:inline set:html={JSON.stringify(item).replace(/</g, '\\u003c')} />)}

@@ -23,6 +23,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    outputs:
+      mudou: ${{ steps.mudancas.outputs.mudou }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -88,6 +90,21 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+      # O aviso aos buscadores é um extra. Uma falha nele não pode segurar os preços.
+      - id: mudancas
+        name: Separar as páginas que mudaram
+        continue-on-error: true
+        run: |
+          curl -fsS --retry 2 --max-time 60 https://zexy.com.br/sitemap.xml -o "$RUNNER_TEMP/sitemap-no-ar.xml"
+          node scripts/indexnow.mjs "$RUNNER_TEMP/sitemap-no-ar.xml" dist/sitemap.xml > indexnow.json
+          if test -s indexnow.json; then echo "mudou=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.mudancas.outputs.mudou == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: indexnow
+          path: indexnow.json
+          retention-days: 1
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -101,3 +118,18 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+      - id: lista
+        if: needs.build.outputs.mudou == 'true'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: indexnow
+      - name: Avisar o Bing e os buscadores do IndexNow
+        if: needs.build.outputs.mudou == 'true' && steps.lista.outcome == 'success'
+        run: |
+          codigo=$(curl -sS --max-time 60 -o resposta.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data-binary @indexnow.json || true)
+          case "$codigo" in
+            200|202) echo "Aviso aceito ($codigo)." ;;
+            *) echo "::warning::O IndexNow respondeu $codigo. O site foi publicado normalmente." ;;
+          esac

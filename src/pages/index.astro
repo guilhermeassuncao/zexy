@@ -13,7 +13,9 @@ import OfferFilters from '../components/OfferFilters.astro';
 import Seo from '../components/Seo.astro';
 import SwitchBadge from '../components/SwitchBadge.astro';
 import catalogue from '../data/offers.json';
+import history from '../data/historico.json';
 import suggestions from '../data/sugestoes.json';
+import { saleThemes } from '../lib/temas.js';
 import { getOffers } from '../lib/vitrine';
 import { pageSize } from '../lib/busca.js';
 
@@ -55,7 +57,8 @@ const platforms = [
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#100b1d" />
   <Seo path="/" title="Promoções de Switch e Switch 2 na eShop Brasil | Zexy Games"
-    description="Veja os jogos de Nintendo Switch e Switch 2 em promoção na eShop Brasil, com preço em reais e data final. Siga um jogo e receba o aviso no Telegram." />
+    description="Veja os jogos de Nintendo Switch e Switch 2 em promoção na eShop Brasil, com preço em reais e data final. Siga um jogo e receba o aviso no Telegram."
+    schema={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Zexy Games', alternateName: 'Zexy', url: 'https://zexy.com.br/' }} />
   <link rel="icon" type="image/png" sizes="64x64" href={local(favicon.src)} />
   <style is:inline set:html={`
     @font-face {font-family:Arcade;src:url("${local(arcadeFont)}") format("woff2");font-display:swap}
@@ -213,6 +216,12 @@ const platforms = [
         </div>
       </div>
       <p class="snapshot">Preços consultados em <time datetime={catalogue.updatedAt}>{catalogue.updatedAt.split('-').reverse().join('/')}</time>. Confira o valor final na Nintendo eShop.</p>
+    </section>
+    <section class="frame sale-themes" aria-labelledby="themes-title">
+      <h2 id="themes-title">Promoções por gênero</h2>
+      <nav aria-label="Promoções por gênero">
+        {saleThemes(history).map(({ slug, label }) => <a href={`./promocoes/${slug}/index.html`}>{label}</a>)}
+      </nav>
     </section>
   </main>
   <footer>

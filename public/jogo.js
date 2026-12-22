@@ -25,6 +25,7 @@
   if (back && from && from.origin === location.origin && from.pathname.startsWith('/guias/jogos-switch-ate-50-reais/')) {
     back.href = '../../index.html?preco=50#ofertas';
   }
+  if (back && from && from.origin === location.origin && from.pathname.startsWith('/promocoes/')) back.href = from.pathname;
   const copy = document.querySelector('.copy-link');
   if (copy && navigator.clipboard?.writeText) {
     copy.hidden = false;

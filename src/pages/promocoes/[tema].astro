@@ -1,0 +1,103 @@
+---
+import { getImage } from 'astro:assets';
+import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import brand from '../../assets/zexy-games-pixel-v2.png';
+import controller from '../../assets/zexy-games-icone.png';
+import BuscaJogos from '../../components/BuscaJogos.astro';
+import Icon from '../../components/Icon.astro';
+import ListaPromocoes from '../../components/ListaPromocoes.astro';
+import Seo from '../../components/Seo.astro';
+import catalogue from '../../data/offers.json';
+import history from '../../data/historico.json';
+import { breadcrumbSchema } from '../../lib/seo.js';
+import { saleThemes, themeOffers } from '../../lib/temas.js';
+import { getOffers } from '../../lib/vitrine';
+
+export async function getStaticPaths() {
+  const themes = saleThemes(history);
+  const offers = await getOffers();
+  return themes.map(theme => ({ params: { tema: theme.slug }, props: { theme, themes, games: themeOffers(theme, offers) } }));
+}
+
+const { theme, themes, games } = Astro.props;
+const local = (src: string) => src.replace(/^\//, '../../');
+const logo = await getImage({ src: brand, width: 450, format: 'webp' });
+const favicon = await getImage({ src: controller, width: 64, format: 'png' });
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const count = games.length.toLocaleString('pt-BR');
+const lowest = money.format(Math.min(...games.map(game => game.price)));
+const biggest = Math.max(...games.map(game => game.discount));
+// Na vitrine entram também DLC e pacotes. Aqui os jogos completos vêm primeiro.
+const shown = [...games.filter(game => game.category === 'game'), ...games.filter(game => game.category !== 'game')].slice(0, 48);
+const summary = games.length > 1
+  ? `${count} ofertas na Nintendo eShop Brasil, a partir de ${lowest} e com até ${biggest}% de desconto.`
+  : 'Nenhuma promoção confirmada na última coleta. Veja os outros gêneros.';
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#100b1d" />
+    <Seo path={theme.path} title={`${theme.title} | Zexy Games`} schema={breadcrumbSchema([[theme.title, theme.path]])}
+      description={`${theme.title.replace(' na eShop Brasil', '')}: ${summary.charAt(0).toLowerCase()}${summary.slice(1)}`} />
+    <link rel="icon" href={local(favicon.src)} />
+    <link rel="stylesheet" href="../../portal.css" is:inline />
+    <style is:inline set:html={`
+      @font-face{font-family:Arcade;src:url("${local(arcade)}") format("woff2");font-display:swap}
+      @font-face{font-family:Space;src:url("${local(space)}") format("woff2");font-weight:300 700;font-display:swap}
+    `} />
+  </head>
+  <body>
+    <a class="skip" href="#promocoes">Ir para o conteúdo</a>
+    <header>
+      <div class="frame top">
+        <a href="../../index.html"><img class="logo" src={local(logo.src)} width="155" height="52" alt="Zexy Games" /></a>
+        <a class="back-link" href="../../index.html#ofertas"><Icon name="chevron" size={14} />Todas as ofertas</a>
+      </div>
+    </header>
+    <main id="promocoes" class="frame sale-page">
+      <h1>{theme.title}</h1>
+      <p class="summary">{summary}</p>
+      <BuscaJogos />
+      <nav aria-label="Promoções por gênero">
+        {themes.map(item => <a href={`../${item.slug}/index.html`} aria-current={item === theme ? 'page' : undefined}>{item.label}</a>)}
+      </nav>
+      <h2>Destaques</h2>
+      <ListaPromocoes games={shown} eager={4} />
+      {games.length > shown.length && <p class="all"><a class="primary" href={`../../index.html?${theme.search}#ofertas`}>Ver as {count} ofertas</a></p>}
+      <p class="checked">Preços consultados em {catalogue.updatedAt.split('-').reverse().join('/')}. Confira o valor final na Nintendo eShop.</p>
+    </main>
+    <footer><div class="frame">
+      <p>Zexy Games · Projeto independente</p>
+      <nav class="footer-links" aria-label="Sobre o Zexy">
+        <a href="../../catalogo/a/index.html">Jogos de A a Z</a>
+        <a href="../../privacidade/index.html">Privacidade e contato</a>
+      </nav>
+    </div></footer>
+  </body>
+</html>
+<style>
+  .sale-page { padding-block: 40px 64px; }
+  .back-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--lime); font-size: 14px; font-weight: 700; }
+  .back-link :global(.icon) { transform: rotate(90deg); }
+  h1 { margin: 0; font: 400 clamp(42px, 6vw, 68px)/.95 var(--arcade); letter-spacing: 0; text-transform: none; transform: none; text-shadow: none; -webkit-text-stroke: 0; text-wrap: balance; }
+  h2 { margin: 32px 0 16px; font-size: clamp(28px, 4vw, 36px); }
+  .summary { margin: 14px 0 22px; color: #dbd2eb; font-size: 17px; }
+  .sale-page :global(.game-search) { max-width: 460px; margin-bottom: 16px; }
+  .sale-page nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sale-page nav a { display: grid; place-items: center; min-height: 44px; padding: 0 13px; border: 1px solid var(--line); border-radius: 6px; font-size: 14px; }
+  .sale-page nav a:hover { border-color: #a363f6; }
+  .sale-page nav a[aria-current] { color: #100b1d; background: var(--lime); border-color: var(--lime); }
+  .all { display: flex; justify-content: center; margin: 30px 0 0; }
+  .checked { margin-top: 26px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 700px) {
+    .sale-page { padding-top: 28px; }
+    /* Uma linha que desliza, com o gênero aberto na frente, para os jogos aparecerem na primeira tela. */
+    .sale-page nav { flex-wrap: nowrap; margin-inline: -6.8vw; padding: 4px 6.8vw; overflow-x: auto; scrollbar-width: none; }
+    .sale-page nav a { flex: none; }
+    .sale-page nav a[aria-current] { order: -1; }
+    h2 { margin-top: 24px; }
+  }
+</style>

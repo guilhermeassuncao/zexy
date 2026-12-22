@@ -239,6 +239,11 @@ dialog h2 { justify-content: center; margin: 20px 0 24px }
 .platform-tile small { color: #d8cde7 }
 .platform-tile:not(:disabled) small { color: var(--lime) }
 .toast { position: fixed; z-index: 5; bottom: 24px; left: 50%; translate: -50% 0; width: max-content; max-width: 90%; padding: 13px 20px; border-radius: 6px; border: 1px solid #9865d9; background: #2b1847; box-shadow: 0 4px 18px #0005; font-size: 14px; text-align: center; pointer-events: none }
+.sale-themes { padding-block: 6px 46px }
+.sale-themes h2 { margin-bottom: 16px; font-size: clamp(28px,4vw,36px) }
+.sale-themes nav { flex-wrap: wrap; gap: 6px }
+.sale-themes a { display: grid; place-items: center; min-height: 44px; padding: 0 13px; border: 1px solid var(--line); border-radius: 6px; font-size: 14px }
+.sale-themes a:hover { border-color: #a363f6 }
 footer { border-top: 1px solid #312045; color: var(--muted); font-size: 14px }
 footer .frame,footer a { display: flex; align-items: center; gap: 16px }
 footer .frame { padding-block: 22px; flex-wrap: wrap }

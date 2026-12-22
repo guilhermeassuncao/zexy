@@ -98,6 +98,15 @@
 .game-follow-panel[data-following="true"] .game-follow:hover { text-decoration: underline }
 
 .game-main { padding-bottom: 55px }
+.search-wide { flex: 0 1 330px; margin-left: auto }
+.search-wide + .detail-nav { margin-left: 0 }
+.search-narrow { display: none }
+.similar-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 18px; margin-bottom: 17px }
+.similar-heading h2 { margin-bottom: 0 }
+.similar-heading a { padding: 11px 0; color: #dbc0ff; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px }
+.similar-heading a:hover, .genre-links a:hover { color: var(--lime) }
+.genre-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 14px }
+.genre-links a { padding: 3px 0; text-decoration: underline; text-underline-offset: 3px }
 .game-main h2 { font-size: clamp(34px,3vw,42px); letter-spacing: -.01em; margin-bottom: 17px }
 .game-main h2 :where(.icon) { color: var(--accent) }
 .game-main h2 .i-chart { color: var(--lime) }
@@ -171,6 +180,12 @@
   .history-heading p { flex-basis: 100%; margin-top: -9px }
   .detail-nav { gap: 17px; font-size: 13px }
   .game-page .top { gap: 14px }
+}
+@media (max-width: 1000px) {
+  .search-wide { display: none }
+  .search-wide + .detail-nav { margin-left: auto }
+  .search-narrow { display: block; padding-top: 16px }
+  .search-narrow + .game-overview { padding-top: 20px }
 }
 @media (max-width: 850px) {
   .game-main section { scroll-margin-top: 28px }

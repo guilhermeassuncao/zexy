@@ -33,6 +33,14 @@ O acesso à API é gratuito para projetos não comerciais. Se o Zexy gerar ou pr
 
 Quando o uso estiver coberto pelos termos, cadastre `IGDB_CLIENT_ID` e `IGDB_CLIENT_SECRET` como segredos do GitHub Actions e defina `IGDB_PUBLICO_ATIVO=true` nas variáveis. O workflow **Zexy Games** importa os dados durante a preparação das fichas. O arquivo intermediário fica fora do Git e o site estático recebe apenas os campos exibidos nas fichas. A importação roda uma vez por dia e fica guardada no cache do Actions para as outras publicações. Se o IGDB cair, o site sai com os dados da última importação. Um jogo novo ganha notas e trailer na importação do dia seguinte.
 
+## Google, Bing e ChatGPT
+
+- **Título, descrição e cartão de compartilhamento:** `src/components/Seo.astro` recebe os textos de cada página. Os da ficha saem de `src/lib/seo.js`. O preço fica na descrição, com a data final, e nunca no título.
+- **Preço para os buscadores:** cada ficha leva um `Product` com o preço em oferta e o prazo. Sem oferta, o preço só vai quando é o cheio.
+- **Páginas de promoção:** `/promocoes/<gênero>/` e `/promocoes/switch-2/`. Um gênero ganha página quando o histórico tem 20 jogos dele (`src/lib/temas.js`).
+- **Sitemap:** a data de cada ficha é a da última troca de preço.
+- **IndexNow:** a cada publicação, `scripts/indexnow.mjs` compara o sitemap no ar com o novo, e o `pages.yml` avisa o Bing só das páginas que mudaram. A chave fica em um arquivo público de `public/` e não é segredo. Uma falha nesse aviso não segura a publicação.
+
 ## Dados da busca
 
 A página inicial traz só a primeira página de ofertas. Ao buscar, filtrar ou ordenar, a vitrine baixa os arquivos abaixo. O formato fica em `src/lib/busca.js` e a leitura em `public/seguindo.js`.
@@ -52,7 +60,8 @@ O GitHub Pages não aceita sites voltados a transações comerciais. Antes do pr
 3. Gere o site com `npm run curadoria:igdb` e `npm run build`, com as mesmas variáveis e segredos do GitHub Actions no `.env`: as `PUBLIC_`, `IGDB_CLIENT_ID` e `IGDB_CLIENT_SECRET`.
 4. Envie com `npx wrangler@4 deploy` e confira o endereço de teste que o comando mostra.
 5. Ligue o domínio ao projeto **zexy-games** no painel da Cloudflare. Confira a vitrine, uma ficha e o login com Google.
-6. Troque a publicação do `zexy-coleta/coletar.sh`, que hoje aciona o GitHub Actions, pelos passos 3 e 4.
+6. Troque a publicação do `zexy-coleta/coletar.sh`, que hoje aciona o GitHub Actions, pelos passos 3 e 4. Leve junto o aviso do IndexNow, que hoje fica no `pages.yml`.
+7. No painel, confira se os robôs de busca por IA estão liberados. Um bloqueio ali tira o site da busca do ChatGPT, mesmo com o `robots.txt` aberto.
 
 ## Mídia física na Shopee
 

@@ -4,6 +4,7 @@ import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2
 import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 import brand from '../../assets/zexy-games-pixel-v2.png';
 import controller from '../../assets/zexy-games-icone.png';
+import BuscaJogos from '../../components/BuscaJogos.astro';
 import Icon from '../../components/Icon.astro';
 import Seo from '../../components/Seo.astro';
 import history from '../../data/historico.json';
@@ -49,6 +50,7 @@ const title = `Jogos de Switch com ${letra === '0-9' ? 'números' : `a letra ${l
     </header>
     <main id="catalogo" class="frame index-page">
       <h1>Jogos de A a Z</h1>
+      <BuscaJogos />
       <nav aria-label="Letra inicial">
         {initials.map(initial => <a href={`../${initial}/index.html`} aria-current={initial === letra ? 'page' : undefined}>{label(initial)}</a>)}
       </nav>
@@ -66,8 +68,10 @@ const title = `Jogos de Switch com ${letra === '0-9' ? 'números' : `a letra ${l
 <style>
   .index-page { padding-block: 40px 64px; }
   .back-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--lime); font-size: 14px; font-weight: 700; }
+  .back-link :global(.icon) { transform: rotate(90deg); }
   h1 { margin: 0 0 20px; font: 400 clamp(42px, 6vw, 68px)/.95 var(--arcade); letter-spacing: 0; text-transform: none; transform: none; text-shadow: none; -webkit-text-stroke: 0; }
   h2 { margin: 32px 0 12px; font-size: clamp(28px, 4vw, 36px); }
+  .index-page :global(.game-search) { max-width: 460px; margin-bottom: 16px; }
   nav { display: flex; flex-wrap: wrap; gap: 6px; }
   nav a { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; font-weight: 700; }
   nav a:hover { border-color: #a363f6; }

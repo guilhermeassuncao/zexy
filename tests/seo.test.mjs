@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { descriptionLimit, gameSeo, shareImage, titleLimit } from '../src/lib/seo.js';
+import { descriptionLimit, gameSeo, productSchema, shareImage, titleLimit } from '../src/lib/seo.js';
 
 const plain = text => text.replace(/\u00a0/g, ' ');
 const offer = { price: 44.99, regularPrice: 59.99, endsAt: '2027-01-04T07:59:59Z' };
@@ -45,4 +45,17 @@ test('a capa vira JPG de 1200 por 630, e endereço de fora não é aceito', () =
   assert.equal(shareImage(`${base}c_limit,w_768,q_auto,f_auto/store/a/b`), `${base}c_fill,w_1200,h_630,f_jpg,q_auto/store/a/b`);
   assert.equal(shareImage('https://exemplo.test/capa.jpg'), null);
   assert.equal(shareImage(null), null);
+});
+
+test('o preço para os buscadores vale até o fim da oferta, e promoção vencida fica de fora', () => {
+  const game = { id: '70010000000001', slug: 'tunic-switch', name: 'Tunic', description: 'Texto', image: 'https://a.test/capa.jpg',
+    publisher: 'Finji', genres: ['Aventura'], store: 'https://www.nintendo.com/pt-br/store/products/tunic-switch/', lastPrice: 72.99, lastRegular: 145.99 };
+  const schema = productSchema({ ...game, offer });
+  assert.equal(schema.offers.price, '44.99');
+  assert.equal(schema.offers.priceValidUntil, '2027-01-04T07:59:59.000Z');
+  assert.equal(schema.url, 'https://zexy.com.br/jogos/tunic-switch/');
+  assert.equal(productSchema(game), null);
+  const full = productSchema({ ...game, lastPrice: 145.99 });
+  assert.equal(full.offers.price, '145.99');
+  assert.equal('priceValidUntil' in full.offers, false);
 });

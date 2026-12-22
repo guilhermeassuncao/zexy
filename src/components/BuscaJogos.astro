@@ -1,0 +1,17 @@
+---
+import Icon from './Icon.astro';
+// Leva para a vitrine, que já sabe ler ?busca= e funciona também ao abrir o arquivo direto do disco.
+---
+<form class="game-search" action="../../index.html#ofertas" role="search">
+  <input type="search" name="busca" placeholder="Buscar jogos na eShop" aria-label="Buscar jogos" required autocomplete="off" enterkeyhint="search" />
+  <button aria-label="Buscar"><Icon name="search" size={20} /></button>
+</form>
+<style>
+  .game-search { display: flex; height: 46px; border: 1px solid var(--line); border-radius: 7px; background: #211932; }
+  .game-search:focus-within { border-color: #b176ff; box-shadow: 0 0 0 3px #8c33f629; }
+  input { flex: 1; width: 100%; padding: 0 4px 0 15px; color: white; font-size: 16px; }
+  input:focus-visible { outline: 0; }
+  button { display: grid; flex: none; place-items: center; width: 46px; color: #c1b3db; }
+  button:hover { color: var(--lime); }
+  button:focus-visible { outline-offset: -4px; }
+</style>
