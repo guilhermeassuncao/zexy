@@ -139,6 +139,7 @@
       script.remove();
       // Uma publicação durante a visita traz uma coleta mais nova, que substitui a da página.
       if (payload?.checkedAt >= checkedAt && Array.isArray(payload.slugs)) {
+        if (payload.checkedAt > checkedAt) grid.replaceChildren();
         catalogState = 'ready';
         const games = expandOffers(payload).map(game => ({ ...game, ...initialCovers.get(game.slug) }));
         all = prepare(games);

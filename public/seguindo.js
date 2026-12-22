@@ -337,6 +337,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
     tracked.set(slug, { ...data, cover: data.cover || previous.cover, unread });
     if (newSale) notify(`${data.title} em promoção por ${currency(data.price)}!`);
     save();
+    if (!tracked.get(slug).cover) loadCover(slug);
   }
 
   function schedule(slug) {
