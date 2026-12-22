@@ -1,11 +1,3 @@
-function localEntries() {
-  try {
-    const following = JSON.parse(localStorage.getItem('jogo-em-oferta-seguindo') || '[]');
-    return following.map(pair => pair[0]).filter(slug => /^[a-z0-9-]+-switch(-2)?$/.test(slug))
-      .map(jogo => ({ lista: 'seguindo', jogo }));
-  } catch { return []; }
-}
-
 export async function startAccount(url, key, botName) {
   const followIntentKey = 'zexy-seguir-apos-login';
   const oauthReturn = new URLSearchParams(location.search).has('code');
@@ -119,8 +111,6 @@ export async function startAccount(url, key, botName) {
         if (followedSummary) followedSummary.textContent = rows.length === 0
           ? 'Siga um jogo para adicioná-lo à sua lista.'
           : rows.length === 1 ? 'Você segue 1 jogo.' : `Você segue ${rows.length} jogos.`;
-        const missing = !gameSlug && localEntries().some(entry => !rows.some(row => row.jogo === entry.jogo));
-        find('merge').hidden = !missing;
         status.textContent = dashboard ? '' : 'Listas sincronizadas.';
       }
       return {};
@@ -141,7 +131,6 @@ export async function startAccount(url, key, botName) {
     if (followedGames) followedGames.hidden = !next;
     if (followedSummary && next) followedSummary.textContent = 'Carregando seus jogos…';
     find('logout').hidden = Boolean(guide) || !next;
-    find('merge').hidden = true;
     status.textContent = next && !guide ? 'Sincronizando…' : '';
     info.textContent = guide ? (next ? '' : 'Entre com Google para conectar o Telegram à sua conta do Zexy.')
       : next ? next.email || 'Conta conectada' : 'Entre para acessar sua lista de jogos seguidos.';
@@ -196,10 +185,6 @@ export async function startAccount(url, key, botName) {
     } catch { /* O login continua sem retomar a ação se o armazenamento estiver bloqueado. */ }
     const {error} = await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin + '/'}});
     if (error) status.textContent = 'Não foi possível iniciar o login com Google.';
-  };
-  find('merge').onclick = () => {
-    task(id => table().upsert(localEntries().map(row=>({...row,user_id:id})),{ignoreDuplicates:true}));
-    sync();
   };
   find('logout').onclick = async () => {
     await queue;

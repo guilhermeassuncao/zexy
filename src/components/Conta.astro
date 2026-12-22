@@ -15,7 +15,6 @@ const Content = inline ? 'div' : 'form';
     <h2 id="account-title">{dashboard ? 'Sua sessão' : inline ? 'Ative seus avisos' : 'Sua conta'}</h2>
     <p id="account-info" role={inline ? 'status' : undefined}>{inline && 'Conferindo sua conta…'}</p>
     <button type="button" class="primary" id="signin" hidden={inline}>Entrar com Google</button>
-    <button type="button" class="primary" id="merge" hidden>Importar jogos seguidos neste navegador</button>
     <section id="telegram" hidden aria-labelledby="telegram-title">
       <h3 id="telegram-title">Avisos no Telegram</h3>
       <p id="telegram-status" role="status"></p>
