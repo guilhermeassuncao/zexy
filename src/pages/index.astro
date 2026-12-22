@@ -54,7 +54,7 @@ const platforms = [
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#100b1d" />
-  <meta name="description" content="Compare descontos de jogos de Nintendo Switch e Switch 2 na eShop Brasil e salve suas ofertas favoritas." />
+  <meta name="description" content="Compare descontos de jogos de Nintendo Switch e Switch 2 na eShop Brasil e siga jogos para receber avisos de promoção." />
   <title>Ofertas de Nintendo Switch e Switch 2 na eShop Brasil | Zexy Games</title>
   <link rel="canonical" href={Astro.site} />
   <meta property="og:title" content="Zexy Games · Promoções da Nintendo eShop Brasil" />
@@ -81,9 +81,6 @@ const platforms = [
       </a>
       <nav aria-label="Atalhos">
         <button type="button" id="focus-search" aria-label="Ir para a busca de jogos" title="Buscar jogos"><Icon name="search" /></button>
-        <button id="favorites" aria-label="Favoritos" aria-pressed="false">
-          <Icon name="heart" size={22} /><span>Favoritos</span><b id="count" hidden></b>
-        </button>
         <button id="following" aria-label="Seguindo" aria-pressed="false">
           <Icon name="bell" size={21}/><span>Seguindo</span><b id="unread" hidden></b>
         </button>
@@ -117,7 +114,7 @@ const platforms = [
     <section class="frame offers" id="ofertas" aria-labelledby="offers-title">
       <div class="offer-heading">
         <h2 id="offers-title">
-          <Icon name="fire" size={34} /><Icon name="heart" size={31} /><Icon name="bell" size={30} />
+          <Icon name="fire" size={34} /><Icon name="bell" size={30} />
           <span>Jogos em oferta</span>
         </h2>
         <form role="search" id="search-form" aria-label="Catálogo da Nintendo eShop">
@@ -167,12 +164,12 @@ const platforms = [
           </div>
       <div id="watch-intro" hidden>
         <h3>De olho no desconto</h3>
-        <p>Busque pelo nome ou cole o link da eShop. Siga um jogo mesmo a preço cheio e veja o aviso aqui quando ele entrar em promoção.</p>
+        <p>Busque pelo nome ou cole o link da eShop. Conecte o Telegram na sua conta para receber avisos de promoção dos jogos que você segue.</p>
       </div>
       <div id="empty" hidden>
         <img src={local(favicon.src)} width="64" height="64" alt="" />
-        <h3></h3>
-        <p></p>
+        <h3>Nenhum jogo encontrado</h3>
+        <p>Tente outro nome ou altere os filtros.</p>
       </div>
       <div class="grid" id="grid">
         {offers.slice(0, pageSize).map((game, i) => <OfferCard game={game} eager={i < 4}/>) }

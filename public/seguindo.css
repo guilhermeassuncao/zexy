@@ -1,4 +1,4 @@
-/* Monitoramento separado dos favoritos e da vitrine. */
+/* Jogos seguidos e avisos de promoção. */
 .i-bell { color: #ffcc37 }
 #following { display: flex; align-items: center; gap: 9px; height: 44px; position: relative }
 #following:hover, #following[aria-pressed=true] { color: #ffda6b }
@@ -86,7 +86,7 @@
   .discounted .price-amount { font-size: 19px }
   .brand { width: min(39vw,155px) }
   nav { gap: 1px }
-  #following, #favorites, #focus-search { width: 32px }
+  #following, #focus-search { width: 32px }
 }
 @media (max-width: 360px) {
   .discount-tag { min-width: 0; font-size: 21px; padding-inline: 9px 6px; gap: 4px }

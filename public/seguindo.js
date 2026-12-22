@@ -3,7 +3,7 @@ function eShopProductSlug(term) {
 }
 
 // The name index is local. Ask the server for the current results and tracked games.
-function createWatchlist({ find, notify, update, knownGames }) {
+function createWatchlist({ find, notify, update, knownGames, requireLogin }) {
   const panel = find('.watch-results');
   const items = find('.watch-items');
   const template = find('#watch-template');
@@ -11,8 +11,6 @@ function createWatchlist({ find, notify, update, knownGames }) {
   const known = new Map(knownGames.map(game => [game.slug, game]));
   const withDetails = new Set(known.keys());
   const store = 'https://www.nintendo.com/pt-br/store/products/';
-  const guestKey = 'jogo-em-oferta-seguindo';
-  let key = guestKey;
   let account = null;
   const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   const deadline = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
@@ -32,26 +30,24 @@ function createWatchlist({ find, notify, update, knownGames }) {
   let limit = 8;
   let lastView;
 
-  function readLocal() {
+  function readLocal(key) {
     try {
       const saved = JSON.parse(localStorage.getItem(key) || '[]');
       return new Map(saved.filter(([slug, state]) => /^[a-z0-9-]+-switch(-2)?$/.test(slug) && state));
     } catch { return new Map(); }
   }
-  tracked = readLocal();
-
   function setAccount(user, slugs) {
     account = user;
-    key = user ? 'zexy-seguindo-' + user.id : guestKey;
-    const previous = readLocal();
-    tracked = user ? new Map(slugs.map(slug => [slug, previous.get(slug) || known.get(slug) || {}])) : previous;
+    const previous = user ? readLocal('zexy-seguindo-' + user.id) : new Map();
+    tracked = new Map(slugs.map(slug => [slug, previous.get(slug) || known.get(slug) || {}]));
     for (const slug of tracked.keys()) if (known.has(slug)) applyPrice(slug, known.get(slug));
     save();
     refresh();
   }
 
   function save() {
-    try { localStorage.setItem(key, JSON.stringify([...tracked])); }
+    if (!account) return;
+    try { localStorage.setItem('zexy-seguindo-' + account.id, JSON.stringify([...tracked])); }
     catch { notify('A lista só ficará salva nesta aba.'); }
   }
 
@@ -168,8 +164,8 @@ function createWatchlist({ find, notify, update, knownGames }) {
     return node;
   }
 
-  function render({ term, platform, onlySaved, watching, total, categorized, offerSlugs }) {
-    const view = [term, platform, onlySaved, watching].join('|');
+  function render({ term, platform, watching, total, categorized, offerSlugs }) {
+    const view = [term, platform, watching].join('|');
     if (lastView !== view) limit = 8;
     lastView = view;
     clearTimeout(searchTimer);
@@ -177,7 +173,7 @@ function createWatchlist({ find, notify, update, knownGames }) {
     showAlerts(watching && !term);
     find('#watch-intro').hidden = !watching || !!term;
     find('.snapshot').hidden = watching || !total;
-    panel.hidden = onlySaved || (!watching && (!term || categorized));
+    panel.hidden = !watching && (!term || categorized);
     if (panel.hidden) {
       items.replaceChildren();
       return;
@@ -295,6 +291,10 @@ function createWatchlist({ find, notify, update, knownGames }) {
     for (const slug of tracked.keys()) schedule(slug);
   }
   function toggle(slug) {
+    if (!account) {
+      requireLogin(slug);
+      return;
+    }
     const removing = tracked.has(slug);
     if (removing) tracked.delete(slug);
     else {
@@ -302,8 +302,8 @@ function createWatchlist({ find, notify, update, knownGames }) {
       tracked.set(slug, base ? { ...base, unread: false } : {});
       schedule(slug);
     }
-    if (account) account.change('seguindo', slug, !removing);
-    notify(removing ? 'Você deixou de seguir este jogo.' : 'Jogo seguido! Veja os avisos em Seguindo.');
+    account.change('seguindo', slug, !removing);
+    notify(removing ? 'Você deixou de seguir este jogo.' : 'Jogo adicionado à sua lista de seguidos.');
     save();
     update();
   }
@@ -318,11 +318,6 @@ function createWatchlist({ find, notify, update, knownGames }) {
     } else if (button.matches('.follow')) toggle(slug);
   });
   more.addEventListener('click', () => { limit += 12; update(); });
-  for (const [slug, state] of tracked) {
-    const snapshot = known.get(slug);
-    if (snapshot && (!state.checkedAt || snapshot.checkedAt > state.checkedAt)) applyPrice(slug, snapshot);
-  }
-  refresh();
   setInterval(refresh, 3600000);
   return { render, toggle, setAccount, has: slug => tracked.has(slug), size: () => tracked.size };
 }

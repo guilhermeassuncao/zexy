@@ -35,7 +35,7 @@ svg { flex-shrink: 0 }
 
 /* Barra de navegação */
 header { position: sticky; top: 0; z-index: 4; background: #110b20; border-bottom: 1px solid #422260 }
-.top,nav,#favorites,#choose,.search { display: flex; align-items: center }
+.top,nav,#choose,.search { display: flex; align-items: center }
 .top { justify-content: space-between; min-height: 84px; gap: 36px }
 .brand { flex-shrink: 0 }
 #search-form { position: relative; min-width: 0 }
@@ -55,10 +55,7 @@ kbd { border: 1px solid #4d4160; border-radius: 4px; font: 500 14px/22px Space,s
 .search:has(input:not(:placeholder-shown)) kbd { display: none }
 nav { gap: 24px; flex-shrink: 0; font-weight: 700; font-size: 15px }
 #focus-search { display: grid; place-items: center; min-height: 44px; min-width: 34px }
-#favorites { gap: 10px; position: relative; height: 44px }
-#favorites[aria-pressed="true"], #favorites:hover { color: #ff83ae }
 #focus-search:hover { color: var(--lime) }
-#count { font-size: 12px; line-height: 19px; min-width: 19px; text-align: center; border-radius: 4px; color: #ff99be; background: #492042 }
 .divider { height: 24px; width: 1px; background: #3e3152 }
 #choose { height: 44px; gap: 10px; padding: 0 13px 0 9px }
 #choose .i-chevron { margin-left: 5px; color: #e6dbf7 }
@@ -112,8 +109,6 @@ h2 { gap: 13px; font: 400 clamp(40px,3.4vw,52px)/1 var(--arcade) }
 .offer-heading #search-form { width: min(43%, 460px); flex-shrink: 0 }
 #summary { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums }
 h2 .icon { filter: drop-shadow(0 3px #34133d) }
-#offers-title .i-heart, .saved #offers-title .i-fire { display: none }
-.saved #offers-title .i-heart { display: block }
 .offer-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-bottom: 14px; margin-bottom: 24px; border-bottom: 1px solid var(--line) }
 .filter-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #544064; border-radius: 6px; min-height: 40px; padding: 0 12px; color: #e2d3f1; font-size: 13px; font-weight: 700 }
 .filter-toggle:hover { background: #2e1d40; border-color: #a473d0 }
@@ -186,17 +181,6 @@ h2 .icon { filter: drop-shadow(0 3px #34133d) }
   box-shadow: inset 0 -3px #79b003;
   clip-path: polygon(0 0,calc(100% - 5px) 0,calc(100% - 5px) 4px,100% 4px,100% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 100%,0 100%);
 }
-.save {
-  display: grid; place-items: center; width: 36px; height: 36px; position: absolute;
-  right: 10px; top: 10px; z-index: 2;
-  border: 1px solid #ffffff40; border-radius: 6px; background: #130d24db;
-}
-.save[aria-pressed=false] .i-heart { color: white }
-.save[aria-pressed=false] .heart-inset { fill: #1b132b }
-.save[aria-pressed=false] .heart-shine { display: none }
-.save:hover { background: #3b1434; border-color: var(--pink) }
-.save[aria-pressed=false]:hover .i-heart { color: var(--pink) }
-.save[aria-pressed=true] { background: #2a0927; border-color: #ff4888 }
 .card-body { padding: 15px 16px 16px; display: flex; flex-direction: column; flex: 1 }
 .meta, .meta span, .buy { display: flex; justify-content: space-between; align-items: center; gap: 5px }
 .meta { font-size: 12px; font-weight: 500; color: #bcaed2 }
@@ -212,7 +196,7 @@ h2 .icon { filter: drop-shadow(0 3px #34133d) }
 .card:focus-within { border-color: var(--lime) }
 .snapshot { margin-top: 32px; text-align: center; font-size: 13px; color: var(--muted) }
 
-/* Plataformas, favoritos e rodapé */
+/* Plataformas e rodapé */
 dialog { color: inherit; width: min(610px,92%); background: #1c1230; padding: 0; border: 2px solid #7136b2; border-radius: 12px; box-shadow: 0 6px 0 #361669 }
 dialog::backdrop { backdrop-filter: blur(5px); background: #0c0319c9 }
 body:has(dialog[open]) { overflow: hidden }
@@ -283,9 +267,7 @@ footer .i-down { transform: rotate(180deg) }
 }
 @media (max-width: 900px) {
   .top { gap: 20px }
-  #favorites span, .divider, kbd { display: none }
-  #favorites { width: 37px; justify-content: center }
-  #count { position: absolute; top: -1px; right: -4px; color: #ffe4ed; background: #9d1450; border-radius: 50%; line-height: 17px; min-width: 17px }
+  .divider, kbd { display: none }
   .scene img { object-position: 62% center }
   h1 { font-size: 7.4vw }
   .hero-copy { min-height: 304px }
@@ -351,9 +333,7 @@ footer .i-down { transform: rotate(180deg) }
   .meta span:nth-child(2) svg { display: none }
   .system-flag { --symbol: 18px; padding: 3px 4px }
   .deal { bottom: 7px; padding-inline: 6px 8px; font-size: 20px; line-height: 22px }
-  .save { top: 5px; right: 5px; width: 29px; height: 29px }
-  .save svg, .buy svg { width: 15px }
-  .save::after { content: ""; position: absolute; inset: -7px }
+  .buy svg { width: 15px }
   .buy a { height: 28px; width: 28px }
   .snapshot { font-size: 12px; line-height: 1.5 }
   footer .frame { font-size: 13px }
@@ -385,7 +365,6 @@ footer .i-down { transform: rotate(180deg) }
   .card-body { padding: 14px }
   .card h3, .prices strong { font-size: 19px }
   .meta { font-size: 12px }
-  .save { height: 36px; width: 36px }
 }
 @media (max-height: 480px) {
   html { scroll-padding-top: 0 }

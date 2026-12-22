@@ -20,7 +20,7 @@ const telegramAvailable = /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(import.meta.env.PU
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#100b1d" />
-    <meta name="description" content="Veja como o Zexy Games usa os dados de login, favoritos e jogos seguidos e como solicitar informações sobre sua conta." />
+    <meta name="description" content="Veja como o Zexy Games usa os dados de login e jogos seguidos e como solicitar informações sobre sua conta." />
     <title>Privacidade e contato | Zexy Games</title>
     <link rel="canonical" href={new URL('/privacidade/', Astro.site)} />
     <link rel="icon" href={local(favicon.src)} />
@@ -42,13 +42,13 @@ const telegramAvailable = /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(import.meta.env.PU
       <h1>Privacidade e contato</h1>
       <article aria-label="Aviso de privacidade">
         <section aria-labelledby="conta-title">
-          <h2 id="conta-title">Sua conta e suas listas</h2>
-          <p>Você pode consultar ofertas, buscar jogos e abrir fichas sem conta. Ao entrar com Google, usamos o identificador da sua conta para sincronizar os favoritos e os jogos que você segue. O e-mail aparece no menu da conta para você identificar a sessão.</p>
-          <p>Os itens ficam associados à sua conta até você removê-los ou encerrar a conta. Para remover um favorito, toque de novo no coração. Para remover um jogo seguido, escolha <strong>Deixar de seguir</strong>.</p>
+          <h2 id="conta-title">Sua conta e seus jogos</h2>
+          <p>Você pode consultar ofertas, buscar jogos e abrir fichas sem conta. Para seguir um jogo, entre com Google. Usamos o identificador da conta para sincronizar os jogos que você segue. O e-mail aparece no menu da conta para você identificar a sessão.</p>
+          <p>Para remover um jogo da sua lista, toque novamente no botão de seguir. Você pode pedir a remoção de favoritos salvos em versões anteriores pelo contato abaixo.</p>
         </section>
         <section aria-labelledby="navegador-title">
           <h2 id="navegador-title">Dados no navegador</h2>
-          <p>O navegador guarda suas listas locais e, quando você entra, a sessão e dados usados para exibir os jogos seguidos. Ao entrar, você pode escolher se quer importar suas listas locais para a conta.</p>
+          <p>O navegador guarda a sessão e dados usados para exibir os jogos seguidos. Se você seguiu jogos neste navegador em uma versão anterior, pode escolher se quer importá-los para a conta.</p>
           <p>Para sair da conta neste navegador, use <strong>Sair da conta</strong>. Você pode apagar os dados locais nas configurações do navegador. Para remover as listas sincronizadas, remova os itens com a conta conectada ou solicite a exclusão da conta.</p>
         </section>
         <section aria-labelledby="servicos-title">

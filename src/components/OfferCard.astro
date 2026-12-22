@@ -16,9 +16,6 @@ const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit'
     <img src={game?.cover} alt="" width="768" height="432" loading={eager ? 'eager' : 'lazy'} />
     <SwitchBadge platform={game?.platform} />
     <span class="deal">{game && `-${game.discount}%`}</span>
-    <button class="save" aria-label={game && `Favoritar ${game.title}`} aria-pressed="false">
-      <Icon name="heart" size={20}/>
-    </button>
   </div>
   <div class="card-body">
     <div class="meta">

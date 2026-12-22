@@ -1,6 +1,6 @@
 # Zexy Games
 
-Portal de ofertas da Nintendo eShop Brasil para Switch e Switch 2, feito em Astro. A vitrine mostra preço em reais, porcentagem de desconto e data de término. A busca permite seguir jogos que ainda estão a preço cheio. Sem login, favoritos e jogos seguidos ficam salvos no navegador.
+Portal de ofertas da Nintendo eShop Brasil para Switch e Switch 2, feito em Astro. A vitrine mostra preço em reais, porcentagem de desconto e data de término. Entre com Google para seguir jogos pela vitrine, pela busca ou pela ficha, inclusive a preço cheio. Conecte o Telegram para receber avisos de promoção.
 
 ## Onde continuar
 
@@ -23,7 +23,7 @@ A edição Games está em prévia local. O domínio `zexy.com.br` ainda serve a 
 1. Selecione o projeto Zexy Games no Supabase e aplique as migrações em `supabase/migrations/` na ordem dos arquivos.
 2. Configure o [login com Google](https://supabase.com/docs/guides/auth/social-sign-in/auth-google) usando a URL de callback exibida pelo Supabase no cliente OAuth do Google. No Supabase, defina `https://zexy.com.br/` como Site URL e permita o retorno para `http://127.0.0.1:4738/` durante os testes.
 3. Defina `PUBLIC_SUPABASE_URL` e `PUBLIC_SUPABASE_PUBLISHABLE_KEY` no `.env` local e nas variáveis do repositório em **Settings → Secrets and variables → Actions → Variables**. O Astro usa somente a chave pública. O segredo OAuth do Google fica no Supabase.
-4. Rode `npm run build` e `npm start`. Entre com a mesma conta em dois navegadores e verifique a inclusão e a remoção de favoritos e jogos seguidos.
+4. Rode `npm run build` e `npm start`. Entre com a mesma conta em dois navegadores e verifique a inclusão e a remoção de jogos seguidos.
 5. Defina `PUBLIC_ZEXY_RESPONSAVEL` com o nome de quem responde pelos dados do Zexy e `PUBLIC_ZEXY_EMAIL_CONTATO` com o e-mail público de atendimento. Configure as duas variáveis no `.env` para a prévia e em **Actions → Variables** para o build público. Confira `/privacidade/` e o link de contato antes de abrir as contas ao público.
 6. Após a validação, execute o workflow **Zexy Games** na `main` com `atualizar` e `publicar` marcados. O workflow coleta os preços, gera o site, salva os arquivos de preços na `main` e publica a versão correspondente. Para testar a coleta no Actions antes do lançamento, marque apenas `atualizar`.
 7. Depois de validar o domínio, defina `VITRINE_ATUALIZACAO_ATIVA=true` nas variáveis do repositório para atualizar e publicar a cada seis horas. Se a coleta falhar, o workflow preserva os dados publicados.

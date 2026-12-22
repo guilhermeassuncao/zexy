@@ -6,6 +6,7 @@ import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-
 import logoArt from '../../assets/zexy-games-pixel-v2.png';
 import iconArt from '../../assets/zexy-games-icone.png';
 import Icon from '../../components/Icon.astro';
+import Conta from '../../components/Conta.astro';
 import GameGallery from '../../components/GameGallery.astro';
 import GameDetails from '../../components/GameDetails.astro';
 import PriceHistory from '../../components/PriceHistory.astro';
@@ -164,6 +165,13 @@ const description = `Veja os preços registrados de ${edition.title} para ${cons
                 <button class="copy-link" type="button" aria-label="Copiar link da ficha" title="Copiar link da ficha" hidden><Icon name="copy" size={20} /></button>
                 <span class="copy-feedback" role="status"></span>
               </div>
+              <div class="game-follow-actions">
+                <button class="game-follow" id="game-follow" data-slug={slug} type="button" aria-pressed="false" hidden>
+                  <Icon name="bell" size={18} /><span>Seguir jogo</span>
+                </button>
+                <button id="game-alert-settings" type="button" hidden>Configurar avisos</button>
+              </div>
+              <p id="game-follow-status" class="game-follow-status" role="status"></p>
             </div>
           </div>
         </div>
@@ -173,6 +181,7 @@ const description = `Veja os preços registrados de ${edition.title} para ${cons
         <GameDetails eshop={eshop} platform={consoleName} productType={productType} facts={facts} igdb={igdb} />
       </div>
     </main>
+    <Conta showTrigger={false} privacyHref="../../privacidade/index.html" />
     <footer><div class="frame">
       <p>Zexy Games · Projeto independente</p>
       {igdb && <a class="igdb-credit" href="https://www.igdb.com/" target="_blank" rel="noopener noreferrer">Dados do IGDB.com</a>}

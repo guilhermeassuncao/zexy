@@ -28,31 +28,21 @@
     } else filterLabels[key][control.value] = control.parentElement.querySelector('span').textContent;
   }
   const reset = find('#reset');
-  const favorites = find('#favorites');
   const following = find('#following');
-  const count = find('#count');
   const empty = find('#empty');
   const picker = find('#platforms');
   const toast = find('.toast');
-  const storageKey = 'jogo-em-oferta-favoritos';
   let account = null;
   const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
   const all = offers.map((game, position) => ({ ...game, position, normalizedTitle: normalize(game.title), end: Date.parse(game.endsAt) }));
   const number = new Intl.NumberFormat('pt-BR');
   const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
-  let onlySaved = false;
   let watching = false;
   let toastTimer;
-  let saved = new Set();
   let page = 0;
   let pageCount = 0;
   let nextExpiry = Infinity;
-
-  try {
-    const ids = JSON.parse(localStorage.getItem(storageKey) || '[]');
-    if (Array.isArray(ids)) saved = new Set(ids);
-  } catch { /* A lista continua disponível na sessão se o armazenamento estiver bloqueado. */ }
 
   function notify(message) {
     clearTimeout(toastTimer);
@@ -60,7 +50,11 @@
     toast.hidden = false;
     toastTimer = setTimeout(() => { toast.hidden = true; }, 2800);
   }
-  const watch = createWatchlist({ find, notify, update, knownGames: [
+  function requireLogin(slug) {
+    if (window.zexyLists.requestLogin) window.zexyLists.requestLogin(slug);
+    else notify('O login está indisponível. Recarregue a página para tentar novamente.');
+  }
+  const watch = createWatchlist({ find, notify, update, requireLogin, knownGames: [
     ...examples, ...offers.map(game => ({ ...game, checkedAt })),
   ] });
 
@@ -71,7 +65,6 @@
     card.querySelector('.cover img').src = game.cover;
     card.querySelector('.system-flag b').hidden = game.platform !== 'Switch 2';
     card.querySelector('.deal').textContent = `-${game.discount}%`;
-    card.querySelector('.save').setAttribute('aria-label', `Favoritar ${game.title}`);
     card.querySelector('.console-name').textContent = game.platform;
     const time = card.querySelector('time');
     time.dateTime = game.endsAt;
@@ -91,7 +84,6 @@
     const cached = new Map([...grid.children].map(card => [card.dataset.slug, card]));
     for (const [index, game] of games.entries()) {
       const card = cached.get(game.slug) || createCard(game);
-      card.querySelector('.save').setAttribute('aria-pressed', String(saved.has(game.id)));
       const follow = card.querySelector('.watch-card');
       const tracked = watch.has(game.slug);
       follow.setAttribute('aria-pressed', String(tracked));
@@ -106,7 +98,6 @@
     const term = normalize(search.value.trim());
     const slug = eShopProductSlug(term);
     return all.filter(game => game.end > now && !watching
-      && (!onlySaved || saved.has(game.id))
       && (selection.platform === 'all' || selection.platform === game.platform)
       && (!selection.genre || game.genres.includes(selection.genre))
       && (!selection.category || selection.category === game.category)
@@ -148,13 +139,11 @@
     const platform = filters.platform;
     const categorized = Boolean(filters.genre || filters.category || filters.price);
     const direction = field === 'discount' ? -1 : 1;
-    let savedCount = 0;
     const now = Date.now();
     nextExpiry = Infinity;
     for (const game of all) {
       if (game.end <= now) continue;
       nextExpiry = Math.min(nextExpiry, game.end);
-      if (saved.has(game.id)) savedCount++;
     }
     const games = matchingGames(filters, now).sort((a, b) => direction * (a[field] - b[field]) || a.position - b.position);
     const total = games.length;
@@ -175,9 +164,8 @@
         chip.setAttribute('aria-label', `Remover filtro ${label}`);
       }
     }
-    find('.hero').hidden = watching || onlySaved;
+    find('.hero').hidden = watching;
     find('#clear').hidden = !search.value;
-    favorites.setAttribute('aria-pressed', String(onlySaved));
     following.setAttribute('aria-pressed', String(watching));
     find('#ofertas').classList.toggle('watching', watching);
     find('.sort').hidden = watching;
@@ -189,30 +177,20 @@
     find('#filter-count').hidden = !filterCount;
     updateFilterLayout();
     if (filterDrawer.open) renderDraftFilters();
-    count.textContent = savedCount;
-    count.hidden = !savedCount;
-    find('#ofertas').classList.toggle('saved', onlySaved);
-    find('#offers-title span').textContent = onlySaved ? 'Meus favoritos' : watching ? 'Seguindo' : 'Jogos em oferta';
+    find('#offers-title span').textContent = watching ? 'Seguindo' : 'Jogos em oferta';
     const results = total === 1 ? '1 oferta' : `${number.format(total)} ofertas`;
     const hasFilters = categorized || platform !== 'all';
     reset.textContent = hasFilters ? 'Limpar filtros' : 'Ver todas as ofertas';
-    reset.hidden = !hasFilters && !watching && !onlySaved;
+    reset.hidden = !hasFilters && !watching;
     find('#active-filters').hidden = reset.hidden;
     const summary = watching ? (watch.size() === 1 ? '1 jogo seguido' : `${watch.size()} jogos seguidos`) : results;
     find('#summary').textContent = query && watching ? 'Buscando na eShop' : summary;
     empty.hidden = total > 0 || (watching && !term);
-    if (!total) {
-      const first = onlySaved && !savedCount;
-      empty.querySelector('h3').textContent = first ? 'Sua lista está vazia' : 'Nenhum jogo encontrado';
-      empty.querySelector('p').textContent = first ? 'Toque no coração de um jogo para salvá-lo neste navegador.'
-        : 'Tente outro nome ou altere os filtros.';
-    }
-    watch.render({ term, platform, onlySaved, watching, total, categorized,
+    watch.render({ term, platform, watching, total, categorized,
       offerSlugs: term && !categorized ? new Set(games.map(game => game.slug)) : null });
   }
 
-  function showCollection(savedOnly, followOnly = false) {
-    onlySaved = savedOnly;
+  function showCollection(followOnly = false) {
     watching = followOnly;
     if (location.protocol !== 'file:') {
       history.replaceState(null, '', followOnly ? '#seguindo' : location.pathname);
@@ -227,28 +205,7 @@
   }
 
   grid.addEventListener('click', event => {
-    if (event.target.closest('.watch-card')) {
-      watch.toggle(event.target.closest('.card').dataset.slug);
-      return;
-    }
-    const button = event.target.closest('.save');
-    if (!button) return;
-    const card = button.closest('.card');
-    const { id } = card.dataset;
-    const removing = saved.has(id);
-    if (removing) saved.delete(id);
-    else saved.add(id);
-
-    let message = removing ? 'Removido dos favoritos' : 'Adicionado aos favoritos';
-    try {
-      if (account) account.change('favorito', id, !removing);
-      else localStorage.setItem(storageKey, JSON.stringify([...saved]));
-    } catch {
-      message += ' nesta sessão';
-    }
-    update();
-    if (!card.isConnected) (grid.querySelector('.card .save') || find('#reset')).focus({ preventScroll: true });
-    notify(message);
+    if (event.target.closest('.watch-card')) watch.toggle(event.target.closest('.card').dataset.slug);
   });
 
   sort.addEventListener('change', () => { page = 0; update(); });
@@ -348,9 +305,11 @@
       toggleFilters.focus();
     }
   });
-  favorites.addEventListener('click', () => showCollection(!onlySaved));
-  following.addEventListener('click', () => showCollection(false, !watching || !!search.value));
-  find('.alert-strip').addEventListener('click', () => showCollection(false, true));
+  following.addEventListener('click', () => {
+    if (account) showCollection(!watching || !!search.value);
+    else requireLogin();
+  });
+  find('.alert-strip').addEventListener('click', () => showCollection(true));
   find('.brand').addEventListener('click', () => showCollection(false));
   reset.addEventListener('click', () => {
     if (Object.keys(filters).every(key => filters[key] === defaultFilters[key])) {
@@ -367,7 +326,7 @@
     page += step;
     update();
     find('#ofertas').scrollIntoView();
-    grid.querySelector('.save')?.focus({ preventScroll: true });
+    grid.querySelector('.watch-card')?.focus({ preventScroll: true });
   }
   previousPage.addEventListener('click', () => changePage(-1));
   nextPage.addEventListener('click', () => changePage(1));
@@ -379,17 +338,13 @@
     notify,
     setAccount(user, entries) {
       account = user;
-      const guest = () => JSON.parse(localStorage.getItem(storageKey) || '[]');
-      try {
-        saved = new Set(user ? entries.filter(i => i.lista === 'favorito').map(i => i.jogo) : guest());
-      } catch { saved = new Set(); }
-      watch.setAccount(user, entries.filter(i => i.lista === 'seguindo').map(i => i.jogo));
+      watch.setAccount(user, entries.map(i => i.jogo));
       update();
     }
   };
   setInterval(() => {
     if (nextExpiry <= Date.now()) update();
   }, 60000);
-  if (location.hash === '#seguindo') showCollection(false, true);
+  if (location.hash === '#seguindo') showCollection(true);
   else update();
 })();
