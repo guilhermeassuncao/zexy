@@ -1,7 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { createClient } from '@supabase/supabase-js';
-import { getPrice, indexPath, store } from './eshop.mjs';
+import { getPrice, indexPath } from './eshop.mjs';
 import { dealsFrom } from './promocoes.mjs';
+import { promotionSender, promotionTemplate } from './modelo-aviso-telegram.mjs';
 
 const { PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET } = process.env;
 if (!PUBLIC_SUPABASE_URL || !TELEGRAM_BOT_TOKEN) throw new Error('Configure a URL do Supabase e o token do bot.');
@@ -9,10 +10,11 @@ if (!PUBLIC_SUPABASE_URL || !TELEGRAM_BOT_TOKEN) throw new Error('Configure a UR
 async function telegram(method, body) {
   // Preserve the reservation if the network fails after Telegram may have accepted a message.
   try {
+    const multipart = body instanceof FormData;
     const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/${method}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
+      headers: multipart ? undefined : { 'Content-Type': 'application/json' },
+      body: multipart ? body : JSON.stringify(body),
       signal: AbortSignal.timeout(10000),
     });
     return await response.json();
@@ -74,8 +76,6 @@ await Promise.all(Array.from({ length: 4 }, async () => {
   }
 }));
 
-const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeZone: 'America/Sao_Paulo' });
 const notices = db.from('telegram_avisos');
 let sent = 0;
 let rejected = 0;
@@ -87,14 +87,7 @@ for (const [slug, game] of watches) {
   const start = Date.parse(game.startsAt);
   if (!(end > Date.now()) || start > Date.now()) continue;
   const promotion = new Date(Number.isFinite(start) ? start : end).toISOString();
-  const platform = slug.endsWith('-switch-2') ? 'Switch 2' : 'Switch';
-  const percent = Math.round(100 * (1 - game.price / game.regularPrice));
-  const message = [
-    `${game.title} · ${platform}`,
-    `${currency.format(game.price)} (${percent}% de desconto)`,
-    `Oferta até ${date.format(end)}`,
-    store + slug + '/',
-  ].join('\n');
+  const sendPromotion = promotionSender(telegram, promotionTemplate(slug, game), game);
 
   for (let offset = 0; end > Date.now(); offset += 500) {
     const { data: subscribers, error } = await db.from('telegram_seguimentos').select('user_id,chat_id')
@@ -109,9 +102,7 @@ for (const [slug, game] of watches) {
       if (reserveError) throw new Error('Falha ao reservar o aviso.');
       if (!data.length) continue;
 
-      const result = await telegram('sendMessage', {
-        chat_id, text: message, link_preview_options: { is_disabled: true },
-      });
+      const result = await sendPromotion(chat_id);
       if (result?.ok) {
         const { error: markError } = await notices.update({ enviado_em: new Date().toISOString() }).match(notice);
         if (markError) throw new Error('Aviso enviado, mas a confirmação não pôde ser salva.');
