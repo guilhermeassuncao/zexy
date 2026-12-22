@@ -93,6 +93,7 @@ const title = `${edition.title} · Preço e histórico no ${consoleName} | Zexy 
 const description = `Veja os preços registrados de ${edition.title} para ${consoleName} na Nintendo eShop Brasil.`;
 const release = process.env.GITHUB_SHA?.slice(0, 12);
 const gameStyles = release ? `../../jogo.css?v=${release}` : '../../jogo.css';
+const gameScript = release ? `../../jogo.js?v=${release}` : '../../jogo.js';
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -114,7 +115,7 @@ const gameStyles = release ? `../../jogo.css?v=${release}` : '../../jogo.css';
       @font-face{font-family:Arcade;src:url("${relative(arcade)}") format("woff2");font-display:swap}
       @font-face{font-family:Space;src:url("${relative(space)}") format("woff2");font-weight:300 700;font-display:swap}
     `} />
-    <script src="../../jogo.js" defer is:inline></script>
+    <script src={gameScript} defer is:inline></script>
   </head>
   <body class="game-page">
     <header>

@@ -1,6 +1,8 @@
 export async function startAccount(url, key, botName) {
   const followIntentKey = 'zexy-seguir-apos-login';
-  const oauthReturn = new URLSearchParams(location.search).has('code');
+  const parameters = new URLSearchParams(location.search);
+  const oauthReturn = parameters.has('code');
+  const authError = parameters.get('error_code') ?? parameters.get('error');
   let followAfterLogin;
   let returnToGuide = false;
   let returnToAccount = false;
@@ -42,6 +44,22 @@ export async function startAccount(url, key, botName) {
   let requestedSlug;
   let finishLogin = oauthReturn;
   let user, generation = 0, queue = Promise.resolve();
+
+  function showLoginError(expired = false) {
+    const recovery = find('login-recovery');
+    if (!recovery) return;
+    finishLogin = false;
+    followAfterLogin = undefined;
+    find('login-recovery-message').textContent = expired
+      ? 'A tentativa de entrar com Google expirou. Inicie o login novamente.'
+      : 'Não foi possível concluir o login com Google. Tente entrar novamente.';
+    recovery.hidden = false;
+    find('login-retry').onclick = () => user ? location.assign('/minha-conta/') : openAccount();
+    const current = new URL(location.href);
+    for (const name of ['error', 'error_code', 'error_description', 'code']) current.searchParams.delete(name);
+    history.replaceState(history.state, '', current);
+  }
+  if (authError) showLoginError(authError === 'bad_oauth_state' || authError === 'flow_state_expired');
 
   function firstVisit(id) {
     try { return localStorage.getItem('zexy-guia-avisos-' + id) !== '1'; }
@@ -197,6 +215,7 @@ export async function startAccount(url, key, botName) {
     telegram?.refresh();
   });
   client.auth.onAuthStateChange((event,session) => {
+    if (event === 'INITIAL_SESSION' && finishLogin && !session?.user) showLoginError();
     if (['INITIAL_SESSION','SIGNED_IN','SIGNED_OUT'].includes(event)) show(session?.user);
   });
 }

@@ -210,7 +210,7 @@
     status.textContent = points.length === 0 ? 'Nenhum preço registrado neste período.'
       : points.length === 1 ? 'Um registro neste período.'
       : samePrice ? `O mesmo preço foi confirmado em ${count}.`
-      : `${count} no período. Selecione um ponto para ver a data, o preço e a fonte.`;
+      : `${count} no período. Pontos próximos ficam agrupados. Abra a tabela para ver todos os registros.`;
     draw();
   }
 
@@ -218,29 +218,27 @@
     const groups = [];
     for (const point of points) {
       const [x, y] = position(point);
-      const previous = groups.at(-1);
-      if (previous && x - previous.firstX < 16 && point.y === previous.price && point.archived === previous.archived) {
-        previous.x = x;
-        previous.records.push(point);
-      } else {
-        groups.push({ firstX: x, x, y, price: point.y, archived: point.archived, records: [point] });
-      }
+      const nearby = groups.find(group => Math.abs(group.x - x) < 36 && Math.abs(group.y - y) < 36);
+      if (nearby) nearby.records.push(point);
+      else groups.push({ x, y, records: [point] });
     }
 
-    const buttons = groups.map(({ x, y, price, archived, records }) => {
+    const buttons = groups.map(({ x, y, records }) => {
       const count = records.length;
-      const priceLabel = money.format(price / 100);
-      const describe = point => `${point.dateLabel} · ${point.sourceLabel}`;
+      const singlePrice = records.every(point => point.y === records[0].y);
+      const priceLabel = singlePrice ? money.format(records[0].y / 100) : `${count} registros de preço`;
+      const describe = point => [singlePrice ? null : money.format(point.y / 100), point.dateLabel, point.sourceLabel].filter(Boolean).join(' · ');
       const labels = count <= 3 ? records.map(describe)
         : [`${count} registros`, describe(records[0]), describe(records.at(-1))];
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'history-point';
-      button.classList.toggle('is-archive', archived);
+      button.classList.toggle('is-archive', records.every(point => point.archived));
       button.classList.toggle('has-many', count > 1);
       button.style.left = `${x}px`;
       button.style.top = `${y}px`;
-      button.setAttribute('aria-label', [priceLabel, ...labels].join('. '));
+      const aria = singlePrice && count > 1 ? [`${count} registros`, priceLabel, ...labels] : [priceLabel, ...labels];
+      button.setAttribute('aria-label', aria.join('. '));
       const dot = document.createElement('span');
       dot.setAttribute('aria-hidden', 'true');
       if (count > 1) dot.textContent = count;

@@ -29,6 +29,9 @@ svg { flex-shrink: 0 }
 .sr-only, .skip:not(:focus) { position: absolute; overflow: hidden; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap }
 .skip:focus { position: absolute; z-index: 10; background: var(--panel); padding: 10px }
 .frame { width: min(1216px, 88%); margin-inline: auto }
+.login-recovery { margin-block: 12px; padding: 10px 15px; border: 1px solid #79589b; border-radius: 8px; background: #291c3e; }
+.login-recovery p { font-size: 14px; }
+.login-recovery button, #retry-offers { min-height: 44px; color: #e5c9ff; text-decoration: underline; text-underline-offset: 3px; }
 .i-heart { color: var(--pink) }
 .heart-inset { fill: #f93479 }
 .logo { max-width: 100%; height: auto }

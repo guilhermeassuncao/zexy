@@ -6,7 +6,8 @@
   const previousPage = find('#previous-offers');
   const nextPage = find('#next-offers');
   const pageSize = Number(pages.dataset.size);
-  const { offers, examples, checkedAt } = JSON.parse(find('#offer-data').textContent);
+  const { offers, totalOffers, examples, checkedAt, release } = JSON.parse(find('#offer-data').textContent);
+  const retryOffers = find('#retry-offers');
   const search = find('#search');
   const sort = find('#sort');
   const sidebar = find('#offer-sidebar');
@@ -34,7 +35,9 @@
   const toast = find('.toast');
   let account = null;
   const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
-  const all = offers.map((game, position) => ({ ...game, position, normalizedTitle: normalize(game.title), end: Date.parse(game.endsAt) }));
+  const prepare = games => games.map((game, position) => ({ ...game, position, normalizedTitle: normalize(game.title), end: Date.parse(game.endsAt) }));
+  let all = prepare(offers);
+  let catalogState = all.length < totalOffers ? 'idle' : 'ready';
   const number = new Intl.NumberFormat('pt-BR');
   const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
@@ -58,11 +61,52 @@
     ...examples, ...offers.map(game => ({ ...game, checkedAt })),
   ] });
 
+  function expandOffer([id, title, slug, price, regularPrice, endsAt, cover, genres, category, localSmallCover]) {
+    return {
+      id, title, slug, price, regularPrice, endsAt, cover, genres, category,
+      smallCover: localSmallCover || cover.replace(/\bw_768\b/, 'w_384'),
+      discount: Math.round(100 * (1 - price / regularPrice)),
+      platform: slug.endsWith('-switch-2') ? 'Switch 2' : 'Switch',
+      url: `https://www.nintendo.com/pt-br/store/products/${slug}/`,
+    };
+  }
+
+  function loadOffers() {
+    if (catalogState !== 'idle') return;
+    catalogState = 'loading';
+    const script = document.createElement('script');
+    script.src = `./ofertas.js?v=${release}`;
+    function finish(payload) {
+      script.remove();
+      if (payload?.checkedAt === checkedAt && Array.isArray(payload.records)) {
+        catalogState = 'ready';
+        const games = payload.records.map(expandOffer);
+        all = prepare(games);
+        watch.addGames(games, checkedAt);
+      } else catalogState = 'error';
+      update();
+    }
+    script.onload = () => {
+      const payload = window.zexyOffers;
+      delete window.zexyOffers;
+      finish(payload);
+    };
+    script.onerror = () => finish();
+    document.head.append(script);
+  }
+  retryOffers.addEventListener('click', () => {
+    catalogState = 'idle';
+    loadOffers();
+    update();
+  });
+
   function createCard(game) {
     const card = template.content.firstElementChild.cloneNode(true);
     card.dataset.id = game.id;
     card.dataset.slug = game.slug;
-    card.querySelector('.cover img').src = game.cover;
+    const image = card.querySelector('.cover img');
+    if (game.smallCover !== game.cover) image.srcset = `${game.smallCover} 384w, ${game.cover} 768w`;
+    image.src = game.cover;
     card.querySelector('.system-flag b').hidden = game.platform !== 'Switch 2';
     card.querySelector('.deal').textContent = `-${game.discount}%`;
     card.querySelector('.console-name').textContent = game.platform;
@@ -124,8 +168,13 @@
 
   function renderDraftFilters() {
     syncFilterControls(filterDrawer, draftFilters);
+    const apply = find('#apply-filters');
+    if (catalogState !== 'ready') {
+      apply.textContent = 'Ver ofertas';
+      return;
+    }
     const total = matchingGames(draftFilters).length;
-    find('#apply-filters').textContent = `Ver ${number.format(total)} ${total === 1 ? 'oferta' : 'ofertas'}`;
+    apply.textContent = `Ver ${number.format(total)} ${total === 1 ? 'oferta' : 'ofertas'}`;
   }
 
   function focusFilterToggle() {
@@ -140,19 +189,25 @@
     const categorized = Boolean(filters.genre || filters.category || filters.price);
     const direction = field === 'discount' ? -1 : 1;
     const now = Date.now();
+    const initialView = !term && !categorized && platform === 'all' && field === 'position' && page === 0;
+    if (watching ? Boolean(term) : !initialView || all.some(game => game.end <= now)) loadOffers();
+    const waitingForOffers = catalogState !== 'ready' && !initialView && !watching;
     nextExpiry = Infinity;
     for (const game of all) {
       if (game.end <= now) continue;
       nextExpiry = Math.min(nextExpiry, game.end);
     }
     const games = matchingGames(filters, now).sort((a, b) => direction * (a[field] - b[field]) || a.position - b.position);
-    const total = games.length;
-    pageCount = Math.ceil(total / pageSize);
-    page = Math.min(page, Math.max(0, pageCount - 1));
-    showPage(games.slice(page * pageSize, (page + 1) * pageSize));
+    const total = !watching && initialView && catalogState !== 'ready' ? totalOffers : games.length;
+    if (!waitingForOffers) {
+      pageCount = Math.ceil(total / pageSize);
+      page = Math.min(page, Math.max(0, pageCount - 1));
+      showPage(games.slice(page * pageSize, (page + 1) * pageSize));
+    }
+    grid.hidden = waitingForOffers;
     pages.hidden = pageCount <= 1;
-    previousPage.disabled = page === 0;
-    nextPage.disabled = page + 1 >= pageCount;
+    previousPage.disabled = waitingForOffers || page === 0;
+    nextPage.disabled = waitingForOffers || page + 1 >= pageCount;
     find('#offer-page').textContent = `Página ${number.format(page + 1)} de ${number.format(pageCount)}`;
 
     for (const chip of filterChips) {
@@ -169,7 +224,7 @@
     following.setAttribute('aria-pressed', String(watching));
     find('#ofertas').classList.toggle('watching', watching);
     find('.sort').hidden = watching;
-    sort.disabled = !total;
+    sort.disabled = !waitingForOffers && !total && !term;
     syncFilterControls(sidebar, filters);
     for (const tab of document.querySelectorAll('[data-console]')) tab.setAttribute('aria-pressed', String(tab.dataset.console === platform));
     const filterCount = Object.keys(filters).filter(key => filters[key] !== defaultFilters[key]).length;
@@ -184,8 +239,15 @@
     reset.hidden = !hasFilters && !watching;
     find('#active-filters').hidden = reset.hidden;
     const summary = watching ? (watch.size() === 1 ? '1 jogo seguido' : `${watch.size()} jogos seguidos`) : results;
-    find('#summary').textContent = query && watching ? 'Buscando na eShop' : summary;
-    empty.hidden = total > 0 || (watching && !term);
+    find('#summary').textContent = waitingForOffers
+      ? (catalogState === 'error' ? 'Não foi possível carregar todas as ofertas.' : 'Carregando ofertas…')
+      : query && watching ? 'Buscando na eShop' : summary;
+    retryOffers.hidden = !waitingForOffers || catalogState !== 'error';
+    empty.hidden = waitingForOffers || total > 0 || (watching && !term);
+    if (waitingForOffers) {
+      find('.watch-results').hidden = true;
+      return;
+    }
     watch.render({ term, platform, watching, total, categorized,
       offerSlugs: term && !categorized ? new Set(games.map(game => game.slug)) : null });
   }
@@ -228,6 +290,7 @@
     updateFilterLayout();
   });
   openFilters.addEventListener('click', () => {
+    loadOffers();
     draftFilters = { ...filters };
     renderDraftFilters();
     filterDrawer.showModal();
@@ -271,6 +334,7 @@
     page = 0;
     update();
   });
+  search.addEventListener('focus', loadOffers);
   find('#search-form').addEventListener('submit', event => {
     event.preventDefault();
     search.blur();
@@ -339,6 +403,7 @@
     setAccount(user, entries) {
       account = user;
       watch.setAccount(user, entries.map(i => i.jogo));
+      if (entries.length) loadOffers();
       update();
     }
   };

@@ -46,6 +46,17 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin }) {
     refresh();
   }
 
+  function addGames(games, checkedAt) {
+    for (const game of games) {
+      const current = known.get(game.slug);
+      withDetails.add(game.slug);
+      if ((current?.checkedAt ?? 0) > checkedAt) continue;
+      const snapshot = { ...game, checkedAt };
+      known.set(game.slug, snapshot);
+      if (tracked.has(game.slug)) applyPrice(game.slug, snapshot);
+    }
+  }
+
   function save() {
     if (!account) return;
     try { localStorage.setItem('zexy-seguindo-' + account.id, JSON.stringify([...tracked])); }
@@ -326,5 +337,5 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin }) {
   });
   more.addEventListener('click', () => { limit += 12; update(); });
   setInterval(refresh, 3600000);
-  return { render, toggle, setAccount, has: slug => tracked.has(slug), size: () => tracked.size };
+  return { render, toggle, setAccount, addGames, has: slug => tracked.has(slug), size: () => tracked.size };
 }

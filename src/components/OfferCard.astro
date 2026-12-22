@@ -4,7 +4,7 @@ import SwitchBadge from './SwitchBadge.astro';
 
 interface Props {
   game?: { id: string; slug: string; title: string; platform: string; price: number;
-    regularPrice: number; discount: number; endsAt: string; cover: string; url: string };
+    regularPrice: number; discount: number; endsAt: string; cover: string; smallCover: string; url: string };
   eager?: boolean;
 }
 const { game, eager = false } = Astro.props;
@@ -13,7 +13,7 @@ const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit'
 ---
 <article class="card" data-id={game?.id} data-slug={game?.slug}>
   <div class="cover">
-    <img src={game?.cover} alt="" width="768" height="432" loading={eager ? 'eager' : 'lazy'} />
+    <img src={game?.cover} srcset={game && game.smallCover !== game.cover ? `${game.smallCover} 384w, ${game.cover} 768w` : undefined} sizes="(max-width: 349px) 92vw, (max-width: 760px) 48vw, 360px" alt="" width="768" height="432" loading={eager ? 'eager' : 'lazy'} />
     <SwitchBadge platform={game?.platform} />
     <span class="deal">{game && `-${game.discount}%`}</span>
   </div>

@@ -13,23 +13,19 @@ import OfferFilters from '../components/OfferFilters.astro';
 import SwitchBadge from '../components/SwitchBadge.astro';
 import catalogue from '../data/offers.json';
 import suggestions from '../data/sugestoes.json';
-import { offerCategory } from '../../scripts/promocoes.mjs';
+import { getOffers } from '../lib/vitrine';
 
 const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/capas/*.jpg', { eager: true });
 // Keep the built page usable directly from dist/index.html as well as over HTTP.
 const local = (src: string) => src.replace(/^\//, './');
 const logo = await getImage({ src: brandArt, width: 600, format: 'webp', quality: 95 });
 const favicon = await getImage({ src: controller, width: 64, format: 'png' });
-const hero = await getImage({ src: scene, format: 'webp', quality: 93 });
-const offers = await Promise.all(catalogue.games.filter(game => Date.parse(game.endsAt) > Date.now()).map(async game => {
-  const { id, title, url, platform, price, regularPrice, endsAt } = game;
-  const src = covers[`../assets/capas/${id}.jpg`]?.default;
-  const cover = src ? local((await getImage({ src, width: 768, format: 'webp', quality: 88 })).src) : game.cover || local(favicon.src);
-  const discount = Math.round(100 * (1 - price / regularPrice));
-  const genres = game.genres || [];
-  const category = 'category' in game ? game.category : offerCategory(id);
-  return { id, title, url, platform, price, regularPrice, endsAt, cover, discount, genres, category, slug: url.split('/').at(-2)! };
-}));
+const [hero, heroSmall, heroMedium, offers] = await Promise.all([
+  getImage({ src: scene, width: scene.width, format: 'webp', quality: 85 }),
+  getImage({ src: scene, width: 960, format: 'webp', quality: 82 }),
+  getImage({ src: scene, width: 1440, format: 'webp', quality: 83 }),
+  getOffers(),
+]);
 const genreOptions = [...new Set(offers.flatMap(game => game.genres))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 const categories = [
   ['game', 'Jogo'], ['dlc', 'Conteúdo extra (DLC)'], ['bundle', 'Pacote'], ['upgrade', 'Pacote de melhoria'],
@@ -40,8 +36,11 @@ const examples = await Promise.all(suggestions.map(async game => {
     : ('cover' in game && typeof game.cover === 'string' ? game.cover : null);
   return { ...game, cover };
 }));
-const gamesJson = JSON.stringify({ offers, examples, checkedAt: catalogue.checkedAt }).replace(/</g, '\\u003c');
 const pageSize = 36;
+const release = process.env.GITHUB_SHA?.slice(0, 12) ?? catalogue.checkedAt;
+const gamesJson = JSON.stringify({
+  offers: offers.slice(0, pageSize), totalOffers: offers.length, examples, checkedAt: catalogue.checkedAt, release,
+}).replace(/</g, '\\u003c');
 const platforms = [
   { name: 'Nintendo', icon: 'switch', color: '#ff414f', live: true },
   { name: 'PlayStation', icon: 'playstation', color: '#5087ff', live: false },
@@ -66,11 +65,11 @@ const platforms = [
     @font-face {font-family:Arcade;src:url("${local(arcadeFont)}") format("woff2");font-display:swap}
     @font-face {font-family:Space;src:url("${local(bodyFont)}") format("woff2");font-weight:300 700;font-display:swap}
   `} />
-  <link rel="stylesheet" href="./portal.css" is:inline />
+  <link rel="stylesheet" href={`./portal.css?v=${release}`} is:inline />
   <link rel="stylesheet" href="./seguindo.css" is:inline />
   <script id="offer-data" type="application/json" is:inline set:html={gamesJson}></script>
-  <script src="./seguindo.js" is:inline defer></script>
-  <script src="./portal.js" is:inline defer></script>
+  <script src={`./seguindo.js?v=${release}`} is:inline defer></script>
+  <script src={`./portal.js?v=${release}`} is:inline defer></script>
 </head>
 <body id="inicio">
   <a href="#ofertas" class="skip">Ir para as ofertas</a>
@@ -94,12 +93,16 @@ const platforms = [
     </div>
   </header>
   <main>
+    <div class="frame login-recovery" id="login-recovery" hidden>
+      <p id="login-recovery-message" role="alert"></p>
+      <button type="button" id="login-retry">Tentar entrar novamente</button>
+    </div>
     <button class="alert-strip" hidden>
       <Icon name="bell" size={18}/><span role="status"></span><strong>Ver agora</strong>
     </button>
     <section class="hero" aria-labelledby="hero-title">
       <div class="scene" aria-hidden="true">
-        <img src={local(hero.src)} alt="" width={scene.width} height={scene.height} fetchpriority="high"/>
+        <img src={local(hero.src)} srcset={`${local(heroSmall.src)} 960w, ${local(heroMedium.src)} 1440w, ${local(hero.src)} ${scene.width}w`} sizes="100vw" alt="" width={scene.width} height={scene.height} fetchpriority="high"/>
         <span class="glint"></span><span class="glint"></span><span class="glint"></span>
       </div>
       <div class="frame hero-copy">
@@ -172,6 +175,7 @@ const platforms = [
         <h3>Nenhum jogo encontrado</h3>
         <p>Tente outro nome ou altere os filtros.</p>
       </div>
+      <button type="button" id="retry-offers" hidden>Tentar carregar as ofertas novamente</button>
       <div class="grid" id="grid">
         {offers.slice(0, pageSize).map((game, i) => <OfferCard game={game} eager={i < 4}/>) }
       </div>
