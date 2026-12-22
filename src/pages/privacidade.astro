@@ -12,6 +12,7 @@ const local = (src: string) => src.replace(/^\//, '../');
 const contactName = import.meta.env.PUBLIC_ZEXY_RESPONSAVEL?.trim();
 const email = import.meta.env.PUBLIC_ZEXY_EMAIL_CONTATO?.trim() ?? '';
 const contactEmail = /^[a-z0-9_.+-]+@(?:[a-z0-9-]+\.)+[a-z0-9-]+$/i.test(email) ? email : undefined;
+const telegramAvailable = /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(import.meta.env.PUBLIC_TELEGRAM_BOT_USERNAME ?? '');
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -59,6 +60,11 @@ const contactEmail = /^[a-z0-9_.+-]+@(?:[a-z0-9-]+\.)+[a-z0-9-]+$/i.test(email) 
             <li>O player do YouTube só é carregado ao abrir um trailer. Ao visitar a Nintendo eShop ou outro link externo, valem as políticas daquele serviço.</li>
           </ul>
         </section>
+        {telegramAvailable && <section aria-labelledby="telegram-privacy-title">
+          <h2 id="telegram-privacy-title">Avisos no Telegram</h2>
+          <p>Ao conectar o Telegram, o Zexy guarda o identificador da conversa com o bot para enviar avisos sobre os jogos que você segue. Também registra os avisos processados para evitar mensagens repetidas.</p>
+          <p>Você pode interromper os avisos e remover o vínculo com a conversa em <strong>Minha conta → Desconectar Telegram</strong>.</p>
+        </section>}
         <section id="contato" aria-labelledby="contato-title">
           <h2 id="contato-title">Contato e seus direitos</h2>
           {contactName && <p>O tratamento de dados do Zexy Games é de responsabilidade de <strong>{contactName}</strong>.</p>}
