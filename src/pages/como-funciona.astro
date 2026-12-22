@@ -6,6 +6,7 @@ import brand from '../assets/zexy-games-pixel-v2.png';
 import controller from '../assets/zexy-games-icone.png';
 import Conta from '../components/Conta.astro';
 import Icon from '../components/Icon.astro';
+import Seo from '../components/Seo.astro';
 
 const logo = await getImage({ src: brand, width: 450, format: 'webp' });
 const icon = await getImage({ src: controller, width: 64, format: 'png' });
@@ -21,9 +22,8 @@ const steps = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#100b1d" />
-    <title>Como receber avisos no Telegram | Zexy Games</title>
-    <meta name="description" content="Veja como seguir jogos e conectar o Telegram para receber avisos de promoção do Zexy Games." />
-    <link rel="canonical" href={new URL('/como-funciona/', Astro.site)} />
+    <Seo path="/como-funciona/" title="Aviso de promoção da eShop no Telegram | Zexy Games"
+      description="Siga um jogo de Nintendo Switch, conecte o Telegram e receba uma mensagem quando ele entrar em promoção na eShop Brasil. Veja o passo a passo." />
     <link rel="icon" href={icon.src} />
     <link rel="stylesheet" href="../portal.css" is:inline />
     <style is:inline set:html={`

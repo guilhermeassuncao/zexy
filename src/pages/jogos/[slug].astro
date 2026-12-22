@@ -11,12 +11,14 @@ import GameGallery from '../../components/GameGallery.astro';
 import GameDetails from '../../components/GameDetails.astro';
 import PriceHistory from '../../components/PriceHistory.astro';
 import PhysicalOffer from '../../components/PhysicalOffer.astro';
+import Seo from '../../components/Seo.astro';
 import history from '../../data/historico.json';
 import storeDetails from '../../data/fichas-nintendo.json';
 import editorialData from '../../data/curadoria-jogos.json';
 import catalogue from '../../data/offers.json';
 import shopee from '../../data/shopee.json';
 import type { GameEditorial, PriceObservation } from '../../lib/editorial';
+import { gameSeo, shareImage } from '../../lib/seo.js';
 import { physicalOffer } from '../../lib/shopee.js';
 import { store } from '../../../scripts/eshop.mjs';
 import { compareOfferPrice, priceTimeline, productSlug } from '../../../scripts/historico.mjs';
@@ -92,9 +94,7 @@ const discount = offer ? Math.round(100 * (1 - offer.price / offer.regularPrice)
 const eshop = `${store}${slug}/`;
 const art = cover ? relative(cover).replace('c_limit,w_320/', 'c_limit,w_960/') : null;
 const displayName = edition.title.replace(/: ([AaOo]) /, ': $1\u00a0');
-const canonical = new URL(`/jogos/${slug}/`, Astro.site);
-const title = `${edition.title} · Preço e histórico no ${consoleName} | Zexy Games`;
-const description = `Veja os preços registrados de ${edition.title} para ${consoleName} na Nintendo eShop Brasil.`;
+const seo = gameSeo({ name: edition.title, platform: consoleName.replace('Nintendo ', ''), lastPrice: latest[1] / 100, offer });
 const release = process.env.GITHUB_SHA?.slice(0, 12);
 const gameStyles = release ? `../../jogo.css?v=${release}` : '../../jogo.css';
 const gameScript = release ? `../../jogo.js?v=${release}` : '../../jogo.js';
@@ -105,13 +105,7 @@ const gameScript = release ? `../../jogo.js?v=${release}` : '../../jogo.js';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#100b1d" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    {cover && <meta property="og:image" content={new URL(cover, Astro.site)} />}
+    <Seo path={`/jogos/${slug}/`} {...seo} image={shareImage(edition.cover)} imageAlt={`Capa de ${edition.title}`} />
     <link rel="icon" href={relative(icon)} />
     <link rel="stylesheet" href="../../portal.css" is:inline />
     <link rel="stylesheet" href={gameStyles} is:inline />

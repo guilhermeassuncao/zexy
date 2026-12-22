@@ -5,6 +5,7 @@ import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-
 import brand from '../assets/zexy-games-pixel-v2.png';
 import controller from '../assets/zexy-games-icone.png';
 import Icon from '../components/Icon.astro';
+import Seo from '../components/Seo.astro';
 
 const logo = await getImage({ src: brand, width: 450, format: 'webp' });
 const favicon = await getImage({ src: controller, width: 64, format: 'png' });
@@ -20,9 +21,8 @@ const telegramAvailable = /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(import.meta.env.PU
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#100b1d" />
-    <meta name="description" content="Veja como o Zexy Games usa os dados de login e jogos seguidos e como solicitar informações sobre sua conta." />
-    <title>Privacidade e contato | Zexy Games</title>
-    <link rel="canonical" href={new URL('/privacidade/', Astro.site)} />
+    <Seo path="/privacidade/" title="Privacidade e contato | Zexy Games"
+      description="Veja como o Zexy Games usa os dados de login e jogos seguidos e como solicitar informações sobre sua conta." />
     <link rel="icon" href={local(favicon.src)} />
     <link rel="stylesheet" href="../portal.css" is:inline />
     <style is:inline set:html={`

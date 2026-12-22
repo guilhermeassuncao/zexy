@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { descriptionLimit, gameSeo, shareImage, titleLimit } from '../src/lib/seo.js';
+
+const plain = text => text.replace(/\u00a0/g, ' ');
+const offer = { price: 44.99, regularPrice: 59.99, endsAt: '2027-01-04T07:59:59Z' };
+
+test('a oferta aparece na descrição e no link compartilhado, nunca no título da busca', () => {
+  const seo = gameSeo({ name: 'Tunic', platform: 'Switch 2', lastPrice: 44.99, offer });
+  assert.equal(seo.title, 'Tunic para Switch 2: preço e histórico | Zexy Games');
+  assert.equal(plain(seo.shareTitle), 'Tunic por R$ 44,99 (−25%)');
+  assert.match(plain(seo.description), /^Tunic para Switch 2 por R\$ 44,99, 25% de desconto na eShop Brasil até 04\/01\/2027\./);
+});
+
+test('sem oferta, o texto fala em último preço e não promete desconto', () => {
+  const seo = gameSeo({ name: 'Tunic', platform: 'Switch', lastPrice: 29.99 });
+  assert.match(plain(seo.description), /^Último preço de Tunic para Switch na Nintendo eShop Brasil: R\$ 29,99\./);
+  assert.doesNotMatch(`${seo.shareTitle} ${seo.description}`, /desconto|%/);
+});
+
+test('o console não se repete quando já está no nome', () => {
+  const { title } = gameSeo({ name: 'Absolum - Nintendo Switch 2 Edition', platform: 'Switch 2', lastPrice: 1 });
+  assert.equal(title.match(/Switch/g).length, 1);
+});
+
+test('nos jogos reais, os textos cabem na busca e cada console tem o seu título', () => {
+  const history = JSON.parse(readFileSync(new URL('../src/data/historico.json', import.meta.url), 'utf8'));
+  const owners = new Map();
+  for (const [slug, game] of Object.entries(history)) {
+    const platform = slug.endsWith('-switch-2') ? 'Switch 2' : 'Switch';
+    const { title, description } = gameSeo({ name: game.title, platform, lastPrice: 199.9, offer: { ...offer, price: 199.9, regularPrice: 399.9 } });
+    const name = game.title.replace(/\s+/g, ' ').trim();
+    if (name.length + 14 <= titleLimit) assert.ok(title.length <= titleLimit, title);
+    if (name.length <= 70) assert.ok(description.length <= descriptionLimit, description);
+    // Só pode repetir quando a própria Nintendo usa o mesmo nome no mesmo console.
+    const owner = owners.get(title);
+    if (owner) assert.equal(owner.toLowerCase(), `${name}|${platform}`.toLowerCase());
+    owners.set(title, `${name}|${platform}`);
+  }
+});
+
+test('a capa vira JPG de 1200 por 630, e endereço de fora não é aceito', () => {
+  const base = 'https://assets.nintendo.com/image/upload/';
+  assert.equal(shareImage(`${base}c_limit,w_768,q_auto,f_auto/store/a/b`), `${base}c_fill,w_1200,h_630,f_jpg,q_auto/store/a/b`);
+  assert.equal(shareImage('https://exemplo.test/capa.jpg'), null);
+  assert.equal(shareImage(null), null);
+});

@@ -5,6 +5,7 @@ import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-
 import brand from '../../assets/zexy-games-pixel-v2.png';
 import controller from '../../assets/zexy-games-icone.png';
 import Icon from '../../components/Icon.astro';
+import Seo from '../../components/Seo.astro';
 import history from '../../data/historico.json';
 import { byInitial } from '../../lib/indice.js';
 
@@ -29,9 +30,8 @@ const title = `Jogos de Switch com ${letra === '0-9' ? 'números' : `a letra ${l
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#100b1d" />
-    <title>{title} | Zexy Games</title>
-    <meta name="description" content={`${title} e o histórico de preços de cada um na Nintendo eShop Brasil.`} />
-    <link rel="canonical" href={new URL(`/catalogo/${letra}/`, Astro.site)} />
+    <Seo path={`/catalogo/${letra}/`} title={`${title}: preços | Zexy Games`}
+      description={`${title} na Nintendo eShop Brasil. Abra a ficha para ver o preço em reais, o histórico e a data final da promoção.`} />
     <link rel="icon" href={local(favicon.src)} />
     <link rel="stylesheet" href="../../portal.css" is:inline />
     <style is:inline set:html={`

@@ -4,6 +4,7 @@ import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2
 import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 import art from '../../assets/zexy-games-pixel-v2.png';
 import icon from '../../assets/zexy-games-icone.png';
+import Seo from '../../components/Seo.astro';
 import catalogue from '../../data/offers.json';
 const logo = await getImage({src:art,width:552,format:'webp'});
 const favicon = await getImage({src:icon,width:64,format:'png'});
@@ -24,10 +25,9 @@ const picks = [
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title} | Zexy Games</title>
-  <meta name="description" content="Jogos em oferta na eShop brasileira por até R$ 50, em ordem de preço. Confira o console, a economia em reais e a data final de cada promoção."/>
+  <Seo path="/guias/jogos-switch-ate-50-reais/" title="Jogos de Switch até R$ 50 na eShop Brasil | Zexy Games"
+    description="Jogos de Nintendo Switch e Switch 2 em oferta na eShop Brasil por até R$ 50, em ordem de preço, com a economia em reais e a data final da promoção." />
   <link rel="icon" href={local(favicon.src)}/>
-  <link rel="canonical" href={new URL('/guias/jogos-switch-ate-50-reais/',Astro.site)} />
   <link rel="stylesheet" href="../../portal.css" />
   <style is:inline set:html={`
     @font-face{font-family:Arcade;src:url("${local(arcade)}") format("woff2");font-display:swap}

@@ -10,6 +10,7 @@ import Icon from '../components/Icon.astro';
 import Conta from '../components/Conta.astro';
 import OfferCard from '../components/OfferCard.astro';
 import OfferFilters from '../components/OfferFilters.astro';
+import Seo from '../components/Seo.astro';
 import SwitchBadge from '../components/SwitchBadge.astro';
 import catalogue from '../data/offers.json';
 import suggestions from '../data/sugestoes.json';
@@ -53,13 +54,8 @@ const platforms = [
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#100b1d" />
-  <meta name="description" content="Compare descontos de jogos de Nintendo Switch e Switch 2 na eShop Brasil e siga jogos para receber avisos de promoção." />
-  <title>Ofertas de Nintendo Switch e Switch 2 na eShop Brasil | Zexy Games</title>
-  <link rel="canonical" href={Astro.site} />
-  <meta property="og:title" content="Zexy Games · Promoções da Nintendo eShop Brasil" />
-  <meta property="og:description" content="Compare preços em reais, veja quando termina cada desconto e siga jogos de Switch e Switch 2." />
-  <meta property="og:image" content={new URL(hero.src, Astro.site).href} />
-  <meta property="og:url" content={Astro.site} />
+  <Seo path="/" title="Promoções de Switch e Switch 2 na eShop Brasil | Zexy Games"
+    description="Veja os jogos de Nintendo Switch e Switch 2 em promoção na eShop Brasil, com preço em reais e data final. Siga um jogo e receba o aviso no Telegram." />
   <link rel="icon" type="image/png" sizes="64x64" href={local(favicon.src)} />
   <style is:inline set:html={`
     @font-face {font-family:Arcade;src:url("${local(arcadeFont)}") format("woff2");font-display:swap}
