@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-22",
-  "checkedAt": 1797945700233,
+  "checkedAt": 1797958457303,
   "games": [
     {
       "id": "70010000105851",
@@ -27151,6 +27151,20 @@
       "category": "bundle"
     },
     {
+      "id": "70070000033944",
+      "title": "Astro Party EX - Stellar Edition",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 16.99,
+      "startsAt": "2026-12-21T17:00:00Z",
+      "endsAt": "2027-01-04T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/astro-party-ex-stellar-edition-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000033944/7786ae9d7eabdb9ead291880268cd050935c6323eeb00394a2c23c124a91cfc5",
+      "publisher": "Wild Rooster",
+      "genres": [],
+      "category": "bundle"
+    },
+    {
       "id": "70050000068876",
       "title": "Astro Party EX - Stellar Upgrade",
       "platform": "Switch",
@@ -45548,6 +45562,22 @@
       "publisher": "Ocean Media",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000084083",
+      "title": "Hentai Girls: Otaku Love",
+      "platform": "Switch",
+      "price": 15.31,
+      "regularPrice": 46,
+      "startsAt": "2026-12-11T08:00:00Z",
+      "endsAt": "2027-01-02T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/hentai-girls-otaku-love-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000084083/89627c198c8b1b8239b56c55bb28e6abe402df256e5d34d81ce064210768b91a",
+      "publisher": "Pakotime",
+      "genres": [
+        "Quebra-cabeça"
       ],
       "category": "game"
     },
@@ -76031,8 +76061,7 @@
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000098880/4aa40f0616eb6c91011a28175b0a043e31fc820f42ac86f552f2d1e4c1a67e47",
       "publisher": "Entalto Publishing",
       "genres": [
-        "Estratégia",
-        "RPG"
+        "Estratégia"
       ],
       "category": "game"
     },
@@ -126256,6 +126285,23 @@
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000131036/de6baea5f87dc7d89fc098c5f05035543c1ef0d24a11b1ae92e8ba698537c457",
       "publisher": "HuneX",
       "genres": [
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000140803",
+      "title": "Demon Turf",
+      "platform": "Switch 2",
+      "price": 187.19,
+      "regularPrice": 233.99,
+      "startsAt": "2026-12-22T14:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/demon-turf-switch-2/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch2/70010000140803/a1becd83e044c62eae8c814ca24ab4a7d16e97f83f94cfca731eeb71e43fc865",
+      "publisher": "Playtonic Friends",
+      "genres": [
+        "Ação",
         "Aventura"
       ],
       "category": "game"
