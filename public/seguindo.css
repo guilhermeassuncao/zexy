@@ -14,6 +14,8 @@
 #watch-intro { background: linear-gradient(112deg,#3c1765,#201135); border: 1px solid #683aa0; padding: 24px; border-radius: 10px; margin-bottom: 32px }
 #watch-intro h3, .watch-results h3 { font: 400 34px/1.1 var(--arcade) }
 #watch-intro p { max-width: 640px; color: #e4d6fc; margin-top: 6px; font-size: 15px }
+#watch-telegram-settings { min-height: 44px; margin-top: 12px; padding: 0 13px; border: 1px solid #986bc7; border-radius: 7px; background: #35204d; color: #f2e8ff; font-size: 14px; font-weight: 700 }
+#watch-telegram-settings:hover { background: #533376 }
 #grid:has(.card) ~ .watch-results { margin-top: 34px }
 .watch-hint { margin-top: 6px; color: var(--muted); font-size: 14px }
 .watch-items { display: grid; margin-top: 17px; gap: 10px }

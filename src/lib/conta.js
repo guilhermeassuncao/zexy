@@ -28,12 +28,45 @@ export async function startAccount(url, key, botName) {
   const status = find('account-status');
   const detailButton = find('game-follow');
   const gameSlug = detailButton?.dataset.slug;
-  const telegram = telegramSettings(client, find, botName);
-  const lists = gameSlug ? detailList(detailButton, find('game-follow-status'), telegram && find('game-alert-settings'), openAccount)
+  const lists = gameSlug ? detailList(detailButton, find, openAccount, botName)
     : window.zexyLists;
+  const watchStatus = find('watch-telegram-status');
+  const watchSettings = find('watch-telegram-settings');
+  const telegram = telegramSettings(client, find, botName, updateTelegramStatus);
+  if (watchSettings) watchSettings.onclick = () => openAccount();
   const table = () => client.from('listas_jogos');
   let requestedSlug;
+  let setupPrompted = false;
   let user, generation = 0, queue = Promise.resolve();
+
+  function updateTelegramStatus(state) {
+    lists.setTelegramState?.(state);
+    if (!watchStatus) return;
+    const messages = {
+      guest: 'Entre com Google e conecte o Telegram para receber os avisos dos jogos que você segue.',
+      checking: 'Conferindo se seu Telegram está conectado.',
+      unlinked: 'Conecte seu Telegram para receber mensagens privadas quando os jogos que você segue entrarem em promoção.',
+      linking: 'Toque em Iniciar no bot do Zexy para concluir a conexão.',
+      connected: `Avisos ativados. O @${botName} envia uma mensagem privada no seu Telegram por promoção de cada jogo seguido.`,
+      error: 'Não foi possível confirmar se seu Telegram está conectado.',
+    };
+    watchStatus.textContent = messages[state];
+    showTelegramAction(watchSettings, state);
+  }
+
+  async function afterFollow() {
+    const rev = generation;
+    const state = await telegram?.refresh();
+    if (rev !== generation) return;
+    if (!setupPrompted && ['unlinked','linking'].includes(state)) {
+      setupPrompted = true;
+      openAccount(undefined, 'follow');
+    } else if (state === 'connected') {
+      lists.notify('Jogo seguido. Os avisos serão enviados no seu Telegram.');
+    } else {
+      lists.notify(telegram ? 'Jogo seguido. Confira a conexão do Telegram em Minha conta.' : 'Jogo seguido.');
+    }
+  }
   function task(operation) {
     const rev = generation;
     const id = user?.id;
@@ -68,7 +101,7 @@ export async function startAccount(url, key, botName) {
         if (data.length<500) break;
       }
       if (rev === generation) {
-        lists.setAccount({ id, change }, rows);
+        lists.setAccount({ id, change, afterFollow }, rows);
         const missing = !gameSlug && localEntries().some(entry => !rows.some(row => row.jogo === entry.jogo));
         find('merge').hidden = !missing;
         status.textContent = 'Listas sincronizadas.';
@@ -80,6 +113,7 @@ export async function startAccount(url, key, botName) {
     if (user !== undefined && next?.id === user?.id) return;
     generation++;
     user = next;
+    setupPrompted = false;
     if (button) {
       button.hidden = false;
       label.textContent = next ? 'Conta' : 'Entrar';
@@ -90,7 +124,7 @@ export async function startAccount(url, key, botName) {
     find('merge').hidden = true;
     status.textContent = next ? 'Sincronizando…' : '';
     info.textContent = next ? next.email || 'Conta conectada' : 'Entre para acessar sua lista de jogos seguidos.';
-    lists.setAccount(next ? {id:next.id, change} : null, [], Boolean(next));
+    lists.setAccount(next ? {id:next.id, change, afterFollow} : null, [], Boolean(next));
     telegram?.setUser(next?.id);
     if (!next) return;
     const intent = followAfterLogin;
@@ -101,13 +135,18 @@ export async function startAccount(url, key, botName) {
     }
     change('seguindo', intent.slug, true).then(saved => {
       if (saved && intent.detail === true) location.replace(`/jogos/${intent.slug}/`);
-      else sync();
+      else {
+        sync();
+        if (saved) afterFollow();
+      }
     });
   }
-  function openAccount(slug) {
+  function openAccount(slug, view) {
     requestedSlug = slug;
-    title.textContent = !user && slug ? 'Entre para seguir este jogo' : 'Sua conta';
-    if (!user) info.textContent = 'Entre com Google para seguir jogos. Conecte o Telegram na sua conta para receber avisos de promoção.';
+    title.textContent = user && view === 'follow' ? 'Jogo seguido'
+      : !user && slug ? 'Entre para seguir este jogo' : 'Sua conta';
+    info.textContent = user ? user.email || 'Conta conectada'
+      : 'Use o Google para salvar o jogo na sua conta. Depois, conecte seu Telegram para receber uma mensagem privada do bot do Zexy quando houver promoção.';
     if (!dialog.open) dialog.showModal();
     if (user) sync();
     else signin.focus();
@@ -135,27 +174,57 @@ export async function startAccount(url, key, botName) {
   };
   window.addEventListener('focus', () => {
     if (user) sync();
-    if (dialog.open) telegram?.refresh();
+    telegram?.refresh();
   });
   client.auth.onAuthStateChange((event,session) => {
     if (['INITIAL_SESSION','SIGNED_IN','SIGNED_OUT'].includes(event)) show(session?.user);
   });
 }
 
-function detailList(button, status, settings, openAccount) {
+function showTelegramAction(button, state) {
+  const labels = {
+    guest: 'Entrar com Google',
+    unlinked: 'Conectar meu Telegram',
+    linking: 'Concluir conexão',
+    connected: 'Gerenciar Telegram',
+    error: 'Verificar conexão',
+  };
+  button.hidden = !labels[state];
+  if (!button.hidden) button.textContent = labels[state];
+}
+
+function detailList(button, find, openAccount, botName) {
+  const panel = find('game-follow-panel');
+  const title = find('game-follow-title').querySelector('span');
+  const status = find('game-follow-status');
+  const settings = find('game-alert-settings');
   const label = button.querySelector('span');
   let account;
+  let telegramState = 'guest';
   let following = false;
   let changing = false;
+  let loading = false;
 
   function render() {
-    label.textContent = following ? 'Seguindo' : 'Seguir jogo';
-    button.title = following ? 'Deixar de seguir' : 'Seguir jogo';
-    button.setAttribute('aria-pressed', String(following));
-    if (settings) settings.hidden = !following;
+    const active = following && telegramState === 'connected';
+    panel.dataset.following = String(following);
+    panel.dataset.alerts = active ? 'active' : '';
+    title.textContent = active ? 'Avisos ativados no Telegram' : 'Avisos de promoção';
+    label.textContent = following ? 'Deixar de seguir' : 'Seguir jogo';
+    if (loading) status.textContent = 'Conferindo se você já segue este jogo.';
+    else if (!following && !account) status.textContent = 'Entre com Google para seguir o jogo. Conecte seu Telegram para receber avisos por mensagem privada.';
+    else if (!following) status.textContent = telegramState === 'connected'
+      ? 'Siga este jogo para receber avisos de promoção no seu Telegram.'
+      : 'Siga este jogo e conecte seu Telegram para receber avisos de promoção.';
+    else if (active) status.textContent = `O @${botName} avisa por mensagem privada no seu Telegram. É um aviso por promoção, inclusive se a oferta já estiver em andamento.`;
+    else if (telegramState === 'checking') status.textContent = 'Jogo seguido. Conferindo se seu Telegram está conectado.';
+    else if (telegramState === 'linking') status.textContent = 'Jogo seguido. Toque em Iniciar no bot do Zexy para ativar os avisos.';
+    else if (telegramState === 'error') status.textContent = 'Jogo seguido. Verifique a conexão para confirmar se vai receber avisos.';
+    else status.textContent = 'Jogo seguido. Conecte seu Telegram para ativar os avisos deste jogo.';
+    showTelegramAction(settings, following ? telegramState : 'checking');
   }
 
-  if (settings) settings.onclick = () => openAccount();
+  settings.onclick = () => openAccount();
   button.onclick = async () => {
     if (!account) {
       openAccount(button.dataset.slug);
@@ -166,7 +235,6 @@ function detailList(button, status, settings, openAccount) {
     if (await account.change('seguindo', button.dataset.slug, add)) {
       following = add;
       render();
-      status.textContent = add ? 'Jogo adicionado à sua lista de seguidos.' : 'Você deixou de seguir este jogo.';
     }
     changing = button.disabled = false;
   };
@@ -175,46 +243,63 @@ function detailList(button, status, settings, openAccount) {
       status.textContent = message;
       if (!changing) button.disabled = false;
     },
-    setAccount(user, entries, loading = false) {
+    setAccount(user, entries, checking = false) {
       account = user;
+      loading = checking;
       following = entries.some(entry => entry.lista === 'seguindo' && entry.jogo === button.dataset.slug);
-      button.hidden = false;
+      panel.hidden = false;
       button.disabled = loading || changing;
+      render();
+    },
+    setTelegramState(state) {
+      telegramState = state;
       render();
     },
   };
 }
 
-function telegramSettings(client, find, botName) {
+function telegramSettings(client, find, botName, onStateChange) {
   if (!/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(botName || '')) return;
   const section = find('telegram');
   const connect = find('telegram-connect');
   const open = find('telegram-open');
+  const check = find('telegram-check');
   const disconnect = find('telegram-disconnect');
   const status = find('telegram-status');
   let userId;
   let revision = 0;
   let pending = false;
+  let state = 'guest';
 
-  function render(connected) {
-    connect.hidden = connected;
-    disconnect.hidden = !connected;
-    if (connected) {
-      open.hidden = true;
-      open.removeAttribute('href');
-    }
-    status.textContent = connected ? 'Telegram conectado. Você receberá avisos dos jogos que segue.'
-      : open.hidden ? 'Receba um aviso quando um jogo que você segue entrar em promoção.'
-      : 'Abra o bot e toque em Iniciar para concluir a conexão.';
+  function render(next) {
+    state = next;
+    connect.hidden = !['unlinked','linking'].includes(state);
+    connect.textContent = state === 'linking' ? 'Gerar novo link' : 'Conectar meu Telegram';
+    open.hidden = state !== 'linking';
+    check.hidden = !['linking','error'].includes(state);
+    disconnect.hidden = state !== 'connected';
+    if (state === 'connected') open.removeAttribute('href');
+    const messages = {
+      guest: '',
+      checking: 'Conferindo a conexão com o Telegram.',
+      unlinked: 'Conecte seu Telegram para receber uma mensagem privada do bot do Zexy quando um jogo que você segue estiver em promoção.',
+      linking: `Abra o @${botName}, toque em Iniciar no Telegram e volte aqui para verificar a conexão.`,
+      connected: `Telegram conectado. Os avisos chegam na conversa privada com o @${botName}, uma vez por promoção de cada jogo seguido.`,
+      error: 'Não foi possível confirmar a conexão. Tente verificar novamente.',
+    };
+    status.textContent = messages[state];
+    onStateChange(state);
+    return state;
   }
 
   async function refresh() {
-    if (!userId || pending) return;
+    if (!userId || pending) return state;
     const request = ++revision;
     const { data, error } = await client.rpc('telegram_conectado');
-    if (request !== revision) return;
-    if (error) status.textContent = 'Não foi possível consultar o Telegram.';
-    else render(data);
+    if (request !== revision) return state;
+    if (error) return render('error');
+    if (data) return render('connected');
+    return render(open.hasAttribute('href') ? 'linking' : 'unlinked');
   }
 
   async function update(action) {
@@ -230,16 +315,17 @@ function telegramSettings(client, find, botName) {
     }
     if (data && action === 'telegram_iniciar') {
       open.href = `https://t.me/${botName}?start=${encodeURIComponent(data)}`;
-      open.hidden = false;
-      render(false);
+      open.textContent = `Abrir @${botName} no Telegram`;
+      render('linking');
+      open.focus();
     } else {
-      open.hidden = true;
       open.removeAttribute('href');
       await refresh();
     }
   }
 
   connect.onclick = () => update('telegram_iniciar');
+  check.onclick = refresh;
   disconnect.onclick = () => update('telegram_desconectar');
   return {
     refresh,
@@ -248,9 +334,8 @@ function telegramSettings(client, find, botName) {
       userId = id;
       pending = connect.disabled = disconnect.disabled = false;
       section.hidden = !id;
-      connect.hidden = disconnect.hidden = open.hidden = true;
       open.removeAttribute('href');
-      status.textContent = '';
+      render(id ? 'checking' : 'guest');
       refresh();
     },
   };

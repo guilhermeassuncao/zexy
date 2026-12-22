@@ -163,8 +163,9 @@ const platforms = [
             <button id="reset" type="button" hidden>Limpar filtros</button>
           </div>
       <div id="watch-intro" hidden>
-        <h3>De olho no desconto</h3>
-        <p>Busque pelo nome ou cole o link da eShop. Conecte o Telegram na sua conta para receber avisos de promoção dos jogos que você segue.</p>
+        <h3>Avisos no Telegram</h3>
+        <p id="watch-telegram-status" role="status">Entre com Google e conecte o Telegram para receber mensagens privadas quando seus jogos seguidos estiverem em promoção.</p>
+        <button type="button" id="watch-telegram-settings" hidden></button>
       </div>
       <div id="empty" hidden>
         <img src={local(favicon.src)} width="64" height="64" alt="" />

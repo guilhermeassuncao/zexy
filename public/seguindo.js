@@ -20,6 +20,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin }) {
   const local = location.protocol === 'file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
   const api = location.protocol === 'file:' ? 'http://127.0.0.1:4738/api/preco' : './api/preco';
   const waiting = new Set();
+  const changing = new Set();
   const failed = new Set();
   const queue = new Set();
   let searchTimer;
@@ -290,22 +291,28 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin }) {
   function refresh() {
     for (const slug of tracked.keys()) schedule(slug);
   }
-  function toggle(slug) {
+  async function toggle(slug) {
     if (!account) {
       requireLogin(slug);
       return;
     }
+    if (changing.has(slug)) return;
+    const owner = account;
     const removing = tracked.has(slug);
+    changing.add(slug);
+    const saved = await owner.change('seguindo', slug, !removing);
+    changing.delete(slug);
+    if (!saved || account?.id !== owner.id) return;
     if (removing) tracked.delete(slug);
     else {
       const base = known.get(slug);
       tracked.set(slug, base ? { ...base, unread: false } : {});
       schedule(slug);
     }
-    account.change('seguindo', slug, !removing);
-    notify(removing ? 'Você deixou de seguir este jogo.' : 'Jogo adicionado à sua lista de seguidos.');
     save();
     update();
+    if (removing) notify('Você deixou de seguir este jogo.');
+    else owner.afterFollow();
   }
   items.addEventListener('click', event => {
     const button = event.target.closest('button');

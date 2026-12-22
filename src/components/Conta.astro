@@ -15,11 +15,12 @@ const { showTrigger = true, privacyHref = './privacidade/index.html' } = Astro.p
     <button type="button" class="primary" id="signin">Entrar com Google</button>
     <button type="button" class="primary" id="merge" hidden>Importar jogos seguidos neste navegador</button>
     <section id="telegram" hidden aria-labelledby="telegram-title">
-      <h3 id="telegram-title">Avisos de promoção</h3>
-      <button type="button" class="primary" id="telegram-connect" hidden>Conectar Telegram</button>
-      <a id="telegram-open" target="_blank" rel="noopener noreferrer" hidden>Abrir o bot no Telegram</a>
-      <button type="button" id="telegram-disconnect" hidden>Desconectar Telegram</button>
+      <h3 id="telegram-title">Avisos no Telegram</h3>
       <p id="telegram-status" role="status"></p>
+      <button type="button" class="primary" id="telegram-connect" hidden>Conectar meu Telegram</button>
+      <a class="primary" id="telegram-open" target="_blank" rel="noopener noreferrer" hidden>Abrir o bot no Telegram</a>
+      <button type="button" id="telegram-check" hidden>Verificar conexão</button>
+      <button type="button" id="telegram-disconnect" hidden>Desconectar Telegram</button>
     </section>
     <button type="button" id="logout" hidden>Sair da conta</button>
     <p id="account-status" role="status"></p>
@@ -36,8 +37,8 @@ const { showTrigger = true, privacyHref = './privacidade/index.html' } = Astro.p
   #logout{display:block;margin:14px auto 0;color:#dfbeff;padding:8px}
   #telegram{margin-top:18px;padding-top:14px;border-top:1px solid #62447c}
   #telegram h3{font-size:16px;margin:0 0 10px}
-  #telegram-status{margin:10px 0 0;font-size:14px}
-  #telegram-open,#telegram-disconnect{color:#dfbeff;text-decoration:underline;padding:8px}
+  #telegram-status{margin:0 0 12px;font-size:14px}
+  #telegram-check,#telegram-disconnect{color:#dfbeff;text-decoration:underline;padding:8px}
   @media(max-width:1220px){#account span{display:none}#account{padding:9px}}
   @media(max-width:580px){#account{padding:7px}}
 </style>
