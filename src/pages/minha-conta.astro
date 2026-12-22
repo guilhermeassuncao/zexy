@@ -1,0 +1,84 @@
+---
+import { getImage } from 'astro:assets';
+import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import brand from '../assets/zexy-games-pixel-v2.png';
+import controller from '../assets/zexy-games-icone.png';
+import Conta from '../components/Conta.astro';
+import Icon from '../components/Icon.astro';
+
+const logo = await getImage({ src: brand, width: 450, format: 'webp' });
+const icon = await getImage({ src: controller, width: 64, format: 'png' });
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#100b1d" />
+    <meta name="robots" content="noindex" />
+    <title>Minha conta | Zexy Games</title>
+    <link rel="icon" href={icon.src} />
+    <link rel="stylesheet" href="../portal.css" is:inline />
+    <style is:inline set:html={`
+      @font-face{font-family:Arcade;src:url("${arcade}") format("woff2");font-display:swap}
+      @font-face{font-family:Space;src:url("${space}") format("woff2");font-weight:300 700;font-display:swap}
+    `} />
+  </head>
+  <body class="account-page">
+    <header>
+      <div class="top frame">
+        <a href="/" aria-label="Início do Zexy Games"><img class="logo" src={logo.src} alt="Zexy Games" width="150" height="50" /></a>
+        <a href="/#ofertas" id="account-back">Voltar às ofertas</a>
+      </div>
+    </header>
+    <main class="frame" id="account-dashboard">
+      <h1>Minha conta</h1>
+      <div class="account-layout">
+        <Conta inline dashboard showTrigger={false} />
+        <aside aria-label="Jogos e ajuda">
+          <section class="account-card" id="account-followed-games" aria-labelledby="account-followed-title" hidden>
+            <h2 id="account-followed-title"><Icon name="pad" size={21} /> Jogos seguidos</h2>
+            <p id="account-followed-summary" role="status"></p>
+            <a href="/#seguindo">Ver minha lista <Icon name="link" size={15} /></a>
+          </section>
+          <section class="account-card" aria-labelledby="account-help-title">
+            <h2 id="account-help-title"><Icon name="bell" size={19} /> Guia dos avisos</h2>
+            <p>Veja como conectar seu Telegram e como a oferta chega na conversa com o bot.</p>
+            <a href="/como-funciona/">Como funcionam os avisos <Icon name="link" size={15} /></a>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <footer><div class="frame">
+      <p>Zexy Games · Projeto independente</p>
+      <a href="/privacidade/">Privacidade e contato</a>
+    </div></footer>
+  </body>
+</html>
+<style>
+  .account-page { min-height: 100vh; background: radial-gradient(ellipse at 65% 18%, #281744, #100b1d 58%); }
+  .account-page .top { min-height: 68px; gap: 12px; }
+  .account-page .logo { width: min(142px, 38vw); }
+  .account-page main { max-width: 1000px; min-height: min(630px, 72vh); padding-block: clamp(32px, 6vw, 72px); }
+  .account-page h1 { margin: 0 0 24px; font: 400 clamp(46px, 7vw, 76px)/.95 Arcade, sans-serif; text-shadow: 0 3px #422267; text-transform: none; transform: none; -webkit-text-stroke: 0; }
+  .account-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .account-layout aside { display: grid; gap: 16px; }
+  .account-card { padding: clamp(18px, 2.7vw, 26px); border: 1px solid #533777; border-radius: 14px; background: #1d1330; }
+  .account-card h2 { display: flex; align-items: center; gap: 9px; margin: 0 0 9px; font: 700 19px/1.25 Space, sans-serif; }
+  .account-card h2 svg { color: #ce9bff; flex: none; }
+  .account-card p { margin: 0 0 8px; color: #dfd0ef; font-size: 14px; line-height: 1.5; }
+  #account-back, .account-card a { display: inline-flex; min-height: 44px; align-items: center; gap: 7px; color: #eddaff; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .account-page footer .frame { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  @media (max-width: 680px) {
+    .account-layout { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+<script>
+  const slug = new URLSearchParams(location.search).get('jogo') ?? '';
+  const back = document.querySelector<HTMLAnchorElement>('#account-back');
+  if (back && /^[a-z0-9-]+-switch(-2)?$/.test(slug)) {
+    back.href = `/jogos/${slug}/`;
+    back.textContent = 'Voltar ao jogo';
+  }
+</script>

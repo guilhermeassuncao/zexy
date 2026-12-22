@@ -11,11 +11,13 @@ export async function startAccount(url, key, botName) {
   const oauthReturn = new URLSearchParams(location.search).has('code');
   let followAfterLogin;
   let returnToGuide = false;
+  let returnToAccount = false;
   try {
     if (oauthReturn) {
       const intent = JSON.parse(sessionStorage.getItem(followIntentKey) || 'null');
       if (/^[a-z0-9-]+-switch(-2)?$/.test(intent?.slug || '')) followAfterLogin = intent;
       returnToGuide = intent?.guide === true;
+      returnToAccount = intent?.account === true;
     }
     sessionStorage.removeItem(followIntentKey);
   } catch { /* O login continua se o navegador bloquear o armazenamento. */ }
@@ -30,6 +32,9 @@ export async function startAccount(url, key, botName) {
   const signin = find('signin');
   const status = find('account-status');
   const guide = find('alerts-guide');
+  const dashboard = find('account-dashboard');
+  const followedGames = find('account-followed-games');
+  const followedSummary = find('account-followed-summary');
   const detailButton = find('game-follow');
   const gameSlug = detailButton?.dataset.slug;
   const lists = gameSlug ? detailList(detailButton, find, openAccount, botName)
@@ -37,10 +42,12 @@ export async function startAccount(url, key, botName) {
   const watchStatus = find('watch-telegram-status');
   const watchSettings = find('watch-telegram-settings');
   const telegram = telegramSettings(client, find, botName, updateTelegramStatus);
-  if (watchSettings) watchSettings.onclick = () => openAccount();
+  if (watchSettings) watchSettings.onclick = () => {
+    if (user) location.assign('/minha-conta/#telegram');
+    else openAccount();
+  };
   const table = () => client.from('listas_jogos');
   let requestedSlug;
-  let setupPrompted = false;
   let finishLogin = oauthReturn;
   let user, generation = 0, queue = Promise.resolve();
 
@@ -68,13 +75,10 @@ export async function startAccount(url, key, botName) {
     const rev = generation;
     const state = await telegram?.refresh();
     if (rev !== generation) return;
-    if (!setupPrompted && ['unlinked','linking'].includes(state)) {
-      setupPrompted = true;
-      openAccount(undefined, 'follow');
-    } else if (state === 'connected') {
+    if (state === 'connected') {
       lists.notify('Jogo seguido. Os avisos serão enviados no seu Telegram.');
     } else {
-      lists.notify(telegram ? 'Jogo seguido. Confira a conexão do Telegram em Minha conta.' : 'Jogo seguido.');
+      lists.notify(telegram ? 'Jogo seguido. Ative os avisos do Telegram em Minha conta.' : 'Jogo seguido.');
     }
   }
   function task(operation) {
@@ -111,10 +115,13 @@ export async function startAccount(url, key, botName) {
         if (data.length<500) break;
       }
       if (rev === generation) {
-        lists.setAccount({ id, change, afterFollow }, rows);
+        lists?.setAccount({ id, change, afterFollow }, rows);
+        if (followedSummary) followedSummary.textContent = rows.length === 0
+          ? 'Siga um jogo para adicioná-lo à sua lista.'
+          : rows.length === 1 ? 'Você segue 1 jogo.' : `Você segue ${rows.length} jogos.`;
         const missing = !gameSlug && localEntries().some(entry => !rows.some(row => row.jogo === entry.jogo));
         find('merge').hidden = !missing;
-        status.textContent = 'Listas sincronizadas.';
+        status.textContent = dashboard ? '' : 'Listas sincronizadas.';
       }
       return {};
     });
@@ -123,13 +130,16 @@ export async function startAccount(url, key, botName) {
     if (user !== undefined && next?.id === user?.id) return;
     generation++;
     user = next;
-    setupPrompted = false;
     if (button) {
       button.hidden = false;
-      label.textContent = next ? 'Conta' : 'Entrar';
+      label.textContent = next ? 'Minha conta' : 'Entrar';
       button.setAttribute('aria-label',next ? 'Minha conta' : 'Entrar');
+      if (next) button.removeAttribute('aria-haspopup');
+      else button.setAttribute('aria-haspopup','dialog');
     }
     signin.hidden = !!next;
+    if (followedGames) followedGames.hidden = !next;
+    if (followedSummary && next) followedSummary.textContent = 'Carregando seus jogos…';
     find('logout').hidden = Boolean(guide) || !next;
     find('merge').hidden = true;
     status.textContent = next && !guide ? 'Sincronizando…' : '';
@@ -138,17 +148,20 @@ export async function startAccount(url, key, botName) {
     lists?.setAccount(next ? {id:next.id, change, afterFollow} : null, [], Boolean(next));
     telegram?.setUser(next?.id);
     if (!next) return;
+    if (dashboard && telegram && location.hash === '#telegram') find('telegram').scrollIntoView();
     if (guide) {
       try { localStorage.setItem('zexy-guia-avisos-' + next.id, '1'); }
       catch { /* O guia continua acessível sem armazenamento. */ }
       return;
     }
     const showGuide = finishLogin && telegram && (returnToGuide || firstVisit(next.id));
+    const showAccount = finishLogin && returnToAccount;
     finishLogin = false;
     const intent = followAfterLogin;
     followAfterLogin = undefined;
     if (!intent) {
       if (showGuide) location.replace('/como-funciona/');
+      else if (showAccount) location.replace('/minha-conta/');
       else sync();
       return;
     }
@@ -162,16 +175,16 @@ export async function startAccount(url, key, botName) {
       }
     });
   }
-  function openAccount(slug, view) {
+  function openAccount(slug) {
+    if (user) {
+      location.assign(gameSlug ? `/minha-conta/?jogo=${gameSlug}#telegram` : '/minha-conta/');
+      return;
+    }
     requestedSlug = slug;
-    title.textContent = user && view === 'follow' ? 'Jogo seguido'
-      : !user && slug ? 'Entre para seguir este jogo' : 'Sua conta';
-    info.textContent = user ? user.email || 'Conta conectada'
-      : 'Use o Google para salvar o jogo na sua conta. Depois, conecte seu Telegram para receber uma mensagem privada do bot do Zexy quando houver promoção.';
+    title.textContent = slug ? 'Entre para seguir este jogo' : 'Entre no Zexy Games';
+    info.textContent = 'Use o Google para entrar na sua conta. Conecte seu Telegram para receber uma mensagem privada do bot do Zexy quando houver promoção.';
     if (!dialog.open) dialog.showModal();
-    if (user && !guide) sync();
-    else signin.focus();
-    telegram?.refresh();
+    signin.focus();
   }
   if (lists) lists.requestLogin = openAccount;
   if (button) button.onclick = () => openAccount();
@@ -179,7 +192,7 @@ export async function startAccount(url, key, botName) {
     try {
       if (requestedSlug) sessionStorage.setItem(followIntentKey, JSON.stringify({slug: requestedSlug, detail: Boolean(gameSlug)}));
       else if (guide) sessionStorage.setItem(followIntentKey, JSON.stringify({guide: true}));
-      else sessionStorage.removeItem(followIntentKey);
+      else sessionStorage.setItem(followIntentKey, JSON.stringify({account: true}));
     } catch { /* O login continua sem retomar a ação se o armazenamento estiver bloqueado. */ }
     const {error} = await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin + '/'}});
     if (error) status.textContent = 'Não foi possível iniciar o login com Google.';
@@ -192,7 +205,7 @@ export async function startAccount(url, key, botName) {
     await queue;
     const {error} = await client.auth.signOut({scope:'local'});
     if (error) status.textContent = 'Não foi possível encerrar a sessão.';
-    else if (!guide) dialog.close();
+    else if (!guide && !dashboard) dialog.close();
   };
   window.addEventListener('focus', () => {
     if (user && !guide) sync();

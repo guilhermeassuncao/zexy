@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-const { showTrigger = true, privacyHref = './privacidade/index.html', inline = false } = Astro.props;
+const { showTrigger = true, privacyHref = './privacidade/index.html', inline = false, dashboard = false } = Astro.props;
 const Account = inline ? 'section' : 'dialog';
 const Content = inline ? 'div' : 'form';
 ---
@@ -9,10 +9,10 @@ const Content = inline ? 'div' : 'form';
     <path d="M6 1h4v1h1v5h-1v1H6V7H5V2h1zM4 9h8v1h2v2h1v3H1v-3h1v-2h2z" />
   </svg><span>Entrar</span>
 </button>}
-<Account id="account-dialog" class:list={{'inline-account': inline}} aria-labelledby="account-title">
+<Account id="account-dialog" class:list={{'inline-account': inline, 'dashboard-account': dashboard}} aria-labelledby="account-title">
   <Content method={inline ? undefined : 'dialog'}>
     {!inline && <button class="close" aria-label="Fechar"><Icon name="close" size={17}/></button>}
-    <h2 id="account-title">{inline ? 'Ative seus avisos' : 'Sua conta'}</h2>
+    <h2 id="account-title">{dashboard ? 'Sua sessão' : inline ? 'Ative seus avisos' : 'Sua conta'}</h2>
     <p id="account-info" role={inline ? 'status' : undefined}>{inline && 'Conferindo sua conta…'}</p>
     <button type="button" class="primary" id="signin" hidden={inline}>Entrar com Google</button>
     <button type="button" class="primary" id="merge" hidden>Importar jogos seguidos neste navegador</button>
@@ -45,13 +45,17 @@ const Content = inline ? 'div' : 'form';
   .inline-account #telegram{margin-top:0;padding-top:0;border:0}
   .inline-account #telegram-title{display:none}
   .inline-account #account-status:empty{margin:0}
+  .dashboard-account #account-info{margin-bottom:16px}
+  .dashboard-account #telegram{margin-top:18px;padding-top:16px;border-top:1px solid #5a4077;scroll-margin-top:90px}
+  .dashboard-account #telegram-title{display:block;font-size:18px}
+  .dashboard-account #logout{margin-left:0;padding-left:0;text-decoration:underline;text-underline-offset:3px;min-height:44px}
   .primary{font-size:15px;min-height:42px;padding:12px 15px}
   #logout{display:block;margin:14px auto 0;color:#dfbeff;padding:8px}
   #telegram{margin-top:18px;padding-top:14px;border-top:1px solid #62447c}
   #telegram h3{font-size:16px;margin:0 0 10px}
   #telegram-status{margin:0 0 12px;font-size:14px}
   #telegram-check,#telegram-disconnect{color:#dfbeff;text-decoration:underline;padding:8px}
-  @media(max-width:1220px){#account span{display:none}#account{padding:9px}}
+  @media(max-width:700px){#account span{display:none}#account{padding:9px}}
   @media(max-width:580px){#account{padding:7px}}
 </style>
 <script>
