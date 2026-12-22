@@ -20,12 +20,35 @@ jobs:
           node-version: 24
       - run: npm ci --ignore-scripts
       - run: npm test
-      - name: Importar dados para as fichas pelo IGDB
+      # Uma importação por dia basta. As outras publicações reaproveitam o arquivo, e uma queda do
+      # IGDB usa os dados da última importação em vez de segurar os preços.
+      - id: igdb-dia
+        run: echo "dia=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - id: igdb-guardado
+        name: Recuperar os dados do IGDB
         if: vars.IGDB_PUBLICO_ATIVO == 'true'
+        uses: actions/cache/restore@v6
+        with:
+          path: src/data/igdb.local.json
+          key: igdb-${{ steps.igdb-dia.outputs.dia }}
+          restore-keys: igdb-
+      - id: igdb-importacao
+        name: Importar dados para as fichas pelo IGDB
+        if: vars.IGDB_PUBLICO_ATIVO == 'true' && steps.igdb-guardado.outputs.cache-hit != 'true'
+        continue-on-error: true
         run: npm run curadoria:igdb
         env:
           IGDB_CLIENT_ID: ${{ secrets.IGDB_CLIENT_ID }}
           IGDB_CLIENT_SECRET: ${{ secrets.IGDB_CLIENT_SECRET }}
+      - name: Conferir se há dados do IGDB para publicar
+        if: vars.IGDB_PUBLICO_ATIVO == 'true'
+        run: test -s src/data/igdb.local.json
+      - name: Guardar os dados do IGDB
+        if: steps.igdb-importacao.outcome == 'success'
+        uses: actions/cache/save@v6
+        with:
+          path: src/data/igdb.local.json
+          key: igdb-${{ steps.igdb-dia.outputs.dia }}
       - run: npm run build
         env:
           PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}

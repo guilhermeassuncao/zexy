@@ -31,7 +31,28 @@ O Astro gera os arquivos estáticos para o GitHub Pages. O Supabase faz login e 
 
 O acesso à API é gratuito para projetos não comerciais. Se o Zexy gerar ou pretender gerar receita com publicidade, afiliação ou outro modelo, solicite a parceria comercial gratuita do IGDB para o aplicativo. [Documentação da API](https://api-docs.igdb.com/#getting-started) · [Parceria comercial](https://www.igdb.com/partners)
 
-Quando o uso estiver coberto pelos termos, cadastre `IGDB_CLIENT_ID` e `IGDB_CLIENT_SECRET` como segredos do GitHub Actions e defina `IGDB_PUBLICO_ATIVO=true` nas variáveis. O workflow **Zexy Games** importa os dados durante a preparação das fichas. O arquivo intermediário fica fora do Git e o site estático recebe apenas os campos exibidos nas fichas.
+Quando o uso estiver coberto pelos termos, cadastre `IGDB_CLIENT_ID` e `IGDB_CLIENT_SECRET` como segredos do GitHub Actions e defina `IGDB_PUBLICO_ATIVO=true` nas variáveis. O workflow **Zexy Games** importa os dados durante a preparação das fichas. O arquivo intermediário fica fora do Git e o site estático recebe apenas os campos exibidos nas fichas. A importação roda uma vez por dia e fica guardada no cache do Actions para as outras publicações. Se o IGDB cair, o site sai com os dados da última importação. Um jogo novo ganha notas e trailer na importação do dia seguinte.
+
+## Dados da busca
+
+A página inicial traz só a primeira página de ofertas. Ao buscar, filtrar ou ordenar, a vitrine baixa os arquivos abaixo. O formato fica em `src/lib/busca.js` e a leitura em `public/seguindo.js`.
+
+| Arquivo | Conteúdo |
+| --- | --- |
+| `ofertas.js` | Nome, preços, prazo, gênero e tipo de todas as ofertas, com as capas da primeira página de cada ordenação |
+| `catalogo.js` | Os demais jogos da eShop, para seguir a preço cheio |
+| `capas/<n>.js` | Endereços das capas de cada bloco de 36 ofertas, baixados quando um jogo do bloco aparece na tela |
+
+## Mudar para a Cloudflare
+
+O GitHub Pages não aceita sites voltados a transações comerciais. Antes do primeiro link de afiliado, o site precisa mudar de hospedagem. O plano gratuito da Cloudflare não cobra por acesso a arquivos estáticos e aceita até 20 mil arquivos por versão. A configuração está em `wrangler.jsonc`.
+
+1. Crie a conta na Cloudflare e adicione o domínio `zexy.com.br`. Copie para lá os registros de DNS atuais antes de trocar os servidores de nome no registro do domínio.
+2. Entre na conta neste PC com `npx wrangler@4 login`.
+3. Gere o site com `npm run curadoria:igdb` e `npm run build`, usando as mesmas variáveis `PUBLIC_` do GitHub Actions no `.env`.
+4. Envie com `npx wrangler@4 deploy` e confira o endereço de teste que o comando mostra.
+5. Ligue o domínio ao projeto **zexy-games** no painel da Cloudflare. Confira a vitrine, uma ficha e o login com Google.
+6. Troque a publicação do `zexy-coleta/coletar.sh`, que hoje aciona o GitHub Actions, pelos passos 3 e 4.
 
 ## Avisos no Telegram
 

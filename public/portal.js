@@ -40,6 +40,8 @@
   }));
   let all = prepare(offers);
   let catalogState = all.length < totalOffers ? 'idle' : 'ready';
+  const initialCovers = new Map(offers.map(({ slug, cover, smallCover }) => [slug, { cover, smallCover }]));
+  const coverAt = createCoverLoader({ release, checkedAt, size: pageSize });
   const number = new Intl.NumberFormat('pt-BR');
   const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
@@ -124,19 +126,9 @@
     if (window.zexyLists.requestLogin) window.zexyLists.requestLogin(slug, title);
     else notify('O login está indisponível. Recarregue a página para tentar novamente.');
   }
-  const watch = createWatchlist({ find, notify, update, requireLogin, knownGames: [
+  const watch = createWatchlist({ find, notify, update, requireLogin, coverAt, release, knownGames: [
     ...examples, ...offers.map(game => ({ ...game, checkedAt })),
   ] });
-
-  function expandOffer([id, title, slug, price, regularPrice, endsAt, cover, genres, category, localSmallCover]) {
-    return {
-      id, title, slug, price, regularPrice, endsAt, cover, genres, category,
-      smallCover: localSmallCover || cover.replace(/\bw_768\b/, 'w_384'),
-      discount: Math.round(100 * (1 - price / regularPrice)),
-      platform: slug.endsWith('-switch-2') ? 'Switch 2' : 'Switch',
-      url: `https://www.nintendo.com/pt-br/store/products/${slug}/`,
-    };
-  }
 
   function loadOffers() {
     if (catalogState !== 'idle') return;
@@ -145,9 +137,9 @@
     script.src = `./ofertas.js?v=${release}`;
     function finish(payload) {
       script.remove();
-      if (payload?.checkedAt === checkedAt && Array.isArray(payload.records)) {
+      if (payload?.checkedAt === checkedAt && Array.isArray(payload.slugs)) {
         catalogState = 'ready';
-        const games = payload.records.map(expandOffer);
+        const games = expandOffers(payload).map(game => ({ ...game, ...initialCovers.get(game.slug) }));
         all = prepare(games);
         watch.addGames(games, checkedAt);
       } else catalogState = 'error';
@@ -167,13 +159,18 @@
     update();
   });
 
+  async function showCover(image, game) {
+    try {
+      if (!game.cover) Object.assign(game, await coverAt(game.position));
+      if (game.smallCover !== game.cover) image.srcset = `${game.smallCover} 384w, ${game.cover} 768w`;
+      image.src = game.cover;
+    } catch { /* O cartão continua útil sem a capa. */ }
+  }
+
   function createCard(game) {
     const card = template.content.firstElementChild.cloneNode(true);
-    card.dataset.id = game.id;
     card.dataset.slug = game.slug;
-    const image = card.querySelector('.cover img');
-    if (game.smallCover !== game.cover) image.srcset = `${game.smallCover} 384w, ${game.cover} 768w`;
-    image.src = game.cover;
+    showCover(card.querySelector('.cover img'), game);
     card.querySelector('.system-flag b').hidden = game.platform !== 'Switch 2';
     card.querySelector('.deal').textContent = `-${game.discount}%`;
     card.querySelector('.console-name').textContent = game.platform;

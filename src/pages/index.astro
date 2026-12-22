@@ -14,6 +14,7 @@ import SwitchBadge from '../components/SwitchBadge.astro';
 import catalogue from '../data/offers.json';
 import suggestions from '../data/sugestoes.json';
 import { getOffers } from '../lib/vitrine';
+import { pageSize } from '../lib/busca.js';
 
 const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/capas/*.jpg', { eager: true });
 // Keep the built page usable directly from dist/index.html as well as over HTTP.
@@ -36,7 +37,6 @@ const examples = await Promise.all(suggestions.map(async game => {
     : ('cover' in game && typeof game.cover === 'string' ? game.cover : null);
   return { ...game, cover };
 }));
-const pageSize = 36;
 const release = process.env.GITHUB_SHA?.slice(0, 12) ?? catalogue.checkedAt;
 const gamesJson = JSON.stringify({
   offers: offers.slice(0, pageSize), totalOffers: offers.length, examples, checkedAt: catalogue.checkedAt, release,

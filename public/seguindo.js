@@ -22,8 +22,59 @@ function gameQuery(term) {
   };
 }
 
+// Desfaz o formato compacto criado por src/lib/busca.js.
+function expandOffers(payload) {
+  return payload.slugs.map((slug, position) => {
+    const price = payload.prices[position] / 100;
+    const regularPrice = payload.regularPrices[position] / 100;
+    return {
+      position, slug, title: payload.titles[position], price, regularPrice,
+      endsAt: payload.endings[payload.ending[position]],
+      genres: payload.genre[position].map(genre => payload.genres[genre]),
+      category: payload.categories[payload.category[position]],
+      discount: Math.round(100 * (1 - price / regularPrice)),
+      platform: slug.endsWith('-switch-2') ? 'Switch 2' : 'Switch',
+      url: `https://www.nintendo.com/pt-br/store/products/${slug}/`,
+      ...(payload.covers[position] && expandCover(payload.covers[position])),
+    };
+  });
+}
+
+function expandCover(entry) {
+  if (Array.isArray(entry)) return { cover: entry[0], smallCover: entry[1] };
+  const address = width => `https://assets.nintendo.com/image/upload/c_limit,w_${width},q_auto,f_auto/store/software/${entry}`;
+  return { cover: address(768), smallCover: address(384) };
+}
+
+// As capas chegam em blocos, só quando um jogo daquele trecho da vitrine aparece na tela.
+function createCoverLoader({ release, checkedAt, size }) {
+  const blocks = new Map();
+  function load(block) {
+    if (!blocks.has(block)) blocks.set(block, new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      const fail = () => {
+        script.remove();
+        blocks.delete(block);
+        reject(new Error('Capas indisponíveis'));
+      };
+      script.src = `./capas/${block}.js?v=${release}`;
+      script.onload = () => {
+        const payload = window.zexyCovers?.[block];
+        // Uma publicação no meio da visita muda as posições. Sem capa é melhor que a capa de outro jogo.
+        if (payload?.checkedAt !== checkedAt) return fail();
+        script.remove();
+        resolve(payload.covers);
+      };
+      script.onerror = fail;
+      document.head.append(script);
+    }));
+    return blocks.get(block);
+  }
+  return async position => expandCover((await load(Math.floor(position / size)))[position % size]);
+}
+
 // The name index is local. Ask the server for the current results and tracked games.
-function createWatchlist({ find, notify, update, knownGames, requireLogin }) {
+function createWatchlist({ find, notify, update, knownGames, requireLogin, coverAt, release }) {
   const panel = find('.watch-results');
   const items = find('.watch-items');
   const template = find('#watch-template');
@@ -46,6 +97,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin }) {
   let searchTimer;
   let tracked = new Map();
   let index;
+  let searchable = [];
   const aliases = new Map();
   let loading = false;
   let indexError = false;
@@ -99,9 +151,9 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin }) {
     if (loading || index) return;
     loading = true;
     const script = document.createElement('script');
-    script.src = './catalogo.js';
+    script.src = `./catalogo.js?v=${release}`;
     script.onload = () => {
-      index = window.eshopIndex || [];
+      index = window.eshopIndex ? window.eshopIndex.split('\n') : [];
       for (const position of window.eshopDetails || []) if (index[position]) withDetails.add(index[position]);
       indexError = !index.length;
       update();
@@ -113,7 +165,11 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin }) {
   function matches(term, platform) {
     const score = gameQuery(term);
     const results = [];
-    for (const slug of index || known.keys()) {
+    // O índice traz só os jogos fora da vitrine. As ofertas entram pela lista conhecida.
+    if (searchable.known !== known.size || searchable.index !== index) {
+      searchable = Object.assign([...new Set([...known.keys(), ...index || []])], { known: known.size, index });
+    }
+    for (const slug of searchable) {
       if (platform !== 'all' && platformOf(slug) !== platform) continue;
       if (!aliases.has(slug)) aliases.set(slug, searchText(slug.replace(/-switch(-2)?$/, '')));
       const rank = score(slug, '', aliases.get(slug));
@@ -148,12 +204,18 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin }) {
     node.querySelector('.row-info small').textContent = platformOf(slug);
     node.querySelector('.system-flag b').hidden = platformOf(slug) !== 'Switch 2';
     node.querySelector('.row-info strong').textContent = title;
-    if (cover) {
-      const img = node.querySelector('img');
-      img.onload = () => { img.hidden = false; };
-      img.onerror = () => { img.hidden = true; };
-      img.src = cover;
-    }
+    const img = node.querySelector('img');
+    img.onload = () => { img.hidden = false; };
+    img.onerror = () => { img.hidden = true; };
+    const position = known.get(slug)?.position;
+    if (cover) img.src = cover;
+    else if (position != null) coverAt(position).then(loaded => {
+      img.src = loaded.cover;
+      if (known.has(slug)) known.get(slug).cover = loaded.cover;
+      if (!tracked.has(slug)) return;
+      tracked.get(slug).cover = loaded.cover;
+      save();
+    }).catch(() => { /* A linha continua útil sem a capa. */ });
     const value = node.querySelector('.price-amount span');
     const detail = node.querySelector('.row-price small');
     if (game?.price != null && (!game.endsAt || Date.parse(game.endsAt) > Date.now())) {

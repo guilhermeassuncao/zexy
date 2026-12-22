@@ -1,0 +1,51 @@
+// Formato dos dados que a vitrine baixa para buscar e filtrar. A leitura fica em public/seguindo.js.
+// Os valores repetidos viram posições em uma lista e as capas ficam em blocos separados, porque o
+// endereço de cada imagem tem um código longo que não comprime.
+// Cada bloco cobre uma página da vitrine.
+export const pageSize = 36;
+const nintendoCovers = 'https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/';
+
+// As capas guardadas no site têm uma versão menor própria. Nas da Nintendo, basta trocar a largura.
+function compactCover({ cover, smallCover }) {
+  return cover.startsWith(nintendoCovers) ? cover.slice(nintendoCovers.length) : [cover, smallCover];
+}
+
+// A primeira página de cada ordenação reúne jogos de muitos blocos. As capas dela vão junto com as ofertas.
+function firstCovers(offers) {
+  const covers = {};
+  const games = offers.map((game, position) => ({ position, price: game.price, end: Date.parse(game.endsAt),
+    discount: -Math.round(100 * (1 - game.price / game.regularPrice)) }));
+  for (const field of ['discount', 'price', 'end']) {
+    const page = games.toSorted((a, b) => a[field] - b[field] || a.position - b.position).slice(0, pageSize);
+    for (const { position } of page) covers[position] = compactCover(offers[position]);
+  }
+  return covers;
+}
+
+export function compactOffers(offers, checkedAt) {
+  const lists = { endings: new Map(), genres: new Map(), categories: new Map() };
+  const indexIn = (list, value) => {
+    if (!list.has(value)) list.set(value, list.size);
+    return list.get(value);
+  };
+  const columns = { slugs: [], titles: [], prices: [], regularPrices: [], ending: [], genre: [], category: [] };
+  for (const game of offers) {
+    columns.slugs.push(game.slug);
+    columns.titles.push(game.title);
+    columns.prices.push(Math.round(game.price * 100));
+    columns.regularPrices.push(Math.round(game.regularPrice * 100));
+    columns.ending.push(indexIn(lists.endings, game.endsAt));
+    columns.genre.push(game.genres.map(genre => indexIn(lists.genres, genre)));
+    columns.category.push(indexIn(lists.categories, game.category));
+  }
+  return {
+    checkedAt, ...columns, covers: firstCovers(offers),
+    endings: [...lists.endings.keys()], genres: [...lists.genres.keys()], categories: [...lists.categories.keys()],
+  };
+}
+
+export function coverBlocks(offers) {
+  const covers = offers.map(compactCover);
+  return Array.from({ length: Math.ceil(covers.length / pageSize) },
+    (_, block) => covers.slice(block * pageSize, (block + 1) * pageSize));
+}
