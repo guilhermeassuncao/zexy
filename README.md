@@ -34,7 +34,7 @@ O Astro gera os arquivos estáticos para o GitHub Pages. O Supabase faz login e 
 
 O acesso à API é gratuito para projetos não comerciais. Se o Zexy gerar ou pretender gerar receita com publicidade, afiliação ou outro modelo, solicite a parceria comercial gratuita do IGDB para o aplicativo. [Documentação da API](https://api-docs.igdb.com/#getting-started) · [Parceria comercial](https://www.igdb.com/partners)
 
-Quando o uso estiver coberto pelos termos, cadastre `IGDB_CLIENT_ID` e `IGDB_CLIENT_SECRET` como segredos do GitHub Actions e defina `IGDB_PUBLICO_ATIVO=true` nas variáveis. O workflow **Zexy Games** importa os dados antes dos builds manuais na `main` e das atualizações agendadas da vitrine. O arquivo intermediário fica fora do Git e o site estático recebe apenas os campos exibidos nas fichas. Se a importação estiver indisponível, o build ainda publica as fichas com os dados da Nintendo e do Zexy.
+Quando o uso estiver coberto pelos termos, cadastre `IGDB_CLIENT_ID` e `IGDB_CLIENT_SECRET` como segredos do GitHub Actions e defina `IGDB_PUBLICO_ATIVO=true` nas variáveis. O workflow **Zexy Games** importa os dados antes dos builds manuais na `main` e das atualizações agendadas da vitrine. O arquivo intermediário fica fora do Git e o site estático recebe apenas os campos exibidos nas fichas. Um erro de importação interrompe o build manual. Nas atualizações agendadas, a vitrine ainda pode ser publicada com os dados da Nintendo e do Zexy.
 
 ## Avisos no Telegram
 
