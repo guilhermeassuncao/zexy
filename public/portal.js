@@ -20,7 +20,7 @@
   let draftFilters = null;
   let sidebarExpanded = true;
   const filterChips = [...document.querySelectorAll('[data-clear-filter]')];
-  const filterLabels = {};
+  const filterLabels = { platform: { all: 'Todos os consoles', Switch: 'Nintendo Switch', 'Switch 2': 'Nintendo Switch 2' } };
   for (const control of sidebar.querySelectorAll('[data-offer-filter]')) {
     const key = control.dataset.offerFilter;
     filterLabels[key] ||= {};
@@ -34,8 +34,10 @@
   const picker = find('#platforms');
   const toast = find('.toast');
   let account = null;
-  const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
-  const prepare = games => games.map((game, position) => ({ ...game, position, normalizedTitle: normalize(game.title), end: Date.parse(game.endsAt) }));
+  const prepare = games => games.map((game, position) => ({
+    ...game, position, normalizedTitle: searchText(game.title),
+    alias: searchText(game.slug.replace(/-switch(-2)?$/, '')), end: Date.parse(game.endsAt),
+  }));
   let all = prepare(offers);
   let catalogState = all.length < totalOffers ? 'idle' : 'ready';
   const number = new Intl.NumberFormat('pt-BR');
@@ -47,14 +49,79 @@
   let pageCount = 0;
   let nextExpiry = Infinity;
 
+  const filterParams = { platform: 'console', genre: 'genero', category: 'tipo', price: 'preco' };
+  let returnSlug;
+
+  function readView() {
+    const params = new URLSearchParams(location.search);
+    watching = location.hash === '#seguindo';
+    search.value = params.get('busca') || '';
+    for (const [key, name] of Object.entries(filterParams)) {
+      const value = params.get(name);
+      filters[key] = Object.hasOwn(filterLabels[key], value) ? value : defaultFilters[key];
+    }
+    sort.value = params.get('ordem') || 'position';
+    if (!sort.value) sort.value = 'position';
+    const requested = Number(params.get('pagina'));
+    page = Number.isSafeInteger(requested) && requested > 0 ? requested - 1 : 0;
+    returnSlug = params.get('voltar') || history.state?.card;
+    if (!/^[a-z0-9-]+-switch(-2)?$/.test(returnSlug)) returnSlug = null;
+    update();
+  }
+
+  function saveView() {
+    if (location.protocol === 'file:') return;
+    const url = new URL(location.href);
+    if (url.searchParams.has('code') || url.searchParams.has('error')) return;
+    const set = (key, value) => value ? url.searchParams.set(key, value) : url.searchParams.delete(key);
+    set('busca', search.value.trim());
+    for (const [key, name] of Object.entries(filterParams)) set(name, filters[key] === defaultFilters[key] ? '' : filters[key]);
+    set('ordem', sort.value === 'position' ? '' : sort.value);
+    set('pagina', page ? String(page + 1) : '');
+    url.searchParams.delete('voltar');
+    if (url.href !== location.href) history.replaceState(null, '', url);
+  }
+
+  // A volta do navegador usa o estado da entrada. O link da ficha usa o mesmo jogo na URL.
+  find('#ofertas').addEventListener('click', event => {
+    const link = event.target.closest('.card-game, .watch-row a');
+    if (!link || link.origin !== location.origin || location.protocol === 'file:') return;
+    const card = link.closest('[data-slug]').dataset.slug;
+    history.replaceState({ card }, '', location.href);
+    try {
+      const params = new URLSearchParams(location.search);
+      const view = new URLSearchParams();
+      for (const key of [...Object.values(filterParams), 'busca', 'ordem', 'pagina']) {
+        if (params.has(key)) view.set(key, params.get(key));
+      }
+      sessionStorage.setItem('zexy-voltar', JSON.stringify({ card, watching, search: view.toString() }));
+    } catch { /* A ficha também pode recuperar a consulta pelo referenciador. */ }
+  });
+
+  function restoreCard() {
+    if (!returnSlug) return;
+    const link = find(`[data-slug="${returnSlug}"] .card-game, .watch-row[data-slug="${returnSlug}"] a`);
+    if (!link) return;
+    const slug = returnSlug;
+    returnSlug = null;
+    const reveal = () => {
+      const current = link.isConnected ? link : find(`.watch-row[data-slug="${slug}"] a`);
+      if (current) {
+        current.scrollIntoView({ block: 'center', behavior: 'instant' });
+        current.focus({ preventScroll: true });
+      }
+    };
+    requestAnimationFrame(reveal);
+  }
+
   function notify(message) {
     clearTimeout(toastTimer);
     toast.textContent = message;
     toast.hidden = false;
     toastTimer = setTimeout(() => { toast.hidden = true; }, 2800);
   }
-  function requireLogin(slug) {
-    if (window.zexyLists.requestLogin) window.zexyLists.requestLogin(slug);
+  function requireLogin(slug, title) {
+    if (window.zexyLists.requestLogin) window.zexyLists.requestLogin(slug, title);
     else notify('O login está indisponível. Recarregue a página para tentar novamente.');
   }
   const watch = createWatchlist({ find, notify, update, requireLogin, knownGames: [
@@ -131,22 +198,23 @@
       const follow = card.querySelector('.watch-card');
       const tracked = watch.has(game.slug);
       follow.setAttribute('aria-pressed', String(tracked));
+      follow.querySelector('span').textContent = tracked ? 'Seguindo' : 'Seguir';
       follow.title = tracked ? 'Deixar de seguir' : 'Seguir este jogo';
-      follow.setAttribute('aria-label', (tracked ? 'Deixar de seguir ' : 'Seguir ') + game.title);
+      follow.setAttribute('aria-label', (tracked ? 'Seguindo · Deixar de seguir ' : 'Seguir ') + game.title + ' · ' + game.platform);
       if (grid.children[index] !== card) grid.insertBefore(card, grid.children[index] || null);
     }
     while (grid.children.length > games.length) grid.lastElementChild.remove();
   }
 
   function matchingGames(selection, now = Date.now()) {
-    const term = normalize(search.value.trim());
-    const slug = eShopProductSlug(term);
+    const term = search.value.trim();
+    const score = term ? gameQuery(term) : null;
     return all.filter(game => game.end > now && !watching
       && (selection.platform === 'all' || selection.platform === game.platform)
       && (!selection.genre || game.genres.includes(selection.genre))
       && (!selection.category || selection.category === game.category)
       && (!selection.price || (selection.price === '200+' ? game.price > 200 : game.price <= Number(selection.price)))
-      && (slug ? game.slug === slug : game.normalizedTitle.includes(term)));
+      && (!score || (game.rank = score(game.slug, game.normalizedTitle, game.alias)) >= 0));
   }
 
   function syncFilterControls(container, selection) {
@@ -182,8 +250,7 @@
   }
 
   function update() {
-    const query = search.value.trim();
-    const term = normalize(query);
+    const term = search.value.trim();
     const field = sort.value;
     const platform = filters.platform;
     const categorized = Boolean(filters.genre || filters.category || filters.price);
@@ -197,13 +264,15 @@
       if (game.end <= now) continue;
       nextExpiry = Math.min(nextExpiry, game.end);
     }
-    const games = matchingGames(filters, now).sort((a, b) => direction * (a[field] - b[field]) || a.position - b.position);
+    const games = matchingGames(filters, now).sort((a, b) =>
+      (term && field === 'position' ? a.rank - b.rank : 0) || direction * (a[field] - b[field]) || a.position - b.position);
     const total = !watching && initialView && catalogState !== 'ready' ? totalOffers : games.length;
     if (!waitingForOffers) {
       pageCount = Math.ceil(total / pageSize);
       page = Math.min(page, Math.max(0, pageCount - 1));
       showPage(games.slice(page * pageSize, (page + 1) * pageSize));
     }
+    saveView();
     grid.hidden = waitingForOffers;
     pages.hidden = pageCount <= 1;
     previousPage.disabled = waitingForOffers || page === 0;
@@ -241,7 +310,7 @@
     const summary = watching ? (watch.size() === 1 ? '1 jogo seguido' : `${watch.size()} jogos seguidos`) : results;
     find('#summary').textContent = waitingForOffers
       ? (catalogState === 'error' ? 'Não foi possível carregar todas as ofertas.' : 'Carregando ofertas…')
-      : query && watching ? 'Buscando na eShop' : summary;
+      : term && watching ? 'Buscando na eShop' : summary;
     retryOffers.hidden = !waitingForOffers || catalogState !== 'error';
     empty.hidden = waitingForOffers || total > 0 || (watching && !term);
     if (waitingForOffers) {
@@ -250,6 +319,7 @@
     }
     watch.render({ term, platform, watching, total, categorized,
       offerSlugs: term && !categorized ? new Set(games.map(game => game.slug)) : null });
+    restoreCard();
   }
 
   function showCollection(followOnly = false) {
@@ -410,6 +480,6 @@
   setInterval(() => {
     if (nextExpiry <= Date.now()) update();
   }, 60000);
-  if (location.hash === '#seguindo') showCollection(true);
-  else update();
+  window.addEventListener('popstate', readView);
+  readView();
 })();

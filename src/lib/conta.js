@@ -182,14 +182,17 @@ export async function startAccount(url, key, botName) {
       }
     });
   }
-  function openAccount(slug) {
+  function openAccount(slug, gameTitle) {
     if (user) {
       location.assign(gameSlug ? `/minha-conta/?jogo=${gameSlug}#telegram` : '/minha-conta/');
       return;
     }
     requestedSlug = slug;
     title.textContent = slug ? 'Entre para seguir este jogo' : 'Entre no Zexy Games';
-    info.textContent = 'Use o Google para entrar na sua conta. Conecte seu Telegram para receber uma mensagem privada do bot do Zexy quando houver promoção.';
+    const game = gameTitle || find('game-title')?.textContent.trim();
+    info.textContent = slug && game
+      ? `${game} · ${slug.endsWith('-switch-2') ? 'Switch 2' : 'Switch'}. Entre com Google para seguir. Depois, conecte o Telegram para receber um aviso privado por promoção.`
+      : 'Entre com Google para seguir jogos. Conecte o Telegram para receber um aviso privado por promoção.';
     if (!dialog.open) dialog.showModal();
     signin.focus();
   }

@@ -29,10 +29,10 @@ const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit'
         <strong>{game && money.format(game.price)}</strong>
       </div>
       <button class="watch-card" aria-label={game && `Seguir ${game.title}`} aria-pressed="false" title="Seguir este jogo">
-        <Icon name="bell" size={17}/>
+        <Icon name="bell" size={17}/><span>Seguir</span>
       </button>
       <a href={game?.url} target="_blank" rel="noopener noreferrer" aria-label={game && `Ver ${game.title} na Nintendo eShop`} title="Ver na Nintendo eShop">
-        <Icon name="link" size={18}/>
+        <span>eShop</span><Icon name="link" size={18}/>
       </a>
     </div>
   </div>

@@ -1,4 +1,30 @@
 (() => {
+  // Só recupera parâmetros da vitrine. Uma ficha aberta por link externo mantém a volta padrão.
+  const back = document.querySelector('.back-offers');
+  const from = document.referrer && new URL(document.referrer);
+  if (back && from && from.origin === location.origin && ['/', '/index.html'].includes(from.pathname)) {
+    const slug = document.querySelector('#game-follow')?.dataset.slug;
+    const target = new URL(back.href);
+    let source = from.searchParams;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('zexy-voltar'));
+      if (saved?.card === slug) {
+        source = new URLSearchParams(saved.search);
+        if (saved.watching) {
+          target.hash = 'seguindo';
+          back.lastChild.textContent = ' Voltar à lista';
+        }
+      }
+    } catch { /* O navegador pode bloquear o armazenamento da sessão. */ }
+    for (const name of ['busca', 'console', 'genero', 'tipo', 'preco', 'ordem', 'pagina']) {
+      if (source.has(name)) target.searchParams.set(name, source.get(name));
+    }
+    if (slug) target.searchParams.set('voltar', slug);
+    back.href = target.href;
+  }
+  if (back && from && from.origin === location.origin && from.pathname.startsWith('/guias/jogos-switch-ate-50-reais/')) {
+    back.href = '../../index.html?preco=50#ofertas';
+  }
   const copy = document.querySelector('.copy-link');
   if (copy && navigator.clipboard?.writeText) {
     copy.hidden = false;

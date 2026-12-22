@@ -66,7 +66,7 @@ const platforms = [
     @font-face {font-family:Space;src:url("${local(bodyFont)}") format("woff2");font-weight:300 700;font-display:swap}
   `} />
   <link rel="stylesheet" href={`./portal.css?v=${release}`} is:inline />
-  <link rel="stylesheet" href="./seguindo.css" is:inline />
+  <link rel="stylesheet" href={`./seguindo.css?v=${release}`} is:inline />
   <script id="offer-data" type="application/json" is:inline set:html={gamesJson}></script>
   <script src={`./seguindo.js?v=${release}`} is:inline defer></script>
   <script src={`./portal.js?v=${release}`} is:inline defer></script>
@@ -110,7 +110,7 @@ const platforms = [
         <p>As melhores ofertas da Nintendo eShop Brasil.</p>
         <div class="hero-actions">
           <a class="primary" href="#ofertas">Explorar ofertas <Icon name="down" size={19} /></a>
-          <a class="guide-link" href="./guias/jogos-switch-ate-50-reais/index.html">Jogos até R$ 50</a>
+          <a class="guide-link" href="./index.html?preco=50#ofertas">Jogos até R$ 50</a>
         </div>
       </div>
     </section>
@@ -224,6 +224,7 @@ const platforms = [
       <img class="logo" src={local(logo.src)} alt="Zexy Games" width="138" height="46"/>
       <span>Projeto independente</span>
       <nav class="footer-links" aria-label="Sobre o Zexy">
+        <a href="./guias/jogos-switch-ate-50-reais/index.html">Guia até R$ 50</a>
         <a href="./privacidade/index.html">Privacidade</a>
         <a href="./privacidade/index.html#contato">Contato</a>
         <a href="#inicio">Voltar ao topo <Icon name="down" size={15}/></a>

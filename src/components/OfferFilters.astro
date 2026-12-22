@@ -15,7 +15,7 @@ const groups = [
 ];
 const Group = location === 'sidebar' ? 'details' : 'section';
 ---
-{groups.map((group, index) => (
+{groups.filter(group => location === 'drawer' || group.key !== 'platform').map((group, index) => (
   <Group class="filter-group" open={location === 'sidebar' && index < 2}>
     {location === 'sidebar' ? (
       <summary>{group.label}<Icon name="chevron" size={12} /></summary>

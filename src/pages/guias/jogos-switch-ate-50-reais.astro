@@ -10,7 +10,7 @@ const favicon = await getImage({src:icon,width:64,format:'png'});
 const local = (src:string) => src.replace(/^\//,'../../');
 const currency = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 const date = new Intl.DateTimeFormat('pt-BR',{day:'2-digit',month:'2-digit',timeZone:'America/Sao_Paulo'});
-const offers = catalogue.games.filter(g=>g.price<=50 && g.price < g.regularPrice && Date.parse(g.endsAt)>Date.now()).sort((a,b)=>a.price-b.price || a.title.localeCompare(b.title,'pt-BR'));
+const offers = catalogue.games.filter(g=>g.price<=50 && g.price < g.regularPrice && Date.parse(g.endsAt)>Date.now()).slice(0,12).sort((a,b)=>a.price-b.price || a.title.localeCompare(b.title,'pt-BR'));
 const title = 'Jogos de Switch e Switch 2 até R$ 50 na Nintendo eShop Brasil';
 const list = [...new Set(offers.map(game=>game.id))];
 const picks = [
@@ -40,12 +40,13 @@ const picks = [
     <article>
       <small>Guias de compra · {catalogue.updatedAt.split('-').reverse().join('/')}</small>
       <h1>{title}</h1>
+      <a class="primary" href="../../index.html?preco=50#ofertas">Filtrar ofertas até R$ 50</a>
       <p>Para montar uma lista com orçamento de R$ 50, olhe primeiro o preço final. Um desconto de 80% em um jogo de R$ 300 ainda custa R$ 60. Já 25% em um de R$ 60 deixa o preço em R$ 45.</p>
       {picks.length>0 && <section><h2>Por onde começar</h2>{picks.map(pick=><p>{pick.text}</p>)}</section>}
-      <h2>Do menor preço ao maior</h2>
-      <p>Confira se a edição é de Switch ou Switch 2. Quando o mesmo jogo aparece duas vezes, cada linha leva à página da edição indicada. O valor em verde é o que você paga.</p>
+      <h2>Destaques até R$ 50</h2>
+      <p>Abra a ficha da edição para consultar o histórico de preços ou seguir o jogo.</p>
       <div class="list">
-        {offers.map(game=><a data-end={Date.parse(game.endsAt)} href={game.url}>
+        {offers.map(game=><a data-end={Date.parse(game.endsAt)} href={`../../jogos/${game.url.split('/').at(-2)}/index.html`}>
           <div><b>{game.title}</b><small>{game.platform} · Até {date.format(new Date(game.endsAt))}</small></div>
           <div><strong>{currency.format(game.price)}</strong><small>Economia de {currency.format(game.regularPrice-game.price)}</small></div>
         </a>)}
@@ -54,7 +55,7 @@ const picks = [
       <h2>Como selecionamos</h2>
       <p>O Zexy Games consulta o filtro de ofertas do catálogo da <a href="https://www.nintendo.com/pt-br/store/sales-and-deals/">Nintendo eShop Brasil</a> e verifica também jogos selecionados nas páginas individuais. A lista inclui edições com preço promocional de até R$ 50 e data de término informada. A economia é a diferença em relação ao preço cheio da mesma edição.</p>
       <p>Confira o preço final na loja. A seleção muda a cada coleta e pode deixar de fora outras ofertas da eShop.</p>
-      <a class="primary" href="../../index.html#ofertas">Ver todas as ofertas</a>
+      <a class="primary" href="../../index.html?preco=50#ofertas">Ver todas até R$ 50</a>
     </article>
   </main>
   <footer>
@@ -75,6 +76,7 @@ const picks = [
 <style>
   header .top{gap:8px;font-weight:700;font-size:14px}
   main{background:linear-gradient(#27104c,transparent 480px)}
+  h1 + .primary{margin-bottom:20px}
   article{width:min(92%,810px);margin:44px auto 64px}
   h1{font:400 clamp(42px,7vw,74px)/.91 var(--arcade);text-transform:none;transform:none;color:white;margin:16px 0 28px;letter-spacing:0;text-shadow:none}
   h2{margin:36px 0 14px;font-size:35px}

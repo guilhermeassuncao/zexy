@@ -2,6 +2,26 @@ function eShopProductSlug(term) {
   return term.match(/^https:\/\/www\.nintendo\.com\/pt-br\/store\/products\/([a-z0-9-]+)\/?(?:[?#].*)?$/)?.[1];
 }
 
+// A mesma consulta alimenta a grade, a contagem da gaveta e a busca no catálogo.
+function searchText(value) {
+  return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+
+function gameQuery(term) {
+  const slug = eShopProductSlug(term.toLowerCase());
+  const phrase = searchText(term);
+  const words = phrase.split(' ');
+  return (id, title, alias) => {
+    if (slug) return id === slug ? 0 : -1;
+    if (!phrase) return -1;
+    if (title === phrase || alias === phrase) return 0;
+    if (title.startsWith(phrase + ' ') || alias.startsWith(phrase + ' ')) return 1;
+    if (title.includes(phrase) || alias.includes(phrase)) return 2;
+    return words.every(word => title.includes(word) || alias.includes(word)) ? 3 : -1;
+  };
+}
+
 // The name index is local. Ask the server for the current results and tracked games.
 function createWatchlist({ find, notify, update, knownGames, requireLogin }) {
   const panel = find('.watch-results');
@@ -26,6 +46,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin }) {
   let searchTimer;
   let tracked = new Map();
   let index;
+  const aliases = new Map();
   let loading = false;
   let indexError = false;
   let limit = 8;
@@ -90,16 +111,15 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin }) {
   }
 
   function matches(term, platform) {
-    const slug = eShopProductSlug(term);
-    const words = term.split(/[^a-z0-9]+/).filter(Boolean);
-    const inPlatform = slug => platform === 'all' || platformOf(slug) === platform;
-    const candidates = index || [...known.keys()];
-    if (slug) return candidates.includes(slug) && inPlatform(slug) ? [slug] : [];
-    if (!words.length) return [];
-    const phrase = words.join('-');
-    const score = slug => (slug.startsWith(phrase + '-') ? 0 : slug.includes(phrase) ? 1 : 2);
-    return candidates.filter(slug => inPlatform(slug) && words.every(word => slug.includes(word)))
-      .sort((a,b) => score(a) - score(b) || a.length - b.length);
+    const score = gameQuery(term);
+    const results = [];
+    for (const slug of index || known.keys()) {
+      if (platform !== 'all' && platformOf(slug) !== platform) continue;
+      if (!aliases.has(slug)) aliases.set(slug, searchText(slug.replace(/-switch(-2)?$/, '')));
+      const rank = score(slug, '', aliases.get(slug));
+      if (rank >= 0) results.push({ slug, rank });
+    }
+    return results.sort((a,b) => a.rank - b.rank || a.slug.length - b.slug.length).map(result => result.slug);
   }
 
   function showAlerts(viewing) {
@@ -304,7 +324,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin }) {
   }
   async function toggle(slug) {
     if (!account) {
-      requireLogin(slug);
+      requireLogin(slug, titleOf(slug));
       return;
     }
     if (changing.has(slug)) return;
