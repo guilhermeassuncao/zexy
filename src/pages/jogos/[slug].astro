@@ -91,6 +91,8 @@ const displayName = edition.title.replace(/: ([AaOo]) /, ': $1\u00a0');
 const canonical = new URL(`/jogos/${slug}/`, Astro.site);
 const title = `${edition.title} · Preço e histórico no ${consoleName} | Zexy Games`;
 const description = `Veja os preços registrados de ${edition.title} para ${consoleName} na Nintendo eShop Brasil.`;
+const release = process.env.GITHUB_SHA?.slice(0, 12);
+const gameStyles = release ? `../../jogo.css?v=${release}` : '../../jogo.css';
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -107,7 +109,7 @@ const description = `Veja os preços registrados de ${edition.title} para ${cons
     {cover && <meta property="og:image" content={new URL(cover, Astro.site)} />}
     <link rel="icon" href={relative(icon)} />
     <link rel="stylesheet" href="../../portal.css" is:inline />
-    <link rel="stylesheet" href="../../jogo.css" is:inline />
+    <link rel="stylesheet" href={gameStyles} is:inline />
     <style is:inline set:html={`
       @font-face{font-family:Arcade;src:url("${relative(arcade)}") format("woff2");font-display:swap}
       @font-face{font-family:Space;src:url("${relative(space)}") format("woff2");font-weight:300 700;font-display:swap}
