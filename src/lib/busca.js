@@ -44,8 +44,8 @@ export function compactOffers(offers, checkedAt) {
   };
 }
 
+// A capa é achada pelo jogo, e não pela posição: uma nova publicação durante a visita muda as posições.
 export function coverBlocks(offers) {
-  const covers = offers.map(compactCover);
-  return Array.from({ length: Math.ceil(covers.length / pageSize) },
-    (_, block) => covers.slice(block * pageSize, (block + 1) * pageSize));
+  return Array.from({ length: Math.ceil(offers.length / pageSize) }, (_, block) => Object.fromEntries(
+    offers.slice(block * pageSize, (block + 1) * pageSize).map(game => [game.slug, compactCover(game)])));
 }

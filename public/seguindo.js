@@ -47,7 +47,7 @@ function expandCover(entry) {
 }
 
 // As capas chegam em blocos, só quando um jogo daquele trecho da vitrine aparece na tela.
-function createCoverLoader({ release, checkedAt, size }) {
+function createCoverLoader({ release, size }) {
   const blocks = new Map();
   function load(block) {
     if (!blocks.has(block)) blocks.set(block, new Promise((resolve, reject) => {
@@ -59,18 +59,19 @@ function createCoverLoader({ release, checkedAt, size }) {
       };
       script.src = `./capas/${block}.js?v=${release}`;
       script.onload = () => {
-        const payload = window.zexyCovers?.[block];
-        // Uma publicação no meio da visita muda as posições. Sem capa é melhor que a capa de outro jogo.
-        if (payload?.checkedAt !== checkedAt) return fail();
         script.remove();
-        resolve(payload.covers);
+        resolve(window.zexyCovers?.[block] || {});
       };
       script.onerror = fail;
       document.head.append(script);
     }));
     return blocks.get(block);
   }
-  return async position => expandCover((await load(Math.floor(position / size)))[position % size]);
+  return async ({ position, slug }) => {
+    const covers = await load(Math.floor(position / size));
+    if (!Object.hasOwn(covers, slug)) throw new Error('Capa indisponível');
+    return expandCover(covers[slug]);
+  };
 }
 
 // The name index is local. Ask the server for the current results and tracked games.
@@ -189,6 +190,21 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
       : `${unseen.length} jogos que você segue entraram em oferta!`;
   }
 
+  // Guarda a capa com o jogo seguido. Quando a oferta acaba, ela deixa de vir nos blocos.
+  async function loadCover(slug) {
+    const game = known.get(slug);
+    if (game?.position == null) return;
+    try {
+      const { cover } = await coverAt(game);
+      if (known.has(slug)) known.get(slug).cover = cover;
+      if (tracked.has(slug)) {
+        tracked.get(slug).cover = cover;
+        save();
+      }
+      return cover;
+    } catch { /* A linha continua útil sem a capa. */ }
+  }
+
   function row(slug) {
     const node = template.content.firstElementChild.cloneNode(true);
     const following = tracked.has(slug);
@@ -207,15 +223,8 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
     const img = node.querySelector('img');
     img.onload = () => { img.hidden = false; };
     img.onerror = () => { img.hidden = true; };
-    const position = known.get(slug)?.position;
     if (cover) img.src = cover;
-    else if (position != null) coverAt(position).then(loaded => {
-      img.src = loaded.cover;
-      if (known.has(slug)) known.get(slug).cover = loaded.cover;
-      if (!tracked.has(slug)) return;
-      tracked.get(slug).cover = loaded.cover;
-      save();
-    }).catch(() => { /* A linha continua útil sem a capa. */ });
+    else loadCover(slug).then(loaded => { if (loaded) img.src = loaded; });
     const value = node.querySelector('.price-amount span');
     const detail = node.querySelector('.row-price small');
     if (game?.price != null && (!game.endsAt || Date.parse(game.endsAt) > Date.now())) {
@@ -325,7 +334,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
         || data.checkedAt < previous.checkedAt) return;
     const newSale = onSale(data) && (!onSale(previous) || data.price < previous.price);
     const unread = onSale(data) && (previous.unread || newSale);
-    tracked.set(slug, { ...data, unread });
+    tracked.set(slug, { ...data, cover: data.cover || previous.cover, unread });
     if (newSale) notify(`${data.title} em promoção por ${currency(data.price)}!`);
     save();
   }
@@ -400,6 +409,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
     else {
       const base = known.get(slug);
       tracked.set(slug, base ? { ...base, unread: false } : {});
+      if (!base?.cover) loadCover(slug);
       schedule(slug);
     }
     save();

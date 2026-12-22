@@ -41,7 +41,7 @@
   let all = prepare(offers);
   let catalogState = all.length < totalOffers ? 'idle' : 'ready';
   const initialCovers = new Map(offers.map(({ slug, cover, smallCover }) => [slug, { cover, smallCover }]));
-  const coverAt = createCoverLoader({ release, checkedAt, size: pageSize });
+  const coverAt = createCoverLoader({ release, size: pageSize });
   const number = new Intl.NumberFormat('pt-BR');
   const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
@@ -137,11 +137,12 @@
     script.src = `./ofertas.js?v=${release}`;
     function finish(payload) {
       script.remove();
-      if (payload?.checkedAt === checkedAt && Array.isArray(payload.slugs)) {
+      // Uma publicação durante a visita traz uma coleta mais nova, que substitui a da página.
+      if (payload?.checkedAt >= checkedAt && Array.isArray(payload.slugs)) {
         catalogState = 'ready';
         const games = expandOffers(payload).map(game => ({ ...game, ...initialCovers.get(game.slug) }));
         all = prepare(games);
-        watch.addGames(games, checkedAt);
+        watch.addGames(games, payload.checkedAt);
       } else catalogState = 'error';
       update();
     }
@@ -161,7 +162,7 @@
 
   async function showCover(image, game) {
     try {
-      if (!game.cover) Object.assign(game, await coverAt(game.position));
+      if (!game.cover) Object.assign(game, await coverAt(game));
       if (game.smallCover !== game.cover) image.srcset = `${game.smallCover} 384w, ${game.cover} 768w`;
       image.src = game.cover;
     } catch { /* O cartão continua útil sem a capa. */ }
@@ -255,7 +256,7 @@
     const now = Date.now();
     const initialView = !term && !categorized && platform === 'all' && field === 'position' && page === 0;
     if (watching ? Boolean(term) : !initialView || all.some(game => game.end <= now)) loadOffers();
-    const waitingForOffers = catalogState !== 'ready' && !initialView && !watching;
+    const waitingForOffers = catalogState !== 'ready' && (watching ? Boolean(term) : !initialView);
     nextExpiry = Infinity;
     for (const game of all) {
       if (game.end <= now) continue;
@@ -271,7 +272,7 @@
     }
     saveView();
     grid.hidden = waitingForOffers;
-    pages.hidden = pageCount <= 1;
+    pages.hidden = watching || pageCount <= 1;
     previousPage.disabled = waitingForOffers || page === 0;
     nextPage.disabled = waitingForOffers || page + 1 >= pageCount;
     find('#offer-page').textContent = `Página ${number.format(page + 1)} de ${number.format(pageCount)}`;
@@ -311,7 +312,7 @@
     retryOffers.hidden = !waitingForOffers || catalogState !== 'error';
     empty.hidden = waitingForOffers || total > 0 || (watching && !term);
     if (waitingForOffers) {
-      find('.watch-results').hidden = true;
+      find('.watch-results').hidden = find('#watch-intro').hidden = true;
       return;
     }
     watch.render({ term, platform, watching, total, categorized,

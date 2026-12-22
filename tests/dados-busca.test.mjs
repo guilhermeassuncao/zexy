@@ -27,7 +27,7 @@ test('a busca recebe os mesmos preços, prazos, gêneros e capas da coleta', () 
     const { discount, platform, url, cover: firstCover, smallCover: firstSmallCover, ...game } = games[position];
     assert.deepEqual(game, { position, ...offer });
     assert.equal(platform, position % 2 ? 'Switch 2' : 'Switch');
-    const entry = covers[Math.floor(position / pageSize)][position % pageSize];
+    const entry = covers[Math.floor(position / pageSize)][offer.slug];
     assert.deepEqual(plain(expandCover(entry)), { cover, smallCover });
     if (firstCover) assert.deepEqual([firstCover, firstSmallCover], [cover, smallCover]);
   }

@@ -41,7 +41,7 @@ A página inicial traz só a primeira página de ofertas. Ao buscar, filtrar ou 
 | --- | --- |
 | `ofertas.js` | Nome, preços, prazo, gênero e tipo de todas as ofertas, com as capas da primeira página de cada ordenação |
 | `catalogo.js` | Os demais jogos da eShop, para seguir a preço cheio |
-| `capas/<n>.js` | Endereços das capas de cada bloco de 36 ofertas, baixados quando um jogo do bloco aparece na tela |
+| `capas/<n>.js` | Endereço da capa de cada jogo de um bloco de 36 ofertas, baixado quando um jogo do bloco aparece na tela |
 
 ## Mudar para a Cloudflare
 
@@ -49,7 +49,7 @@ O GitHub Pages não aceita sites voltados a transações comerciais. Antes do pr
 
 1. Crie a conta na Cloudflare e adicione o domínio `zexy.com.br`. Copie para lá os registros de DNS atuais antes de trocar os servidores de nome no registro do domínio.
 2. Entre na conta neste PC com `npx wrangler@4 login`.
-3. Gere o site com `npm run curadoria:igdb` e `npm run build`, usando as mesmas variáveis `PUBLIC_` do GitHub Actions no `.env`.
+3. Gere o site com `npm run curadoria:igdb` e `npm run build`, com as mesmas variáveis e segredos do GitHub Actions no `.env`: as `PUBLIC_`, `IGDB_CLIENT_ID` e `IGDB_CLIENT_SECRET`.
 4. Envie com `npx wrangler@4 deploy` e confira o endereço de teste que o comando mostra.
 5. Ligue o domínio ao projeto **zexy-games** no painel da Cloudflare. Confira a vitrine, uma ficha e o login com Google.
 6. Troque a publicação do `zexy-coleta/coletar.sh`, que hoje aciona o GitHub Actions, pelos passos 3 e 4.

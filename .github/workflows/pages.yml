@@ -40,6 +40,9 @@ jobs:
         env:
           IGDB_CLIENT_ID: ${{ secrets.IGDB_CLIENT_ID }}
           IGDB_CLIENT_SECRET: ${{ secrets.IGDB_CLIENT_SECRET }}
+      - name: Avisar que o IGDB falhou
+        if: steps.igdb-importacao.outcome == 'failure'
+        run: echo "::warning::O IGDB falhou. O site sai com os dados da última importação."
       - name: Conferir se há dados do IGDB para publicar
         if: vars.IGDB_PUBLICO_ATIVO == 'true'
         run: test -s src/data/igdb.local.json
