@@ -165,17 +165,19 @@ const description = `Veja os preços registrados de ${edition.title} para ${cons
                 <button class="copy-link" type="button" aria-label="Copiar link da ficha" title="Copiar link da ficha" hidden><Icon name="copy" size={20} /></button>
                 <span class="copy-feedback" role="status"></span>
               </div>
+              <section id="game-follow-panel" class="game-follow-panel" aria-labelledby="game-follow-title" hidden>
+                <div class="game-follow-copy">
+                  <h2 id="game-follow-title"><Icon name="bell" size={16} /><span>Alertas no Telegram</span></h2>
+                  <p id="game-follow-status" class="game-follow-status" role="status"></p>
+                </div>
+                <div class="game-follow-actions">
+                  <button id="game-alert-settings" type="button" hidden></button>
+                  <button class="game-follow" id="game-follow" data-slug={slug} type="button">
+                    <span>Seguir jogo</span>
+                  </button>
+                </div>
+              </section>
             </div>
-            <section id="game-follow-panel" class="game-follow-panel" aria-labelledby="game-follow-title" hidden>
-              <h2 id="game-follow-title"><Icon name="bell" size={18} /><span>Avisos de promoção</span></h2>
-              <p id="game-follow-status" class="game-follow-status" role="status"></p>
-              <div class="game-follow-actions">
-                <button class="game-follow" id="game-follow" data-slug={slug} type="button">
-                  <span>Seguir jogo</span>
-                </button>
-                <button id="game-alert-settings" type="button" hidden></button>
-              </div>
-            </section>
           </div>
         </div>
       </section>

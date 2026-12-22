@@ -8,11 +8,14 @@ function localEntries() {
 
 export async function startAccount(url, key, botName) {
   const followIntentKey = 'zexy-seguir-apos-login';
+  const oauthReturn = new URLSearchParams(location.search).has('code');
   let followAfterLogin;
+  let returnToGuide = false;
   try {
-    if (new URLSearchParams(location.search).has('code')) {
+    if (oauthReturn) {
       const intent = JSON.parse(sessionStorage.getItem(followIntentKey) || 'null');
       if (/^[a-z0-9-]+-switch(-2)?$/.test(intent?.slug || '')) followAfterLogin = intent;
+      returnToGuide = intent?.guide === true;
     }
     sessionStorage.removeItem(followIntentKey);
   } catch { /* O login continua se o navegador bloquear o armazenamento. */ }
@@ -26,6 +29,7 @@ export async function startAccount(url, key, botName) {
   const title = find('account-title');
   const signin = find('signin');
   const status = find('account-status');
+  const guide = find('alerts-guide');
   const detailButton = find('game-follow');
   const gameSlug = detailButton?.dataset.slug;
   const lists = gameSlug ? detailList(detailButton, find, openAccount, botName)
@@ -37,10 +41,16 @@ export async function startAccount(url, key, botName) {
   const table = () => client.from('listas_jogos');
   let requestedSlug;
   let setupPrompted = false;
+  let finishLogin = oauthReturn;
   let user, generation = 0, queue = Promise.resolve();
 
+  function firstVisit(id) {
+    try { return localStorage.getItem('zexy-guia-avisos-' + id) !== '1'; }
+    catch { return true; }
+  }
+
   function updateTelegramStatus(state) {
-    lists.setTelegramState?.(state);
+    lists?.setTelegramState?.(state);
     if (!watchStatus) return;
     const messages = {
       guest: 'Entre com Google e conecte o Telegram para receber os avisos dos jogos que você segue.',
@@ -78,7 +88,7 @@ export async function startAccount(url, key, botName) {
     }).catch(() => {
       if (rev === generation) {
         status.textContent = 'Falha ao sincronizar. Confira sua conexão e abra a conta novamente.';
-        lists.notify('A lista não foi sincronizada. Confira sua conexão.');
+        lists?.notify('A lista não foi sincronizada. Confira sua conexão.');
       }
       return false;
     });
@@ -120,21 +130,32 @@ export async function startAccount(url, key, botName) {
       button.setAttribute('aria-label',next ? 'Minha conta' : 'Entrar');
     }
     signin.hidden = !!next;
-    find('logout').hidden = !next;
+    find('logout').hidden = Boolean(guide) || !next;
     find('merge').hidden = true;
-    status.textContent = next ? 'Sincronizando…' : '';
-    info.textContent = next ? next.email || 'Conta conectada' : 'Entre para acessar sua lista de jogos seguidos.';
-    lists.setAccount(next ? {id:next.id, change, afterFollow} : null, [], Boolean(next));
+    status.textContent = next && !guide ? 'Sincronizando…' : '';
+    info.textContent = guide ? (next ? '' : 'Entre com Google para conectar o Telegram à sua conta do Zexy.')
+      : next ? next.email || 'Conta conectada' : 'Entre para acessar sua lista de jogos seguidos.';
+    lists?.setAccount(next ? {id:next.id, change, afterFollow} : null, [], Boolean(next));
     telegram?.setUser(next?.id);
     if (!next) return;
+    if (guide) {
+      try { localStorage.setItem('zexy-guia-avisos-' + next.id, '1'); }
+      catch { /* O guia continua acessível sem armazenamento. */ }
+      return;
+    }
+    const showGuide = finishLogin && telegram && (returnToGuide || firstVisit(next.id));
+    finishLogin = false;
     const intent = followAfterLogin;
     followAfterLogin = undefined;
     if (!intent) {
-      sync();
+      if (showGuide) location.replace('/como-funciona/');
+      else sync();
       return;
     }
     change('seguindo', intent.slug, true).then(saved => {
-      if (saved && intent.detail === true) location.replace(`/jogos/${intent.slug}/`);
+      if (user?.id !== next.id) return;
+      if (showGuide) location.replace(saved ? `/como-funciona/?jogo=${intent.slug}` : '/como-funciona/');
+      else if (saved && intent.detail === true) location.replace(`/jogos/${intent.slug}/`);
       else {
         sync();
         if (saved) afterFollow();
@@ -148,15 +169,16 @@ export async function startAccount(url, key, botName) {
     info.textContent = user ? user.email || 'Conta conectada'
       : 'Use o Google para salvar o jogo na sua conta. Depois, conecte seu Telegram para receber uma mensagem privada do bot do Zexy quando houver promoção.';
     if (!dialog.open) dialog.showModal();
-    if (user) sync();
+    if (user && !guide) sync();
     else signin.focus();
     telegram?.refresh();
   }
-  lists.requestLogin = openAccount;
+  if (lists) lists.requestLogin = openAccount;
   if (button) button.onclick = () => openAccount();
   signin.onclick = async () => {
     try {
       if (requestedSlug) sessionStorage.setItem(followIntentKey, JSON.stringify({slug: requestedSlug, detail: Boolean(gameSlug)}));
+      else if (guide) sessionStorage.setItem(followIntentKey, JSON.stringify({guide: true}));
       else sessionStorage.removeItem(followIntentKey);
     } catch { /* O login continua sem retomar a ação se o armazenamento estiver bloqueado. */ }
     const {error} = await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin + '/'}});
@@ -170,10 +192,10 @@ export async function startAccount(url, key, botName) {
     await queue;
     const {error} = await client.auth.signOut({scope:'local'});
     if (error) status.textContent = 'Não foi possível encerrar a sessão.';
-    else dialog.close();
+    else if (!guide) dialog.close();
   };
   window.addEventListener('focus', () => {
-    if (user) sync();
+    if (user && !guide) sync();
     telegram?.refresh();
   });
   client.auth.onAuthStateChange((event,session) => {
@@ -209,18 +231,18 @@ function detailList(button, find, openAccount, botName) {
     const active = following && telegramState === 'connected';
     panel.dataset.following = String(following);
     panel.dataset.alerts = active ? 'active' : '';
-    title.textContent = active ? 'Avisos ativados no Telegram' : 'Avisos de promoção';
+    title.textContent = active ? 'Avisos ativos no Telegram' : 'Alertas no Telegram';
     label.textContent = following ? 'Deixar de seguir' : 'Seguir jogo';
     if (loading) status.textContent = 'Conferindo se você já segue este jogo.';
-    else if (!following && !account) status.textContent = 'Entre com Google para seguir o jogo. Conecte seu Telegram para receber avisos por mensagem privada.';
+    else if (!following && !account) status.textContent = 'Siga o jogo para receber avisos de promoção.';
     else if (!following) status.textContent = telegramState === 'connected'
       ? 'Siga este jogo para receber avisos de promoção no seu Telegram.'
-      : 'Siga este jogo e conecte seu Telegram para receber avisos de promoção.';
-    else if (active) status.textContent = `O @${botName} avisa por mensagem privada no seu Telegram. É um aviso por promoção, inclusive se a oferta já estiver em andamento.`;
-    else if (telegramState === 'checking') status.textContent = 'Jogo seguido. Conferindo se seu Telegram está conectado.';
-    else if (telegramState === 'linking') status.textContent = 'Jogo seguido. Toque em Iniciar no bot do Zexy para ativar os avisos.';
-    else if (telegramState === 'error') status.textContent = 'Jogo seguido. Verifique a conexão para confirmar se vai receber avisos.';
-    else status.textContent = 'Jogo seguido. Conecte seu Telegram para ativar os avisos deste jogo.';
+      : 'Siga o jogo e conecte o Telegram para ativar os avisos.';
+    else if (active) status.textContent = `Um aviso por oferta na conversa com @${botName}.`;
+    else if (telegramState === 'checking') status.textContent = 'Verificando a conexão.';
+    else if (telegramState === 'linking') status.textContent = 'Toque em Iniciar no bot do Zexy para ativar.';
+    else if (telegramState === 'error') status.textContent = 'Verifique a conexão para confirmar os avisos.';
+    else status.textContent = 'Jogo seguido. Conecte o Telegram para ativar.';
     showTelegramAction(settings, following ? telegramState : 'checking');
   }
 

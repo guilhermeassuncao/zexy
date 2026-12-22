@@ -1,18 +1,20 @@
 ---
 import Icon from './Icon.astro';
-const { showTrigger = true, privacyHref = './privacidade/index.html' } = Astro.props;
+const { showTrigger = true, privacyHref = './privacidade/index.html', inline = false } = Astro.props;
+const Account = inline ? 'section' : 'dialog';
+const Content = inline ? 'div' : 'form';
 ---
 {showTrigger && <button id="account" hidden aria-label="Entrar" aria-haspopup="dialog">
   <svg aria-hidden="true" width="19" height="19" viewBox="0 0 16 16" fill="currentColor">
     <path d="M6 1h4v1h1v5h-1v1H6V7H5V2h1zM4 9h8v1h2v2h1v3H1v-3h1v-2h2z" />
   </svg><span>Entrar</span>
 </button>}
-<dialog id="account-dialog" aria-labelledby="account-title">
-  <form method="dialog">
-    <button class="close" aria-label="Fechar"><Icon name="close" size={17}/></button>
-    <h2 id="account-title">Sua conta</h2>
-    <p id="account-info"></p>
-    <button type="button" class="primary" id="signin">Entrar com Google</button>
+<Account id="account-dialog" class:list={{'inline-account': inline}} aria-labelledby="account-title">
+  <Content method={inline ? undefined : 'dialog'}>
+    {!inline && <button class="close" aria-label="Fechar"><Icon name="close" size={17}/></button>}
+    <h2 id="account-title">{inline ? 'Ative seus avisos' : 'Sua conta'}</h2>
+    <p id="account-info" role={inline ? 'status' : undefined}>{inline && 'Conferindo sua conta…'}</p>
+    <button type="button" class="primary" id="signin" hidden={inline}>Entrar com Google</button>
     <button type="button" class="primary" id="merge" hidden>Importar jogos seguidos neste navegador</button>
     <section id="telegram" hidden aria-labelledby="telegram-title">
       <h3 id="telegram-title">Avisos no Telegram</h3>
@@ -24,15 +26,25 @@ const { showTrigger = true, privacyHref = './privacidade/index.html' } = Astro.p
     </section>
     <button type="button" id="logout" hidden>Sair da conta</button>
     <p id="account-status" role="status"></p>
-    <a class="account-privacy" href={privacyHref}>Privacidade e contato</a>
-  </form>
-</dialog>
+    {!inline && <div class="account-links">
+      <a href="/como-funciona/">Como funcionam os avisos</a>
+      <a href={privacyHref}>Privacidade e contato</a>
+    </div>}
+  </Content>
+</Account>
 <style>
   #account{display:flex;align-items:center;gap:7px;padding:9px 12px;border-radius:6px;background:#402067;color:#e6d4ff}
   #account-dialog{width:min(410px,92vw);text-align:center}
   p{color:#d6c8ed;margin-bottom:18px;line-height:1.55;font-weight:500;overflow-wrap:anywhere}
   #account-status{margin:14px 0 0;font-size:14px}
-  .account-privacy{display:inline-block;margin-top:12px;color:#d9b6fa;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+  .account-links{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin-top:12px;color:#d9b6fa;font-size:13px}
+  .account-links a{text-decoration:underline;text-underline-offset:3px}
+  #account-dialog.inline-account{width:auto;padding:clamp(18px,3vw,30px);text-align:left;background:#211536;border:1px solid #533777;border-radius:14px}
+  .inline-account #account-title{font-size:clamp(30px,5vw,40px);margin:0 0 8px}
+  .inline-account #account-info{margin:0 0 12px}
+  .inline-account #telegram{margin-top:0;padding-top:0;border:0}
+  .inline-account #telegram-title{display:none}
+  .inline-account #account-status:empty{margin:0}
   .primary{font-size:15px;min-height:42px;padding:12px 15px}
   #logout{display:block;margin:14px auto 0;color:#dfbeff;padding:8px}
   #telegram{margin-top:18px;padding-top:14px;border-top:1px solid #62447c}
