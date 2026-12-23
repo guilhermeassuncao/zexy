@@ -25,7 +25,7 @@ A pasta do projeto é `~/Documentos/Github/zexy/zexy-site`. O caminho antigo `~/
 5. Defina `PUBLIC_ZEXY_RESPONSAVEL` com o nome de quem responde pelos dados do Zexy e `PUBLIC_ZEXY_EMAIL_CONTATO` com o e-mail público de atendimento. Configure as duas variáveis no `.env` para a prévia e em **Actions → Variables** para o build público. Confira `/privacidade/` e o link de contato antes de abrir as contas ao público.
 6. Uma mudança no código ou nos dados editados à mão publica o site sozinha quando chega à `main`. Toda PR passa antes pelos testes e pela geração do site. Para publicar à mão, execute o workflow **Zexy Games**. A automação local em `zexy-coleta/` salva os dados confirmados na `main` e solicita a publicação quando há uma atualização.
 
-O Astro gera os arquivos estáticos para o GitHub Pages. O Supabase faz login e guarda as listas. Na versão estática, a consulta de preço ao vivo do servidor local é substituída pelos dados da última coleta e pelo link da eShop nos demais resultados.
+O Astro gera os arquivos estáticos para a Cloudflare. O Supabase faz login e guarda as listas. Na versão estática, a consulta de preço ao vivo do servidor local é substituída pelos dados da última coleta e pelo link da eShop nos demais resultados.
 
 ### Dados do IGDB na versão pública
 
@@ -51,19 +51,14 @@ A página inicial traz só a primeira página de ofertas. Ao buscar, filtrar ou 
 | `catalogo.js` | Os demais jogos da eShop, para seguir a preço cheio |
 | `capas/<n>.js` | Endereço da capa de cada jogo de um bloco de 36 ofertas, baixado quando um jogo do bloco aparece na tela |
 
-## Mudar para a Cloudflare
+## Hospedagem na Cloudflare
 
-O GitHub Pages não aceita sites voltados a transações comerciais. Antes do primeiro link de afiliado, o site precisa mudar de hospedagem. O plano gratuito da Cloudflare não cobra por acesso a arquivos estáticos e aceita até 20 mil arquivos por versão. A configuração está em `wrangler.jsonc`.
+O site saiu do GitHub Pages porque ele não aceita sites voltados a transações comerciais. O plano gratuito da Cloudflare não cobra por acesso a arquivos estáticos e aceita até 20 mil arquivos por versão.
 
-O GitHub Actions continua gerando o site. Com a variável `CLOUDFLARE_ATIVO` em `true`, o `pages.yml` publica nos dois lugares, e o domínio só muda depois de tudo conferido. O DNS atual fica no Registro.br e tem **DNSSEC ligado**: trocar os servidores com o registro DS antigo ainda valendo derruba o site para quem usa um provedor que confere a assinatura.
-
-1. Crie a conta na Cloudflare e adicione `zexy.com.br` no plano gratuito. Confira se vieram os 4 registros `A` (`185.199.108.153` a `185.199.111.153`), o `CNAME` de `www` para `guilhermeassuncao.github.io` e o `TXT` do Google. Deixe os endereços em **DNS only**.
-2. Crie um token de API com o modelo **Edit Cloudflare Workers** e guarde-o no segredo `CLOUDFLARE_API_TOKEN` do repositório. O número da conta vai em `CLOUDFLARE_ACCOUNT_ID`.
-3. Ligue `CLOUDFLARE_ATIVO`, rode a publicação e confira o endereço provisório `workers.dev`.
-4. No Registro.br, tire o DNSSEC, espere o prazo do registro DS (1 hora) e só então troque os servidores de DNS pelos dois que a Cloudflare mostrar.
-5. Com o domínio ativo, ligue-o ao projeto **zexy-games**, crie o redirecionamento de `www` para o domínio principal e confira a vitrine, uma ficha e o login com Google.
-6. No painel, confira se os robôs de busca por IA estão liberados. Um bloqueio ali tira o site da busca do ChatGPT, mesmo com o `robots.txt` aberto.
-7. Religue o DNSSEC pela Cloudflare, passe o aviso do IndexNow para depois da publicação nova e retire o GitHub Pages.
+- **Publicação:** o GitHub Actions gera o site e o envia pelo `wrangler.jsonc`, com os segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` do repositório. A coleta usa o mesmo caminho.
+- **Domínio:** continua registrado no Registro.br e usa os servidores de DNS da Cloudflare. O `www` redireciona para `zexy.com.br` por uma regra criada no painel.
+- **Robôs:** os de busca e de IA ficam liberados no painel. Um bloqueio ali tira o site da busca do ChatGPT, mesmo com o `robots.txt` aberto.
+- **Reserva:** o `pages.yml` ainda publica uma cópia no GitHub Pages, para voltar atrás. Ela precisa sair antes do primeiro link de afiliado.
 
 ## Mídia física na Shopee
 
