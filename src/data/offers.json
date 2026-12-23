@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-23",
-  "checkedAt": 1798038221218,
+  "checkedAt": 1798045159025,
   "games": [
     {
       "id": "70010000105851",
@@ -13528,22 +13528,6 @@
       "publisher": "Max Interactive Studio",
       "genres": [
         "Quebra-cabeça"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000139256",
-      "title": "Tsunami Escape",
-      "platform": "Switch",
-      "price": 11.99,
-      "regularPrice": 26.99,
-      "startsAt": "2026-12-21T17:00:00Z",
-      "endsAt": "2027-01-12T07:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/tsunami-escape-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000139256/2fbb886a1960cc5821ce120e53dac2c0def4d98b28c276d92994a51fb0d4a776",
-      "publisher": "Upscale Studio",
-      "genres": [
-        "Ação"
       ],
       "category": "game"
     },
@@ -73925,6 +73909,23 @@
       "category": "game"
     },
     {
+      "id": "70010000081038",
+      "title": "Scars of Mars",
+      "platform": "Switch",
+      "price": 23.99,
+      "regularPrice": 59.99,
+      "startsAt": "2026-12-23T15:00:00Z",
+      "endsAt": "2027-01-10T14:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/scars-of-mars-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000081038/2885067bbea80e7a465db10092183210adeb6421fcabab87b90c65f191fc4ae2",
+      "publisher": "ACQUIRE",
+      "genres": [
+        "Estratégia",
+        "RPG"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70070000022103",
       "title": "The Excrawlers + Shiro Bundle",
       "platform": "Switch",
@@ -109929,22 +109930,6 @@
       "category": "game"
     },
     {
-      "id": "70010000072023",
-      "title": "Koumajou Remilia Ⅱ: Stranger's Requiem",
-      "platform": "Switch",
-      "price": 59.6,
-      "regularPrice": 149,
-      "startsAt": "2026-12-17T17:00:00Z",
-      "endsAt": "2027-01-12T07:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/koumajou-remilia-strangers-requiem-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000072023/02c31b22b9565c8b62296f641e86efac63442b245fedc623e53084e8723a8687",
-      "publisher": "CFK",
-      "genres": [
-        "Ação"
-      ],
-      "category": "game"
-    },
-    {
       "id": "70010000088863",
       "title": "Dora: Rainforest Rescue",
       "platform": "Switch",
@@ -112463,24 +112448,6 @@
       "publisher": "Clickteam",
       "genres": [
         "Ação"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000058092",
-      "title": "Bunker Life",
-      "platform": "Switch",
-      "price": 52.63,
-      "regularPrice": 84.9,
-      "startsAt": "2026-12-19T17:00:00Z",
-      "endsAt": "2027-01-10T07:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/bunker-life-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000058092/0daafd999a3edc595f44cb1122a13a9f5455abd222e0b61a4075851200a43a38",
-      "publisher": "TROOOZE",
-      "genres": [
-        "Aventura",
-        "Estratégia",
-        "Jogos de mesa"
       ],
       "category": "game"
     },
