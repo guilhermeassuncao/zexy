@@ -22,9 +22,13 @@ test('traz o jogo grátis de agora e o próximo, com prazo e link da loja', () =
   ]);
 });
 
-test('jogo surpresa, desconto comum e promoção encerrada ficam de fora', () => {
+test('o jogo surpresa aparece sem o nome falso nem a arte de espera', () => {
+  const [secret] = read(game({ title: 'Mystery Game 8 - Holiday Sale 2026', productSlug: '[]' }));
+  assert.deepEqual([secret.title, secret.url, secret.cover], ['Jogo surpresa', 'https://store.epicgames.com/pt-BR/free-games', null]);
+});
+
+test('desconto comum e promoção encerrada ficam de fora', () => {
   assert.deepEqual(read(
-    game({ title: 'Mystery Game 8 - Holiday Sale 2026' }),
     game({ promotions: { promotionalOffers: offer('2026-12-22T16:00:00.000Z', '2026-12-29T16:00:00.000Z', 50) } }),
     game({ promotions: { promotionalOffers: offer('2026-12-15T16:00:00.000Z', '2026-12-22T16:00:00.000Z') } }),
     game({ promotions: null }),
@@ -33,6 +37,7 @@ test('jogo surpresa, desconto comum e promoção encerrada ficam de fora', () =>
 
 test('sem página conhecida, o link vai para a lista de grátis, e formato novo para a coleta', () => {
   assert.equal(read(game({ productSlug: '[]' }))[0].url, 'https://store.epicgames.com/pt-BR/free-games');
+  assert.equal(read(game({ offerType: 'BUNDLE' }))[0].url, 'https://store.epicgames.com/pt-BR/bundles/dungeon-clawler-e9f16f');
   assert.equal(read(game({ keyImages: [{ type: 'OfferImageWide', url: 'https://exemplo.test/a.png' }] }))[0].cover, null);
   assert.throws(() => readFreeGames({}), /mudou de formato/);
 });

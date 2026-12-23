@@ -4,7 +4,7 @@ import { readDeal, readPrice, readSheet } from '../scripts/steam.mjs';
 
 const now = Date.parse('2026-12-22T12:00:00Z');
 const end = Date.parse('2027-01-04T18:00:00Z') / 1000;
-const option = extra => ({ packageid: 35659, final_price_in_cents: '3493', original_price_in_cents: '4990', formatted_final_price: 'R$ 34,93', formatted_original_price: 'R$ 49,90',
+const option = extra => ({ packageid: 35659, included_game_count: 1, final_price_in_cents: '3493', original_price_in_cents: '4990', formatted_final_price: 'R$ 34,93', formatted_original_price: 'R$ 49,90',
   active_discounts: [{ discount_amount: '1497', discount_end_date: end }], ...extra });
 const item = (extra, price) => ({
   appid: 268910, success: 1, visible: true, type: 0, name: 'Cuphead™', tagids: [4026, 1685, 1625, 19, 5379], reviews: { summary_filtered: { review_count: 9000 } },
@@ -23,7 +23,7 @@ test('lê preço em reais, prazo, gêneros e classificação', () => {
 
 test('deixa de fora o que não serve para a vitrine', () => {
   const refused = {
-    'outra moeda': item({}, { formatted_final_price: '$34.93' }),
+    'outra moeda': item({}, { formatted_final_price: '$34.93', formatted_original_price: '$49.90' }),
     'sem desconto': item({}, { final_price_in_cents: '4990' }),
     'sem prazo': item({}, { active_discounts: [{ discount_amount: '1497' }] }),
     'já terminou': item({}, { active_discounts: [{ discount_end_date: now / 1000 - 1 }] }),
@@ -32,10 +32,17 @@ test('deixa de fora o que não serve para a vitrine', () => {
     'pouco avaliado': item({ reviews: { summary_filtered: { review_count: 3 } } }),
     'conteúdo extra': item({ type: 4 }),
     'fora da loja': item({ visible: false }),
-    'só em pacote com outros jogos': item({}, { packageid: undefined, bundleid: 9 }),
+    'só em conjunto da loja': item({}, { packageid: undefined, bundleid: 9 }),
+    'só em pacote com outros jogos': item({}, { included_game_count: 3 }),
+    'só por mensalidade': item({}, { recurrence_info: { renewal_price_in_cents: '4894' } }),
     'sem venda': item({ best_purchase_option: undefined }),
   };
   for (const [reason, game] of Object.entries(refused)) assert.equal(readDeal(game, now), null, reason);
+});
+
+test('a capa é a de sempre, e não a arte da campanha', () => {
+  const campaign = { asset_url_format: 'steam/apps/268910/${FILENAME}?t=2', main_capsule: 'abc/capsule_616x353_alt_assets_1_brazilian.jpg' };
+  assert.match(readDeal(item({ assets: campaign, assets_without_overrides: item().assets }), now).cover, /\/268910\/capsule_616x353\.jpg$/);
 });
 
 test('um jogo maduro comum continua na vitrine, e a imagem de fora da Steam não entra', () => {

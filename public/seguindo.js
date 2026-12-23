@@ -322,7 +322,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
       heading.textContent = first ? 'Sugestões para seguir' : 'Seus jogos';
       hint.textContent = local ? 'Conferimos os preços ao abrir o site e a cada hora com a página aberta.'
         : 'Os preços refletem a última coleta. Confira o valor atual na loja.';
-      if (!results.length) hint.textContent = 'Nenhum jogo seguido neste console. Tente o filtro Todos.';
+      if (!results.length) hint.textContent = 'Nenhum jogo seguido nesta plataforma. Tente o filtro Todos.';
       if (results.some(slug => tracked.get(slug)?.unread)) {
         for (const slug of results) if (tracked.has(slug)) tracked.get(slug).unread = false;
         save();

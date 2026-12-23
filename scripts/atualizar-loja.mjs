@@ -34,15 +34,18 @@ if (!listed.length) throw new Error(`Falha: nenhuma oferta válida: ${name}. Os 
 
 const inList = new Set(listed.map(({ id }) => id));
 const known = new Map(Object.values(history).map(entry => [entry.id, entry]));
+const running = new Set(previous.games.filter(({ endsAt }) => Date.parse(endsAt) > checkedAt).map(({ id }) => id));
 const absent = [...known.keys()].filter(id => !inList.has(id));
-const confirmed = await store.readPrices(absent);
-// Um jogo que saiu da lista dos mais procurados continua no site enquanto a promoção dele valer.
-const kept = store.mostGames ? absent.filter(id => confirmed.get(id)?.endsAt).map(id => ({ ...known.get(id), ...confirmed.get(id) })) : [];
-let room = store.mostGames ? store.mostGames - known.size : Infinity;
-const fresh = listed.filter(({ id }) => known.has(id) || room-- > 0);
-if (fresh.length < listed.length) console.log(`${listed.length - fresh.length} jogos novos ficaram de fora pelo limite de ${store.mostGames} páginas: ${name}.`);
+// Em uma loja lida só em parte, uma oferta que ainda vale depende desta leitura para continuar no site.
+const confirmed = new Map([
+  ...await store.readPrices(absent.filter(id => running.has(id)), { complete: Boolean(store.mostOffers) }),
+  ...await store.readPrices(absent.filter(id => !running.has(id))),
+]);
+const kept = store.mostOffers ? [...confirmed].filter(([, { endsAt }]) => endsAt).map(([id, price]) => ({ ...known.get(id), ...price })) : [];
+const offers = [...listed, ...kept].slice(0, store.mostOffers);
+if (offers.length < listed.length + kept.length) console.log(`${listed.length + kept.length - offers.length} ofertas menos procuradas ficaram fora da vitrine: ${name}.`);
 
-const deals = withStart(store.slugged([...fresh, ...kept], history), previous.games, checkedAt);
+const deals = withStart(store.slugged(offers, history), previous.games, checkedAt);
 if (!process.argv.includes('--aceitar-vitrine') && !trustworthy(previous.games, deals, confirmed, checkedAt)) {
   throw new Error(`Falha: a lista perdeu ofertas que ainda valem: ${name}. Os dados publicados foram preservados.`);
 }

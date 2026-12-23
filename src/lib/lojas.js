@@ -1,19 +1,19 @@
 // O que muda de uma loja para outra. A plataforma sai do fim do endereço da ficha, e a loja sai dela.
 /**
- * `name` e `inText` vão nas frases; `brief` cabe em títulos curtos; `button` é o rótulo do cartão;
+ * `name` e `inText` vão nas frases; `brief` cabe em títulos curtos, e `local` é ele com o país; `button` é o rótulo do cartão;
  * `console` completa "em promoção no …"; `filter` é o valor do filtro da vitrine.
  * @typedef {'nintendo' | 'xbox' | 'steam'} StoreKey
- * @typedef {{ key: StoreKey, name: string, inText: string, brief: string, link: string, button: string, icon: 'switch' | 'xbox' | 'steam',
+ * @typedef {{ key: StoreKey, name: string, inText: string, brief: string, local: string, link: string, button: string, icon: 'switch' | 'xbox' | 'steam',
  *   console: string, filter: string, sales: string, platforms: string[] }} Store
  */
 
 /** @type {Record<StoreKey, Store>} */
 export const stores = {
-  nintendo: { key: 'nintendo', name: 'Nintendo eShop Brasil', inText: 'Nintendo eShop Brasil', brief: 'eShop Brasil', link: 'Nintendo eShop', button: 'eShop',
+  nintendo: { key: 'nintendo', name: 'Nintendo eShop Brasil', inText: 'Nintendo eShop Brasil', brief: 'eShop', local: 'eShop Brasil', link: 'Nintendo eShop', button: 'eShop',
     icon: 'switch', console: 'Switch', filter: 'Nintendo', sales: 'Jogos de Switch em promoção no Brasil', platforms: ['Switch', 'Switch 2'] },
-  xbox: { key: 'xbox', name: 'Loja Xbox Brasil', inText: 'loja Xbox Brasil', brief: 'loja Xbox Brasil', link: 'loja Xbox', button: 'Loja',
+  xbox: { key: 'xbox', name: 'Loja Xbox Brasil', inText: 'loja Xbox Brasil', brief: 'loja Xbox', local: 'loja Xbox Brasil', link: 'loja Xbox', button: 'Loja',
     icon: 'xbox', console: 'Xbox', filter: 'Xbox', sales: 'Jogos de Xbox em promoção no Brasil', platforms: ['Xbox'] },
-  steam: { key: 'steam', name: 'Steam', inText: 'Steam', brief: 'Steam', link: 'Steam', button: 'Steam',
+  steam: { key: 'steam', name: 'Steam', inText: 'Steam', brief: 'Steam', local: 'Steam', link: 'Steam', button: 'Steam',
     icon: 'steam', console: 'PC', filter: 'Steam', sales: 'Jogos de PC em promoção na Steam', platforms: ['Steam'] },
 };
 

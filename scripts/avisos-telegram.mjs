@@ -4,6 +4,7 @@ import { getPrice, indexPath } from './eshop.mjs';
 import { readPriceHistory } from './historico.mjs';
 import { collectTrackedPrices } from './precos-nintendo.mjs';
 import { promotionSender, promotionTemplate } from './modelo-aviso-telegram.mjs';
+import { cents } from './loja.mjs';
 import { steam } from './steam.mjs';
 import { xbox } from './xbox.mjs';
 import { storeOf, stores } from '../src/lib/lojas.js';
@@ -71,8 +72,17 @@ for (const { store, history, sheets } of others) {
   const games = fromHistory(history, sheets);
   const prices = await store.readPrices(games.map(({ id }) => id));
   for (const game of games) {
-    if (prices.has(game.id)) watches.set(game.slug, { ...game, ...prices.get(game.id) });
-    else unavailable++;
+    const current = prices.get(game.id);
+    if (!current) {
+      unavailable++;
+      continue;
+    }
+    // A Steam não informa quando a promoção começou, e o prazo dela pode mudar no meio. Vale a coleta em que o
+    // preço mudou. Se a coleta ainda não viu este preço, o aviso espera por ela, para não sair duas vezes.
+    const [changedAt, ...last] = history[game.slug].prices.at(-1);
+    const seen = last[0] === cents(current.price) && last[1] === cents(current.regularPrice);
+    if (!current.endsAt || current.startsAt) watches.set(game.slug, { ...game, ...current });
+    else if (seen) watches.set(game.slug, { ...game, ...current, startsAt: new Date(changedAt).toISOString() });
   }
 }
 

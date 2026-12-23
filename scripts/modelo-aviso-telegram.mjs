@@ -92,7 +92,7 @@ export async function promotionImage(game, template) {
       <rect x="31" y="112" width="898" height="506" rx="19" fill="none" stroke="#74549e" stroke-width="2"/>
       <path d="M32 642H928" stroke="#5d457d" stroke-width="2"/>
       <g font-family="DejaVu Sans, sans-serif">
-        <text x="928" y="51" text-anchor="end" fill="#cbadf0" font-size="17" font-weight="bold" letter-spacing="2.2">OFERTA NA ${store.brief.replace(' Brasil', '').toUpperCase()}</text>
+        <text x="928" y="51" text-anchor="end" fill="#cbadf0" font-size="17" font-weight="bold" letter-spacing="2.2">OFERTA NA ${store.brief.toUpperCase()}</text>
         <text x="928" y="80" text-anchor="end" fill="#fcfaff" font-size="24" font-weight="bold">${markup(platform)}</text>
         <text x="32" y="676" fill="#cab5e0" font-size="20">De <tspan text-decoration="line-through">${markup(regular)}</tspan></text>
         <text x="29" y="754" fill="#bdff00" font-size="68" font-weight="bold" letter-spacing="-2">${markup(price)}</text>

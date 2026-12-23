@@ -14,8 +14,21 @@ export interface StoreSheet { id: string; cover: string | null; screenshots: str
 interface Collection { updatedAt: string; checkedAt: number; games: StoreOffer[]; history: Record<string, Edition>;
   sheets: Record<string, StoreSheet>; url: (id: string) => string }
 
+/**
+ * A hospedagem aceita 20 mil arquivos, e na Steam os jogos em promoção mudam o ano inteiro. Além das ofertas ativas,
+ * ficam com página os jogos que saíram de promoção por último. O histórico guarda todos, e os avisos continuam.
+ */
+const mostPages = 4000;
+function withPages(history: Record<string, Edition>, games: StoreOffer[]) {
+  const changedAt = (slug: string) => history[slug].prices.at(-1)![0];
+  const active = new Set(games.map(({ slug }) => slug));
+  const others = Object.keys(history).filter(slug => !active.has(slug)).sort((a, b) => changedAt(b) - changedAt(a));
+  const kept = new Set([...active, ...others].slice(0, mostPages));
+  return Object.fromEntries(Object.entries(history).filter(([slug]) => kept.has(slug)));
+}
+
 /** Os dados das lojas que seguem o mesmo formato. A Nintendo tem os próprios arquivos. */
 export const collections: Record<Exclude<StoreKey, 'nintendo'>, Collection> = {
   xbox: { ...xbox, history: xboxHistory as Record<string, Edition>, sheets: xboxSheets as Record<string, StoreSheet>, url: xboxUrl },
-  steam: { ...steam, history: steamHistory as Record<string, Edition>, sheets: steamSheets as Record<string, StoreSheet>, url: steamUrl },
+  steam: { ...steam, history: withPages(steamHistory as Record<string, Edition>, steam.games), sheets: steamSheets as Record<string, StoreSheet>, url: steamUrl },
 };

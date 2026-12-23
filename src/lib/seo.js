@@ -35,7 +35,7 @@ export function gameSeo({ name, platform, store = stores.nintendo, lastPrice, of
   const price = money.format(offer.price);
   const discount = Math.round(100 * (1 - offer.price / offer.regularPrice));
   const cut = discount > 0 ? `, ${discount}% de desconto` : '';
-  const start = `${full} por ${price}${cut} na ${store.brief} até ${day.format(new Date(offer.endsAt))}.`;
+  const start = `${full} por ${price}${cut} na ${store.local} até ${day.format(new Date(offer.endsAt))}.`;
   return {
     title: pageTitle, shareTitle: `${title} por ${price}${discount > 0 ? ` (−${discount}%)` : ''}`,
     description: firstThatFits([

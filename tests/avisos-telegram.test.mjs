@@ -6,7 +6,8 @@ const read = file => readFileSync(new URL(`../src/data/${file}`, import.meta.url
 const listed = new Set(read('eshop.txt').trim().split('\n'));
 const [slug, { id }] = Object.entries(JSON.parse(read('historico.json'))).find(([key]) => listed.has(key));
 const [xboxSlug, { id: xboxId }] = Object.entries(JSON.parse(read('historico-xbox.json')))[0];
-const [steamSlug, { id: steamId }] = Object.entries(JSON.parse(read('historico-steam.json')))[0];
+const [steamSlug, { id: steamId, prices: steamPrices }] = Object.entries(JSON.parse(read('historico-steam.json')))
+  .find(([, { prices }]) => prices.at(-1)[1] > 1 && prices.at(-1)[1] < prices.at(-1)[2]);
 const day = 86400000;
 const start = new Date(Date.now() - day).toISOString();
 const end = new Date(Date.now() + day).toISOString();
@@ -132,13 +133,19 @@ test('sem promoção no Xbox não há aviso, e sem resposta da loja a execução
   }
 });
 
-test('um jogo da Steam seguido avisa uma vez por promoção', async () => {
-  const ends = Math.floor(Date.parse(end) / 1000);
-  const game = { appid: Number(steamId), success: 1, visible: true, best_purchase_option: { packageid: 1, final_price_in_cents: '4000', original_price_in_cents: '10000',
-    formatted_final_price: 'R$ 40,00', active_discounts: [{ discount_end_date: ends }] } };
-  const { notices, sent, pages } = services([{ ok: true }, { ok: true }], { followed: steamSlug, steam: ids => ids.map(() => game) });
+test('um jogo da Steam seguido avisa uma vez por promoção, mesmo quando o prazo muda', async () => {
+  const [changedAt, price, regularPrice] = steamPrices.at(-1);
+  const game = (final, days) => ({ appid: Number(steamId), success: 1, visible: true, best_purchase_option: { packageid: 1, included_game_count: 1,
+    final_price_in_cents: String(final), original_price_in_cents: String(regularPrice), formatted_final_price: 'R$ 1,00',
+    active_discounts: [{ discount_end_date: Math.floor(Date.now() / 1000) + days * 86400 }] } });
+  let answer = game(price, 1);
+  const { notices, sent, pages } = services([{ ok: true }, { ok: true }], { followed: steamSlug, steam: () => [answer] });
   assert.equal(await run(), undefined);
+  answer = game(price, 5);
   assert.equal(await run(), undefined);
-  assert.deepEqual([sent.length, notices[0].jogo, Date.parse(notices[0].promocao_em)], [1, steamSlug, ends * 1000]);
+  assert.deepEqual([sent.length, notices[0].jogo, Date.parse(notices[0].promocao_em)], [1, steamSlug, changedAt]);
+  answer = game(price - 1, 5);
+  assert.equal(await run(), undefined);
+  assert.equal(sent.length, 1, 'um preço que a coleta ainda não viu espera por ela');
   assert.deepEqual(pages, []);
 });
