@@ -75,9 +75,10 @@ const icon = await getImage({ src: controller, width: 64, format: 'png' });
   }
 </style>
 <script>
+  import { gamePattern } from '../lib/lojas.js';
   const slug = new URLSearchParams(location.search).get('jogo') ?? '';
   const back = document.querySelector<HTMLAnchorElement>('#account-back');
-  if (back && /^[a-z0-9-]+-switch(-2)?$/.test(slug)) {
+  if (back && gamePattern.test(slug)) {
     back.href = `/jogos/${slug}/`;
     back.textContent = 'Voltar ao jogo';
   }

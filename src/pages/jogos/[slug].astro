@@ -214,7 +214,7 @@ const gameScript = release ? `../../jogo.js?v=${release}` : '../../jogo.js';
                 <button class="copy-link" type="button" aria-label="Copiar link da ficha" title="Copiar link da ficha" hidden><Icon name="copy" size={20} /></button>
                 <span class="copy-feedback" role="status"></span>
               </div>
-              {!onXbox && <section id="game-follow-panel" class="game-follow-panel" aria-labelledby="game-follow-title" hidden={!hasAccounts}>
+              <section id="game-follow-panel" class="game-follow-panel" aria-labelledby="game-follow-title" hidden={!hasAccounts}>
                 <div class="game-follow-copy">
                   <h2 id="game-follow-title"><Icon name="bell" size={16} /><span>Alertas no Telegram</span></h2>
                   <p id="game-follow-status" class="game-follow-status" role="status">Siga o jogo para receber avisos de promoção.</p>
@@ -225,7 +225,7 @@ const gameScript = release ? `../../jogo.js?v=${release}` : '../../jogo.js';
                     <span>Seguir jogo</span>
                   </button>
                 </div>
-              </section>}
+              </section>
             </div>
             {elsewhere.length > 0 && <OutrasLojas games={elsewhere} />}
             {physical && <PhysicalOffer offer={physical} />}
@@ -244,7 +244,7 @@ const gameScript = release ? `../../jogo.js?v=${release}` : '../../jogo.js';
         </section>}
       </div>
     </main>
-    {!onXbox && <Conta showTrigger={false} privacyHref="../../privacidade/index.html" />}
+    <Conta showTrigger={false} privacyHref="../../privacidade/index.html" />
     <footer><div class="frame">
       <p>Zexy Games · Projeto independente</p>
       {igdb && <a class="igdb-credit" href="https://www.igdb.com/" target="_blank" rel="noopener noreferrer">Dados do IGDB.com</a>}

@@ -2,7 +2,7 @@ begin;
 
 -- Cada jogo seguido é consultado a cada verificação dos avisos. Sem um limite, uma única conta
 -- atrasaria os avisos de todas e encheria o banco.
-create function public.listas_jogos_limite() returns trigger
+create or replace function public.listas_jogos_limite() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare dono uuid;
 begin
@@ -17,7 +17,7 @@ end;
 $$;
 revoke all on function public.listas_jogos_limite() from public, anon, authenticated, service_role;
 
-create trigger listas_jogos_limite after insert on public.listas_jogos
+create or replace trigger listas_jogos_limite after insert on public.listas_jogos
 referencing new table as novos for each statement execute function public.listas_jogos_limite();
 
 commit;

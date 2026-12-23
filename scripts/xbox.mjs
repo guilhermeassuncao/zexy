@@ -6,7 +6,8 @@ const channel = 'DynamicChannel.GameDeals';
 const channelKey = 'BROWSE_CHANNELID=DYNAMICCHANNEL.GAMEDEALS_FILTERS=';
 const products = 'https://displaycatalog.mp.microsoft.com/v7.0/products';
 const productsPerRequest = 20;
-const day = 86400000;
+// Um prazo de séculos é um preço fixo com cara de desconto.
+const longestDeal = 400 * 86400000;
 
 const consoleNames = { XboxSeriesX: 'Xbox Series X|S', XboxOne: 'Xbox One' };
 /** Nomes curtos, iguais aos que a vitrine já usa. */
@@ -64,9 +65,8 @@ export function readDeal(product, now = Date.now()) {
   const best = open.sort((a, b) => a.listPrice - b.listPrice)[0];
   const endsAt = endOf(best?.endDateUtc);
   const ends = Date.parse(endsAt);
-  // Um prazo de séculos é um preço fixo com cara de desconto.
   if (!productPattern.test(id) || typeof title !== 'string' || !title.trim() || !consoles.length || !best
-    || best.listPrice >= best.msrp || !(ends > now) || ends > now + 400 * day) return null;
+    || best.listPrice >= best.msrp || !(ends > now) || ends > now + longestDeal) return null;
   const released = typeof releaseDate === 'string' ? releaseDate.slice(0, 10) : '';
   const rating = contentRating?.boardName === 'DJCTQ' ? contentRating.rating : null;
   return {
@@ -126,7 +126,7 @@ export async function publishedDeals({ pause = 100, onPage } = {}) {
   return [...found.values()];
 }
 
-/** Preço de agora na página do produto. Serve para os jogos que saíram da lista de ofertas. */
+/** Preço de agora na página do produto, com o começo e o fim quando é uma promoção. */
 export function readProductPrice(product, now = Date.now()) {
   const prices = [];
   for (const { Sku: sku, Availabilities: availabilities = [] } of product?.DisplaySkuAvailabilities ?? []) {
@@ -136,7 +136,9 @@ export function readProductPrice(product, now = Date.now()) {
       const platforms = conditions.ClientConditions?.AllowedPlatforms?.map(item => item.PlatformName) ?? [];
       if (currency !== 'BRL' || !actions.includes('Purchase') || remediations?.length || !platforms.includes('Windows.Xbox')
         || Date.parse(conditions.StartDate) > now || Date.parse(conditions.EndDate) <= now || !validPrice(price, regularPrice)) continue;
-      prices.push({ price, regularPrice });
+      const ends = Date.parse(conditions.EndDate);
+      const promotion = price < regularPrice && ends <= now + longestDeal;
+      prices.push({ price, regularPrice, ...(promotion && { startsAt: new Date(conditions.StartDate).toISOString(), endsAt: new Date(ends).toISOString() }) });
     }
   }
   return prices.sort((a, b) => a.price - b.price)[0] ?? null;

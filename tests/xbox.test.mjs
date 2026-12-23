@@ -98,10 +98,12 @@ test('o histórico guarda só mudanças de preço e não troca o jogo de um ende
 });
 
 test('a página do produto dá o preço de agora para Xbox', () => {
-  const availability = (ListPrice, extra = {}) => ({ Actions: ['Purchase'], OrderManagementData: { Price: { ListPrice, MSRP: 100, CurrencyCode: 'BRL' } },
-    Conditions: { StartDate: '2026-01-01T00:00:00Z', EndDate: '9998-12-30T00:00:00Z', ClientConditions: { AllowedPlatforms: [{ PlatformName: 'Windows.Xbox' }] } }, ...extra });
+  const availability = (ListPrice, extra = {}, EndDate = '9998-12-30T00:00:00Z') => ({ Actions: ['Purchase'], OrderManagementData: { Price: { ListPrice, MSRP: 100, CurrencyCode: 'BRL' } },
+    Conditions: { StartDate: '2026-12-16T20:00:00.0000000Z', EndDate, ClientConditions: { AllowedPlatforms: [{ PlatformName: 'Windows.Xbox' }] } }, ...extra });
   const page = (...availabilities) => ({ DisplaySkuAvailabilities: [{ Sku: { SkuType: 'full' }, Availabilities: availabilities }] });
-  assert.deepEqual(readProductPrice(page(availability(100), availability(40)), now), { price: 40, regularPrice: 100 });
+  assert.deepEqual(readProductPrice(page(availability(100), availability(40, {}, '2027-01-07T09:59:59.0000000Z')), now),
+    { price: 40, regularPrice: 100, startsAt: '2026-12-16T20:00:00.000Z', endsAt: '2027-01-07T09:59:59.000Z' });
+  assert.deepEqual(readProductPrice(page(availability(40)), now), { price: 40, regularPrice: 100 }, 'sem prazo de verdade, não é promoção');
   assert.deepEqual(readProductPrice(page(availability(100), availability(10, { Remediations: [{ Type: 'Game Pass' }] })), now), { price: 100, regularPrice: 100 });
   assert.equal(readProductPrice(page(availability(40, { Actions: ['Details'] })), now), null);
   assert.equal(readProductPrice({}, now), null);

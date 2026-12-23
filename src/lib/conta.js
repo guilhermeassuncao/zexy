@@ -1,3 +1,5 @@
+import { gamePattern } from './lojas.js';
+
 export async function startAccount(url, key, botName) {
   const followIntentKey = 'zexy-seguir-apos-login';
   const parameters = new URLSearchParams(location.search);
@@ -9,7 +11,7 @@ export async function startAccount(url, key, botName) {
   try {
     if (oauthReturn) {
       const intent = JSON.parse(sessionStorage.getItem(followIntentKey) || 'null');
-      if (/^[a-z0-9-]+-switch(-2)?$/.test(intent?.slug || '')) followAfterLogin = intent;
+      if (gamePattern.test(intent?.slug || '')) followAfterLogin = intent;
       returnToGuide = intent?.guide === true;
       returnToAccount = intent?.account === true;
     }

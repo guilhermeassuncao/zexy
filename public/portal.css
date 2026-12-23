@@ -200,10 +200,9 @@ h2 .icon { filter: drop-shadow(0 3px #34133d) }
 .prices s { font-size: 13px; color: #afa3c3; text-decoration-thickness: 1px }
 .prices strong { font-size: 25px; font-weight: 700; line-height: 1.08; color: var(--lime); letter-spacing: -.04em }
 .buy a { position: relative; z-index: 2; background: #372153; color: #e3caff; display: flex; justify-content: center; align-items: center; gap: 6px; min-width: 44px; min-height: 44px; padding-inline: 13px; font-weight: 700; font-size: 14px; border-radius: 7px }
-[data-platform=Xbox] .buy a { grid-column: 1/-1 }
 @container (max-width: 200px) {
   .buy a { padding: 0 }
-  [data-platform]:not([data-platform=Xbox]) .buy a span { display: none }
+  .buy a span { display: none }
 }
 @container (max-width: 162px) {
   .prices { flex-direction: column; align-items: flex-start }

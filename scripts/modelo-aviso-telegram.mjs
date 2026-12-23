@@ -1,6 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
-import { store } from './eshop.mjs';
+import { platformOf, storeOf, stores, xboxImage, xboxPicture } from '../src/lib/lojas.js';
+import { store as eshop } from './eshop.mjs';
+import { productUrl } from './xbox.mjs';
 
 const brand = new URL('../src/assets/zexy-games-pixel-v2.png', import.meta.url);
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -12,7 +14,8 @@ function markup(value) {
 }
 
 export function promotionTemplate(slug, game) {
-  const platform = slug.endsWith('-switch-2') ? 'Nintendo Switch 2' : 'Nintendo Switch';
+  const store = storeOf(slug);
+  const platform = store === stores.xbox ? 'Xbox' : `Nintendo ${platformOf(slug)}`;
   const price = money.format(game.price);
   const regular = money.format(game.regularPrice);
   const percent = Math.round(100 * (1 - game.price / game.regularPrice));
@@ -20,27 +23,37 @@ export function promotionTemplate(slug, game) {
   const title = markup(Array.from(game.title.trim()).slice(0, 350).join(''));
   const caption = [
     `<b>${title}</b>`,
-    `${platform} · Nintendo eShop Brasil`,
+    `${platform} · ${store.name}`,
     '',
     `<b>${price}</b>  <s>${regular}</s>  ·  −${percent}%`,
     `Oferta até ${deadline}`,
   ].join('\n');
   const buttons = { inline_keyboard: [
-    [{ text: 'Ver na Nintendo eShop ↗', url: `${store}${slug}/` }],
+    [{ text: `Ver na ${store.link} ↗`, url: store === stores.xbox ? productUrl(game.id) : `${eshop}${slug}/` }],
     [{ text: 'Meus jogos no Zexy', url: 'https://zexy.com.br/#seguindo' }],
   ] };
-  return { caption, buttons, platform, price, regular, percent, deadline };
+  return { caption, buttons, store, platform, price, regular, percent, deadline };
 }
 
-async function loadCover(game) {
-  if (!/^7\d{13}$/.test(game.id)) return null;
-  const local = await readFile(new URL(`../src/assets/capas/${game.id}.jpg`, import.meta.url)).catch(() => null);
-  if (local) return local;
+// O endereço vem dos nossos dados, mas só vale nos servidores de imagem das lojas.
+function coverUrl(game, store) {
   if (!game.cover) return null;
+  if (store === stores.xbox) return xboxImage.test(game.cover) ? `${xboxPicture(game.cover, 960)}&format=jpg` : null;
   const url = new URL(game.cover);
   const path = /^\/image\/upload\/[a-z0-9_,/]+\/store\/software\/switch2?\/(7\d{13})\/[a-z0-9_-]+$/i;
   if (url.origin !== 'https://assets.nintendo.com' || url.pathname.match(path)?.[1] !== game.id) return null;
   url.pathname = url.pathname.replace(/\bw_\d+/, 'w_960');
+  return url;
+}
+
+async function loadCover(game, store) {
+  if (store === stores.nintendo) {
+    if (!/^7\d{13}$/.test(game.id)) return null;
+    const local = await readFile(new URL(`../src/assets/capas/${game.id}.jpg`, import.meta.url)).catch(() => null);
+    if (local) return local;
+  }
+  const url = coverUrl(game, store);
+  if (!url) return null;
   const response = await fetch(url, { signal: AbortSignal.timeout(6000), redirect: 'error' });
   if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) return null;
   const chunks = [];
@@ -55,14 +68,14 @@ async function loadCover(game) {
 
 export async function promotionImage(game, template) {
   try {
-    const cover = await loadCover(game);
+    const cover = await loadCover(game, template.store);
     if (!cover) return null;
     const frame = Buffer.from('<svg width="896" height="504"><rect width="896" height="504" rx="18" fill="white"/></svg>');
     const art = await sharp(cover, { limitInputPixels: 10_000_000 }).autoOrient()
       .resize(896, 504, { fit: 'contain', background: '#0e0a18' })
       .composite([{ input: frame, blend: 'dest-in' }]).png().toBuffer();
     const logo = await sharp(await readFile(brand)).trim().resize({ height: 78 }).png().toBuffer();
-    const { platform, price, regular, percent, deadline } = template;
+    const { store, platform, price, regular, percent, deadline } = template;
     const background = Buffer.from(`<svg width="960" height="808" viewBox="0 0 960 808" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="background" x2="0.78" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#271440"/><stop offset="1" stop-color="#120c22"/></linearGradient>
@@ -74,7 +87,7 @@ export async function promotionImage(game, template) {
       <rect x="31" y="112" width="898" height="506" rx="19" fill="none" stroke="#74549e" stroke-width="2"/>
       <path d="M32 642H928" stroke="#5d457d" stroke-width="2"/>
       <g font-family="DejaVu Sans, sans-serif">
-        <text x="928" y="51" text-anchor="end" fill="#cbadf0" font-size="17" font-weight="bold" letter-spacing="2.2">OFERTA NA ESHOP</text>
+        <text x="928" y="51" text-anchor="end" fill="#cbadf0" font-size="17" font-weight="bold" letter-spacing="2.2">OFERTA NA ${store.brief.toUpperCase()}</text>
         <text x="928" y="80" text-anchor="end" fill="#fcfaff" font-size="24" font-weight="bold">${markup(platform)}</text>
         <text x="32" y="676" fill="#cab5e0" font-size="20">De <tspan text-decoration="line-through">${markup(regular)}</tspan></text>
         <text x="29" y="754" fill="#bdff00" font-size="68" font-weight="bold" letter-spacing="-2">${markup(price)}</text>

@@ -61,3 +61,20 @@ test('limite de envio ou resposta desconhecida não provocam um segundo aviso', 
     assert.deepEqual(calls, ['sendPhoto']);
   }
 });
+
+test('o aviso do Xbox leva à loja certa, com a capa dela', async () => {
+  const cover = 'https://store-images.s-microsoft.com/image/apps.1.2.abc';
+  const xbox = { ...game, id: '9NB8Z7TGS7LB', cover };
+  const notice = promotionTemplate('jogo-de-teste-xbox', xbox);
+  assert.match(notice.caption, /\nXbox · Loja Xbox Brasil\n/);
+  assert.deepEqual(notice.buttons.inline_keyboard[0][0], { text: 'Ver na loja Xbox ↗', url: 'https://www.xbox.com/pt-BR/games/store/jogo/9NB8Z7TGS7LB' });
+  const realFetch = globalThis.fetch;
+  const asked = [];
+  const picture = await sharp({ create: { width: 960, height: 540, channels: 3, background: 'green' } }).jpeg().toBuffer();
+  globalThis.fetch = async url => { asked.push(String(url)); return new Response(picture, { headers: { 'content-type': 'image/jpeg' } }); };
+  try {
+    assert(await promotionImage(xbox, notice));
+    assert.equal(await promotionImage({ ...xbox, cover: 'https://exemplo.test/capa.jpg' }, notice), null);
+  } finally { globalThis.fetch = realFetch; }
+  assert.deepEqual(asked, [`${cover}?w=960&h=540&q=80&mode=crop&format=jpg`]);
+});

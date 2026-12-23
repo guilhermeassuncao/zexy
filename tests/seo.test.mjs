@@ -20,12 +20,12 @@ test('sem oferta, o texto fala em último preço e não promete desconto', () =>
   assert.doesNotMatch(`${seo.shareTitle} ${seo.description}`, /desconto|%/);
 });
 
-test('a ficha do Xbox fala da loja certa e não promete o aviso que ainda não existe', () => {
+test('a ficha do Xbox fala da loja certa', () => {
   const game = { name: 'Tunic', platform: 'Xbox', store: stores.xbox, lastPrice: 44.99 };
   const seo = gameSeo({ ...game, offer });
   assert.equal(seo.title, 'Tunic para Xbox: preço e histórico | Zexy Games');
   assert.match(plain(seo.description), /^Tunic para Xbox por R\$ 44,99, 25% de desconto na loja Xbox Brasil até 04\/01\/2027\./);
-  assert.doesNotMatch(`${seo.description} ${gameSeo(game).description}`, /eShop|Telegram|siga/);
+  assert.doesNotMatch(`${seo.description} ${gameSeo(game).description}`, /eShop/);
   assert.equal(gameSeo({ ...game, name: 'NHL 27 para XBOX Series X|S' }).title.match(/xbox/gi).length, 1);
 });
 

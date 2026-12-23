@@ -5,6 +5,7 @@ import { afterEach, test } from 'node:test';
 const read = file => readFileSync(new URL(`../src/data/${file}`, import.meta.url), 'utf8');
 const listed = new Set(read('eshop.txt').trim().split('\n'));
 const [slug, { id }] = Object.entries(JSON.parse(read('historico.json'))).find(([key]) => listed.has(key));
+const [xboxSlug, { id: xboxId }] = Object.entries(JSON.parse(read('historico-xbox.json')))[0];
 const day = 86400000;
 const start = new Date(Date.now() - day).toISOString();
 const end = new Date(Date.now() + day).toISOString();
@@ -12,7 +13,7 @@ const realFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = realFetch; });
 
 // Um PostgREST mínimo, com os filtros que o envio usa, e um Telegram com respostas combinadas.
-function services(answers) {
+function services(answers, { followed = slug, xbox = () => [] } = {}) {
   const notices = [];
   const sent = [];
   const pages = [];
@@ -34,11 +35,12 @@ function services(answers) {
         discount_price: { currency: 'BRL', raw_value: '50', start_datetime: start, end_datetime: end },
       }] });
     }
+    if (url.hostname === 'displaycatalog.mp.microsoft.com') return Response.json({ Products: xbox(url.searchParams.get('bigIds')) });
     if (url.hostname !== 'banco.test') {
       if (url.hostname === 'www.nintendo.com') pages.push(url.pathname);
       return new Response(null, { status: 404 });
     }
-    if (url.pathname.endsWith('/telegram_seguimentos')) return Response.json([{ jogo: slug, user_id: 'u1', chat_id: 7 }]);
+    if (url.pathname.endsWith('/telegram_seguimentos')) return Response.json([{ jogo: followed, user_id: 'u1', chat_id: 7 }]);
     const matches = row => [...url.searchParams].every(([field, filter]) => {
       const [, operator, value] = filter.match(/^(eq|is|gt|lt)\.(.*)$/) || [];
       return !operator || tests[operator](row[field], value);
@@ -101,5 +103,29 @@ test('um token recusado não encerra os avisos', async () => {
     assert.deepEqual(notices, []);
     await run();
     assert.equal(sent.length, 2, 'o aviso sai quando o token volta a valer');
+  }
+});
+
+const xboxProduct = (ListPrice, EndDate = end) => ({ ProductId: xboxId, DisplaySkuAvailabilities: [{ Sku: { SkuType: 'full' }, Availabilities: [{
+  Actions: ['Purchase'], OrderManagementData: { Price: { ListPrice, MSRP: 100, CurrencyCode: 'BRL' } },
+  Conditions: { StartDate: start, EndDate, ClientConditions: { AllowedPlatforms: [{ PlatformName: 'Windows.Xbox' }] } },
+}] }] });
+
+test('um jogo de Xbox seguido avisa uma vez por promoção, com o preço da loja dele', async () => {
+  const asked = [];
+  const { notices, sent, pages } = services([{ ok: true }, { ok: true }], { followed: xboxSlug, xbox: ids => { asked.push(ids); return [xboxProduct(40)]; } });
+  assert.equal(await run(), undefined);
+  assert.equal(await run(), undefined);
+  assert.equal(sent.length, 1);
+  assert.deepEqual(asked, [xboxId, xboxId]);
+  assert.deepEqual([notices[0].jogo, notices[0].promocao_em], [xboxSlug, start]);
+  assert.deepEqual(pages, [], 'a Nintendo não é consultada por um jogo de Xbox');
+});
+
+test('sem promoção no Xbox não há aviso, e sem resposta da loja a execução falha', async () => {
+  for (const [products, code] of [[[xboxProduct(100)], undefined], [[xboxProduct(40, '2799-12-30T00:00:00Z')], undefined], [[], 1]]) {
+    const { sent, pages } = services([], { followed: xboxSlug, xbox: () => products });
+    assert.equal(await run(), code);
+    assert.deepEqual([sent, pages], [[], []]);
   }
 });

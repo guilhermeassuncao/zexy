@@ -27,7 +27,7 @@ export function gameSeo({ name, platform, store = stores.nintendo, lastPrice, of
     return {
       title: pageTitle, shareTitle: `${title}: preço e histórico`,
       description: firstThatFits([
-        ...(store === stores.nintendo ? [`${start} Veja o histórico e siga o jogo para saber quando entrar em promoção.`] : []),
+        `${start} Veja o histórico e siga o jogo para saber quando entrar em promoção.`,
         `${start} Veja o histórico de preços.`, start,
       ], descriptionLimit),
     };
@@ -39,7 +39,7 @@ export function gameSeo({ name, platform, store = stores.nintendo, lastPrice, of
   return {
     title: pageTitle, shareTitle: `${title} por ${price}${discount > 0 ? ` (−${discount}%)` : ''}`,
     description: firstThatFits([
-      ...(store === stores.nintendo ? [`${start} Veja o histórico de preços e receba avisos no Telegram.`] : []), `${start} Veja o histórico de preços.`, start,
+      `${start} Veja o histórico de preços e receba avisos no Telegram.`, `${start} Veja o histórico de preços.`, start,
     ], descriptionLimit),
   };
 }

@@ -190,8 +190,7 @@
     link.href = game.url ?? gameLink.href;
     link.title = `Ver na ${store}`;
     link.setAttribute('aria-label', `Ver ${game.title} na ${store}`);
-    link.querySelector('span').textContent = game.platform === 'Xbox' ? 'Ver na loja' : 'eShop';
-    card.querySelector('.watch-card').hidden = !canFollow(game.slug);
+    link.querySelector('span').textContent = game.platform === 'Xbox' ? 'Loja' : 'eShop';
     showCover(card.querySelector('.cover img'), game, link);
     return card;
   }

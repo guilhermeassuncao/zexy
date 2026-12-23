@@ -27,8 +27,7 @@ const platformSuffix = /-(?:switch(?:-2)?|xbox)$/;
 const platformOf = slug => slug.endsWith('-xbox') ? 'Xbox' : slug.endsWith('-switch-2') ? 'Switch 2' : 'Switch';
 // O filtro Nintendo reúne os dois consoles.
 const onPlatform = (platform, choice) => choice === 'all' || platform === choice || (choice === 'Nintendo' && platform !== 'Xbox');
-// Os avisos ainda só existem para a Nintendo.
-const canFollow = slug => !slug.endsWith('-xbox');
+const onXbox = slug => slug.endsWith('-xbox');
 
 // Desfaz o formato compacto criado por src/lib/busca.js.
 function expandOffers(payload) {
@@ -42,7 +41,7 @@ function expandOffers(payload) {
       category: payload.categories[payload.category[position]],
       discount: Math.round(100 * (1 - price / regularPrice)),
       platform: platformOf(slug),
-      ...(canFollow(slug) && { url: `https://www.nintendo.com/pt-br/store/products/${slug}/` }),
+      ...(!onXbox(slug) && { url: `https://www.nintendo.com/pt-br/store/products/${slug}/` }),
       ...(payload.covers[position] && expandCover(payload.covers[position])),
     };
   });
@@ -226,9 +225,9 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
     const cover = known.get(slug)?.cover || game?.cover;
     node.dataset.slug = slug;
     node.dataset.platform = platformOf(slug);
-    button.hidden = !canFollow(slug);
     const productLink = node.querySelector('a');
-    const hasDetails = withDetails.has(slug);
+    // Do Xbox, só dá para seguir um jogo que já tem ficha.
+    const hasDetails = onXbox(slug) || withDetails.has(slug);
     productLink.href = hasDetails ? `./jogos/${slug}/index.html` : store + slug + '/';
     if (hasDetails) productLink.removeAttribute('target');
     node.querySelector('.row-info small').textContent = platformOf(slug);
@@ -264,7 +263,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
       }
       value.title = 'Consultado em ' + new Date(game.checkedAt).toLocaleDateString('pt-BR', { timeZone:'UTC' });
     } else {
-      detail.textContent = !canFollow(slug) ? 'Fora de promoção' : local ? 'Consultando…' : 'Ver preço na eShop';
+      detail.textContent = onXbox(slug) ? 'Ver preço na loja' : local ? 'Consultando…' : 'Ver preço na eShop';
     }
     if (failed.has(slug)) {
       detail.textContent = value.textContent ? 'Último preço conhecido' : 'Preço indisponível';
@@ -311,12 +310,12 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
       }
     } else {
       const first = !tracked.size;
-      results = (first ? [...known.keys()].filter(canFollow).slice(0,6) : [...tracked.keys()])
+      results = (first ? [...known.keys()].slice(0,6) : [...tracked.keys()])
         .filter(slug => onPlatform(platformOf(slug), platform))
         .sort((a,b) => Number(onSale(tracked.get(b))) - Number(onSale(tracked.get(a))));
       heading.textContent = first ? 'Sugestões para seguir' : 'Seus jogos';
       hint.textContent = local ? 'Conferimos os preços ao abrir o site e a cada hora com a página aberta.'
-        : 'Os preços refletem a última coleta. Confira o valor atual na eShop.';
+        : 'Os preços refletem a última coleta. Confira o valor atual na loja.';
       if (!results.length) hint.textContent = 'Nenhum jogo seguido neste console. Tente o filtro Todos.';
       if (results.some(slug => tracked.get(slug)?.unread)) {
         for (const slug of results) if (tracked.has(slug)) tracked.get(slug).unread = false;
@@ -354,7 +353,8 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
   }
 
   function schedule(slug) {
-    if (!local || !canFollow(slug) || waiting.has(slug)) return;
+    // O servidor deste PC consulta só a Nintendo.
+    if (!local || onXbox(slug) || waiting.has(slug)) return;
     queue.add(slug);
     drain();
   }

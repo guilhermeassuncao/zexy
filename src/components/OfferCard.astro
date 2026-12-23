@@ -30,11 +30,11 @@ const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit'
         <s>{game && money.format(game.regularPrice)}</s>
         <strong>{game && money.format(game.price)}</strong>
       </div>
-      <button class="watch-card" hidden={store?.key === 'xbox'} aria-label={game && `Seguir ${game.title}`} aria-pressed="false" title="Seguir este jogo">
+      <button class="watch-card" aria-label={game && `Seguir ${game.title}`} aria-pressed="false" title="Seguir este jogo">
         <Icon name="bell" size={17}/><span>Seguir</span>
       </button>
       <a href={game?.url} target="_blank" rel="noopener noreferrer" aria-label={game && `Ver ${game.title} na ${store!.link}`} title={store && `Ver na ${store.link}`}>
-        <span>{store?.key === 'xbox' ? 'Ver na loja' : 'eShop'}</span><Icon name="link" size={18}/>
+        <span>{store?.key === 'xbox' ? 'Loja' : 'eShop'}</span><Icon name="link" size={18}/>
       </a>
     </div>
   </div>
