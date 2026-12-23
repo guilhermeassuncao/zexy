@@ -1,0 +1,44 @@
+---
+import Guia from '../../layouts/Guia.astro';
+import { agendaCheckedAt, busiestEnd, steamAgenda, steamDates } from '../../lib/agenda.js';
+import { stores } from '../../lib/lojas.js';
+import { getOffers, oldestUpdate } from '../../lib/vitrine';
+
+const day = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' });
+const long = (value: string) => day.format(new Date(`${value}T00:00:00Z`));
+const short = (value: string) => value.split('-').reverse().join('/');
+const offers = await getOffers();
+const now = Object.values(stores).flatMap(store => {
+  const games = offers.filter(game => store.platforms.includes(game.platform));
+  const end = busiestEnd(games);
+  return end ? [{ store, count: games.length.toLocaleString('pt-BR'), end }] : [];
+});
+const dates = steamDates(Date.now());
+const next = dates.find(sale => !sale.running);
+const salePage = { nintendo: 'switch', xbox: 'xbox', steam: 'steam' };
+---
+<Guia path="/guias/proximas-promocoes/" title="Próxima promoção da eShop, Xbox e Steam: datas" updatedAt={oldestUpdate}
+  heading="Quando é a próxima promoção da eShop, do Xbox e da Steam?"
+  description={`${next ? `A próxima promoção da Steam vai de ${short(next.starts)} a ${short(next.ends)}. ` : ''}Veja também quando acabam as promoções de agora na eShop, no Xbox e na Steam.`}>
+  {next && <p>A próxima com data confirmada é a <strong>{next.name} da Steam</strong>, de {long(next.starts)} a {long(next.ends)}. Para a Nintendo eShop e a loja Xbox, não encontramos uma data oficial.</p>}
+  <h2>Quando acabam as promoções de agora</h2>
+  <p>Cada jogo tem a própria data final. Este é o dia em que mais ofertas acabam em cada loja.</p>
+  <div class="list">
+    {now.map(({ store, count, end }) => <a href={`../../promocoes/${salePage[store.key]}/index.html`}>
+      <div><b>{store.name}</b><small>{count} ofertas agora</small></div>
+      <div><strong>{short(end.day)}</strong><small>{end.count.toLocaleString('pt-BR')} acabam nesse dia</small></div>
+    </a>)}
+  </div>
+  {dates.length > 0 && <>
+    <h2>Datas das promoções da Steam</h2>
+    <ul>
+      {dates.map(sale => <li><strong>{sale.name}</strong>: {long(sale.starts)} a {long(sale.ends)}{sale.running && ' (no ar agora)'}</li>)}
+    </ul>
+    <p>As datas são da <a href={steamAgenda} target="_blank" rel="noopener noreferrer">agenda oficial da Steam</a>, conferida em {short(agendaCheckedAt)}. A loja pode mudar os dias.</p>
+  </>}
+  <h2>E a próxima da Nintendo eShop e do Xbox?</h2>
+  <p>Não encontramos uma agenda oficial dessas duas lojas. O Zexy confere os preços quatro vezes por dia, e uma promoção nova entra na lista na conferência seguinte.</p>
+  <h2>Como receber um aviso</h2>
+  <p>Siga o jogo que você quer, e o Zexy manda uma mensagem no Telegram quando ele entrar em promoção. É grátis.</p>
+  <a class="primary" href="../../como-funciona/index.html">Ver como funciona</a>
+</Guia>

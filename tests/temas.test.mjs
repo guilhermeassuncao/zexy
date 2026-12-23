@@ -1,38 +1,60 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { filterGenres, minimumGames, saleThemes, themeOffers } from '../src/lib/temas.js';
+import { filterGenres, minimumGames, saleThemes, switchGuide, themeLinks, themeOffers } from '../src/lib/temas.js';
+
+const history = (ending, genres) => Array.from({ length: minimumGames }, (_, i) => [`${genres.join('-')}-${i}${ending}`, { genres }]);
+const paths = themes => themes.map(theme => theme.path.slice('/promocoes/'.length, -1));
+const find = (themes, slug) => themes.find(theme => theme.slug === slug);
+const offer = values => ({ platform: 'Switch', genres: [], price: 100, discount: 10, ...values });
 
 test('cada gênero com jogos suficientes ganha uma página, com endereço sem acento', () => {
-  const games = genre => Array.from({ length: minimumGames }, (_, i) => [`${genre}-${i}`, { genres: [genre] }]);
-  const themes = saleThemes(Object.fromEntries([...games('Quebra-cabeça'), ...games('RPG'), ['raro', { genres: ['Fliperama'] }], ['sem', {}]]));
-  assert.deepEqual(themes.map(theme => theme.path), ['/promocoes/switch-2/', '/promocoes/quebra-cabeca/', '/promocoes/rpg/']);
-  assert.deepEqual(themes.slice(1).map(theme => theme.title),
-    ['Jogos de quebra-cabeça em promoção no Switch', 'Jogos de RPG em promoção no Switch']);
-  const offers = [{ platform: 'Switch', genres: ['RPG'] }, { platform: 'Switch 2', genres: [] }];
-  assert.deepEqual(themeOffers(themes[2], offers), [offers[0]]);
-  assert.deepEqual(themeOffers(themes[0], offers), [offers[1]]);
+  const themes = saleThemes(Object.fromEntries([...history('', ['Quebra-cabeça']), ...history('', ['RPG']), ['raro', { genres: ['Fliperama'] }], ['sem', {}]]));
+  assert.deepEqual(paths(themes), ['switch-2', 'switch', 'switch-ate-20-reais', 'switch-maiores-descontos', 'quebra-cabeca', 'rpg']);
+  assert.equal(find(themes, 'quebra-cabeca').title, 'Jogos de quebra-cabeça em promoção no Switch');
+  const offers = [offer({ genres: ['RPG'] }), offer({ platform: 'Switch 2' })];
+  assert.deepEqual(themeOffers(find(themes, 'rpg'), offers), [offers[0]]);
+  assert.deepEqual(themeOffers(find(themes, 'switch-2'), offers), [offers[1]]);
+  assert.deepEqual(themeOffers(find(themes, 'switch'), offers), [offers[0]]);
 });
 
 test('o Xbox tem as próprias páginas, e um jogo de uma loja não entra na da outra', () => {
-  const games = Array.from({ length: minimumGames }, (_, i) => [[`a-${i}-switch`, { genres: ['Ação'] }], [`b-${i}-xbox`, { genres: ['Ação e aventura', 'Jogos de mesa'] }]]).flat();
-  const themes = saleThemes(Object.fromEntries(games));
-  assert.deepEqual(themes.map(theme => [theme.path, theme.title]), [
-    ['/promocoes/switch-2/', 'Jogos de Switch 2 em promoção na eShop Brasil'], ['/promocoes/acao/', 'Jogos de ação em promoção no Switch'],
-    ['/promocoes/xbox/', 'Jogos de Xbox em promoção no Brasil'], ['/promocoes/xbox-acao-e-aventura/', 'Jogos de ação e aventura em promoção no Xbox'],
-    ['/promocoes/xbox-jogos-de-mesa/', 'Jogos de mesa em promoção no Xbox'],
-  ]);
-  const offers = [{ platform: 'Switch', genres: ['Ação', 'Aventura'] }, { platform: 'Xbox', genres: filterGenres(['Ação e aventura']) }];
-  assert.deepEqual(themes.map(theme => themeOffers(theme, offers).length), [0, 1, 1, 1, 0]);
-  assert.equal(themeOffers(themes[1], offers)[0], offers[0]);
-  assert.equal(themeOffers(themes[3], offers)[0], offers[1]);
+  const themes = saleThemes(Object.fromEntries([...history('-switch', ['Ação']), ...history('-xbox', ['Ação e aventura', 'Jogos de mesa'])]));
+  assert.deepEqual(paths(themes), ['switch-2', 'switch', 'switch-ate-20-reais', 'switch-maiores-descontos', 'acao',
+    'xbox', 'xbox-ate-20-reais', 'xbox-ate-50-reais', 'xbox-maiores-descontos', 'xbox-acao-e-aventura', 'xbox-jogos-de-mesa']);
+  assert.equal(find(themes, 'xbox-jogos-de-mesa').title, 'Jogos de mesa em promoção no Xbox');
+  const offers = [offer({ genres: ['Ação', 'Aventura'] }), offer({ platform: 'Xbox', genres: filterGenres(['Ação e aventura']) })];
+  assert.deepEqual(themeOffers(find(themes, 'acao'), offers), [offers[0]]);
+  assert.deepEqual(themeOffers(find(themes, 'xbox-acao-e-aventura'), offers), [offers[1]]);
+  assert.deepEqual(themeOffers(find(themes, 'xbox'), offers), [offers[1]]);
 });
 
-test('o link para a vitrine usa os mesmos nomes de filtro que ela lê', () => {
-  const portal = readFileSync(new URL('../public/portal.js', import.meta.url), 'utf8');
-  const [console, genre] = saleThemes(Object.fromEntries(Array.from({ length: minimumGames }, (_, i) => [i, { genres: ['Ação'] }])))
-    .map(theme => new URLSearchParams(theme.search));
-  assert.equal(console.get('console'), 'Switch 2');
-  assert.equal(genre.get('genero'), 'Ação');
-  assert.match(portal, /platform: 'console', genre: 'genero'/);
+test('as páginas de preço e de desconto respeitam o limite do título', () => {
+  const themes = saleThemes(Object.fromEntries(history('-steam', ['Ação'])));
+  const offers = [offer({ platform: 'Steam', price: 20, discount: 74 }), offer({ platform: 'Steam', price: 20.01, discount: 75 }),
+    offer({ platform: 'Steam', price: 50.01, discount: 90 }), offer({ price: 1, discount: 99 })];
+  assert.deepEqual(themeOffers(find(themes, 'steam-ate-20-reais'), offers), [offers[0]]);
+  assert.deepEqual(themeOffers(find(themes, 'steam-ate-50-reais'), offers), [offers[0], offers[1]]);
+  assert.deepEqual(themeOffers(find(themes, 'steam-maiores-descontos'), offers), [offers[1], offers[2]]);
+});
+
+test('o guia de até R$ 50 aparece uma vez, no menu do Switch', () => {
+  const links = themeLinks(saleThemes(Object.fromEntries([...history('-switch', ['Ação']), ...history('-xbox', ['Ação'])])));
+  assert.deepEqual(links.filter(link => link.label === 'Até R$ 50').map(link => link.path), [switchGuide, '/promocoes/xbox-ate-50-reais/']);
+});
+
+test('o link para a vitrine usa os mesmos nomes e valores de filtro que ela lê', () => {
+  const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
+  const [portal, filters] = ['../public/portal.js', '../src/components/OfferFilters.astro'].map(read);
+  const themes = saleThemes(Object.fromEntries(history('-xbox', ['Ação'])));
+  const search = slug => new URLSearchParams(find(themes, slug).search);
+  assert.equal(search('xbox').get('console'), 'Xbox');
+  assert.equal(search('xbox-acao').get('genero'), 'Ação');
+  assert.match(portal, /platform: 'console', genre: 'genero'.*price: 'preco'/);
+  for (const limit of [20, 50]) {
+    assert.equal(search(`xbox-ate-${limit}-reais`).get('preco'), String(limit));
+    assert.ok(filters.includes(`['${limit}', 'Até R$ ${limit}']`));
+  }
+  // A vitrine não filtra por desconto. Em ordem de desconto, os primeiros seriam jogos de preço cheio inflado.
+  assert.equal(search('xbox-maiores-descontos').toString(), 'console=Xbox');
 });

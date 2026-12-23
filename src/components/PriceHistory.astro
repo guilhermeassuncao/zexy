@@ -8,8 +8,9 @@ interface Props {
   checkedAt: number;
   corrections: ArchiveRecord[];
   store: Store;
+  answer: { question: string; now: string; ended?: string; record: string };
 }
-const { points, checkedAt, corrections, store } = Astro.props;
+const { points, checkedAt, corrections, store, answer } = Astro.props;
 const low = points.reduce((best, point) => point.price <= best.price ? point : best);
 const high = points.reduce((best, point) => point.price >= best.price ? point : best);
 const samePrice = low.price === high.price;
@@ -84,5 +85,13 @@ const iso = (time: number) => new Date(time).toISOString();
         <a href={item.url} target="_blank" rel="noopener noreferrer">{item.source} ↗</a>
       </p>)}
     </div>}
+    <div class="price-answer">
+      <h3>{answer.question}</h3>
+      <p>
+        <span data-active-deal={answer.ended ? '' : undefined}>{answer.now}</span>
+        {answer.ended && <span data-ended-deal hidden>{answer.ended}</span>}
+        {' '}{answer.record}
+      </p>
+    </div>
   </div>
 </section>

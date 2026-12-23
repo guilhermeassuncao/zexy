@@ -134,6 +134,9 @@
 .history-summary span, .history-summary time { color: #cdb8e1; font-size: 12px }
 .history-note { margin: 0 0 15px; max-width: 64ch }
 .history-note:empty { display: none }
+.price-answer { border-top: 1px solid var(--edge); padding-top: 18px; margin-top: 16px }
+.price-answer h3 { margin: 0 0 6px; font-size: 17px }
+.price-answer p { margin: 0; max-width: 70ch; color: #c8bbdb; font-size: 14px; line-height: 1.6 }
 .history-periods { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 13px }
 .history-periods button { min-height: 36px; padding: 0 11px; border-radius: 6px; color: #dfd1ec; font-size: 13px; border: 1px solid var(--line) }
 .history-periods button:hover { border-color: #a47cca }

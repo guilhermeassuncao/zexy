@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { shareImage, shareSize, stores } from '../src/lib/lojas.js';
-import { descriptionLimit, gameSeo, productSchema, titleLimit } from '../src/lib/seo.js';
+import { descriptionLimit, gameSeo, listDescription, priceAnswer, productSchema, siteTitle, titleLimit } from '../src/lib/seo.js';
 
 const plain = text => text.replace(/\u00a0/g, ' ');
 const offer = { price: 44.99, regularPrice: 59.99, endsAt: '2027-01-04T07:59:59Z' };
@@ -12,6 +12,39 @@ test('a oferta aparece na descrição e no link compartilhado, nunca no título 
   assert.equal(seo.title, 'Tunic para Switch 2: preço e histórico | Zexy Games');
   assert.equal(plain(seo.shareTitle), 'Tunic por R$ 44,99 (−25%)');
   assert.match(plain(seo.description), /^Tunic para Switch 2 por R\$ 44,99, 25% de desconto na eShop Brasil até 04\/01\/2027\./);
+});
+
+test('o menor preço já registrado entra na descrição só quando é verdade', () => {
+  const game = { name: 'Tunic', platform: 'Switch 2', lastPrice: 44.99, offer };
+  assert.match(gameSeo({ ...game, record: true }).description, /É o menor preço já registrado no Zexy\.$/);
+  assert.doesNotMatch(gameSeo(game).description, /menor preço/);
+});
+
+test('a página de promoções cita os jogos que couberem, sem edições especiais nem nomes repetidos', () => {
+  const start = 'Jogos de Xbox em promoção no Brasil: 3.289 ofertas na loja Xbox Brasil, a partir de R$ 1,90 e com até 95% de desconto.';
+  assert.equal(listDescription(start, ['Edição Ultimate do Jogo', 'PEAK', 'PEAK', 'Minecraft', 'Um nome comprido demais para caber no resultado', 'Tunic']),
+    `${start} Tem PEAK, Minecraft e Tunic.`);
+  assert.ok(listDescription(start, ['Resident Evil Requiem', 'Grand Theft Auto IV', 'Cyberpunk 2077']).length <= descriptionLimit);
+  assert.equal(listDescription(start, []), start);
+  assert.equal(siteTitle('Jogos de Xbox'), 'Jogos de Xbox | Zexy Games');
+  assert.equal(siteTitle('Jogos de aventura narrativa em promoção no Switch'), 'Jogos de aventura narrativa em promoção no Switch');
+});
+
+test('a resposta de quanto custa diz o preço, o prazo e o menor valor registrado', () => {
+  const [before, after] = [Date.parse('2026-09-04T12:00:00Z'), Date.parse('2026-12-23T12:00:00Z')];
+  const game = { name: 'Tunic', platform: 'Switch 2', store: stores.nintendo, checkedAt: after, latest: { price: 4499, regular: 5999 },
+    points: [{ time: before, price: 5999 }, { time: after, price: 4499 }] };
+  const deal = priceAnswer({ ...game, offer });
+  assert.equal(deal.question, 'Quanto custa Tunic no Switch 2?');
+  assert.equal(plain(deal.now), 'Está por R$ 44,99 na eShop Brasil até 04/01/2027, com 25% de desconto. Fora da promoção, custa R$ 59,99.');
+  assert.equal(plain(deal.record), 'O menor preço já registrado foi R$ 44,99, em 23/12/2026.');
+  assert.match(plain(deal.ended), /acabou em 04\/01\/2027\. O preço cheio era R\$ 59,99\.$/);
+
+  assert.match(plain(priceAnswer(game).now), /^A última promoção .* foi de R\$ 44,99, e já acabou\./);
+  const full = priceAnswer({ ...game, store: stores.xbox, platform: 'Xbox', name: 'NHL 27 para Xbox', latest: { price: 5999, regular: 5999 }, points: [game.points[0]] });
+  assert.equal(full.question, 'Quanto custa NHL 27 para Xbox?');
+  assert.equal(plain(full.now), 'Na última conferência, em 23/12/2026, custava R$ 59,99 na loja Xbox Brasil.');
+  assert.match(full.record, /^O Zexy acompanha este preço desde 04\/09\/2026\.$/);
 });
 
 test('sem oferta, o texto fala em último preço e não promete desconto', () => {

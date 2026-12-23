@@ -9,16 +9,16 @@ import Icon from '../../components/Icon.astro';
 import ListaPromocoes from '../../components/ListaPromocoes.astro';
 import Seo from '../../components/Seo.astro';
 import { editions } from '../../lib/edicoes';
-import { breadcrumbSchema } from '../../lib/seo.js';
-import { saleThemes, themeOffers } from '../../lib/temas.js';
+import { breadcrumbSchema, listDescription, siteTitle } from '../../lib/seo.js';
+import { saleThemes, themeLinks, themeOffers } from '../../lib/temas.js';
 import { getOffers, updatedAt } from '../../lib/vitrine';
 
 export async function getStaticPaths() {
   const themes = saleThemes(editions);
   const offers = await getOffers();
   return themes.map(theme => ({ params: { tema: theme.slug }, props: { theme, games: themeOffers(theme, offers),
-    // Os gêneros da mesma loja e a porta de entrada da outra.
-    themes: themes.filter(other => other.store === theme.store || !other.genre) } }));
+    // Tudo da mesma loja e, no fim, a porta de entrada das outras.
+    themes: [...themes.filter(other => other.store === theme.store), ...themes.filter(other => other.store !== theme.store && other.platform)] } }));
 }
 
 const { theme, themes, games } = Astro.props;
@@ -27,12 +27,13 @@ const logo = await getImage({ src: brand, width: 450, format: 'webp' });
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const count = games.length.toLocaleString('pt-BR');
 const lowest = money.format(Math.min(...games.map(game => game.price)));
-const biggest = Math.max(...games.map(game => game.discount));
+// Um jogo de R$ 0,01 arredonda para 100%, mas não é de graça.
+const biggest = Math.min(99, Math.max(...games.map(game => game.discount)));
 // Na vitrine entram também DLC e pacotes. Aqui os jogos completos vêm primeiro.
 const shown = [...games.filter(game => game.category === 'game'), ...games.filter(game => game.category !== 'game')].slice(0, 48);
-const summary = games.length > 1
-  ? `${count} ofertas na ${theme.store.inText}, a partir de ${lowest} e com até ${biggest}% de desconto.`
-  : 'Nenhuma promoção confirmada na última coleta. Veja os outros gêneros.';
+const range = `a partir de ${lowest} e com até ${biggest}% de desconto.`;
+const summary = games.length > 1 ? `${count} ofertas na ${theme.store.inText}, ${range}` : 'Nenhuma promoção confirmada na última coleta. Veja as outras promoções.';
+const description = games.length > 1 ? listDescription(`${theme.title}: ${count} ofertas ${range}`, shown.map(game => game.title)) : `${theme.title}. ${summary}`;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -40,8 +41,8 @@ const summary = games.length > 1
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#100b1d" />
-    <Seo path={theme.path} store={theme.store} title={`${theme.title} | Zexy Games`} schema={breadcrumbSchema([[theme.title, theme.path]])}
-      description={`${theme.title.replace(' na eShop Brasil', '')}: ${summary.charAt(0).toLowerCase()}${summary.slice(1)}`} />
+    <Seo path={theme.path} store={theme.store} title={siteTitle(theme.title)} schema={breadcrumbSchema([[theme.title, theme.path]])}
+      description={description} />
     <Icones />
     <link rel="stylesheet" href="../../portal.css" is:inline />
     <style is:inline set:html={`
@@ -61,13 +62,14 @@ const summary = games.length > 1
       <h1>{theme.title}</h1>
       <p class="summary">{summary}</p>
       <BuscaJogos />
-      <nav aria-label="Promoções por gênero">
-        {themes.map(item => <a href={`../${item.slug}/index.html`} aria-current={item === theme ? 'page' : undefined}>{item.label}</a>)}
+      <nav aria-label="Outras promoções">
+        {themeLinks(themes).map(({ path, label }) => <a href={`../..${path}index.html`} aria-current={path === theme.path ? 'page' : undefined}>{label}</a>)}
       </nav>
       <h2>Destaques</h2>
       <ListaPromocoes games={shown} eager={4} />
-      {games.length > shown.length && <p class="all"><a class="primary" href={`../../index.html?${theme.search}#ofertas`}>Ver as {count} ofertas</a></p>}
-      <p class="checked">Preços consultados em {updatedAt[theme.store.key].split('-').reverse().join('/')}. Confira o valor final na loja.</p>
+      {games.length > shown.length && <p class="all"><a class="primary" href={`../../index.html?${theme.search}#ofertas`}>{theme.minDiscount ? 'Ver todas as ofertas' : `Ver as ${count} ofertas`}</a></p>}
+      <p class="checked">Preços consultados em {updatedAt[theme.store.key].split('-').reverse().join('/')}. Confira o valor final na loja.
+        {' '}<a href="../../guias/proximas-promocoes/index.html">Quando é a próxima promoção?</a></p>
     </main>
     <footer><div class="frame">
       <p>Zexy Games · Projeto independente</p>
@@ -92,6 +94,7 @@ const summary = games.length > 1
   .sale-page nav a[aria-current] { color: #100b1d; background: var(--lime); border-color: var(--lime); }
   .all { display: flex; justify-content: center; margin: 30px 0 0; }
   .checked { margin-top: 26px; color: var(--muted); font-size: 13px; }
+  .checked a { color: var(--lime); text-decoration: underline; }
   @media (max-width: 700px) {
     .sale-page { padding-top: 28px; }
     /* Uma linha que desliza, com o gênero aberto na frente, para os jogos aparecerem na primeira tela. */

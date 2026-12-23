@@ -14,9 +14,10 @@ const firstThatFits = (options, limit) => options.find(text => text.length <= li
  * Textos da ficha para a busca e para o link compartilhado. O preço fica fora do título,
  * porque o buscador pode demorar a ler a página de novo; na descrição ele vai com a data final.
  * @param {{ name: string, platform: string, store?: import('./lojas.js').Store, lastPrice: number,
- *   offer?: { price: number, regularPrice: number, endsAt: string } }} game preços em reais
+ *   offer?: { price: number, regularPrice: number, endsAt: string }, record?: boolean }} game preços em reais;
+ *   `record` diz que a oferta é o menor preço já registrado
  */
-export function gameSeo({ name, platform, store = stores.nintendo, lastPrice, offer }) {
+export function gameSeo({ name, platform, store = stores.nintendo, lastPrice, offer, record = false }) {
   const title = name.replace(/\s+/g, ' ').trim();
   const full = new RegExp(`\\b${store.console}\\b`, 'i').test(title) ? title : `${title} para ${platform}`;
   const pageTitle = firstThatFits([
@@ -39,9 +40,57 @@ export function gameSeo({ name, platform, store = stores.nintendo, lastPrice, of
   return {
     title: pageTitle, shareTitle: `${title} por ${price}${discount > 0 ? ` (−${discount}%)` : ''}`,
     description: firstThatFits([
+      ...(record ? [`${start} É o menor preço já registrado no Zexy.`] : []),
       `${start} Veja o histórico de preços e receba avisos no Telegram.`, `${start} Veja o histórico de preços.`, start,
     ], descriptionLimit),
   };
+}
+
+/**
+ * A pergunta que as pessoas digitam na busca, respondida com o que o Zexy registrou.
+ * @param {{ name: string, platform: string, store: import('./lojas.js').Store, checkedAt: number, points: { time: number, price: number }[],
+ *   latest: { price: number, regular: number }, offer?: { price: number, regularPrice: number, endsAt: string } }} game
+ *   `points` e `latest` em centavos, `offer` em reais
+ */
+export function priceAnswer({ name, platform, store, checkedAt, points, latest, offer }) {
+  const title = name.replace(/\s+/g, ' ').trim();
+  const question = `Quanto custa ${title}${new RegExp(`\\b${store.console}\\b`, 'i').test(title) ? '' : ` no ${platform}`}?`;
+  const cents = (/** @type {number} */ value) => money.format(value / 100);
+  const low = points.reduce((best, point) => point.price <= best.price ? point : best);
+  const record = points.every(point => point.price === low.price)
+    ? `O Zexy acompanha este preço desde ${day.format(Math.min(...points.map(point => point.time)))}.`
+    : `O menor preço já registrado foi ${cents(low.price)}, em ${day.format(low.time)}.`;
+  if (offer) {
+    const until = day.format(new Date(offer.endsAt));
+    return { question, record,
+      now: `Está por ${money.format(offer.price)} na ${store.local} até ${until}, com ${Math.round(100 * (1 - offer.price / offer.regularPrice))}% de desconto. Fora da promoção, custa ${money.format(offer.regularPrice)}.`,
+      ended: `A última promoção que o Zexy viu acabou em ${until}. O preço cheio era ${money.format(offer.regularPrice)}.` };
+  }
+  return { question, record, now: latest.price < latest.regular
+    ? `A última promoção que o Zexy viu na ${store.local} foi de ${cents(latest.price)}, e já acabou. O preço cheio era ${cents(latest.regular)}.`
+    : `Na última conferência, em ${day.format(checkedAt)}, custava ${cents(latest.price)} na ${store.local}.` };
+}
+
+/** O título de uma página comum, com o nome do site quando cabe. @param {string} title */
+export const siteTitle = title => firstThatFits([`${title} | Zexy Games`, title], titleLimit);
+
+// "Edição Deluxe" ocupa o espaço de outro jogo e não ajuda quem procura pelo nome.
+const special = /\b(?:edi[cç][aã]o|edition|deluxe|ultimate|pacote|bundle|pack)\b/i;
+
+/**
+ * Descrição de uma página de promoções. Entram até quatro jogos em destaque, os que couberem.
+ * @param {string} start @param {string[]} titles na ordem da página
+ */
+export function listDescription(start, titles) {
+  const list = new Intl.ListFormat('pt-BR');
+  const text = (/** @type {string[]} */ names) => names.length ? `${start} Tem ${list.format(names)}.` : start;
+  /** @type {string[]} */
+  const chosen = [];
+  for (const title of titles) {
+    const name = title.replace(/\s+/g, ' ').trim();
+    if (chosen.length < 4 && !special.test(name) && !chosen.includes(name) && text([...chosen, name]).length <= descriptionLimit) chosen.push(name);
+  }
+  return text(chosen);
 }
 
 const site = 'https://zexy.com.br';

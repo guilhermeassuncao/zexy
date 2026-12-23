@@ -8,7 +8,16 @@ const phrases = {
 /** Um gênero com menos jogos do que isso ainda não sustenta uma página própria. */
 export const minimumGames = 20;
 
-/** @typedef {{ slug: string, path: string, label: string, title: string, store: import('./lojas.js').Store, genre?: string, platform?: string, search: string }} Theme */
+/** As faixas de preço com página. A de R$ 50 do Switch é o guia, que já existia nesse endereço. */
+const priceLimits = [20, 50];
+export const switchGuide = '/guias/jogos-switch-ate-50-reais/';
+const bigDiscount = 75;
+
+/**
+ * Cada página mostra um recorte só: um console, um gênero, um preço máximo ou um desconto mínimo.
+ * @typedef {{ slug: string, path: string, label: string, title: string, store: import('./lojas.js').Store,
+ *   genre?: string, platform?: string, maxPrice?: number, minDiscount?: number, search: string }} Theme
+ */
 
 /** O Xbox junta ação e aventura em um gênero só. No filtro, o jogo aparece nos dois. @param {string[]} genres */
 export const filterGenres = genres => genres.flatMap(genre => genre === 'Ação e aventura' ? ['Ação', 'Aventura'] : genre);
@@ -20,6 +29,20 @@ function genreTheme(genre, store) {
   return { slug, path: `/promocoes/${slug}/`, label: genre, store, genre,
     title: `${phrases[/** @type {keyof typeof phrases} */ (genre)] ?? `Jogos de ${genre.toLowerCase()}`} em promoção no ${store.console}`,
     search: new URLSearchParams({ console: store.filter, genero: filterGenres([genre])[0] }).toString() };
+}
+
+/** @param {import('./lojas.js').Store} store @returns {Theme[]} */
+function valueThemes(store) {
+  const name = store.console === 'PC' ? 'steam' : store.console.toLowerCase();
+  const games = store === stores.steam ? 'Jogos da Steam' : `Jogos de ${store.console}`;
+  const page = (/** @type {string} */ ending) => ({ slug: `${name}-${ending}`, path: `/promocoes/${name}-${ending}/`, store });
+  return [
+    ...priceLimits.filter(limit => store !== stores.nintendo || limit !== 50).map(limit => ({
+      ...page(`ate-${limit}-reais`), label: `Até R$ ${limit}`, title: `${games} em promoção até R$ ${limit}`, maxPrice: limit,
+      search: new URLSearchParams({ console: store.filter, preco: String(limit) }).toString() })),
+    { ...page('maiores-descontos'), label: `${bigDiscount}% ou mais`, title: `${games} com ${bigDiscount}% de desconto ou mais`, minDiscount: bigDiscount,
+      search: new URLSearchParams({ console: store.filter }).toString() },
+  ];
 }
 
 /**
@@ -38,21 +61,30 @@ export function saleThemes(history) {
   }
   const genresOf = (/** @type {import('./lojas.js').Store} */ store) => [...counts[store.key]].filter(([, count]) => count >= minimumGames)
     .sort(([a], [b]) => a.localeCompare(b, 'pt-BR')).map(([genre]) => genreTheme(genre, store));
-  return [
-    { slug: 'switch-2', path: '/promocoes/switch-2/', label: 'Switch 2', store: stores.nintendo, platform: 'Switch 2',
-      title: 'Jogos de Switch 2 em promoção na eShop Brasil', search: new URLSearchParams({ console: 'Switch 2' }).toString() },
-    ...genresOf(stores.nintendo),
-    ...all.filter(store => store !== stores.nintendo).flatMap(store => [
-      ...(games[store.key] >= minimumGames ? [/** @type {Theme} */ ({ slug: store.key, path: `/promocoes/${store.key}/`, label: store.filter, store,
-        platform: store.platforms[0], title: store.sales, search: new URLSearchParams({ console: store.filter }).toString() })] : []),
-      ...genresOf(store),
-    ]),
-  ];
+  /** @param {import('./lojas.js').Store} store @param {string} platform @param {string} title @returns {Theme} */
+  const consoleTheme = (store, platform, title) => {
+    const slug = platform.toLowerCase().replace(' ', '-');
+    return { slug, path: `/promocoes/${slug}/`, label: platform, store, platform, title, search: new URLSearchParams({ console: platform }).toString() };
+  };
+  return all.filter(({ key }) => games[key] >= minimumGames).flatMap(store => [
+    ...(store === stores.nintendo ? [
+      consoleTheme(store, 'Switch 2', 'Jogos de Switch 2 em promoção na eShop Brasil'),
+      consoleTheme(store, 'Switch', 'Jogos de Nintendo Switch em promoção no Brasil'),
+    ] : [consoleTheme(store, store.platforms[0], store.sales)]),
+    ...valueThemes(store),
+    ...genresOf(store),
+  ]);
 }
 
-/** @template {{ platform: string, genres: string[] }} T @param {Theme} theme @param {T[]} offers @returns {T[]} */
-export function themeOffers(theme, offers) {
-  if (!theme.genre) return offers.filter(game => game.platform === theme.platform);
-  const genres = filterGenres([theme.genre]);
-  return offers.filter(game => theme.store.platforms.includes(game.platform) && genres.every(genre => game.genres.includes(genre)));
+/** Os endereços e os rótulos dos menus. O guia ocupa o lugar da página de até R$ 50 do Switch. @param {Theme[]} themes */
+export const themeLinks = themes => themes.flatMap(({ path, label, store, maxPrice }) => [
+  { path, label }, ...(store === stores.nintendo && maxPrice === priceLimits[0] ? [{ path: switchGuide, label: 'Até R$ 50' }] : []),
+]);
+
+/** @template {{ platform: string, genres: string[], price: number, discount: number }} T @param {Theme} theme @param {T[]} offers @returns {T[]} */
+export function themeOffers({ store, platform, genre, maxPrice = Infinity, minDiscount = 0 }, offers) {
+  const platforms = platform ? [platform] : store.platforms;
+  const genres = genre ? filterGenres([genre]) : [];
+  return offers.filter(game => platforms.includes(game.platform) && game.price <= maxPrice && game.discount >= minDiscount
+    && genres.every(name => game.genres.includes(name)));
 }

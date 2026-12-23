@@ -161,7 +161,8 @@
         setTimeout(expireSale, Math.min(remaining, 2147483647));
         return;
       }
-      for (const element of sale.querySelectorAll('[data-active-deal]')) element.hidden = true;
+      for (const element of document.querySelectorAll('[data-active-deal]')) element.hidden = true;
+      for (const element of document.querySelectorAll('[data-ended-deal]')) element.hidden = false;
       sale.querySelector('[data-price-label]').textContent = 'Último preço registrado';
       const price = sale.querySelector('[data-current-price]');
       price.textContent = price.dataset.lastPrice;

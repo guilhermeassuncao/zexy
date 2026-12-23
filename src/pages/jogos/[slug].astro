@@ -24,7 +24,7 @@ import { sameGame } from '../../lib/comparar.js';
 import { editions, type Edition } from '../../lib/edicoes';
 import type { GameEditorial, PriceObservation } from '../../lib/editorial';
 import { deviceOf, platformOf, shareImage, storeOf, stores, storePicture } from '../../lib/lojas.js';
-import { breadcrumbSchema, gameSeo, productSchema } from '../../lib/seo.js';
+import { breadcrumbSchema, gameSeo, priceAnswer, productSchema } from '../../lib/seo.js';
 import { physicalOffer } from '../../lib/shopee.js';
 import { filterGenres, saleThemes } from '../../lib/temas.js';
 import { getOffers } from '../../lib/vitrine';
@@ -133,7 +133,9 @@ const discount = offer ? Math.round(100 * (1 - offer.price / offer.regularPrice)
 const product = shop.key === 'nintendo' ? `${store}${slug}/` : collections[shop.key].url(edition.id);
 const art = cover ? relative(cover).replace('c_limit,w_320/', 'c_limit,w_960/') : null;
 const displayName = edition.title.replace(/: ([AaOo]) /, ': $1\u00a0');
-const seo = gameSeo({ name: edition.title, platform: shop === stores.nintendo ? platform : shop.console, store: shop, lastPrice: latest[1] / 100, offer });
+const seoGame = { name: edition.title, platform: shop === stores.nintendo ? platform : shop.console, store: shop, offer };
+const seo = gameSeo({ ...seoGame, lastPrice: latest[1] / 100, record: comparison?.kind === 'new-low' });
+const answer = priceAnswer({ ...seoGame, checkedAt: edition.checkedAt, points: timeline, latest: { price: latest[1], regular: latest[2] } });
 const theme = byGenre ? themes[0] : undefined;
 const schema = [
   productSchema({ id: edition.id, slug: slug!, name: edition.title, description: seo.description, image: picture, publisher: edition.publisher,
@@ -242,7 +244,7 @@ const gameScript = release ? `../../jogo.js?v=${release}` : '../../jogo.js';
         </div>
       </section>
       <div class="frame game-main">
-        <PriceHistory points={timeline} checkedAt={edition.checkedAt} corrections={corrections} store={shop} />
+        <PriceHistory points={timeline} checkedAt={edition.checkedAt} corrections={corrections} store={shop} answer={answer} />
         <GameDetails product={product} store={shop} platform={edition.consoles?.join(', ') ?? consoleName} productType={productType} facts={facts} themes={themes} igdb={igdb} />
         {similar.length > 0 && <section class="game-section" id="outros-jogos" aria-labelledby="similar-title">
           <div class="similar-heading">

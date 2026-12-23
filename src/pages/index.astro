@@ -15,7 +15,7 @@ import PlatformBadge from '../components/PlatformBadge.astro';
 import suggestions from '../data/sugestoes.json';
 import { editions } from '../lib/edicoes';
 import { stores } from '../lib/lojas.js';
-import { saleThemes } from '../lib/temas.js';
+import { saleThemes, themeLinks } from '../lib/temas.js';
 import { planOrder } from '../../scripts/xbox.mjs';
 import { checkedAt, getMemberOffers, getOffers, oldestUpdate } from '../lib/vitrine';
 import { pageSize } from '../lib/busca.js';
@@ -226,11 +226,11 @@ const themeGroups = Object.values(stores).map(store => ({ store, themes: themes.
       <p class="snapshot">Preços consultados em <time datetime={oldestUpdate}>{oldestUpdate.split('-').reverse().join('/')}</time>. Confira o valor final na loja.</p>
     </section>
     <section class="frame sale-themes" aria-labelledby="themes-title">
-      <h2 id="themes-title">Promoções por gênero</h2>
+      <h2 id="themes-title">Promoções por preço e gênero</h2>
       {themeGroups.map(({ store, themes }) => <>
         <h3 id={`themes-${store.key}`}><Icon name={store.icon} size={17} />{store === stores.steam ? 'PC (Steam)' : store.console}</h3>
         <nav aria-labelledby={`themes-${store.key}`}>
-          {themes.map(({ slug, label }) => <a href={`./promocoes/${slug}/index.html`}>{label}</a>)}
+          {themeLinks(themes).map(({ path, label }) => <a href={`.${path}index.html`}>{label}</a>)}
         </nav>
       </>)}
     </section>
@@ -241,6 +241,7 @@ const themeGroups = Object.values(stores).map(store => ({ store, themes: themes.
       <span>Projeto independente</span>
       <nav class="footer-links" aria-label="Sobre o Zexy">
         <a href="./guias/jogos-switch-ate-50-reais/index.html">Guia até R$ 50</a>
+        <a href="./guias/proximas-promocoes/index.html">Próximas promoções</a>
         <a href="./catalogo/a/index.html">Jogos de A a Z</a>
         <a href="./privacidade/index.html">Privacidade</a>
         <a href="./privacidade/index.html#contato">Contato</a>
