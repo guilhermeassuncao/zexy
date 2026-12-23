@@ -3,7 +3,9 @@
   "name": "zexy-games",
   "compatibility_date": "2026-12-22",
   "assets": { "directory": "./dist", "not_found_handling": "404-page" },
-  "routes": [{ "pattern": "zexy.com.br", "custom_domain": true }],
+  // Os registros A do domínio ainda apontam para o GitHub Pages, com a nuvem laranja ligada. A rota responde na
+  // frente deles, então o site muda de casa sem apagar nada, e desligar a nuvem volta para a cópia de reserva.
+  "routes": [{ "pattern": "zexy.com.br/*", "zone_name": "zexy.com.br" }],
   // O endereço de teste sai do ar para o site não existir em dois lugares.
   "workers_dev": false,
   "preview_urls": false
