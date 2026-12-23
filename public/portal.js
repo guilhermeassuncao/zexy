@@ -467,7 +467,7 @@
     page += step;
     update();
     find('#ofertas').scrollIntoView();
-    grid.querySelector('.watch-card')?.focus({ preventScroll: true });
+    grid.querySelector('.card-game')?.focus({ preventScroll: true });
   }
   previousPage.addEventListener('click', () => changePage(-1));
   nextPage.addEventListener('click', () => changePage(1));

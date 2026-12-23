@@ -77,6 +77,11 @@ jobs:
           PUBLIC_ZEXY_RESPONSAVEL: ${{ vars.PUBLIC_ZEXY_RESPONSAVEL }}
           PUBLIC_ZEXY_EMAIL_CONTATO: ${{ vars.PUBLIC_ZEXY_EMAIL_CONTATO }}
       - run: node scripts/enderecos.mjs dist
+      - name: Avisar antes do limite de arquivos da Cloudflare
+        run: |
+          arquivos=$(find dist -type f | wc -l)
+          echo "$arquivos arquivos de 20.000."
+          if (( arquivos > 18000 )); then echo "::warning::O site tem $arquivos arquivos. A Cloudflare recusa mais de 20.000 no plano gratuito."; fi
       - name: Conferir o e-mail na página de privacidade
         if: vars.PUBLIC_ZEXY_EMAIL_CONTATO != ''
         env:

@@ -9,9 +9,10 @@ const xboxCover = /^https:\/\/store-images\.s-microsoft\.com\/image\/([a-zA-Z0-9
 
 // As capas guardadas no site têm uma versão menor própria. Nas das lojas, basta trocar a largura.
 // O link do Xbox usa o código do produto, que não comprime. Por isso ele também vem com a capa.
-function compactCover({ id, cover, smallCover }) {
+function compactCover({ id, slug, cover, smallCover }) {
   const image = cover.match(xboxCover)?.[1];
   if (image) return `x/${id}/${image}`;
+  if (slug.endsWith('-xbox')) return [cover, smallCover, id];
   return cover.startsWith(nintendoCovers) ? cover.slice(nintendoCovers.length) : [cover, smallCover];
 }
 

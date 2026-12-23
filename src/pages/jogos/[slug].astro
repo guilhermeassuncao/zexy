@@ -71,10 +71,12 @@ export async function getStaticPaths() {
   const others = sameGame(editions);
   // Um jogo que a loja parou de vender deixa de ser conferido, e o último preço dele não serve de comparação.
   const newest = Math.max(...pages.map(({ edition }) => edition.checkedAt));
-  const elsewhere = (slug: string) => others(slug).filter(other => newest - editions[other].checkedAt < 14 * 86400_000).map(other => {
-    const { prices } = editions[other];
+  const elsewhere = (slug: string) => others(slug).filter(other => newest - editions[other].checkedAt < 14 * 86400_000).flatMap(other => {
+    const [, price, regularPrice] = editions[other].prices.at(-1)!;
     const deal = offerOf.get(other);
-    return { slug: other, platform: platformOf(other), price: deal ? deal.price : prices.at(-1)![1] / 100, deal };
+    // Uma promoção que venceu depois da última leitura não diz o preço de agora.
+    if (!deal && price < regularPrice) return [];
+    return [{ slug: other, platform: platformOf(other), price: deal ? deal.price : price / 100, deal }];
   }).sort((a, b) => a.price - b.price);
   return pages.map(({ slug, edition, fields, official, offer }) => {
     const platform = platformOf(slug);

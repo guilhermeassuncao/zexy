@@ -1,5 +1,8 @@
 import { platformOf } from './lojas.js';
 
+// Jogos diferentes com o mesmo nome.
+const namesakes = new Set(['work from home']);
+
 /** O nome sem o que cada loja acrescenta: marca registrada, console e edição comum. @param {string} title */
 export function gameKey(title) {
   return title.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
@@ -23,6 +26,7 @@ export function sameGame(editions) {
   const games = new Map();
   const keyOf = (/** @type {string} */ slug) => `${editions[slug].category}:${gameKey(editions[slug].title)}`;
   for (const slug of Object.keys(editions)) {
+    if (namesakes.has(gameKey(editions[slug].title))) continue;
     const key = keyOf(slug);
     const platform = platformOf(slug);
     if (!games.has(key)) games.set(key, new Map());

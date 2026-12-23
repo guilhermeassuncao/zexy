@@ -23,10 +23,12 @@ test('liga a mesma edição entre as lojas, sem misturar tipos nem nomes repetid
   const others = sameGame({
     'hades-switch': { title: 'Hades', category: 'game' }, 'hades-xbox': { title: 'Hades', category: 'game' },
     'hades-switch-2': { title: 'HADES', category: 'game' },
+    'work-from-home-switch': { title: 'Work from Home', category: 'game' }, 'work-from-home-xbox': { title: 'Work From Home', category: 'game' },
     'trilha-switch': { title: 'Hades', category: 'dlc' },
     'inside-switch': { title: 'Inside', category: 'game' }, 'inside-1-xbox': { title: 'INSIDE', category: 'game' }, 'inside-2-xbox': { title: 'Inside', category: 'game' },
   });
   assert.deepEqual(others('hades-switch').sort(), ['hades-switch-2', 'hades-xbox']);
+  assert.deepEqual(others('work-from-home-xbox'), []);
   assert.deepEqual(others('trilha-switch'), []);
   assert.deepEqual(others('inside-switch'), []);
   assert.deepEqual(others('inside-1-xbox'), []);

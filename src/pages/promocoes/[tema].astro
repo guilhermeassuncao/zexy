@@ -68,7 +68,7 @@ const summary = games.length > 1
       <h2>Destaques</h2>
       <ListaPromocoes games={shown} eager={4} />
       {games.length > shown.length && <p class="all"><a class="primary" href={`../../index.html?${theme.search}#ofertas`}>Ver as {count} ofertas</a></p>}
-      <p class="checked">Preços consultados em {updatedAt.split('-').reverse().join('/')}. Confira o valor final na loja.</p>
+      <p class="checked">Preços consultados em {updatedAt[theme.store.key].split('-').reverse().join('/')}. Confira o valor final na loja.</p>
     </main>
     <footer><div class="frame">
       <p>Zexy Games · Projeto independente</p>
