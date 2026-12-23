@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-23",
-  "checkedAt": 1798053915873,
+  "checkedAt": 1798058902470,
   "games": [
     {
       "id": "70010000105851",
@@ -61135,20 +61135,6 @@
       "category": "bundle"
     },
     {
-      "id": "70070000025460",
-      "title": "Dreamland Farm Classic Edition",
-      "platform": "Switch",
-      "price": 16.5,
-      "regularPrice": 55,
-      "startsAt": "2026-12-23T08:00:00Z",
-      "endsAt": "2027-01-07T07:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/dreamland-farm-classic-edition-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000025460/504d26c39310a973196a2ab8ab4f0264c8029d8de8269139591f672eb3c620b5",
-      "publisher": "REDDEER.GAMES",
-      "genres": [],
-      "category": "bundle"
-    },
-    {
       "id": "70070000025449",
       "title": "Sprout Valley Autumn Collection",
       "platform": "Switch",
@@ -71495,6 +71481,22 @@
       "publisher": "Klei Entertainment",
       "genres": [],
       "category": "dlc"
+    },
+    {
+      "id": "70010000033131",
+      "title": "Hades",
+      "platform": "Switch",
+      "price": 23.11,
+      "regularPrice": 92.46,
+      "startsAt": "2026-12-23T17:00:00Z",
+      "endsAt": "2027-01-11T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/hades-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000033131/dbc8c55a21688b446a5c57711b726956483a14ef8c5ddb861f897c0595ccb6b5",
+      "publisher": "Supergiant Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
     },
     {
       "id": "70010000002401",
@@ -109369,23 +109371,6 @@
       "publisher": "11 bit studios",
       "genres": [
         "Simulação"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000119034",
-      "title": "Super Woden Rally Edge",
-      "platform": "Switch",
-      "price": 54.8,
-      "regularPrice": 68.5,
-      "startsAt": "2026-12-17T08:00:00Z",
-      "endsAt": "2027-01-01T07:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/super-woden-rally-edge-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000119034/e27ee3e0b85968fb66a9e8bf37a443b4f60d6973518053cfc248c3a065430918",
-      "publisher": "eastasiasoft",
-      "genres": [
-        "Corrida",
-        "Esporte"
       ],
       "category": "game"
     },

@@ -1,4 +1,4 @@
-{"updatedAt":"2026-12-23","checkedAt":1798050694468,"games":[
+{"updatedAt":"2026-12-23","checkedAt":1798059115605,"games":[
   {"id":"4080220","slug":"ea-sports-fc-27-steam","price":119.6,"regularPrice":299,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"1174180","slug":"red-dead-redemption-2-steam","price":74.97,"regularPrice":299.9,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"3240220","slug":"grand-theft-auto-v-enhanced-steam","price":74.95,"regularPrice":149.9,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
@@ -536,7 +536,6 @@
   {"id":"631510","slug":"devil-may-cry-hd-collection-steam","price":42.57,"regularPrice":129,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"2679460","slug":"metaphor-refantazio-steam","price":134.32,"regularPrice":167.9,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"3699590","slug":"well-dweller-steam","price":40.39,"regularPrice":50.49,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
-  {"id":"818320","slug":"lego-the-incredibles-steam","price":8.99,"regularPrice":179.99,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"2142790","slug":"fields-of-mistria-steam","price":35.59,"regularPrice":44.49,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"3981100","slug":"leaf-it-alone-steam","price":16.39,"regularPrice":20.49,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"2448570","slug":"road-rash-edicao-de-30-aniversario-steam","price":39.2,"regularPrice":49,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
@@ -2999,6 +2998,7 @@
   {"id":"3992260","slug":"ascend-from-nine-mountains-steam","price":33.99,"regularPrice":67.99,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"2556990","slug":"beyond-good-evil-20th-anniversary-edition-steam","price":59.99,"regularPrice":99.99,"startsAt":"2026-12-23T18:31:34.468Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"2396240","slug":"steamworld-heist-ii-steam","price":17.79,"regularPrice":88.99,"startsAt":"2026-12-23T18:31:34.468Z","endsAt":"2027-01-04T18:00:00.000Z"},
+  {"id":"1716120","slug":"monster-rancher-1-2-dx-steam","price":37.69,"regularPrice":57.99,"startsAt":"2026-12-23T20:51:55.605Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"242640","slug":"styx-master-of-shadows-steam","price":6.99,"regularPrice":69.99,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"4493090","slug":"dao-imortal-idle-steam","price":14.34,"regularPrice":20.49,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"5085740","slug":"needle-in-a-haystack-steam","price":18.79,"regularPrice":23.49,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
