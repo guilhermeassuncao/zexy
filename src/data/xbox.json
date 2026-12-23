@@ -1,4 +1,4 @@
-{"updatedAt":"2026-12-22","checkedAt":1797988596753,"games":[
+{"updatedAt":"2026-12-23","checkedAt":1798007371692,"games":[
   {"id":"9NB8Z7TGS7LB","slug":"nba-2k27-edicao-standard-xbox","price":139.6,"regularPrice":349,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9NNFX161JGRJ","slug":"edicao-standard-do-ea-sports-fc-27-xbox","price":139.6,"regularPrice":349,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9NJ6F163VF8C","slug":"ea-sports-madden-nfl-27-xbox","price":139.6,"regularPrice":349,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
@@ -1013,8 +1013,8 @@
   {"id":"9NPKGVXPFRSX","slug":"age-of-mythology-retold-xbox","price":49.99,"regularPrice":99.99,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9NHJVGWGQTBJ","slug":"kerbal-space-program-enhanced-edition-complete-xbox","price":52.4,"regularPrice":209.61,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9NC4DKG1XKDS","slug":"trailmakers-ultimate-edition-xbox","price":73.4,"regularPrice":222.45,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
-  {"id":"9MW4G3GS8GWS","slug":"pizza-slice-xbox","price":62.36,"regularPrice":77.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2026-12-23T09:59:59.000Z"},
   {"id":"9PJK7WPHWM8L","slug":"bleach-rebirth-of-souls-xbox","price":101.97,"regularPrice":339.9,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
+  {"id":"9MW4G3GS8GWS","slug":"pizza-slice-xbox","price":62.36,"regularPrice":77.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2026-12-23T09:59:59.000Z"},
   {"id":"9N260XL9N903","slug":"the-sinking-city-remastered-deluxe-edition-xbox","price":44.99,"regularPrice":299.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"BP48G8SN49JF","slug":"bulletstorm-full-clip-edition-xbox","price":7.46,"regularPrice":74.66,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9PPPS0B7R8ZT","slug":"thronefall-craaghelm-edition-xbox","price":64.92,"regularPrice":96.9,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
@@ -2749,6 +2749,7 @@
   {"id":"9MW6HKV25JR0","slug":"deiland-pocket-planet-xbox","price":19.7,"regularPrice":78.82,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9NW5KZ01QG5V","slug":"koa-and-the-five-pirates-of-mara-xbox","price":22.48,"regularPrice":74.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9PG42X5DQDQG","slug":"hanoi-puzzles-solid-match-xbox","price":4.48,"regularPrice":14.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
+  {"id":"9MXC5P3NTXZ7","slug":"merge-match-march-xbox","price":39.16,"regularPrice":48.95,"startsAt":"2026-12-23T06:29:31.692Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9NQN5ZSBM2S8","slug":"hatsune-miku-logic-paint-s-xbox","price":37.59,"regularPrice":46.99,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9PNT035TFQX1","slug":"decision-red-daze-xbox","price":48.29,"regularPrice":68.99,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9PHMH2BJGCLV","slug":"beat-em-up-collection-qubyte-classics-xbox","price":41.96,"regularPrice":59.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
@@ -3002,6 +3003,7 @@
   {"id":"9MZNDMVZ5QQ9","slug":"elemental-war-2-xbox","price":37.47,"regularPrice":74.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9MXTJHFCR47T","slug":"axes-spells-bundle-xbox","price":58.47,"regularPrice":116.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9PBNN5FWSXDL","slug":"the-rumble-fish-2-xbox","price":27.47,"regularPrice":54.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
+  {"id":"9NSPDV52NTLW","slug":"clan-n-xbox","price":28.89,"regularPrice":57.79,"startsAt":"2026-12-23T06:29:31.692Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9NSQ5KPZBRK7","slug":"pinball-fx-universal-pinball-collection-xbox","price":147.36,"regularPrice":219.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2026-12-29T09:59:59.000Z"},
   {"id":"9NVD2TBTMGVQ","slug":"hidden-memory-cats-nature-xbox","price":34.26,"regularPrice":48.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9NQ4RTV75V9J","slug":"murders-on-the-yangtze-river-deluxe-edition-xbox","price":97.56,"regularPrice":121.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
