@@ -1,6 +1,6 @@
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
-import { conditions, offerOf, record, stillOnSale, trustworthy, withStart } from './loja.mjs';
+import { conditions, memberOf, offerOf, record, refreshMembers, stillOnSale, trustworthy, withStart } from './loja.mjs';
 import { steam } from './steam.mjs';
 import { xbox } from './xbox.mjs';
 
@@ -45,7 +45,19 @@ const kept = stillOnSale(confirmed, known, previous.games);
 const offers = [...listed, ...kept].slice(0, store.mostOffers);
 if (offers.length < listed.length + kept.length) console.log(`${listed.length + kept.length - offers.length} ofertas menos procuradas ficaram fora da vitrine: ${name}.`);
 
-const deals = withStart(store.slugged(offers, history), previous.games, checkedAt);
+// Os descontos de assinante são procurados no catálogo inteiro uma vez por dia. Nas outras coletas, só os conhecidos são relidos.
+const lastMembers = previous.members ?? { checkedAt: 0, games: [] };
+let foundMembers;
+if (store.findMemberDeals && checkedAt - lastMembers.checkedAt > 20 * 3600000) {
+  foundMembers = await store.findMemberDeals().catch(error => {
+    console.warn(`A busca dos descontos de assinante parou (${error.message}) Valem os da última leitura: ${name}.`);
+  });
+}
+
+const inOffers = new Set(offers.map(({ id }) => id));
+const slugged = store.slugged([...offers, ...(foundMembers ?? []).filter(({ id }) => !inOffers.has(id))], history);
+const newMembers = slugged.slice(offers.length);
+const deals = withStart(slugged.slice(0, offers.length), previous.games, checkedAt);
 if (!process.argv.includes('--aceitar-vitrine') && !trustworthy(previous.games, deals, confirmed, checkedAt)) {
   throw new Error(`Falha: a lista perdeu ofertas que ainda valem: ${name}. Os dados publicados foram preservados.`);
 }
@@ -53,10 +65,20 @@ console.log(`${deals.length} promoções ativas, ${kept.length} confirmadas só 
 
 const records = () => JSON.stringify(Object.values(history).map(({ id, prices }) => [id, prices.length]));
 const before = records();
-record(history, deals, confirmed, checkedAt);
+record(history, [...deals, ...newMembers], confirmed, checkedAt);
+
+let members;
+if (foundMembers) {
+  const slugs = new Map(slugged.map(({ id, slug }) => [id, slug]));
+  members = { checkedAt, games: foundMembers.map(game => memberOf({ ...game, slug: slugs.get(game.id) })) };
+} else if (store.readMemberDeals) {
+  const current = await store.readMemberDeals(lastMembers.games.map(({ id }) => id));
+  members = { ...lastMembers, games: refreshMembers(lastMembers.games, current, checkedAt) };
+}
+if (members) console.log(`${members.games.length} jogos com desconto só para assinante: ${name}.`);
 
 // As imagens de um jogo quase não mudam. Só o que ainda não tem ficha é lido.
-const missing = deals.filter(({ slug }) => !sheets[slug]);
+const missing = [...deals, ...newMembers].filter(({ slug }) => !sheets[slug]);
 const found = await store.readSheets(missing.map(({ id }) => id));
 for (const { slug, id } of missing) {
   if (!found.has(id)) continue;
@@ -64,13 +86,15 @@ for (const { slug, id } of missing) {
   sheets[slug] = { id, cover, screenshots };
 }
 
-if (!found.size && before === records() && isDeepStrictEqual(conditions(previous.games), conditions(deals))) {
+if (!found.size && before === records() && isDeepStrictEqual(conditions(previous.games), conditions(deals))
+  && isDeepStrictEqual(previous.members, members)) {
   console.log(`Ofertas e preços continuam iguais: ${name}. Nenhuma alteração para publicar.`);
 } else {
   const updatedAt = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(checkedAt);
   await saveRecords(`historico-${key}.json`, history);
   await saveRecords(`fichas-${key}.json`, sheets);
   await save(`${key}.json`, `{"updatedAt":${JSON.stringify(updatedAt)},"checkedAt":${checkedAt},"games":[\n${
-    lines(deals.map(deal => JSON.stringify(offerOf(deal))))}\n]}\n`);
+    lines(deals.map(deal => JSON.stringify(offerOf(deal))))}\n]${
+    members ? `,"members":{"checkedAt":${members.checkedAt},"games":[\n${lines(members.games.map(game => JSON.stringify(game)))}\n]}` : ''}}\n`);
   console.log(`${Object.keys(history).length} jogos com preço registrado e ${found.size} fichas novas: ${name}.`);
 }

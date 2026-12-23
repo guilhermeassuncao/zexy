@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { conditions, offerOf, record, slugFor, stillOnSale, trustworthy, withSlugs, withStart } from '../scripts/loja.mjs';
+import { conditions, offerOf, record, refreshMembers, slugFor, stillOnSale, trustworthy, withSlugs, withStart } from '../scripts/loja.mjs';
 import { gamePattern } from '../src/lib/lojas.js';
 
 const now = Date.parse('2026-12-22T12:00:00Z');
@@ -40,6 +40,14 @@ test('a oferta que a lista esconde continua no site quando a página do jogo con
   const [kept, ...rest] = stillOnSale(confirmed, known, [{ id: 'A', plans: ['EA Play'] }]);
   assert.deepEqual([kept.title, kept.price, kept.endsAt, kept.plans], ['Jogo A', 10, '2027-01-07T09:59:59.000Z', ['EA Play']]);
   assert.deepEqual(rest, []);
+});
+
+test('o desconto de assinante acompanha a loja e não some por uma falha de leitura', () => {
+  const game = (id, endsAt) => ({ id, slug: `${id}-xbox`, price: 200, regularPrice: 200, offers: [{ plans: ['EA Play'], price: 180, ...(endsAt && { endsAt }) }] });
+  const later = '2027-01-07T09:59:59.000Z';
+  const current = new Map([['mudou', { price: 200, regularPrice: 200, offers: [{ plans: ['EA Play'], price: 100 }] }], ['acabou', { price: 200, regularPrice: 200, offers: [] }]]);
+  const games = refreshMembers([game('mudou'), game('acabou'), game('sem-resposta', later), game('vencido', '2026-12-20T00:00:00.000Z')], current, now);
+  assert.deepEqual(games.map(({ id, slug, offers }) => [id, slug, offers[0].price]), [['mudou', 'mudou-xbox', 100], ['sem-resposta', 'sem-resposta-xbox', 180]]);
 });
 
 test('uma lista pela metade é recusada, e o fim confirmado das ofertas é aceito', () => {

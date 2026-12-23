@@ -19,7 +19,7 @@ import storeDetails from '../../data/fichas-nintendo.json';
 import editorialData from '../../data/curadoria-jogos.json';
 import catalogue from '../../data/offers.json';
 import shopee from '../../data/shopee.json';
-import { collections } from '../../lib/colecoes';
+import { collections, type MemberDeal } from '../../lib/colecoes';
 import { sameGame } from '../../lib/comparar.js';
 import { editions, type Edition } from '../../lib/edicoes';
 import type { GameEditorial, PriceObservation } from '../../lib/editorial';
@@ -42,6 +42,7 @@ export async function getStaticPaths() {
     ...catalogue.games.map(game => [productSlug(game), game] as const),
     ...Object.values(collections).flatMap(({ games }) => games.map(game => [game.slug, game] as const)),
   ].filter(([, game]) => Date.parse(game.endsAt) > Date.now()));
+  const memberDeals = new Map<string, MemberDeal>(Object.values(collections).flatMap(({ members }) => (members?.games ?? []).map(game => [game.slug, game] as const)));
   const logo = await getImage({ src: logoArt, width: 600, format: 'webp', quality: 95 });
   const icon = await getImage({ src: iconArt, width: 64, format: 'png' });
   const covers = import.meta.glob<{ default: ImageMetadata }>('../../assets/capas/*.jpg', { eager: true });
@@ -93,6 +94,7 @@ export async function getStaticPaths() {
       byGenre: similar.length === 4,
       screenshots: official?.screenshots ?? [],
       offer,
+      members: memberDeals.get(slug)?.id === edition.id ? memberDeals.get(slug)!.offers : [],
       igdb: igdb[slug]?.id === edition.id ? igdb[slug] : undefined,
       facts: Object.entries(fields).flatMap(([label, value]) => value ? [{ label, value }] : []),
       cover: coverPaths.get(edition.id) || (storeOf(slug) !== stores.nintendo && art ? storePicture(art, 960) : art),
@@ -103,7 +105,7 @@ export async function getStaticPaths() {
   }; });
 }
 
-const { edition, facts, cover, picture, screenshots, logo, icon, igdb, offer, themes, similar, byGenre, elsewhere } = Astro.props;
+const { edition, facts, cover, picture, screenshots, logo, icon, igdb, offer, themes, similar, byGenre, elsewhere, members } = Astro.props;
 const { slug } = Astro.params;
 const physical = physicalOffer((shopee.ofertas as Record<string, unknown>)[slug!], Date.now());
 const shop = storeOf(slug!);
@@ -127,6 +129,7 @@ const badge = comparison?.kind === 'new-low' ? 'Menor preço histórico'
   : comparison?.kind === 'back-to-low' ? 'De volta ao menor preço' : null;
 const previousPrice = comparison?.point;
 const plans = offer?.plans ?? [];
+const memberPrices = members.filter(({ price, endsAt }) => Math.round(price * 100) < activePrice && (!endsAt || Date.parse(endsAt) > Date.now()));
 const anyOf = new Intl.ListFormat('pt-BR', { type: 'disjunction' });
 const discount = offer ? Math.round(100 * (1 - offer.price / offer.regularPrice)) : 0;
 const product = shop.key === 'nintendo' ? `${store}${slug}/` : collections[shop.key].url(edition.id);
@@ -194,7 +197,7 @@ const gameScript = release ? `../../jogo.js?v=${release}` : '../../jogo.js';
                 <b><Icon name="bag" size={19} /> {shop.name}</b>
                 {offer && <span class="offer-deadline" data-active-deal><Icon name="clock" size={14} />Até <time datetime={offer.endsAt}>{preciseDate.format(new Date(offer.endsAt))}</time></span>}
               </div>
-              <small class="price-label" data-price-label>{offer ? 'Preço em oferta' : 'Último preço registrado'}</small>
+              <small class="price-label" data-price-label>{offer ? 'Preço em oferta' : memberPrices.length ? 'Preço para todos' : 'Último preço registrado'}</small>
               <div class="offer-value">
                 <div class="offer-amounts">
                   <strong data-current-price data-last-price={money.format(latest[1] / 100)}>{money.format(activePrice / 100)}</strong>
@@ -211,6 +214,11 @@ const gameScript = release ? `../../jogo.js?v=${release}` : '../../jogo.js';
                 <time datetime={previousPrice.reference?.date ?? new Date(previousPrice.time).toISOString()}>{shortDate.format(previousPrice.time)}</time>.
               </p>}
               {plans.length > 0 && <p class="plan-note" data-active-deal>Já incluído para quem assina <strong>{anyOf.format(plans)}</strong>.</p>}
+              {memberPrices.map(({ plans, price, endsAt }) => <div class="member-price" data-member-end={endsAt && Date.parse(endsAt)}>
+                <small>Preço para quem assina</small>
+                <p><strong>{money.format(price)}</strong><span class="offer-discount">−{Math.round(100 * (1 - price * 100 / activePrice))}%</span></p>
+                <p>{anyOf.format(plans)}{endsAt && <>, até <time datetime={endsAt}>{shortDate.format(new Date(endsAt))}</time></>}</p>
+              </div>)}
               {corrections.length > 0 && <a class="detail-source deal-correction" href="#price-corrections">O preço de {money.format(corrections[0].price / 100)} foi corrigido pela editora</a>}
               <div class="shop-actions">
                 <a class="primary" href={product} target="_blank" rel="noopener noreferrer">Ver na {shop.link} <Icon name="link" size={18} /></a>

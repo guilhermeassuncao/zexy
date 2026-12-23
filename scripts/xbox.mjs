@@ -3,8 +3,9 @@ import { cleanTitle, requestJson, validPrice, withRetry, withSlugs } from './loj
 
 // A loja do Xbox monta a página de ofertas com esta consulta pública, em blocos de 25 jogos.
 const listing = 'https://emerald.xboxservices.com/xboxcomfd/browse?locale=pt-BR';
-const channel = 'DynamicChannel.GameDeals';
-const channelKey = 'BROWSE_CHANNELID=DYNAMICCHANNEL.GAMEDEALS_FILTERS=';
+const dealsChannel = 'DynamicChannel.GameDeals';
+// O catálogo inteiro é lido por faixas de preço, ao mesmo tempo. A loja só aceita as faixas do filtro dela.
+const priceRanges = ['0.01To10', '10To20', '20To40', '40To150', '150To200', '200To'];
 const products = 'https://displaycatalog.mp.microsoft.com/v7.0/products';
 const productsPerRequest = 20;
 // Um prazo de séculos é um preço fixo com cara de desconto.
@@ -38,6 +39,17 @@ export function plansOf(ids) {
   return Object.keys(planNames).filter(id => included.has(id)).map(id => planNames[id]);
 }
 
+/**
+ * Quem ganha cada desconto de assinante, pelo plano que a loja cita. A regra é da página de ofertas do Game Pass
+ * (https://www.xbox.com/pt-BR/xbox-game-pass/deals): as ofertas do Essential valem também para o Premium e o Ultimate,
+ * e o desconto de até 20% vale só para o Ultimate, o antigo plano de console e o PC Game Pass. O Ultimate inclui o EA Play.
+ */
+const discountPlans = {
+  CFQ7TTC0KHS0: ['Game Pass Ultimate'], CFQ7TTC0K6L8: ['Game Pass Ultimate'], CFQ7TTC0KGQ8: ['PC Game Pass'],
+  CFQ7TTC0P85B: ['Game Pass Ultimate', 'Game Pass Premium'], CFQ7TTC0K5DJ: ['Game Pass Ultimate', 'Game Pass Premium', 'Game Pass Essential'],
+  CFQ7TTC0K5DH: ['Game Pass Ultimate', 'EA Play'], CFQ7TTC0QH5H: ['Ubisoft+'], CFQ7TTC0HX8W: ['GTA+'],
+};
+
 export const productPattern = /^[A-Z0-9]{12}$/;
 export const productUrl = id => `https://www.xbox.com/pt-BR/games/store/jogo/${id}`;
 
@@ -66,29 +78,34 @@ function categoryOf({ productKind, title }) {
   return /\b(bundle|pacote|cole[cç][aã]o|collection|trilogy|trilogia)\b/i.test(title) ? 'bundle' : 'game';
 }
 
+/** O que a lista diz do jogo, menos o preço. Um produto que não é para Xbox fica de fora. */
+export function describe(product) {
+  const { productId: id, title, publisherName, releaseDate, contentRating, availableOn = [] } = product;
+  const consoles = Object.keys(consoleNames).filter(key => availableOn.includes(key)).map(key => consoleNames[key]);
+  if (!productPattern.test(id) || typeof title !== 'string' || !title.trim() || !consoles.length) return null;
+  const released = typeof releaseDate === 'string' ? releaseDate.slice(0, 10) : '';
+  const rating = contentRating?.boardName === 'DJCTQ' ? contentRating.rating : null;
+  return {
+    id, title: titleOf(title), cover: coverOf(product.images), publisher: publisherName?.trim() || null, category: categoryOf(product), consoles,
+    genres: [...new Set((product.categories ?? []).flatMap(name => genreNames[name] ?? []))],
+    ...(/^(19|20)\d{2}-\d{2}-\d{2}$/.test(released) && { released }),
+    ...(typeof rating === 'string' && rating && { ageRating: rating }),
+  };
+}
+
 /** Só entra promoção em reais, com prazo, para Xbox, e que qualquer pessoa pode comprar sem assinatura. */
 export function readDeal(product, now = Date.now()) {
-  const { productId: id, title, publisherName, releaseDate, contentRating, availableOn = [], specificPrices } = product;
-  const consoles = Object.keys(consoleNames).filter(key => availableOn.includes(key)).map(key => consoleNames[key]);
+  const { specificPrices } = product;
+  const game = describe(product);
   const open = (specificPrices?.purchaseable ?? []).filter(item => item.currency === 'BRL'
     && item.eligibilityInfo?.eligibility === 'None' && item.availabilityActions?.includes('Purchase')
     && validPrice(item.listPrice, item.msrp));
   const best = open.sort((a, b) => a.listPrice - b.listPrice)[0];
   const endsAt = endOf(best?.endDateUtc);
   const ends = Date.parse(endsAt);
-  if (!productPattern.test(id) || typeof title !== 'string' || !title.trim() || !consoles.length || !best
-    || best.listPrice >= best.msrp || !(ends > now) || ends > now + longestDeal) return null;
-  const released = typeof releaseDate === 'string' ? releaseDate.slice(0, 10) : '';
-  const rating = contentRating?.boardName === 'DJCTQ' ? contentRating.rating : null;
+  if (!game || !best || best.listPrice >= best.msrp || !(ends > now) || ends > now + longestDeal) return null;
   const plans = plansOf(product.includedWithPassesProductIds);
-  return {
-    id, title: titleOf(title), price: best.listPrice, regularPrice: best.msrp, endsAt,
-    cover: coverOf(product.images), publisher: publisherName?.trim() || null, category: categoryOf(product), consoles,
-    genres: [...new Set((product.categories ?? []).flatMap(name => genreNames[name] ?? []))],
-    ...(/^(19|20)\d{2}-\d{2}-\d{2}$/.test(released) && { released }),
-    ...(typeof rating === 'string' && rating && { ageRating: rating }),
-    ...(plans.length && { plans }),
-  };
+  return { ...game, price: best.listPrice, regularPrice: best.msrp, endsAt, ...(plans.length && { plans }) };
 }
 
 const request = (url, options) => requestJson('A loja do Xbox', url, options);
@@ -99,13 +116,20 @@ function cursorOf(encoded) {
   return { more: more === true, total };
 }
 
-export async function publishedDeals({ pause = 100, onPage } = {}) {
+// Sem pedir uma ordem, a loja corta o fim da lista: em 23/12/2026 vieram 3.394 de 3.746 ofertas, contra 3.574 nesta.
+const byPopularity = { orderby: { id: 'orderby', choices: [{ id: 'MostPopular desc' }] } };
+
+/** Lê uma lista da loja até o fim: um canal, como o de ofertas, ou o catálogo com um filtro. */
+async function listProducts({ channel = '', filters = {}, pause = 100, deadline = Infinity, onPage } = {}) {
+  const channelKey = `BROWSE_CHANNELID=${channel.toUpperCase()}_FILTERS=`;
+  const encodedFilters = Buffer.from(JSON.stringify({ ...filters, ...byPopularity })).toString('base64');
   const found = new Map();
   let total;
   for (let encoded = '', page = 1; ; page++) {
+    if (Date.now() > deadline) throw new Error('A lista do Xbox passou do tempo.');
     const answer = await withRetry(() => request(listing, {
       method: 'POST', headers: { 'content-type': 'application/json', 'x-ms-api-version': '1.1', 'ms-cv': `zexy.${page}` },
-      body: JSON.stringify({ Filters: 'e30=', ReturnFilters: false, ChannelKeyToBeUsedInResponse: channelKey, EncodedCT: encoded, ChannelId: channel }),
+      body: JSON.stringify({ Filters: encodedFilters, ReturnFilters: false, ChannelKeyToBeUsedInResponse: channelKey, EncodedCT: encoded, ChannelId: channel }),
     }));
     if (!Array.isArray(answer.productSummaries)) throw new Error('A lista do Xbox mudou de formato.');
     const before = found.size;
@@ -124,22 +148,53 @@ export async function publishedDeals({ pause = 100, onPage } = {}) {
   return [...found.values()];
 }
 
-/** Preço de agora na página do produto, com o começo e o fim quando é uma promoção. */
-export function readProductPrice(product, now = Date.now()) {
+/** Todos os preços de agora na página do produto, para quem assina e para quem não assina. */
+function currentPrices(product, now) {
   const prices = [];
   for (const { Sku: sku, Availabilities: availabilities = [] } of product?.DisplaySkuAvailabilities ?? []) {
     if (sku?.SkuType !== 'full') continue;
-    for (const { Actions: actions = [], Conditions: conditions = {}, OrderManagementData: order, Remediations: remediations } of availabilities) {
+    for (const { Actions: actions = [], Conditions: conditions = {}, OrderManagementData: order, Remediations: remediations = [], AffirmationId: affirmation } of availabilities) {
       const { ListPrice: price, MSRP: regularPrice, CurrencyCode: currency } = order?.Price ?? {};
       const platforms = conditions.ClientConditions?.AllowedPlatforms?.map(item => item.PlatformName) ?? [];
-      if (currency !== 'BRL' || !actions.includes('Purchase') || remediations?.length || !platforms.includes('Windows.Xbox')
+      if (currency !== 'BRL' || !actions.includes('Purchase') || !platforms.includes('Windows.Xbox')
         || Date.parse(conditions.StartDate) > now || Date.parse(conditions.EndDate) <= now || !validPrice(price, regularPrice)) continue;
-      const ends = Date.parse(conditions.EndDate);
-      const promotion = price < regularPrice && ends <= now + longestDeal;
-      prices.push({ price, regularPrice, ...(promotion && { startsAt: new Date(conditions.StartDate).toISOString(), endsAt: new Date(ends).toISOString() }) });
+      prices.push({ price, regularPrice, starts: Date.parse(conditions.StartDate), ends: Date.parse(conditions.EndDate),
+        plans: remediations.map(({ BigId: plan }) => plan), open: !remediations.length && !affirmation });
     }
   }
-  return prices.sort((a, b) => a.price - b.price)[0] ?? null;
+  return prices.sort((a, b) => a.price - b.price);
+}
+
+/** O preço para todos, com o começo e o fim quando é uma promoção. */
+export function readProductPrice(product, now = Date.now()) {
+  const best = currentPrices(product, now).find(({ open }) => open);
+  if (!best) return null;
+  const { price, regularPrice, starts, ends } = best;
+  const promotion = price < regularPrice && ends <= now + longestDeal;
+  return { price, regularPrice, ...(promotion && { startsAt: new Date(starts).toISOString(), endsAt: new Date(ends).toISOString() }) };
+}
+
+/**
+ * O preço para todos e, em `offers`, o que cada plano paga a menos. Preço zero é o jogo incluído na assinatura, e não
+ * um desconto. Um desconto sem data de fim, ou com um prazo de séculos, fica sem `endsAt`.
+ */
+export function readMemberDeal(product, now = Date.now()) {
+  const everyone = readProductPrice(product, now);
+  if (!everyone) return null;
+  const best = new Map();
+  for (const { price, ends, plans } of currentPrices(product, now)) {
+    if (price <= 0 || price >= everyone.price) continue;
+    for (const plan of plans.flatMap(id => discountPlans[id] ?? [])) if (!best.has(plan)) best.set(plan, { price, ends });
+  }
+  const offers = [];
+  for (const plan of planOrder.filter(name => best.has(name))) {
+    const { price, ends } = best.get(plan);
+    const endsAt = ends <= now + longestDeal ? new Date(ends).toISOString() : undefined;
+    const same = offers.find(offer => offer.price === price && offer.endsAt === endsAt);
+    if (same) same.plans.push(plan);
+    else offers.push({ plans: [plan], price, ...(endsAt && { endsAt }) });
+  }
+  return { ...everyone, offers: offers.sort((a, b) => a.price - b.price) };
 }
 
 /** A arte larga com o nome do jogo e as capturas só existem na página do produto. */
@@ -175,6 +230,30 @@ export async function readProducts(ids, read, { pause = 200 } = {}) {
   return found;
 }
 
+/**
+ * Procura, no catálogo inteiro, os jogos que saem mais baratos para quem assina. A loja não tem uma lista deles: em
+ * 23/12/2026, eram 151 em 14 mil jogos de console. Leva uns 6 minutos, e por isso a coleta faz uma vez por dia.
+ * Depois de `budget`, ela desiste, para o prazo da coleta não derrubar também as promoções abertas.
+ */
+async function findMemberDeals({ budget = 9 * 60000, workers = 4 } = {}) {
+  const deadline = Date.now() + budget;
+  const lists = await Promise.all(priceRanges.map(id =>
+    listProducts({ filters: { Price: { id: 'Price', choices: [{ id }] } }, deadline })));
+  const games = new Map(lists.flat().map(describe).filter(Boolean).map(game => [game.id, game]));
+  const ids = [...games.keys()];
+  let read = 0;
+  const found = await Promise.all(Array.from({ length: workers }, (_, worker) =>
+    readProducts(ids.filter((_, position) => position % workers === worker), (product, checkedAt) => {
+      if (checkedAt > deadline) throw new Error('A busca passou do tempo.');
+      read++;
+      const deal = readMemberDeal(product, checkedAt);
+      return deal?.offers.length ? deal : null;
+    })));
+  if (read < ids.length * 0.95) throw new Error(`Só ${read} de ${ids.length} páginas do Xbox foram lidas.`);
+  console.log(`${read} jogos do catálogo do Xbox conferidos para achar os descontos de assinante.`);
+  return found.flatMap(prices => [...prices]).map(([id, deal]) => ({ ...games.get(id), ...deal }));
+}
+
 /** O console no fim do nome não entra no endereço. */
 const slugged = (deals, history) => withSlugs(deals, history, 'xbox', ({ title }) => withoutPlatform(title));
 
@@ -182,9 +261,11 @@ const slugged = (deals, history) => withSlugs(deals, history, 'xbox', ({ title }
 export const xbox = {
   key: 'xbox', name: 'Xbox', slugged,
   async listDeals(checkedAt) {
-    const products = await publishedDeals({ onPage: ({ page, found, total }) => { if (page % 40 === 0) console.log(`${found} de ${total} jogos do Xbox lidos.`); } });
+    const products = await listProducts({ channel: dealsChannel, onPage: ({ page, found, total }) => { if (page % 40 === 0) console.log(`${found} de ${total} jogos do Xbox lidos.`); } });
     return products.map(product => readDeal(product, checkedAt)).filter(Boolean);
   },
   readPrices: ids => readProducts(ids, readProductPrice),
   readSheets: ids => readProducts(ids, readSheet),
+  findMemberDeals,
+  readMemberDeals: ids => readProducts(ids, readMemberDeal),
 };

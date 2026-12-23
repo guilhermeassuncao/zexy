@@ -11,8 +11,12 @@ import type { StoreKey } from './lojas.js';
 
 export interface StoreOffer { id: string; slug: string; price: number; regularPrice: number; startsAt: string; endsAt: string;
   /** Só no Xbox: as assinaturas que já incluem o jogo. */ plans?: string[] }
+/** O que uma ou mais assinaturas pagam por um jogo. Sem `endsAt`, a loja não informa até quando vale. */
+export interface MemberOffer { plans: string[]; price: number; endsAt?: string }
+/** Um jogo mais barato para quem assina, com o preço para todos. */
+export interface MemberDeal { id: string; slug: string; price: number; regularPrice: number; offers: MemberOffer[] }
 export interface StoreSheet { id: string; cover: string | null; screenshots: string[] }
-interface Collection { updatedAt: string; checkedAt: number; games: StoreOffer[]; history: Record<string, Edition>;
+interface Collection { updatedAt: string; checkedAt: number; games: StoreOffer[]; members?: { checkedAt: number; games: MemberDeal[] }; history: Record<string, Edition>;
   sheets: Record<string, StoreSheet>; url: (id: string) => string }
 
 /**

@@ -150,6 +150,8 @@
   for (const item of others?.querySelectorAll('[data-end]') ?? []) item.hidden = Number(item.dataset.end) <= Date.now();
   if (others) others.hidden = !others.querySelector('li:not([hidden])');
 
+  for (const item of document.querySelectorAll('[data-member-end]')) item.hidden = Number(item.dataset.memberEnd) <= Date.now();
+
   const sale = document.querySelector('[data-sale-expires]');
   if (sale) {
     const end = Number(sale.dataset.saleExpires);

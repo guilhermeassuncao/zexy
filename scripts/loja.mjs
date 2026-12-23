@@ -62,7 +62,7 @@ export const conditions = deals => Object.fromEntries(deals.map(({ id, price, re
 
 /**
  * Ofertas que a lista deixou de fora, mas que a página do jogo confirma. A Steam é lida só em parte, e a lista do Xbox
- * esconde jogos diferentes a cada leitura: em 23/12/2026, de 160 a 200 que continuavam em promoção.
+ * às vezes esconde jogos que continuam em promoção: em 23/12/2026, de 160 a 200 por leitura.
  */
 export function stillOnSale(confirmed, known, previous) {
   const plansOf = new Map(previous.map(({ id, plans }) => [id, plans]));
@@ -70,6 +70,21 @@ export function stillOnSale(confirmed, known, previous) {
     const plans = plansOf.get(id);
     return { ...known.get(id), ...price, ...(plans && { plans }) };
   });
+}
+
+/** O desconto de assinante de cada jogo, com o preço para todos do lado. */
+export const memberOf = ({ id, slug, price, regularPrice, offers }) => ({ id, slug, price, regularPrice, offers });
+
+/**
+ * Atualiza os descontos de assinante já conhecidos. O que a loja não respondeu fica como estava até o prazo dele, e o
+ * jogo que não tem mais vantagem para o assinante sai.
+ */
+export function refreshMembers(games, current, now) {
+  const valid = ({ endsAt }) => !endsAt || Date.parse(endsAt) > now;
+  return games.map(game => {
+    const read = current.get(game.id);
+    return read ? { ...game, price: read.price, regularPrice: read.regularPrice, offers: read.offers } : { ...game, offers: game.offers.filter(valid) };
+  }).filter(({ offers }) => offers.length);
 }
 
 /** Uma lista pela metade tiraria do site ofertas que ainda valem. */

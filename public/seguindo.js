@@ -43,6 +43,7 @@ function expandOffers(payload) {
       plans: payload.plans[payload.plan[position]] ?? [],
       discount: Math.round(100 * (1 - price / regularPrice)),
       platform: platformOf(slug),
+      ...(position >= payload.members && { memberOnly: true }),
       ...(onNintendo(slug) && { url: `https://www.nintendo.com/pt-br/store/products/${slug}/` }),
       ...(payload.covers[position] && expandCover(payload.covers[position], slug)),
     };

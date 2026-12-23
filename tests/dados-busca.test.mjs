@@ -34,6 +34,20 @@ test('a busca recebe os mesmos preços, prazos, gêneros e capas da coleta', () 
   }
 });
 
+test('o jogo mais barato só para assinantes chega marcado e com a capa certa', () => {
+  const cover = 'https://store-images.s-microsoft.com/image/apps.1.2.abc?w=768&h=432&q=80&mode=crop';
+  const game = slug => ({ id: '9NB8Z7TGS7LB', slug, title: slug, price: 40, regularPrice: 200, endsAt: '2027-01-05T07:59:59.000Z', genres: [], category: 'game', plans: [],
+    cover, smallCover: cover.replace('w=768&h=432', 'w=384&h=216') });
+  const everyone = Array.from({ length: pageSize }, (_, i) => game(`jogo-${i}-xbox`));
+  const member = { ...game('so-assinante-xbox'), price: 10, plans: ['Game Pass Ultimate', 'Game Pass Essential'], endsAt: null, memberOnly: true };
+  const payload = plain(compactOffers(everyone, 1, [member]));
+  assert.equal(payload.covers[pageSize], undefined, 'a primeira página não mostra o preço de assinante');
+  const games = plain(expandOffers(payload));
+  assert.equal(games.filter(({ memberOnly }) => memberOnly).length, 1);
+  assert.deepEqual([games.at(-1).price, games.at(-1).endsAt, games.at(-1).plans], [10, null, member.plans]);
+  assert.ok(coverBlocks([...everyone, member])[Math.floor(games.at(-1).position / pageSize)][member.slug]);
+});
+
 test('o jogo de Xbox leva o link da loja junto com a capa', () => {
   const image = 'https://store-images.s-microsoft.com/image/apps.1.2.abc-def';
   const offer = { id: '9NB8Z7TGS7LB', slug: 'jogo-xbox', title: 'Jogo', price: 10, regularPrice: 20, endsAt: '2027-01-05T07:59:59.000Z', genres: [], category: 'game', plans: [],

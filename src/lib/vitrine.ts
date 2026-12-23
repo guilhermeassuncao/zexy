@@ -15,6 +15,8 @@ const discountOf = (price: number, regularPrice: number) => Math.round(100 * (1 
 export interface Offer { id: string; slug: string; title: string; url: string; platform: string; price: number; regularPrice: number;
   endsAt: string; cover: string; smallCover: string; discount: number; genres: string[]; category: string;
   /** As assinaturas que já incluem o jogo. */ plans: string[] }
+/** Um jogo mais barato só para quem assina um dos `plans`. Sem data, a loja não informa até quando vale. */
+export type MemberOffer = Omit<Offer, 'endsAt'> & { endsAt: string | null; memberOnly: true }
 
 const others = Object.entries(collections);
 /** O dia e a hora da coleta mais nova entre as lojas. */
@@ -23,8 +25,12 @@ export const checkedAt = Math.max(catalogue.checkedAt, ...others.map(([, store])
 export const updatedAt = { nintendo: catalogue.updatedAt, ...Object.fromEntries(others.map(([key, store]) => [key, store.updatedAt])) } as Record<StoreKey, string>;
 export const oldestUpdate = Object.values(updatedAt).sort()[0];
 
-function storeOffers({ games, history, sheets, url }: typeof collections[keyof typeof collections], now: number, fallback: string): Offer[] {
-  return games.filter(game => Date.parse(game.endsAt) > now).map(({ id, slug, price, regularPrice, endsAt, plans = [] }) => {
+type Store = typeof collections[keyof typeof collections];
+type Price = Pick<Offer, 'id' | 'slug' | 'price' | 'regularPrice'> & { endsAt: string | null; plans?: string[] };
+const active = ({ endsAt }: { endsAt?: string | null }, now: number) => !endsAt || Date.parse(endsAt) > now;
+
+function storeOffers<Ends extends string | null>({ history, sheets, url }: Store, prices: (Price & { endsAt: Ends })[], now: number, fallback: string) {
+  return prices.filter(game => active(game, now)).map(({ id, slug, price, regularPrice, endsAt, plans = [] }) => {
     const edition = history[slug];
     const art = (sheets[slug]?.id === id && sheets[slug].cover) || edition.cover;
     // A capa grande da Steam pesa quatro vezes mais e não aparece melhor no cartão.
@@ -41,10 +47,26 @@ function storeOffers({ games, history, sheets, url }: typeof collections[keyof t
 const alternate = (...lists: Offer[][]) =>
   Array.from({ length: Math.max(...lists.map(list => list.length)) }, (_, i) => lists.map(list => list[i])).flat().filter(Boolean);
 
+const fallbackCover = async () => relative((await getImage({ src: controller, width: 64, format: 'png' })).src);
+
 async function buildOffers() {
   const now = Date.now();
-  const fallback = relative((await getImage({ src: controller, width: 64, format: 'png' })).src);
-  return alternate(await nintendoOffers(now, fallback), ...others.map(([, store]) => storeOffers(store, now, fallback)));
+  const fallback = await fallbackCover();
+  return alternate(await nintendoOffers(now, fallback), ...others.map(([, store]) => storeOffers(store, store.games, now, fallback)));
+}
+
+/** Jogos que só estão mais baratos para quem assina. Eles aparecem quando a pessoa escolhe a assinatura dela no filtro. */
+async function buildMemberOffers(): Promise<MemberOffer[]> {
+  const now = Date.now();
+  const fallback = await fallbackCover();
+  const open = new Set((await getOffers()).map(({ slug }) => slug));
+  return others.flatMap(([, store]) => {
+    const prices = (store.members?.games ?? []).filter(({ slug }) => !open.has(slug) && store.history[slug]).flatMap(({ id, slug, price: regularPrice, offers }) => {
+      const best = offers.find(offer => active(offer, now) && offer.price < regularPrice);
+      return best ? [{ id, slug, price: best.price, regularPrice, endsAt: best.endsAt ?? null, plans: best.plans }] : [];
+    });
+    return storeOffers(store, prices, now, fallback).map(offer => ({ ...offer, memberOnly: true as const }));
+  }).sort((a, b) => b.discount - a.discount);
 }
 
 function nintendoOffers(now: number, fallback: string): Promise<Offer[]> {
@@ -69,4 +91,10 @@ let build: ReturnType<typeof buildOffers> | undefined;
 export const getOffers = () => {
   if (import.meta.env.DEV) return buildOffers();
   return build ??= buildOffers();
+};
+
+let members: ReturnType<typeof buildMemberOffers> | undefined;
+export const getMemberOffers = () => {
+  if (import.meta.env.DEV) return buildMemberOffers();
+  return members ??= buildMemberOffers();
 };

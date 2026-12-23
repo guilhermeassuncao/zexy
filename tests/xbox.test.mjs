@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { endOf, planOrder, plansOf, productPattern, readDeal, readProductPrice, readSheet, titleOf, xbox } from '../scripts/xbox.mjs';
+import { endOf, planOrder, plansOf, productPattern, readDeal, readMemberDeal, readProductPrice, readSheet, titleOf, xbox } from '../scripts/xbox.mjs';
 
 const now = Date.parse('2026-12-22T12:00:00Z');
 const image = name => ({ url: `https://store-images.s-microsoft.com/image/apps.1.2.${name}` });
@@ -81,6 +81,26 @@ test('a página do produto dá o preço de agora para Xbox', () => {
   assert.deepEqual(readProductPrice(page(availability(100), availability(10, { Remediations: [{ Type: 'Game Pass' }] })), now), { price: 100, regularPrice: 100 });
   assert.equal(readProductPrice(page(availability(40, { Actions: ['Details'] })), now), null);
   assert.equal(readProductPrice({}, now), null);
+});
+
+test('mostra o que cada assinatura paga a menos que todo mundo', () => {
+  const price = (ListPrice, plan, EndDate = '2026-12-29T09:59:59Z', extra = {}) => ({ Actions: ['Purchase'], OrderManagementData: { Price: { ListPrice, MSRP: 200, CurrencyCode: 'BRL' } },
+    Conditions: { StartDate: '2026-12-16T20:00:00Z', EndDate, ClientConditions: { AllowedPlatforms: [{ PlatformName: 'Windows.Xbox' }] } },
+    ...(plan && { Remediations: [{ Type: 'Upsell', BigId: plan }] }), ...extra });
+  const read = (...Availabilities) => readMemberDeal({ DisplaySkuAvailabilities: [{ Sku: { SkuType: 'full' }, Availabilities }] }, now);
+  const forever = '9998-12-30T00:00:00Z';
+  const [ultimate, premium, essential, pc, ea] = planOrder;
+  const endsAt = '2026-12-29T09:59:59.000Z';
+  assert.deepEqual(read(price(200, null, forever), price(40, 'CFQ7TTC0K5DJ')),
+    { price: 200, regularPrice: 200, offers: [{ plans: [ultimate, premium, essential], price: 40, endsAt }] }, 'a oferta do Essential vale também para os planos acima dele');
+  assert.deepEqual(read(price(200, null, forever), price(160, 'CFQ7TTC0K6L8', forever), price(160, 'CFQ7TTC0KGQ8', forever)).offers,
+    [{ plans: [ultimate, pc], price: 160 }], 'o desconto da biblioteca não vale para o Premium nem para o Essential');
+  assert.deepEqual(read(price(200, null, forever), price(180, 'CFQ7TTC0K5DH', forever), price(40, 'CFQ7TTC0K5DJ')).offers,
+    [{ plans: [ultimate, premium, essential], price: 40, endsAt }, { plans: [ea], price: 180 }], 'cada plano fica com o menor preço dele');
+  assert.deepEqual(read(price(100, null), price(160, 'CFQ7TTC0K6L8', forever)).offers, [], 'uma promoção para todos melhor que a do assinante');
+  assert.deepEqual(read(price(200, null, forever), price(0, 'CFQ7TTC0P85B')).offers, [], 'jogo incluído não é desconto');
+  assert.deepEqual(read(price(200, null, forever), price(20, 'CFQ7TTC10QFD')).offers, [], 'uma assinatura desconhecida não aparece');
+  assert.equal(read(price(150, null, forever, { AffirmationId: 'X' })), null, 'um preço que pede uma assinatura não é o preço para todos');
 });
 
 test('a ficha usa a arte com o nome do jogo e só capturas largas', () => {

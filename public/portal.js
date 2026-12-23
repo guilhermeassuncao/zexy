@@ -37,7 +37,7 @@
   let account = null;
   const prepare = games => games.map((game, position) => ({
     ...game, position, normalizedTitle: searchText(game.title),
-    alias: searchText(game.slug.replace(platformSuffix, '')), end: Date.parse(game.endsAt),
+    alias: searchText(game.slug.replace(platformSuffix, '')), end: game.endsAt ? Date.parse(game.endsAt) : Infinity,
   }));
   let all = prepare(offers);
   let catalogState = all.length < totalOffers ? 'idle' : 'ready';
@@ -144,7 +144,7 @@
         catalogState = 'ready';
         const games = expandOffers(payload).map(game => ({ ...game, ...initialCovers.get(game.slug) }));
         all = prepare(games);
-        watch.addGames(games, payload.checkedAt);
+        watch.addGames(games.filter(game => !game.memberOnly), payload.checkedAt);
       } else catalogState = 'error';
       update();
     }
@@ -178,16 +178,13 @@
     card.querySelector('.deal').textContent = `-${game.discount}%`;
     card.querySelector('.console-name').textContent = game.platform;
     const time = card.querySelector('time');
-    time.dateTime = game.endsAt;
-    time.textContent = `Até ${date.format(game.end)}`;
+    time.dateTime = game.endsAt ?? '';
+    time.textContent = game.endsAt ? `Até ${date.format(game.end)}` : 'Sem prazo';
     const gameLink = card.querySelector('.card-game');
     gameLink.textContent = game.title;
     gameLink.href = `./jogos/${game.slug}/index.html`;
     card.querySelector('.prices s').textContent = money.format(game.regularPrice);
     card.querySelector('.prices strong').textContent = money.format(game.price);
-    const plan = card.querySelector('.plan');
-    plan.hidden = !game.plans.length;
-    if (!plan.hidden) plan.textContent = `Incluído no ${game.plans[0].replace(' Ultimate', '')}`;
     const link = card.querySelector('.buy a');
     const store = { Xbox: 'loja Xbox', Steam: 'Steam' }[game.platform] ?? 'Nintendo eShop';
     link.href = game.url ?? gameLink.href;
@@ -204,6 +201,10 @@
       const card = cached.get(game.slug) || createCard(game);
       const follow = card.querySelector('.watch-card');
       const tracked = watch.has(game.slug);
+      // O cartão cita a assinatura escolhida no filtro ou, sem escolha, a mais completa que inclui o jogo.
+      const plan = card.querySelector('.plan');
+      plan.hidden = !game.plans.length;
+      if (!plan.hidden) plan.textContent = `${game.memberOnly ? 'Só com' : 'Incluído no'} ${(filters.plan || game.plans[0]).replace(' Ultimate', '')}`;
       follow.setAttribute('aria-pressed', String(tracked));
       follow.querySelector('span').textContent = tracked ? 'Seguindo' : 'Seguir';
       follow.title = tracked ? 'Deixar de seguir' : 'Seguir este jogo';
@@ -219,7 +220,7 @@
     return all.filter(game => game.end > now && !watching
       && onPlatform(game.platform, selection.platform)
       && (!selection.genre || game.genres.includes(selection.genre))
-      && (!selection.plan || game.plans.includes(selection.plan))
+      && (selection.plan ? game.plans.includes(selection.plan) : !game.memberOnly)
       && (!selection.category || selection.category === game.category)
       && (!selection.price || (selection.price === '200+' ? game.price > 200 : game.price <= Number(selection.price)))
       && (!score || (game.rank = score(game.slug, game.normalizedTitle, game.alias)) >= 0));
@@ -272,8 +273,9 @@
       if (game.end <= now) continue;
       nextExpiry = Math.min(nextExpiry, game.end);
     }
+    // Com uma assinatura escolhida, o que só ela paga mais barato vem antes do que ela já inclui.
     const games = matchingGames(filters, now).sort((a, b) =>
-      (term && field === 'position' ? a.rank - b.rank : 0) || direction * (a[field] - b[field]) || a.position - b.position);
+      (term && field === 'position' ? a.rank - b.rank : 0) || (field === 'position' ? Boolean(b.memberOnly) - Boolean(a.memberOnly) : 0) || direction * (a[field] - b[field]) || a.position - b.position);
     const total = !watching && initialView && catalogState !== 'ready' ? totalOffers : games.length;
     if (!waitingForOffers) {
       pageCount = Math.ceil(total / pageSize);

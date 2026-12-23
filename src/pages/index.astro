@@ -17,7 +17,7 @@ import { editions } from '../lib/edicoes';
 import { stores } from '../lib/lojas.js';
 import { saleThemes } from '../lib/temas.js';
 import { planOrder } from '../../scripts/xbox.mjs';
-import { checkedAt, getOffers, oldestUpdate } from '../lib/vitrine';
+import { checkedAt, getMemberOffers, getOffers, oldestUpdate } from '../lib/vitrine';
 import { pageSize } from '../lib/busca.js';
 
 const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/capas/*.jpg', { eager: true });
@@ -25,14 +25,15 @@ const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/capas/*.j
 const local = (src: string) => src.replace(/^\//, './');
 const logo = await getImage({ src: brandArt, width: 600, format: 'webp', quality: 95 });
 const favicon = await getImage({ src: controller, width: 64, format: 'png' });
-const [hero, heroSmall, heroMedium, offers] = await Promise.all([
+const [hero, heroSmall, heroMedium, offers, memberOffers] = await Promise.all([
   getImage({ src: scene, width: scene.width, format: 'webp', quality: 85 }),
   getImage({ src: scene, width: 960, format: 'webp', quality: 82 }),
   getImage({ src: scene, width: 1440, format: 'webp', quality: 83 }),
   getOffers(),
+  getMemberOffers(),
 ]);
 const genreOptions = [...new Set(offers.flatMap(game => game.genres))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-const planOptions = planOrder.filter(plan => offers.some(game => game.plans.includes(plan)));
+const planOptions = planOrder.filter(plan => [...offers, ...memberOffers].some(game => game.plans.includes(plan)));
 const categories = [
   ['game', 'Jogo'], ['dlc', 'Conteúdo extra (DLC)'], ['bundle', 'Pacote'], ['upgrade', 'Pacote de melhoria'],
 ].filter(([value]) => offers.some(game => game.category === value));

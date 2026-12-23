@@ -31,7 +31,8 @@ function firstCovers(offers) {
   return covers;
 }
 
-export function compactOffers(offers, checkedAt) {
+/** As ofertas só para assinantes vão no fim da lista, e `members` diz onde elas começam. */
+export function compactOffers(offers, checkedAt, memberOffers = []) {
   const lists = { endings: new Map(), genres: new Map(), categories: new Map(), plans: new Map() };
   // Poucos jogos estão em uma assinatura. Só eles entram aqui, pela posição.
   const plan = {};
@@ -40,7 +41,7 @@ export function compactOffers(offers, checkedAt) {
     return list.get(value);
   };
   const columns = { slugs: [], titles: [], prices: [], regularPrices: [], ending: [], genre: [], category: [] };
-  for (const [position, game] of offers.entries()) {
+  for (const [position, game] of [...offers, ...memberOffers].entries()) {
     if (game.plans.length) plan[position] = indexIn(lists.plans, game.plans.join('|'));
     columns.slugs.push(game.slug);
     columns.titles.push(game.title);
@@ -51,7 +52,7 @@ export function compactOffers(offers, checkedAt) {
     columns.category.push(indexIn(lists.categories, game.category));
   }
   return {
-    checkedAt, ...columns, plan, covers: firstCovers(offers),
+    checkedAt, members: offers.length, ...columns, plan, covers: firstCovers(offers),
     endings: [...lists.endings.keys()], genres: [...lists.genres.keys()], categories: [...lists.categories.keys()],
     plans: [...lists.plans.keys()].map(plans => plans.split('|')),
   };
