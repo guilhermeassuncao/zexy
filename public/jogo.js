@@ -145,6 +145,11 @@
   }
   updateGallery();
 
+  // A promoção de outra loja pode vencer antes da próxima publicação do site.
+  const others = document.querySelector('.other-stores');
+  for (const item of others?.querySelectorAll('[data-end]') ?? []) item.hidden = Number(item.dataset.end) <= Date.now();
+  if (others) others.hidden = !others.querySelector('li:not([hidden])');
+
   const sale = document.querySelector('[data-sale-expires]');
   if (sale) {
     const end = Number(sale.dataset.saleExpires);

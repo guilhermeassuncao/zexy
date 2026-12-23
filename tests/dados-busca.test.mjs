@@ -42,4 +42,6 @@ test('o jogo de Xbox leva o link da loja junto com a capa', () => {
   assert.equal(game.url, 'https://www.xbox.com/pt-BR/games/store/jogo/9NB8Z7TGS7LB');
   assert.deepEqual([game.cover, game.smallCover], [offer.cover, offer.smallCover]);
   assert.equal(plain(expandCover(coverBlocks([offer])[0]['jogo-xbox'])).url, game.url);
+  const withoutArt = { ...offer, cover: './_astro/a.png', smallCover: './_astro/a.png' };
+  assert.deepEqual(plain(expandCover(coverBlocks([withoutArt])[0]['jogo-xbox'])), { cover: './_astro/a.png', smallCover: './_astro/a.png', url: game.url });
 });

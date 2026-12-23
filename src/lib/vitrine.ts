@@ -19,9 +19,9 @@ const discountOf = (price: number, regularPrice: number) => Math.round(100 * (1 
 export interface Offer { id: string; slug: string; title: string; url: string; platform: string; price: number; regularPrice: number;
   endsAt: string; cover: string; smallCover: string; discount: number; genres: string[]; category: string }
 
-/** O dia e a hora da coleta mais nova entre as lojas. */
 export const checkedAt = Math.max(catalogue.checkedAt, xbox.checkedAt);
-export const updatedAt = [catalogue.updatedAt, xbox.updatedAt].sort().at(-1)!;
+/** O dia da coleta de cada loja. Onde as duas aparecem juntas, vale a mais antiga. */
+export const updatedAt = { nintendo: catalogue.updatedAt, xbox: xbox.updatedAt, both: [catalogue.updatedAt, xbox.updatedAt].sort()[0] };
 
 function xboxOffers(now: number, fallback: string): Offer[] {
   const editions = xboxHistory as Record<string, Edition>;

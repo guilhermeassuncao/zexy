@@ -48,11 +48,12 @@ function expandOffers(payload) {
 }
 
 function expandCover(entry) {
-  if (Array.isArray(entry)) return { cover: entry[0], smallCover: entry[1] };
+  const storePage = id => `https://www.xbox.com/pt-BR/games/store/jogo/${id}`;
+  if (Array.isArray(entry)) return { cover: entry[0], smallCover: entry[1], ...(entry[2] && { url: storePage(entry[2]) }) };
   const xbox = entry.match(/^x\/([A-Z0-9]+)\/(.+)$/);
   if (xbox) {
     const picture = width => `https://store-images.s-microsoft.com/image/${xbox[2]}?w=${width}&h=${width * 9 / 16}&q=80&mode=crop`;
-    return { cover: picture(768), smallCover: picture(384), url: `https://www.xbox.com/pt-BR/games/store/jogo/${xbox[1]}` };
+    return { cover: picture(768), smallCover: picture(384), url: storePage(xbox[1]) };
   }
   const address = width => `https://assets.nintendo.com/image/upload/c_limit,w_${width},q_auto,f_auto/store/software/${entry}`;
   return { cover: address(768), smallCover: address(384) };
@@ -300,7 +301,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
       loadIndex();
       results = matches(term, platform);
       if (!watching) results = results.filter(slug => !offerSlugs.has(slug));
-      heading.textContent = total ? 'Outros resultados' : 'Jogos fora de promoção';
+      heading.textContent = watching ? 'Resultados da busca' : total ? 'Outros resultados' : 'Jogos fora de promoção';
       hint.textContent = 'Siga um jogo para ver aqui quando ele entrar em promoção.';
       if (results.length || !index) find('#empty').hidden = true;
       if (!results.length) {

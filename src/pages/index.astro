@@ -219,7 +219,7 @@ const themeGroups = Object.values(stores).map(store => ({ store, themes: themes.
       </template>
         </div>
       </div>
-      <p class="snapshot">Preços consultados em <time datetime={updatedAt}>{updatedAt.split('-').reverse().join('/')}</time>. Confira o valor final na loja.</p>
+      <p class="snapshot">Preços consultados em <time datetime={updatedAt.both}>{updatedAt.both.split('-').reverse().join('/')}</time>. Confira o valor final na loja.</p>
     </section>
     <section class="frame sale-themes" aria-labelledby="themes-title">
       <h2 id="themes-title">Promoções por gênero</h2>
