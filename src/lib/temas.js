@@ -41,7 +41,7 @@ function valueThemes(store) {
       ...page(`ate-${limit}-reais`), label: `Até R$ ${limit}`, title: `${games} em promoção até R$ ${limit}`, maxPrice: limit,
       search: new URLSearchParams({ console: store.filter, preco: String(limit) }).toString() })),
     { ...page('maiores-descontos'), label: `${bigDiscount}% ou mais`, title: `${games} com ${bigDiscount}% de desconto ou mais`, minDiscount: bigDiscount,
-      search: new URLSearchParams({ console: store.filter }).toString() },
+      search: new URLSearchParams({ console: store.filter, desconto: String(bigDiscount) }).toString() },
   ];
 }
 

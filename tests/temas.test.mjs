@@ -50,11 +50,19 @@ test('o link para a vitrine usa os mesmos nomes e valores de filtro que ela lê'
   const search = slug => new URLSearchParams(find(themes, slug).search);
   assert.equal(search('xbox').get('console'), 'Xbox');
   assert.equal(search('xbox-acao').get('genero'), 'Ação');
-  assert.match(portal, /platform: 'console', genre: 'genero'.*price: 'preco'/);
+  assert.match(portal, /platform: 'console', discount: 'desconto', genre: 'genero'.*price: 'preco'/);
+  // A volta da ficha para a vitrine leva os mesmos nomes. Um filtro novo esquecido ali se perderia no caminho.
+  const names = [...portal.match(/const filterParams = \{([^}]+)\}/)[1].matchAll(/'(\w+)'/g)].map(match => match[1]);
+  const kept = [...read('../public/jogo.js').match(/for \(const name of \[([^\]]+)\]/)[1].matchAll(/'(\w+)'/g)].map(match => match[1]);
+  assert.deepEqual(kept.toSorted(), [...names, 'busca', 'ordem', 'pagina'].toSorted());
   for (const limit of [20, 50]) {
     assert.equal(search(`xbox-ate-${limit}-reais`).get('preco'), String(limit));
     assert.ok(filters.includes(`['${limit}', 'Até R$ ${limit}']`));
   }
-  // A vitrine não filtra por desconto. Em ordem de desconto, os primeiros seriam jogos de preço cheio inflado.
-  assert.equal(search('xbox-maiores-descontos').toString(), 'console=Xbox');
+  // O desconto mínimo da página é uma das opções do filtro da vitrine. Outro valor ela ignoraria.
+  const discount = search('xbox-maiores-descontos').get('desconto');
+  assert.equal(search('xbox-maiores-descontos').toString(), `console=Xbox&desconto=${discount}`);
+  assert.equal(find(themes, 'xbox-maiores-descontos').minDiscount, Number(discount));
+  assert.ok(filters.includes(`['${discount}', '${discount}% ou mais']`));
+  assert.match(portal, /game\.discount >= Number\(selection\.discount\)/);
 });

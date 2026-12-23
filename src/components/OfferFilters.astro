@@ -10,6 +10,7 @@ interface Props {
 const { genres, categories, plans, location } = Astro.props;
 const groups = [
   { key: 'platform', label: 'Plataforma', choices: true, options: [['all', 'Todas as plataformas'], ['Nintendo', 'Switch e Switch 2'], ['Switch', 'Nintendo Switch'], ['Switch 2', 'Nintendo Switch 2'], ['Xbox', 'Xbox'], ['Steam', 'PC (Steam)']] },
+  { key: 'discount', label: 'Desconto', choices: true, options: [['', 'Qualquer desconto'], ['25', '25% ou mais'], ['50', '50% ou mais'], ['75', '75% ou mais'], ['90', '90% ou mais']] },
   { key: 'genre', label: 'Gênero', choices: location === 'sidebar', options: [['', 'Todos os gêneros'], ...genres.map(genre => [genre, genre])] },
   { key: 'plan', label: 'Assinatura no Xbox', choices: false, options: [['', 'Todos os jogos'], ...plans.map(plan => [plan, plan])] },
   { key: 'category', label: 'Tipo de produto', choices: false, options: [['', 'Todos os tipos'], ...categories] },
@@ -18,7 +19,7 @@ const groups = [
 const Group = location === 'sidebar' ? 'details' : 'section';
 ---
 {groups.filter(group => location === 'drawer' || group.key !== 'platform').map((group, index) => (
-  <Group class="filter-group" open={location === 'sidebar' && index < 3}>
+  <Group class="filter-group" open={location === 'sidebar' && index < 4}>
     {location === 'sidebar' ? (
       <summary>{group.label}<Icon name="chevron" size={12} /></summary>
     ) : <h3>{group.label}</h3>}

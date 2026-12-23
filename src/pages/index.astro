@@ -169,7 +169,7 @@ const themeGroups = Object.values(stores).map(store => ({ store, themes: themes.
             </label>
           </div>
           <div class="active-filters" id="active-filters" role="group" aria-label="Filtros ativos" hidden>
-            {['platform', 'genre', 'plan', 'category', 'price'].map(key => (
+            {['platform', 'discount', 'genre', 'plan', 'category', 'price'].map(key => (
               <button data-clear-filter={key} type="button" hidden><span></span><Icon name="close" size={12} /></button>
             ))}
             <button id="reset" type="button" hidden>Limpar filtros</button>

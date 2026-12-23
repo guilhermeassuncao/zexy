@@ -17,7 +17,7 @@
   const filterDrawer = find('#offer-filter-drawer');
   const smallScreen = window.matchMedia('(max-width: 580px)');
   const mobileFilters = window.matchMedia('(max-width: 760px)');
-  const defaultFilters = { platform: 'all', genre: '', plan: '', category: '', price: '' };
+  const defaultFilters = { platform: 'all', discount: '', genre: '', plan: '', category: '', price: '' };
   let filters = { ...defaultFilters };
   let draftFilters = null;
   let sidebarExpanded = true;
@@ -55,7 +55,7 @@
   let focusGrid = false;
   let nextExpiry = Infinity;
 
-  const filterParams = { platform: 'console', genre: 'genero', plan: 'assinatura', category: 'tipo', price: 'preco' };
+  const filterParams = { platform: 'console', discount: 'desconto', genre: 'genero', plan: 'assinatura', category: 'tipo', price: 'preco' };
   let returnSlug;
 
   function readView() {
@@ -247,6 +247,7 @@
     const score = term ? gameQuery(term) : null;
     return all.filter(game => game.end > now && !watching
       && onPlatform(game.platform, selection.platform)
+      && (!selection.discount || game.discount >= Number(selection.discount))
       && (!selection.genre || game.genres.includes(selection.genre))
       && (selection.plan ? game.plans.includes(selection.plan) : !game.memberOnly)
       && (!selection.category || selection.category === game.category)
@@ -290,7 +291,7 @@
     const term = search.value.trim();
     const field = sort.value;
     const platform = filters.platform;
-    const categorized = Boolean(filters.genre || filters.plan || filters.category || filters.price);
+    const categorized = Boolean(filters.discount || filters.genre || filters.plan || filters.category || filters.price);
     const direction = field === 'discount' ? -1 : 1;
     const now = Date.now();
     const initialView = !term && !categorized && platform === 'all' && field === 'position' && page === 0;
