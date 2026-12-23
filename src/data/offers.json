@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-22",
-  "checkedAt": 1797981136634,
+  "updatedAt": "2026-12-23",
+  "checkedAt": 1798007263668,
   "games": [
     {
       "id": "70010000105851",
@@ -86832,6 +86832,7 @@
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000054044/c7a0d6e3e1086e92970b5d44c07323588bff8aab55dc0d68c043b92468dacc64",
       "publisher": "Nami Tentou",
       "genres": [
+        "Ação",
         "Aventura"
       ],
       "category": "game"
@@ -96301,6 +96302,23 @@
       "url": "https://www.nintendo.com/pt-br/store/products/boomerang-fu-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000021921/93718cd185fc1736665b72d3dfdf111e69ba3e6c8c69989471c6e7e11c90f3f4",
       "publisher": "Cranky Watermelon",
+      "genres": [
+        "Ação",
+        "Grupo"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000033942",
+      "title": "Gang Beasts",
+      "platform": "Switch",
+      "price": 39.6,
+      "regularPrice": 99,
+      "startsAt": "2026-12-23T00:00:00Z",
+      "endsAt": "2027-01-13T23:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/gang-beasts-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000033942/04e13ca17a27aad6c8fe171aca4bcd9731cf04121542958fa4d09d2b49c4c154",
+      "publisher": "Boneloaf",
       "genres": [
         "Ação",
         "Grupo"
