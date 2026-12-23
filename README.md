@@ -55,13 +55,15 @@ A página inicial traz só a primeira página de ofertas. Ao buscar, filtrar ou 
 
 O GitHub Pages não aceita sites voltados a transações comerciais. Antes do primeiro link de afiliado, o site precisa mudar de hospedagem. O plano gratuito da Cloudflare não cobra por acesso a arquivos estáticos e aceita até 20 mil arquivos por versão. A configuração está em `wrangler.jsonc`.
 
-1. Crie a conta na Cloudflare e adicione o domínio `zexy.com.br`. Copie para lá os registros de DNS atuais antes de trocar os servidores de nome no registro do domínio.
-2. Entre na conta neste PC com `npx wrangler@4 login`.
-3. Gere o site com `npm run curadoria:igdb` e `npm run build`, com as mesmas variáveis e segredos do GitHub Actions no `.env`: as `PUBLIC_`, `IGDB_CLIENT_ID` e `IGDB_CLIENT_SECRET`.
-4. Envie com `npx wrangler@4 deploy` e confira o endereço de teste que o comando mostra.
-5. Ligue o domínio ao projeto **zexy-games** no painel da Cloudflare. Confira a vitrine, uma ficha e o login com Google.
-6. Troque a publicação do `zexy-coleta/coletar.sh`, que hoje aciona o GitHub Actions, pelos passos 3 e 4. Leve junto o aviso do IndexNow, que hoje fica no `pages.yml`.
-7. No painel, confira se os robôs de busca por IA estão liberados. Um bloqueio ali tira o site da busca do ChatGPT, mesmo com o `robots.txt` aberto.
+O GitHub Actions continua gerando o site. Com a variável `CLOUDFLARE_ATIVO` em `true`, o `pages.yml` publica nos dois lugares, e o domínio só muda depois de tudo conferido. O DNS atual fica no Registro.br e tem **DNSSEC ligado**: trocar os servidores com o registro DS antigo ainda valendo derruba o site para quem usa um provedor que confere a assinatura.
+
+1. Crie a conta na Cloudflare e adicione `zexy.com.br` no plano gratuito. Confira se vieram os 4 registros `A` (`185.199.108.153` a `185.199.111.153`), o `CNAME` de `www` para `guilhermeassuncao.github.io` e o `TXT` do Google. Deixe os endereços em **DNS only**.
+2. Crie um token de API com o modelo **Edit Cloudflare Workers** e guarde-o no segredo `CLOUDFLARE_API_TOKEN` do repositório. O número da conta vai em `CLOUDFLARE_ACCOUNT_ID`.
+3. Ligue `CLOUDFLARE_ATIVO`, rode a publicação e confira o endereço provisório `workers.dev`.
+4. No Registro.br, tire o DNSSEC, espere o prazo do registro DS (1 hora) e só então troque os servidores de DNS pelos dois que a Cloudflare mostrar.
+5. Com o domínio ativo, ligue-o ao projeto **zexy-games**, crie o redirecionamento de `www` para o domínio principal e confira a vitrine, uma ficha e o login com Google.
+6. No painel, confira se os robôs de busca por IA estão liberados. Um bloqueio ali tira o site da busca do ChatGPT, mesmo com o `robots.txt` aberto.
+7. Religue o DNSSEC pela Cloudflare, passe o aviso do IndexNow para depois da publicação nova e retire o GitHub Pages.
 
 ## Mídia física na Shopee
 
