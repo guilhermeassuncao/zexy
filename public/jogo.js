@@ -16,7 +16,7 @@
         }
       }
     } catch { /* O navegador pode bloquear o armazenamento da sessão. */ }
-    for (const name of ['busca', 'console', 'genero', 'tipo', 'preco', 'ordem', 'pagina']) {
+    for (const name of ['busca', 'console', 'genero', 'assinatura', 'tipo', 'preco', 'ordem', 'pagina']) {
       if (source.has(name)) target.searchParams.set(name, source.get(name));
     }
     if (slug) target.searchParams.set('voltar', slug);

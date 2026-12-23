@@ -40,6 +40,7 @@ function expandOffers(payload) {
       endsAt: payload.endings[payload.ending[position]],
       genres: payload.genre[position].map(genre => payload.genres[genre]),
       category: payload.categories[payload.category[position]],
+      plans: payload.plans[payload.plan[position]] ?? [],
       discount: Math.round(100 * (1 - price / regularPrice)),
       platform: platformOf(slug),
       ...(onNintendo(slug) && { url: `https://www.nintendo.com/pt-br/store/products/${slug}/` }),

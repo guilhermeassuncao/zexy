@@ -15,7 +15,7 @@
   const openFilters = find('#open-filters');
   const filterDrawer = find('#offer-filter-drawer');
   const mobileFilters = window.matchMedia('(max-width: 760px)');
-  const defaultFilters = { platform: 'all', genre: '', category: '', price: '' };
+  const defaultFilters = { platform: 'all', genre: '', plan: '', category: '', price: '' };
   let filters = { ...defaultFilters };
   let draftFilters = null;
   let sidebarExpanded = true;
@@ -52,7 +52,7 @@
   let pageCount = 0;
   let nextExpiry = Infinity;
 
-  const filterParams = { platform: 'console', genre: 'genero', category: 'tipo', price: 'preco' };
+  const filterParams = { platform: 'console', genre: 'genero', plan: 'assinatura', category: 'tipo', price: 'preco' };
   let returnSlug;
 
   function readView() {
@@ -185,6 +185,9 @@
     gameLink.href = `./jogos/${game.slug}/index.html`;
     card.querySelector('.prices s').textContent = money.format(game.regularPrice);
     card.querySelector('.prices strong').textContent = money.format(game.price);
+    const plan = card.querySelector('.plan');
+    plan.hidden = !game.plans.length;
+    if (!plan.hidden) plan.textContent = `Incluído no ${game.plans[0].replace(' Ultimate', '')}`;
     const link = card.querySelector('.buy a');
     const store = { Xbox: 'loja Xbox', Steam: 'Steam' }[game.platform] ?? 'Nintendo eShop';
     link.href = game.url ?? gameLink.href;
@@ -216,6 +219,7 @@
     return all.filter(game => game.end > now && !watching
       && onPlatform(game.platform, selection.platform)
       && (!selection.genre || game.genres.includes(selection.genre))
+      && (!selection.plan || game.plans.includes(selection.plan))
       && (!selection.category || selection.category === game.category)
       && (!selection.price || (selection.price === '200+' ? game.price > 200 : game.price <= Number(selection.price)))
       && (!score || (game.rank = score(game.slug, game.normalizedTitle, game.alias)) >= 0));
@@ -257,7 +261,7 @@
     const term = search.value.trim();
     const field = sort.value;
     const platform = filters.platform;
-    const categorized = Boolean(filters.genre || filters.category || filters.price);
+    const categorized = Boolean(filters.genre || filters.plan || filters.category || filters.price);
     const direction = field === 'discount' ? -1 : 1;
     const now = Date.now();
     const initialView = !term && !categorized && platform === 'all' && field === 'position' && page === 0;

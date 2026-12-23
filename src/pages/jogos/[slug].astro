@@ -32,7 +32,7 @@ import { relatedGames } from '../../../scripts/relacionados.mjs';
 import { store } from '../../../scripts/eshop.mjs';
 import { compareOfferPrice, priceTimeline, productSlug } from '../../../scripts/historico.mjs';
 
-type Deal = { id: string; price: number; regularPrice: number; startsAt: string; endsAt: string };
+type Deal = { id: string; price: number; regularPrice: number; startsAt: string; endsAt: string; plans?: string[] };
 type Sheet = { id: string; publisher?: string; released?: string; ageRating?: string; cover?: string | null; screenshots?: string[] };
 
 export async function getStaticPaths() {
@@ -126,6 +126,8 @@ const comparison = offer && compareOfferPrice(timeline, activePrice, Date.parse(
 const badge = comparison?.kind === 'new-low' ? 'Menor preço histórico'
   : comparison?.kind === 'back-to-low' ? 'De volta ao menor preço' : null;
 const previousPrice = comparison?.point;
+const plans = offer?.plans ?? [];
+const anyOf = new Intl.ListFormat('pt-BR', { type: 'disjunction' });
 const discount = offer ? Math.round(100 * (1 - offer.price / offer.regularPrice)) : 0;
 const product = shop.key === 'nintendo' ? `${store}${slug}/` : collections[shop.key].url(edition.id);
 const art = cover ? relative(cover).replace('c_limit,w_320/', 'c_limit,w_960/') : null;
@@ -208,6 +210,7 @@ const gameScript = release ? `../../jogo.js?v=${release}` : '../../jogo.js';
                 <strong>{money.format(previousPrice.price / 100)}</strong>{' em '}
                 <time datetime={previousPrice.reference?.date ?? new Date(previousPrice.time).toISOString()}>{shortDate.format(previousPrice.time)}</time>.
               </p>}
+              {plans.length > 0 && <p class="plan-note" data-active-deal>Já incluído para quem assina <strong>{anyOf.format(plans)}</strong>.</p>}
               {corrections.length > 0 && <a class="detail-source deal-correction" href="#price-corrections">O preço de {money.format(corrections[0].price / 100)} foi corrigido pela editora</a>}
               <div class="shop-actions">
                 <a class="primary" href={product} target="_blank" rel="noopener noreferrer">Ver na {shop.link} <Icon name="link" size={18} /></a>

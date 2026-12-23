@@ -19,6 +19,25 @@ const genreNames = {
   'Arena de batalha online para vários jogadores': 'MOBA', Educativo: 'Educativo', Palavras: 'Palavras', 'Música': 'Música',
 };
 
+/** As assinaturas que a loja vende, da mais completa para a mais simples. */
+const planNames = {
+  CFQ7TTC0KHS0: 'Game Pass Ultimate', CFQ7TTC0P85B: 'Game Pass Premium', CFQ7TTC0K5DJ: 'Game Pass Essential', CFQ7TTC0KGQ8: 'PC Game Pass',
+  CFQ7TTC0K5DH: 'EA Play', CFQ7TTC0QH5H: 'Ubisoft+', CFQ7TTC0HX8W: 'GTA+',
+};
+export const planOrder = Object.values(planNames);
+// O plano antigo "Game Pass para Console" não é mais vendido. Ele só ajuda a saber o que está no Ultimate.
+const withUltimate = ['CFQ7TTC0KHS0', 'CFQ7TTC0P85B', 'CFQ7TTC0K5DJ', 'CFQ7TTC0KGQ8', 'CFQ7TTC0K5DH', 'CFQ7TTC0K6L8'];
+
+/**
+ * As assinaturas que já incluem o jogo. A lista nem sempre cita o Ultimate, mas o filtro da própria loja põe nele tudo
+ * que está em outro Game Pass ou no EA Play: em 23/12/2026, os 424 jogos conferidos, sem exceção.
+ */
+export function plansOf(ids) {
+  const included = new Set(Array.isArray(ids) ? ids : []);
+  if (withUltimate.some(id => included.has(id))) included.add('CFQ7TTC0KHS0');
+  return Object.keys(planNames).filter(id => included.has(id)).map(id => planNames[id]);
+}
+
 export const productPattern = /^[A-Z0-9]{12}$/;
 export const productUrl = id => `https://www.xbox.com/pt-BR/games/store/jogo/${id}`;
 
@@ -61,12 +80,14 @@ export function readDeal(product, now = Date.now()) {
     || best.listPrice >= best.msrp || !(ends > now) || ends > now + longestDeal) return null;
   const released = typeof releaseDate === 'string' ? releaseDate.slice(0, 10) : '';
   const rating = contentRating?.boardName === 'DJCTQ' ? contentRating.rating : null;
+  const plans = plansOf(product.includedWithPassesProductIds);
   return {
     id, title: titleOf(title), price: best.listPrice, regularPrice: best.msrp, endsAt,
     cover: coverOf(product.images), publisher: publisherName?.trim() || null, category: categoryOf(product), consoles,
     genres: [...new Set((product.categories ?? []).flatMap(name => genreNames[name] ?? []))],
     ...(/^(19|20)\d{2}-\d{2}-\d{2}$/.test(released) && { released }),
     ...(typeof rating === 'string' && rating && { ageRating: rating }),
+    ...(plans.length && { plans }),
   };
 }
 

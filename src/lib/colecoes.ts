@@ -9,7 +9,8 @@ import { productUrl as xboxUrl } from '../../scripts/xbox.mjs';
 import type { Edition } from './edicoes';
 import type { StoreKey } from './lojas.js';
 
-export interface StoreOffer { id: string; slug: string; price: number; regularPrice: number; startsAt: string; endsAt: string }
+export interface StoreOffer { id: string; slug: string; price: number; regularPrice: number; startsAt: string; endsAt: string;
+  /** Só no Xbox: as assinaturas que já incluem o jogo. */ plans?: string[] }
 export interface StoreSheet { id: string; cover: string | null; screenshots: string[] }
 interface Collection { updatedAt: string; checkedAt: number; games: StoreOffer[]; history: Record<string, Edition>;
   sheets: Record<string, StoreSheet>; url: (id: string) => string }

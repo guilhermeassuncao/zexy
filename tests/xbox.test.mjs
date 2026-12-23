@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { endOf, productPattern, readDeal, readProductPrice, readSheet, titleOf, xbox } from '../scripts/xbox.mjs';
+import { endOf, planOrder, plansOf, productPattern, readDeal, readProductPrice, readSheet, titleOf, xbox } from '../scripts/xbox.mjs';
 
 const now = Date.parse('2026-12-22T12:00:00Z');
 const image = name => ({ url: `https://store-images.s-microsoft.com/image/apps.1.2.${name}` });
@@ -48,6 +48,18 @@ test('deixa de fora o que não é uma promoção de Xbox aberta a todos', () => 
 test('o preço de assinante não esconde o preço aberto a todos', () => {
   const deal = readDeal(product({}, price({ listPrice: 99, eligibilityInfo: { eligibility: 'GamePass' } }), price()), now);
   assert.equal(deal.price, 139.6);
+});
+
+test('mostra em quais assinaturas o jogo já está incluído', () => {
+  const [ultimate, premium, , pc, ea, ubisoft] = planOrder;
+  assert.deepEqual(plansOf(['CFQ7TTC0KGQ8', 'CFQ7TTC0K6L8', 'CFQ7TTC0P85B']), [ultimate, premium, pc]);
+  assert.deepEqual(plansOf(['CFQ7TTC0K6L8']), [ultimate], 'o plano antigo de console não é mais vendido');
+  assert.deepEqual(plansOf(['CFQ7TTC0K5DH']), [ultimate, ea], 'o EA Play vem junto no Ultimate');
+  assert.deepEqual(plansOf(['CFQ7TTC0QH5H']), [ubisoft], 'o Ubisoft+ sozinho não está no Ultimate');
+  assert.deepEqual(plansOf(['CFQ7TTC10QFD']), [], 'uma assinatura desconhecida não aparece');
+  assert.deepEqual(plansOf(undefined), []);
+  assert.deepEqual(readDeal(product({ includedWithPassesProductIds: ['CFQ7TTC0P85B'] }), now).plans, [ultimate, premium]);
+  assert.equal('plans' in readDeal(product({ includedWithPassesProductIds: [] }), now), false);
 });
 
 test('o código do produto tem doze letras ou números', () => assert.match('9NB8Z7TGS7LB', productPattern));

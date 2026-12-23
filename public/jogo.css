@@ -81,6 +81,8 @@
 .offer-history-badge:hover { text-decoration: underline; text-underline-offset: 2px }
 .deal-comparison { color: #d5c9e9; margin: -4px 0 12px; font-size: 13px }
 .deal-comparison strong { color: #f0e7f8 }
+.plan-note { margin: -4px 0 12px; font-size: 13px; line-height: 1.45; color: #c9ecc9 }
+.plan-note strong { color: #8fe08f }
 .deal-correction { margin: 0 0 12px }
 .shop-actions { position: relative; gap: 10px }
 .shop-actions .primary { flex: 1; min-height: 50px; padding-inline: 8px }

@@ -1,6 +1,6 @@
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
-import { conditions, offerOf, record, trustworthy, withStart } from './loja.mjs';
+import { conditions, offerOf, record, stillOnSale, trustworthy, withStart } from './loja.mjs';
 import { steam } from './steam.mjs';
 import { xbox } from './xbox.mjs';
 
@@ -41,7 +41,7 @@ const confirmed = new Map([
   ...await store.readPrices(absent.filter(id => running.has(id)), { complete: Boolean(store.mostOffers) }),
   ...await store.readPrices(absent.filter(id => !running.has(id))),
 ]);
-const kept = store.mostOffers ? [...confirmed].filter(([, { endsAt }]) => endsAt).map(([id, price]) => ({ ...known.get(id), ...price })) : [];
+const kept = stillOnSale(confirmed, known, previous.games);
 const offers = [...listed, ...kept].slice(0, store.mostOffers);
 if (offers.length < listed.length + kept.length) console.log(`${listed.length + kept.length - offers.length} ofertas menos procuradas ficaram fora da vitrine: ${name}.`);
 
@@ -49,7 +49,7 @@ const deals = withStart(store.slugged(offers, history), previous.games, checkedA
 if (!process.argv.includes('--aceitar-vitrine') && !trustworthy(previous.games, deals, confirmed, checkedAt)) {
   throw new Error(`Falha: a lista perdeu ofertas que ainda valem: ${name}. Os dados publicados foram preservados.`);
 }
-console.log(`${deals.length} promoções ativas, ${confirmed.size} de ${absent.length} jogos fora da lista relidos: ${name}.`);
+console.log(`${deals.length} promoções ativas, ${kept.length} confirmadas só na página do jogo, ${confirmed.size} de ${absent.length} jogos fora da lista relidos: ${name}.`);
 
 const records = () => JSON.stringify(Object.values(history).map(({ id, prices }) => [id, prices.length]));
 const before = records();

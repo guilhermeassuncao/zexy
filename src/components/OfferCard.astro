@@ -5,7 +5,7 @@ import { storeOf } from '../lib/lojas.js';
 
 interface Props {
   game?: { id: string; slug: string; title: string; platform: string; price: number;
-    regularPrice: number; discount: number; endsAt: string; cover: string; smallCover: string; url: string };
+    regularPrice: number; discount: number; endsAt: string; cover: string; smallCover: string; url: string; plans: string[] };
   eager?: boolean;
 }
 const { game, eager = false } = Astro.props;
@@ -30,6 +30,7 @@ const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit'
         <s>{game && money.format(game.regularPrice)}</s>
         <strong>{game && money.format(game.price)}</strong>
       </div>
+      <p class="plan" hidden={!game?.plans.length}>{game?.plans.length ? `Incluído no ${game.plans[0].replace(' Ultimate', '')}` : ''}</p>
       <button class="watch-card" aria-label={game && `Seguir ${game.title}`} aria-pressed="false" title="Seguir este jogo">
         <Icon name="bell" size={17}/><span>Seguir</span>
       </button>

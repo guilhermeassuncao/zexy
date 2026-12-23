@@ -13,7 +13,8 @@ const relative = (src: string) => src.replace(/^\//, './');
 const discountOf = (price: number, regularPrice: number) => Math.round(100 * (1 - price / regularPrice));
 
 export interface Offer { id: string; slug: string; title: string; url: string; platform: string; price: number; regularPrice: number;
-  endsAt: string; cover: string; smallCover: string; discount: number; genres: string[]; category: string }
+  endsAt: string; cover: string; smallCover: string; discount: number; genres: string[]; category: string;
+  /** As assinaturas que já incluem o jogo. */ plans: string[] }
 
 const others = Object.entries(collections);
 /** O dia e a hora da coleta mais nova entre as lojas. */
@@ -23,7 +24,7 @@ export const updatedAt = { nintendo: catalogue.updatedAt, ...Object.fromEntries(
 export const oldestUpdate = Object.values(updatedAt).sort()[0];
 
 function storeOffers({ games, history, sheets, url }: typeof collections[keyof typeof collections], now: number, fallback: string): Offer[] {
-  return games.filter(game => Date.parse(game.endsAt) > now).map(({ id, slug, price, regularPrice, endsAt }) => {
+  return games.filter(game => Date.parse(game.endsAt) > now).map(({ id, slug, price, regularPrice, endsAt, plans = [] }) => {
     const edition = history[slug];
     const art = (sheets[slug]?.id === id && sheets[slug].cover) || edition.cover;
     // A capa grande da Steam pesa quatro vezes mais e não aparece melhor no cartão.
@@ -31,7 +32,7 @@ function storeOffers({ games, history, sheets, url }: typeof collections[keyof t
     return {
       id, slug, title: edition.title, url: url(id), platform: platformOf(slug), price, regularPrice, endsAt,
       cover: card ? storePicture(card, 768) : fallback, smallCover: card ? storePicture(card, 384) : fallback,
-      discount: discountOf(price, regularPrice), genres: filterGenres(edition.genres ?? []), category: edition.category,
+      discount: discountOf(price, regularPrice), genres: filterGenres(edition.genres ?? []), category: edition.category, plans,
     };
   });
 }
@@ -59,6 +60,7 @@ function nintendoOffers(now: number, fallback: string): Promise<Offer[]> {
       genres: game.genres || [],
       category: 'category' in game ? game.category : offerCategory(id),
       slug: url.split('/').at(-2)!,
+      plans: [],
     };
   }));
 }

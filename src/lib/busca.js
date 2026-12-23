@@ -32,13 +32,16 @@ function firstCovers(offers) {
 }
 
 export function compactOffers(offers, checkedAt) {
-  const lists = { endings: new Map(), genres: new Map(), categories: new Map() };
+  const lists = { endings: new Map(), genres: new Map(), categories: new Map(), plans: new Map() };
+  // Poucos jogos estão em uma assinatura. Só eles entram aqui, pela posição.
+  const plan = {};
   const indexIn = (list, value) => {
     if (!list.has(value)) list.set(value, list.size);
     return list.get(value);
   };
   const columns = { slugs: [], titles: [], prices: [], regularPrices: [], ending: [], genre: [], category: [] };
-  for (const game of offers) {
+  for (const [position, game] of offers.entries()) {
+    if (game.plans.length) plan[position] = indexIn(lists.plans, game.plans.join('|'));
     columns.slugs.push(game.slug);
     columns.titles.push(game.title);
     columns.prices.push(Math.round(game.price * 100));
@@ -48,8 +51,9 @@ export function compactOffers(offers, checkedAt) {
     columns.category.push(indexIn(lists.categories, game.category));
   }
   return {
-    checkedAt, ...columns, covers: firstCovers(offers),
+    checkedAt, ...columns, plan, covers: firstCovers(offers),
     endings: [...lists.endings.keys()], genres: [...lists.genres.keys()], categories: [...lists.categories.keys()],
+    plans: [...lists.plans.keys()].map(plans => plans.split('|')),
   };
 }
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { record, slugFor, trustworthy, withSlugs, withStart } from '../scripts/loja.mjs';
+import { conditions, offerOf, record, slugFor, stillOnSale, trustworthy, withSlugs, withStart } from '../scripts/loja.mjs';
 import { gamePattern } from '../src/lib/lojas.js';
 
 const now = Date.parse('2026-12-22T12:00:00Z');
@@ -20,6 +20,26 @@ test('o começo da promoção é a primeira coleta que viu o preço', () => {
   assert.equal(first.startsAt, new Date(now).toISOString());
   assert.equal(withStart([deal], [first], now + 1000)[0].startsAt, first.startsAt);
   assert.equal(withStart([{ ...deal, price: 9 }], [first], now + 1000)[0].startsAt, new Date(now + 1000).toISOString());
+});
+
+test('entrar ou sair de uma assinatura muda a oferta, mas não o histórico', () => {
+  const deal = { id: 'A', slug: 'a-xbox', price: 10, regularPrice: 20, endsAt: '2027-01-07T09:59:59.000Z', title: 'A', cover: null, publisher: null, category: 'game', genres: [] };
+  const included = { ...deal, plans: ['Game Pass Ultimate'] };
+  assert.notDeepEqual(conditions([deal]), conditions([included]));
+  assert.equal('plans' in offerOf(deal), false);
+  assert.deepEqual(offerOf(included).plans, ['Game Pass Ultimate']);
+  assert.equal('plans' in record({}, [included], new Map(), now)['a-xbox'], false);
+});
+
+test('a oferta que a lista esconde continua no site quando a página do jogo confirma o desconto', () => {
+  const known = new Map([['A', { id: 'A', title: 'Jogo A' }], ['B', { id: 'B', title: 'Jogo B' }]]);
+  const confirmed = new Map([
+    ['A', { price: 10, regularPrice: 20, startsAt: '2026-12-20T00:00:00.000Z', endsAt: '2027-01-07T09:59:59.000Z', checkedAt: now }],
+    ['B', { price: 20, regularPrice: 20, checkedAt: now }],
+  ]);
+  const [kept, ...rest] = stillOnSale(confirmed, known, [{ id: 'A', plans: ['EA Play'] }]);
+  assert.deepEqual([kept.title, kept.price, kept.endsAt, kept.plans], ['Jogo A', 10, '2027-01-07T09:59:59.000Z', ['EA Play']]);
+  assert.deepEqual(rest, []);
 });
 
 test('uma lista pela metade é recusada, e o fim confirmado das ofertas é aceito', () => {

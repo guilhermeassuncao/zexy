@@ -16,6 +16,7 @@ import suggestions from '../data/sugestoes.json';
 import { editions } from '../lib/edicoes';
 import { stores } from '../lib/lojas.js';
 import { saleThemes } from '../lib/temas.js';
+import { planOrder } from '../../scripts/xbox.mjs';
 import { checkedAt, getOffers, oldestUpdate } from '../lib/vitrine';
 import { pageSize } from '../lib/busca.js';
 
@@ -31,6 +32,7 @@ const [hero, heroSmall, heroMedium, offers] = await Promise.all([
   getOffers(),
 ]);
 const genreOptions = [...new Set(offers.flatMap(game => game.genres))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+const planOptions = planOrder.filter(plan => offers.some(game => game.plans.includes(plan)));
 const categories = [
   ['game', 'Jogo'], ['dlc', 'Conteúdo extra (DLC)'], ['bundle', 'Pacote'], ['upgrade', 'Pacote de melhoria'],
 ].filter(([value]) => offers.some(game => game.category === value));
@@ -149,7 +151,7 @@ const themeGroups = Object.values(stores).map(store => ({ store, themes: themes.
       </div>
       <div class="offer-layout">
         <aside id="offer-sidebar" aria-label="Filtros de ofertas">
-          <OfferFilters genres={genreOptions} categories={categories} location="sidebar" />
+          <OfferFilters genres={genreOptions} categories={categories} plans={planOptions} location="sidebar" />
         </aside>
         <div class="offer-results">
           <div class="offer-results-heading">
@@ -165,7 +167,7 @@ const themeGroups = Object.values(stores).map(store => ({ store, themes: themes.
             </label>
           </div>
           <div class="active-filters" id="active-filters" role="group" aria-label="Filtros ativos" hidden>
-            {['platform', 'genre', 'category', 'price'].map(key => (
+            {['platform', 'genre', 'plan', 'category', 'price'].map(key => (
               <button data-clear-filter={key} type="button" hidden><span></span><Icon name="close" size={12} /></button>
             ))}
             <button id="reset" type="button" hidden>Limpar filtros</button>
@@ -252,7 +254,7 @@ const themeGroups = Object.values(stores).map(store => ({ store, themes: themes.
       <button type="button" id="close-filters" aria-label="Fechar filtros"><Icon name="close" size={17} /></button>
     </div>
     <div class="filter-drawer-body">
-      <OfferFilters genres={genreOptions} categories={categories} location="drawer" />
+      <OfferFilters genres={genreOptions} categories={categories} plans={planOptions} location="drawer" />
     </div>
     <div class="filter-drawer-actions">
       <button type="button" id="clear-draft-filters">Limpar</button>

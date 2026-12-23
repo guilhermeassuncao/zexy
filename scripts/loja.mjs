@@ -55,9 +55,22 @@ export function withStart(deals, previous, checkedAt) {
 }
 
 /** O que muda na oferta. O nome, a capa e o resto ficam no histórico, pelo mesmo endereço. */
-export const offerOf = ({ id, slug, price, regularPrice, startsAt, endsAt }) => ({ id, slug, price, regularPrice, startsAt, endsAt });
+export const offerOf = ({ id, slug, price, regularPrice, startsAt, endsAt, plans }) =>
+  ({ id, slug, price, regularPrice, startsAt, endsAt, ...(plans && { plans }) });
 
-export const conditions = deals => Object.fromEntries(deals.map(({ id, price, regularPrice, endsAt }) => [id, [price, regularPrice, endsAt]]));
+export const conditions = deals => Object.fromEntries(deals.map(({ id, price, regularPrice, endsAt, plans }) => [id, [price, regularPrice, endsAt, plans]]));
+
+/**
+ * Ofertas que a lista deixou de fora, mas que a página do jogo confirma. A Steam é lida só em parte, e a lista do Xbox
+ * esconde jogos diferentes a cada leitura: em 23/12/2026, de 160 a 200 que continuavam em promoção.
+ */
+export function stillOnSale(confirmed, known, previous) {
+  const plansOf = new Map(previous.map(({ id, plans }) => [id, plans]));
+  return [...confirmed].filter(([, { endsAt }]) => endsAt).map(([id, price]) => {
+    const plans = plansOf.get(id);
+    return { ...known.get(id), ...price, ...(plans && { plans }) };
+  });
+}
 
 /** Uma lista pela metade tiraria do site ofertas que ainda valem. */
 export function trustworthy(previous, deals, confirmed, now) {

@@ -16,6 +16,7 @@ test('a busca recebe os mesmos preços, prazos, gêneros e capas da coleta', () 
     slug: `jogo-${i}-switch${i % 2 ? '-2' : ''}`, title: `Jogo "${i}"`, price: (4499 + i * 100) / 100, regularPrice: (29990 + i * 100) / 100,
     endsAt: i % 3 ? '2027-01-05T07:59:59.000Z' : '2027-01-12T07:59:59.000Z',
     genres: i % 2 ? ['Ação', 'RPG'] : [], category: i % 5 ? 'game' : 'dlc',
+    plans: [[], ['Game Pass Ultimate', 'EA Play'], ['Ubisoft+']][i % 3],
     cover: i ? `${nintendo}switch/7001000000000${i}/capa` : './_astro/capa.webp',
     smallCover: i ? `${nintendo.replace('w_768', 'w_384')}switch/7001000000000${i}/capa` : './_astro/capa-menor.webp',
   }));
@@ -35,7 +36,7 @@ test('a busca recebe os mesmos preços, prazos, gêneros e capas da coleta', () 
 
 test('o jogo de Xbox leva o link da loja junto com a capa', () => {
   const image = 'https://store-images.s-microsoft.com/image/apps.1.2.abc-def';
-  const offer = { id: '9NB8Z7TGS7LB', slug: 'jogo-xbox', title: 'Jogo', price: 10, regularPrice: 20, endsAt: '2027-01-05T07:59:59.000Z', genres: [], category: 'game',
+  const offer = { id: '9NB8Z7TGS7LB', slug: 'jogo-xbox', title: 'Jogo', price: 10, regularPrice: 20, endsAt: '2027-01-05T07:59:59.000Z', genres: [], category: 'game', plans: [],
     cover: `${image}?w=768&h=432&q=80&mode=crop`, smallCover: `${image}?w=384&h=216&q=80&mode=crop` };
   const [game] = plain(expandOffers(plain(compactOffers([offer], 1))));
   assert.equal(game.platform, 'Xbox');
@@ -48,7 +49,7 @@ test('o jogo de Xbox leva o link da loja junto com a capa', () => {
 
 test('o jogo da Steam leva o link e a capa dela', () => {
   const cover = 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/268910/abc/capsule_616x353.jpg';
-  const offer = { id: '268910', slug: 'jogo-steam', title: 'Jogo', price: 10, regularPrice: 20, endsAt: '2027-01-05T07:59:59.000Z', genres: [], category: 'game',
+  const offer = { id: '268910', slug: 'jogo-steam', title: 'Jogo', price: 10, regularPrice: 20, endsAt: '2027-01-05T07:59:59.000Z', genres: [], category: 'game', plans: [],
     cover, smallCover: cover };
   const [game] = plain(expandOffers(plain(compactOffers([offer], 1))));
   assert.deepEqual([game.platform, game.url, game.cover, game.smallCover], ['Steam', 'https://store.steampowered.com/app/268910/', cover, cover]);

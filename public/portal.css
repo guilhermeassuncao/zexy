@@ -202,6 +202,7 @@ h2 .icon { filter: drop-shadow(0 3px #34133d) }
 .prices { grid-column: 1/-1; display: flex; flex-direction: row-reverse; justify-content: flex-end; flex-wrap: wrap; align-items: baseline; gap: 2px 8px }
 .prices s { font-size: 13px; color: #afa3c3; text-decoration-thickness: 1px }
 .prices strong { font-size: 25px; font-weight: 700; line-height: 1.08; color: var(--lime); letter-spacing: -.04em }
+.plan { grid-column: 1/-1; margin: -4px 0 0; font-size: 12px; font-weight: 600; line-height: 1.25; color: #8fe08f }
 .buy a { position: relative; z-index: 2; background: #372153; color: #e3caff; display: flex; justify-content: center; align-items: center; gap: 6px; min-width: 44px; min-height: 44px; padding-inline: 13px; font-weight: 700; font-size: 14px; border-radius: 7px }
 @container (max-width: 200px) {
   .buy a { padding: 0 }
@@ -357,6 +358,7 @@ footer .i-down { transform: rotate(180deg) }
   .card h3 { font-size: 15px; margin-bottom: 12px; overflow-wrap: anywhere }
   .prices strong { font-size: 20px }
   .prices s { font-size: 11px }
+  .plan { font-size: 11px }
   .meta { font-size: 10px }
   .meta span { gap: 3px }
   .meta span:nth-child(2) svg { display: none }
