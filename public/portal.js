@@ -293,7 +293,6 @@
       }
     }
     find('.hero').hidden = watching;
-    find('.luna').hidden = watching;
     find('#clear').hidden = !search.value;
     following.setAttribute('aria-pressed', String(watching));
     find('#ofertas').classList.toggle('watching', watching);
