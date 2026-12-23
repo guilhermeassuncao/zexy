@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { adultProduct } from './adulto.mjs';
 
 export const store = 'https://www.nintendo.com/pt-br/store/products/';
 export const indexPath = new URL('../src/data/eshop.txt', import.meta.url);
@@ -8,7 +9,7 @@ export function productsIn(xml) {
   for (const [, url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     if (!url.startsWith(store) || !url.endsWith('/')) continue;
     const slug = url.slice(store.length, -1);
-    if (/^[a-z0-9-]+-switch(?:-2)?$/.test(slug)) products.add(slug);
+    if (/^[a-z0-9-]+-switch(?:-2)?$/.test(slug) && !adultProduct({ slug })) products.add(slug);
   }
   return [...products];
 }

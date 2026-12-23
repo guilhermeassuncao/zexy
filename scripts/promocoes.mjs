@@ -1,3 +1,4 @@
+import { adultProduct } from './adulto.mjs';
 import { store } from './eshop.mjs';
 
 const salePage = new URL('/pt-br/store/sales-and-deals/', store);
@@ -93,7 +94,8 @@ export function activeIndexedOffers(records, now = Date.now()) {
         || item.platform !== `Nintendo ${platform}` || item.requiresLogin || item.requiresSubscription
         || item.requiresCoupon || currency !== 'BRL' || isPurchasable !== true || !Number.isFinite(price)
         || !Number.isFinite(regularPrice) || price < 0 || price >= regularPrice
-        || Date.parse(startsAt) > now || !(Date.parse(endsAt) > now)) continue;
+        || Date.parse(startsAt) > now || !(Date.parse(endsAt) > now)
+        || adultProduct({ title, slug, publisher: item.softwarePublisher })) continue;
     const cover = typeof productImage === 'string' && /^store\/software\/switch2?\/[a-zA-Z0-9_./-]+$/.test(productImage)
       && !productImage.includes('..') ? `https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/${productImage}` : null;
     const details = {};

@@ -107,12 +107,16 @@ export function recordPrices(history, catalogue, suggestions) {
 export async function savePriceHistory(catalogue, suggestions) {
   const history = await readPriceHistory();
   recordPrices(history, catalogue, suggestions);
+  await writePriceHistory(history);
+  return Object.keys(history).length;
+}
+
+export async function writePriceHistory(history) {
   const temp = new URL(`../src/data/historico.${process.pid}.tmp`, import.meta.url);
   // Keep each product on its own line so updates can be reviewed in git.
   const rows = Object.entries(history).map(([slug, product]) => `  ${JSON.stringify(slug)}: ${JSON.stringify(product)}`);
   await writeFile(temp, `{\n${rows.join(',\n')}\n}\n`);
   await rename(temp, file);
-  return Object.keys(history).length;
 }
 
 export async function readPriceHistory() {
