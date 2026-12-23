@@ -2,11 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { compactEditions, compactOffers, coverBlocks, discountOf, pageSize } from '../src/lib/busca.js';
+import { catalogBlock, catalogBlockCount, catalogCoverBlocks, compactEditions, compactOffers, coverBlocks, discountOf, pageSize } from '../src/lib/busca.js';
 
 // Carrega a leitura usada pela vitrine estática.
+const source = readFileSync(new URL('../public/seguindo.js', import.meta.url), 'utf8');
 const { expandOffers, expandCover, expandEditions, pageNumbers } = runInNewContext(
-  readFileSync(new URL('../public/seguindo.js', import.meta.url), 'utf8') + '\n({ expandOffers, expandCover, expandEditions, pageNumbers })',
+  source + '\n({ expandOffers, expandCover, expandEditions, pageNumbers })',
 );
 const plain = value => JSON.parse(JSON.stringify(value));
 
@@ -104,4 +105,58 @@ test('a paginação mostra as pontas, as vizinhas e um salto só onde há mais d
   assert.deepEqual(pages(6, 407), [1, 0, 5, 6, 7, 0, 407]);
   assert.deepEqual(pages(404, 407), [1, 0, 403, 404, 405, 406, 407]);
   assert.deepEqual(pages(1, 4), [1, 2, 3, 4]);
+});
+
+test('o jogo sem ficha recebe a capa pelo bloco do endereço dele, que a página e a busca calculam igual', async () => {
+  const slugs = ['hades-switch', 'special-costume-for-hades-70050000012345-switch', 'com-ficha-switch', 'ficha-sem-capa-switch-2', 'jogo-xbox'];
+  const covers = [
+    'com-ficha-switch\tswitch/70010000000001/aaa', 'ficha-sem-capa-switch-2\tswitch2/70010000000002/bbb',
+    'fora-da-busca-switch\tswitch/70010000000003/ccc', 'hades-switch\tswitch/70010000033131/dbc8',
+    'special-costume-for-hades-70050000012345-switch\tswitch/70050000012345/eee', '',
+  ].join('\n');
+  const blocks = catalogCoverBlocks(covers, slugs);
+  assert.equal(blocks.length, catalogBlockCount);
+  // O jogo com ficha também entra, para a lista de quem a pessoa segue. Quem está fora da busca não ocupa espaço.
+  assert.deepEqual(Object.assign({}, ...blocks), {
+    'hades-switch': 'switch/70010000033131/dbc8', 'special-costume-for-hades-70050000012345-switch': 'switch/70050000012345/eee',
+    'com-ficha-switch': 'switch/70010000000001/aaa', 'ficha-sem-capa-switch-2': 'switch2/70010000000002/bbb',
+  });
+
+  // A busca pede o bloco pelo mesmo número e monta o endereço da Nintendo nas duas larguras.
+  const requested = [];
+  const window = {};
+  let offline = false;
+  const document = {
+    createElement: () => ({ remove() {} }),
+    head: { append(script) {
+      const block = script.src.match(/^\.\/capas\/(c?\d+)\.js\?v=7$/)[1];
+      requested.push(block);
+      if (offline) return script.onerror();
+      (window.zexyCovers ??= {})[block] = block.startsWith('c') ? blocks[Number(block.slice(1))] : { 'oferta-switch': 'switch/70010000000009/fff' };
+      script.onload();
+    } },
+  };
+  const { createCoverLoader, catalogBlock: blockInSearch } = runInNewContext(source + '\n({ createCoverLoader, catalogBlock })', { window, document });
+  const coverAt = createCoverLoader({ release: 7, size: pageSize });
+  for (const slug of ['hades-switch', 'special-costume-for-hades-70050000012345-switch', 'ficha-sem-capa-switch-2']) {
+    assert.equal(blockInSearch(slug), catalogBlock(slug), slug);
+    assert.ok(Object.hasOwn(blocks[catalogBlock(slug)], slug), slug);
+  }
+  const address = 'https://assets.nintendo.com/image/upload/c_limit,w_';
+  assert.deepEqual(plain(await coverAt({ slug: 'hades-switch' })), {
+    cover: `${address}768,q_auto,f_auto/store/software/switch/70010000033131/dbc8`,
+    smallCover: `${address}384,q_auto,f_auto/store/software/switch/70010000033131/dbc8`,
+  });
+  assert.deepEqual(requested, [`c${catalogBlock('hades-switch')}`]);
+  // O jogo em oferta continua no bloco da posição dele na vitrine.
+  assert.ok((await coverAt({ slug: 'oferta-switch', position: pageSize * 2 + 1 })).cover.endsWith('/switch/70010000000009/fff'));
+  assert.equal(requested.at(-1), '2');
+  await assert.rejects(coverAt({ slug: 'jogo-xbox' }), /Capa indisponível/);
+
+  // O arquivo que falhou não é pedido de novo logo em seguida, a cada pausa na digitação.
+  offline = true;
+  const before = requested.length;
+  await assert.rejects(coverAt({ slug: 'oferta-switch', position: pageSize * 5 }), /Capas indisponíveis/);
+  await assert.rejects(coverAt({ slug: 'oferta-switch', position: pageSize * 5 }), /Capas indisponíveis/);
+  assert.equal(requested.length, before + 1);
 });

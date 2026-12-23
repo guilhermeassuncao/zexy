@@ -15,7 +15,11 @@ async function source(url, options = {}) {
   return response;
 }
 
-export async function publishedOffers({ includeGallery = false } = {}) {
+/**
+ * A busca pública da loja. A chave vem do próprio site da Nintendo, que a entrega a todo visitante.
+ * @returns {Promise<{ html: string, query: (body: object) => Promise<any> }>}
+ */
+async function storeIndex() {
   const html = await (await source(salePage)).text();
   const bundle = html.match(/<script\b[^>]*src="(\/us\/_next\/static\/chunks\/pages\/_app-[a-f0-9]+\.js)"/i)?.[1];
   if (!bundle) throw new Error('O arquivo da busca da Nintendo não foi encontrado.');
@@ -25,25 +29,33 @@ export async function publishedOffers({ includeGallery = false } = {}) {
   const [, appId, key] = config;
   const url = `https://${appId}-dsn.algolia.net/1/indexes/store_game_pt_br/query`;
 
-  async function search(page, filters) {
+  async function query(body) {
     const response = await source(url, {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-algolia-application-id': appId, 'x-algolia-api-key': key },
-      body: JSON.stringify({
-        query: '', page, hitsPerPage: pageSize, distinct: false, analytics: false,
-        facetFilters: ['priceRangeFilter:Ofertas'], filters,
-        attributesToRetrieve: ['objectID', 'nsuid', 'title', 'url', 'urlKey', 'platform', 'price',
-          'productImage', 'softwarePublisher', 'gameGenreLabels', 'eshopDetails', 'requiresLogin',
-          'requiresSubscription', 'requiresCoupon', 'topLevelFilters', 'releaseDate', 'contentRating', 'playModes', 'nsoFeatures',
-          ...(includeGallery ? ['productGallery'] : [])],
-        attributesToHighlight: [],
-      }),
+      body: JSON.stringify({ query: '', distinct: false, analytics: false, attributesToHighlight: [], ...body }),
     });
     const batch = await response.json();
-    if (!Array.isArray(batch.hits) || !Number.isSafeInteger(batch.nbHits)
-        || !Number.isSafeInteger(batch.nbPages) || batch.exhaustiveNbHits !== true) {
+    if (!Array.isArray(batch.hits) || !Number.isSafeInteger(batch.nbHits) || !Number.isSafeInteger(batch.nbPages)) {
       throw new Error('O índice da Nintendo retornou uma contagem incompleta.');
     }
+    return batch;
+  }
+  return { html, query };
+}
+
+export async function publishedOffers({ includeGallery = false } = {}) {
+  const { html, query } = await storeIndex();
+
+  async function search(page, filters) {
+    const batch = await query({
+      page, hitsPerPage: pageSize, facetFilters: ['priceRangeFilter:Ofertas'], filters,
+      attributesToRetrieve: ['objectID', 'nsuid', 'title', 'url', 'urlKey', 'platform', 'price',
+        'productImage', 'softwarePublisher', 'gameGenreLabels', 'eshopDetails', 'requiresLogin',
+        'requiresSubscription', 'requiresCoupon', 'topLevelFilters', 'releaseDate', 'contentRating', 'playModes', 'nsoFeatures',
+        ...(includeGallery ? ['productGallery'] : [])],
+    });
+    if (batch.exhaustiveNbHits !== true) throw new Error('O índice da Nintendo retornou uma contagem incompleta.');
     return batch;
   }
 
@@ -82,6 +94,96 @@ export async function publishedOffers({ includeGallery = false } = {}) {
   return { html, records };
 }
 
+// A busca entrega no máximo mil produtos por consulta.
+const leafSize = 1000;
+const coverPath = /^store\/software\/switch2?\/[a-zA-Z0-9_./-]+$/;
+// Depois da faixa de preço, do console e do conteúdo extra, estas repartem o que ainda passar do limite.
+const otherFacets = ['availability', 'contentRatingCode', 'dlcType', 'playerCount', 'gameGenreLabels'];
+
+/**
+ * O catálogo inteiro da loja, e não só as ofertas. A busca só conta com exatidão os grupos pequenos, e a
+ * contagem dos grandes vem aproximada. Por isso o catálogo é repartido até cada parte caber em uma consulta
+ * com a contagem exata: primeiro pelas características, que alcançam também o produto sem preço, e depois
+ * pelo preço. A parte que nada reparte interrompe a leitura, para ela nunca sair pela metade.
+ * @param {(body: object) => Promise<any>} query
+ * @param {string[]} attributesToRetrieve
+ */
+export async function readCatalog(query, attributesToRetrieve) {
+  const found = new Map();
+  const all = (...clauses) => clauses.filter(Boolean).join(' AND ');
+  const complete = batch => batch.exhaustiveNbHits === true && batch.hits.length === batch.nbHits;
+  const keep = batch => { for (const hit of batch.hits) found.set(hit.objectID, hit); };
+  const part = (filters, facet) => query({ hitsPerPage: leafSize, filters, attributesToRetrieve, facets: facet ? [facet] : [] });
+  const exceeded = () => new Error('Uma parte do catálogo excedeu o limite do índice da Nintendo.');
+  // Cada valor vira uma parte, e o que não tem valor nenhum vira a última. Juntas, elas cobrem o grupo inteiro.
+  const parts = (parent, batch, facet) => {
+    const values = Object.keys(batch.facets?.[facet] ?? {}).map(value => `${facet}:${JSON.stringify(value)}`);
+    return [...values.map(value => all(parent, value)), all(parent, ...values.map(value => `NOT ${value}`))];
+  };
+
+  async function byFacets(parent, facets, priced) {
+    const [facet, ...rest] = facets;
+    const batch = await part(parent, facet);
+    if (complete(batch)) return keep(batch);
+    if (facet) {
+      for (const filters of parts(parent, batch, facet)) await byFacets(filters, rest, priced);
+    } else if (priced) {
+      throw exceeded();
+    } else {
+      await byPrice(parent, 0, Infinity);
+      await withoutPrice(parent, otherFacets);
+    }
+  }
+
+  // O preço é em centavos. Quando um único preço ainda passa do limite, sobram as outras características.
+  async function byPrice(parent, lower, upper) {
+    const middle = upper === Infinity ? Math.max(lower * 2, 5000) : Math.floor((lower + upper) / 2);
+    for (const [min, max] of [[lower, middle], [middle, upper]]) {
+      const filters = all(parent, `price.regPrice >= ${min / 100}`, max === Infinity ? '' : `price.regPrice < ${max / 100}`);
+      const batch = await part(filters);
+      if (complete(batch)) keep(batch);
+      else if (max - min > 1) await byPrice(parent, min, max);
+      else await byFacets(filters, otherFacets, true);
+    }
+  }
+
+  // O filtro de preço não alcança o produto sem preço. Depois dele, a parte só está lida quando todos os
+  // produtos dela têm preço, com as duas contagens exatas. Senão ela se reparte de novo, até caber em uma consulta.
+  async function withoutPrice(parent, facets) {
+    const [facet, ...rest] = facets;
+    const batch = await part(parent, facet);
+    if (complete(batch)) return keep(batch);
+    const priced = await query({ hitsPerPage: 0, filters: all(parent, 'price.regPrice >= 0') });
+    if (batch.exhaustiveNbHits === true && priced.exhaustiveNbHits === true && batch.nbHits === priced.nbHits) return;
+    if (!facet) throw exceeded();
+    for (const filters of parts(parent, batch, facet)) await withoutPrice(filters, rest);
+  }
+
+  await byFacets('', ['priceRange', 'platform', 'hasDlc'], false);
+  return [...found.values()];
+}
+
+export async function publishedCatalog() {
+  const { query } = await storeIndex();
+  return readCatalog(query, ['objectID', 'urlKey', 'title', 'productImage', 'softwarePublisher']);
+}
+
+/**
+ * A capa de cada produto do catálogo, pelo endereço dele na loja. Fica só o fim do endereço da imagem,
+ * que é o que muda de um jogo para outro.
+ * @returns {Map<string, string>}
+ */
+export function catalogCovers(records) {
+  const covers = new Map();
+  for (const { urlKey: slug, title, productImage: image, softwarePublisher: publisher } of records) {
+    if (typeof slug !== 'string' || !/^[a-z0-9-]+-switch(-2)?$/.test(slug)) continue;
+    if (typeof image !== 'string' || !coverPath.test(image) || image.includes('..')) continue;
+    if (adultProduct({ title, slug, publisher })) continue;
+    covers.set(slug, image.slice('store/software/'.length));
+  }
+  return covers;
+}
+
 export function activeIndexedOffers(records, now = Date.now()) {
   const offers = new Map();
   for (const item of records) {
@@ -96,7 +198,7 @@ export function activeIndexedOffers(records, now = Date.now()) {
         || !Number.isFinite(regularPrice) || price < 0 || price >= regularPrice
         || Date.parse(startsAt) > now || !(Date.parse(endsAt) > now)
         || adultProduct({ title, slug, publisher: item.softwarePublisher })) continue;
-    const cover = typeof productImage === 'string' && /^store\/software\/switch2?\/[a-zA-Z0-9_./-]+$/.test(productImage)
+    const cover = typeof productImage === 'string' && coverPath.test(productImage)
       && !productImage.includes('..') ? `https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/${productImage}` : null;
     const details = {};
     if (typeof item.releaseDate === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(item.releaseDate)
@@ -138,7 +240,7 @@ export function dealsFrom(html, now = Date.now()) {
     if (!/^7\d{13}$/.test(id) || !/^[a-z0-9-]+-switch(-2)?$/.test(slug)
         || item.locale !== 'pt_BR' || item.platform !== 'Nintendo ' + platform
         || item.requiresSubscription || item.requiresLogin || item.requiresCoupon
-        || !item.name || !/^store\/software\/switch2?\/[a-zA-Z0-9_./-]+$/.test(image) || image.includes('..')
+        || !item.name || !coverPath.test(image) || image.includes('..')
         || currency !== 'BRL' || discounted !== true || !Number.isFinite(price)
         || !Number.isFinite(regularPrice) || price < 0 || price >= regularPrice
         || !(Date.parse(endsAt) > now) || Date.parse(eshopDetails.discountPriceStart) > now) return;

@@ -88,15 +88,26 @@ function expandCover(entry, slug) {
   return { cover: address(768), smallCover: address(384) };
 }
 
+// O bloco de um jogo fora da vitrine sai do endereço dele. A mesma conta está em src/lib/busca.js.
+function catalogBlock(slug) {
+  let hash = 2166136261;
+  for (let i = 0; i < slug.length; i += 1) hash = Math.imul(hash ^ slug.charCodeAt(i), 16777619);
+  return (hash >>> 0) % 256;
+}
+
 // As capas chegam em blocos, só quando um jogo daquele trecho da vitrine aparece na tela.
 function createCoverLoader({ release, size }) {
   const blocks = new Map();
+  const failures = new Map();
   function load(block) {
+    // O arquivo que falhou só é pedido de novo depois de um minuto, e não a cada pausa na digitação.
+    if (Date.now() - failures.get(block) < 60000) return Promise.reject(new Error('Capas indisponíveis'));
     if (!blocks.has(block)) blocks.set(block, new Promise((resolve, reject) => {
       const script = document.createElement('script');
       const fail = () => {
         script.remove();
         blocks.delete(block);
+        failures.set(block, Date.now());
         reject(new Error('Capas indisponíveis'));
       };
       script.src = `./capas/${block}.js?v=${release}`;
@@ -109,8 +120,9 @@ function createCoverLoader({ release, size }) {
     }));
     return blocks.get(block);
   }
+  // Sem posição, o jogo está fora da vitrine, e a capa dele vem dos blocos do catálogo.
   return async ({ position, slug }) => {
-    const covers = await load(Math.floor(position / size));
+    const covers = await load(position == null ? `c${catalogBlock(slug)}` : Math.floor(position / size));
     if (!Object.hasOwn(covers, slug)) throw new Error('Capa indisponível');
     return expandCover(covers[slug], slug);
   };
@@ -146,6 +158,8 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
   let indexError = false;
   let limit = 8;
   let lastView;
+  // A capa dos jogos sem ficha, que não entram na lista de jogos conhecidos.
+  const catalogArt = new Map();
 
   function readLocal(key) {
     try {
@@ -235,12 +249,16 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
   }
 
   // Guarda a capa com o jogo seguido. Quando a oferta acaba, ela deixa de vir nos blocos.
+  // Fora da vitrine, só a Nintendo tem jogo sem ficha, e a linha da busca usa a capa menor.
   async function loadCover(slug) {
     const game = known.get(slug);
-    if (game?.position == null) return;
+    const offered = game?.position != null;
+    if (!offered && !onNintendo(slug)) return;
     try {
-      const { cover } = await coverAt(game);
+      const art = await coverAt(offered ? game : { slug });
+      const cover = offered ? art.cover : art.smallCover;
       if (known.has(slug)) known.get(slug).cover = cover;
+      else catalogArt.set(slug, cover);
       if (tracked.has(slug)) {
         tracked.get(slug).cover = cover;
         save();
@@ -249,13 +267,15 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
     } catch { /* A linha continua útil sem a capa. */ }
   }
 
+  const coverOf = slug => known.get(slug)?.cover || tracked.get(slug)?.cover || catalogArt.get(slug);
+
   function row(slug) {
     const node = template.content.firstElementChild.cloneNode(true);
     const following = tracked.has(slug);
     const game = tracked.get(slug) || known.get(slug);
     const title = titleOf(slug);
     const button = node.querySelector('.follow');
-    const cover = known.get(slug)?.cover || game?.cover;
+    const cover = coverOf(slug);
     node.dataset.slug = slug;
     node.dataset.platform = platformOf(slug);
     const productLink = node.querySelector('a');
@@ -270,7 +290,8 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
     img.onload = () => { img.hidden = false; };
     img.onerror = () => { img.hidden = true; };
     if (cover) img.src = cover;
-    else loadCover(slug).then(loaded => { if (loaded) img.src = loaded; });
+    // A capa de um jogo fora da vitrine espera a digitação parar. Quem pede é a lista, em render.
+    else if (known.get(slug)?.position != null) loadCover(slug).then(loaded => { if (loaded) img.src = loaded; });
     const value = node.querySelector('.price-amount span');
     const detail = node.querySelector('.row-price small');
     if (game?.price != null && (!game.endsAt || Date.parse(game.endsAt) > Date.now())) {
@@ -373,6 +394,12 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
         const game = known.get(slug);
         const expired = game?.endsAt && Date.parse(game.endsAt) <= Date.now();
         if (!failed.has(slug) && (!game || expired || Date.now() - game.checkedAt >= 3600000)) schedule(slug);
+        if (coverOf(slug) || game?.position != null) continue;
+        // A lista pode ter sido refeita enquanto a capa chegava. A linha é procurada de novo.
+        loadCover(slug).then(loaded => {
+          const image = loaded && items.querySelector(`[data-slug="${slug}"] img`);
+          if (image) image.src = loaded;
+        });
       }
     }, 300);
     return results.length;

@@ -83,3 +83,29 @@ export function coverBlocks(offers) {
   return Array.from({ length: Math.ceil(offers.length / pageSize) }, (_, block) => Object.fromEntries(
     offers.slice(block * pageSize, (block + 1) * pageSize).map(game => [game.slug, compactCover(game)])));
 }
+
+// A capa dos jogos da Nintendo que não têm ficha fica em blocos à parte, que só a busca pede.
+// O bloco sai do endereço do jogo, e não da posição: assim ele não muda quando o catálogo ganha um jogo.
+// A mesma conta está em public/seguindo.js.
+export const catalogBlockCount = 256;
+
+export function catalogBlock(slug) {
+  let hash = 2166136261;
+  for (let i = 0; i < slug.length; i += 1) hash = Math.imul(hash ^ slug.charCodeAt(i), 16777619);
+  return (hash >>> 0) % catalogBlockCount;
+}
+
+/**
+ * O jogo com ficha também entra: a lista de quem a pessoa segue abre sem o catálogo, e pede a capa daqui.
+ * @param {string} covers Uma linha por jogo: o endereço dele, uma tabulação e o fim do endereço da capa.
+ * @param {string[]} slugs Os jogos fora da vitrine.
+ */
+export function catalogCoverBlocks(covers, slugs) {
+  const wanted = new Set(slugs);
+  const blocks = Array.from({ length: catalogBlockCount }, () => ({}));
+  for (const line of covers.split('\n')) {
+    const [slug, cover] = line.split('\t');
+    if (cover && wanted.has(slug)) blocks[catalogBlock(slug)][slug] = cover;
+  }
+  return blocks;
+}
