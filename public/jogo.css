@@ -85,7 +85,9 @@
 .plan-note strong { color: #8fe08f }
 .member-price { margin: 0 0 14px; padding: 11px 13px; border: 1px solid #3f7d3f; border-radius: 8px; background: #17301c }
 .member-price small { color: #c9ecc9; font-size: 13px }
-.member-price p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; margin: 3px 0 0; color: #c9ecc9; font-size: 13px; line-height: 1.4 }
+.member-price p { margin: 5px 0 0; color: #c9ecc9; font-size: 13px; line-height: 1.45 }
+.member-price p:has(strong) { display: flex; align-items: center; gap: 9px; margin-top: 3px }
+.member-price time { white-space: nowrap }
 .member-price strong { color: #a5f0a5; font-size: 24px; line-height: 1.15; letter-spacing: -.03em }
 .deal-correction { margin: 0 0 12px }
 .shop-actions { position: relative; gap: 10px }
