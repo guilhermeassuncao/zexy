@@ -1,4 +1,4 @@
-import { gamePattern } from './lojas.js';
+import { gamePattern, platformOf } from './lojas.js';
 
 export async function startAccount(url, key, botName) {
   const followIntentKey = 'zexy-seguir-apos-login';
@@ -195,7 +195,7 @@ export async function startAccount(url, key, botName) {
     title.textContent = slug ? 'Entre para seguir este jogo' : 'Entre no Zexy Games';
     const game = gameTitle || find('game-title')?.textContent.trim();
     info.textContent = slug && game
-      ? `${game} · ${slug.endsWith('-switch-2') ? 'Switch 2' : 'Switch'}. Entre com Google para seguir. Depois, conecte o Telegram para receber um aviso privado por promoção.`
+      ? `${game} · ${platformOf(slug)}. Entre com Google para seguir. Depois, conecte o Telegram para receber um aviso privado por promoção.`
       : 'Entre com Google para seguir jogos. Conecte o Telegram para receber um aviso privado por promoção.';
     if (!dialog.open) dialog.showModal();
     signin.focus();
