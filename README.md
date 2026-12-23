@@ -85,6 +85,8 @@ A ficha mostra a oferta de `src/data/shopee.json` quando ela está dentro do pra
 
 O agendamento verifica apenas os jogos seguidos por contas com Telegram conectado. Os jogos que já têm ficha são consultados em lotes pelo ID, na loja de cada um. Os outros exigem abrir a página de cada um, por até 10 minutos por execução. A reserva por conta, jogo e promoção evita envios repetidos. Um envio sem confirmação do Telegram ganha uma única nova tentativa depois de 10 minutos. Cada conta pode seguir até 300 jogos. O agendamento de avisos é independente da publicação da vitrine.
 
+`npm run avisos -- --exemplo` envia uma promoção sorteada de cada loja para o dono conferir a aparência, sem gravar aviso nenhum. O destino é o `TELEGRAM_CHAT_DONO`, ou a única conversa que segue jogos. Com mais de uma, o exemplo é recusado. No Collector, o arquivo `.enviar-exemplo` pede esse envio.
+
 Quem envia `/stop` ou `/parar` ao bot deixa de receber os avisos, e quem bloqueia o bot é desconectado no envio seguinte. Isso depende da migração `202612230001_telegram_desvincular.sql` e da função `telegram` publicada de novo. Os registros de avisos com mais de 13 meses são apagados a cada execução.
 
 Com `ZEXY_JOGOS_SEGUIDOS` apontando para um arquivo local, o serviço guarda ali os jogos seguidos que nunca estiveram em promoção e deixa de abrir a página de cada um a cada execução. O Collector já define essa variável.

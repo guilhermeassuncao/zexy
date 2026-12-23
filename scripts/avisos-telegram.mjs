@@ -11,7 +11,7 @@ import { steam } from './steam.mjs';
 import { xbox } from './xbox.mjs';
 import { storeOf, stores } from '../src/lib/lojas.js';
 
-const { PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, ZEXY_JOGOS_SEGUIDOS } = process.env;
+const { PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_DONO, TELEGRAM_WEBHOOK_SECRET, ZEXY_JOGOS_SEGUIDOS } = process.env;
 if (!PUBLIC_SUPABASE_URL || !TELEGRAM_BOT_TOKEN) throw new Error('Configure a URL do Supabase e o token do bot.');
 
 async function telegram(method, body) {
@@ -60,6 +60,14 @@ if (!SUPABASE_SECRET_KEY) throw new Error('Configure SUPABASE_SECRET_KEY para a 
 const db = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY, {
   auth: { persistSession: false, autoRefreshToken: false },
 });
+
+// Um aviso de exemplo de cada loja, para o dono conferir a aparência. Não lê preço nem grava aviso de ninguém.
+if (process.argv.includes('--exemplo')) {
+  const { sendExamples } = await import('./exemplo-aviso.mjs');
+  const sent = await sendExamples({ telegram, db, owner: TELEGRAM_CHAT_DONO });
+  console.log(`${sent} avisos de exemplo enviados.`);
+  process.exit(sent ? 0 : 1);
+}
 const readData = async file => JSON.parse(await readFile(new URL(`../src/data/${file}`, import.meta.url), 'utf8'));
 const [index, nintendoHistory, ...others] = await Promise.all([
   readFile(indexPath, 'utf8'), readPriceHistory(),
