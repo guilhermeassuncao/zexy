@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import games from '../data/gratis.json';
+
+const now = Date.now();
+const day = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit' });
+const hour = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
+/** O CDN da Epic reduz a imagem pelo endereço. */
+const picture = (url: string) => `${url}?w=320&h=180&resize=1&quality=high`;
+const free = (games as { title: string; url: string; cover: string | null; startsAt: string; endsAt: string }[])
+  .map(game => ({ ...game, start: Date.parse(game.startsAt), end: Date.parse(game.endsAt) })).filter(game => game.end > now);
+---
+<section class="frame free-now" aria-labelledby="free-title">
+  <h2 id="free-title" class="sr-only">Jogos de PC de graça</h2>
+  <ul>
+    {free.map(game => (
+      <li data-start={game.start} data-end={game.end} hidden={game.start > now}>
+        <a href={game.url} target="_blank" rel="noopener noreferrer">
+          {game.cover ? <img src={picture(game.cover)} alt="" width="320" height="180" loading="lazy" decoding="async" /> : <span class="free-mark epic"><Icon name="epic" size={26} /></span>}
+          <span><small><Icon name="epic" size={13} />Grátis na Epic</small><strong>{game.title}</strong><small>Até {day.format(game.end)}, {hour.format(game.end)}</small></span>
+          <Icon name="link" size={15} />
+        </a>
+      </li>
+    ))}
+    <li>
+      <a href="https://luna.amazon.com.br/" target="_blank" rel="noopener noreferrer">
+        <span class="free-mark luna"><Icon name="pad" size={30} /></span>
+        <span><small>Grátis com o Prime</small><strong>Amazon Luna</strong><small>Jogos de PC todo mês</small></span>
+        <Icon name="link" size={15} />
+      </a>
+    </li>
+  </ul>
+</section>

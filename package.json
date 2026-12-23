@@ -13,6 +13,7 @@
     "atualizar": "node scripts/atualizar.mjs",
     "xbox": "node scripts/atualizar-loja.mjs xbox",
     "steam": "node scripts/atualizar-loja.mjs steam",
+    "gratis": "node scripts/atualizar-gratis.mjs",
     "avisos": "node --env-file-if-exists=.env scripts/avisos-telegram.mjs",
     "curadoria:igdb": "node --env-file-if-exists=.env scripts/curadoria-igdb.mjs"
   },

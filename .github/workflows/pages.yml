@@ -9,6 +9,7 @@ on:
       - src/data/fichas-nintendo.json
       - src/data/fichas-steam.json
       - src/data/fichas-xbox.json
+      - src/data/gratis.json
       - src/data/historico.json
       - src/data/historico-steam.json
       - src/data/historico-xbox.json

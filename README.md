@@ -1,6 +1,6 @@
 # Zexy Games
 
-Portal de ofertas da Nintendo eShop Brasil e da loja Xbox Brasil, feito em Astro. A vitrine mostra preço em reais, porcentagem de desconto e data de término. Entre com Google para seguir jogos pela vitrine, pela busca ou pela ficha, inclusive a preço cheio. Conecte o Telegram para receber avisos de promoção.
+Portal de ofertas da Nintendo eShop Brasil, da loja Xbox Brasil e da Steam, feito em Astro. A vitrine mostra preço em reais, porcentagem de desconto e data de término. Entre com Google para seguir jogos pela vitrine, pela busca ou pela ficha, inclusive a preço cheio. Conecte o Telegram para receber avisos de promoção.
 
 ## Onde continuar
 
@@ -9,8 +9,10 @@ A pasta do projeto é `~/Documentos/Github/zexy/zexy-site`. O caminho antigo `~/
 - A prévia local está em `http://127.0.0.1:4738/`. Use Node.js 24 e rode `npm ci`, `npm run build` e `npm start` na pasta do projeto.
 - `npm run atualizar` percorre o filtro público **Ofertas** do catálogo brasileiro da Nintendo e revalida os destaques que não aparecem no índice. Antes de salvar, confere a contagem e a unicidade das entradas coletadas. `npm run catalogo` atualiza o índice da busca. `npm test` executa as verificações do catálogo.
 - `npm run xbox` lê a lista de jogos da loja Xbox Brasil e grava `xbox.json` (ofertas), `historico-xbox.json` (preços) e `fichas-xbox.json` (capas e capturas) em `src/data/`. O preço de assinante do Game Pass não entra. Um jogo que saiu da promoção é relido pelo ID para registrar o preço cheio.
-- `src/lib/lojas.js` reúne o que muda de uma loja para a outra. A loja de um jogo sai do fim do endereço: `-switch`, `-switch-2` ou `-xbox`. `src/lib/comparar.js` liga o mesmo jogo entre os consoles pelo nome, e a ficha mostra o preço em cada um.
-- Do Xbox, dá para seguir os jogos que já passaram por uma promoção desde 22/12/2026, porque são os que têm ficha. A tabela de listas do Supabase só aceita esses jogos depois da migração `202612220002_xbox.sql`.
+- `npm run steam` faz o mesmo com a Steam, pela API pública dela (`api.steampowered.com`), sem chave. Entram os 3 mil jogos mais procurados que estão em promoção, têm pelo menos 50 análises e não são de conteúdo sexual explícito. Quem já entrou continua no site, e o teto é de 4 mil páginas, porque a hospedagem aceita 20 mil arquivos (`scripts/steam.mjs`).
+- `npm run gratis` guarda em `src/data/gratis.json` os jogos que a Epic está dando de graça. A loja da Epic recusa robôs, e só essa lista é aberta. A Amazon Luna não vende jogos nem publica uma lista, por isso ela é só um atalho em `src/components/Gratis.astro`.
+- `src/lib/lojas.js` reúne o que muda de uma loja para a outra. A loja de um jogo sai do fim do endereço: `-switch`, `-switch-2`, `-xbox` ou `-steam`. `src/lib/comparar.js` liga o mesmo jogo entre as lojas pelo nome, e a ficha mostra o preço em cada uma. Para uma loja nova, crie o leitor dela em `scripts/`, usando `scripts/loja.mjs`, e inclua a loja em `scripts/atualizar-loja.mjs`, `src/lib/lojas.js` e `src/lib/colecoes.ts`.
+- Do Xbox e da Steam, dá para seguir os jogos que já passaram por uma promoção desde 22/12/2026, porque são os que têm ficha. A tabela de listas do Supabase só aceita esses jogos depois das migrações `202612220002_xbox.sql` e `202612220003_lojas.sql`.
 - A página principal e o guia de jogos até R$ 50 têm títulos próprios, endereços canônicos e sitemap. O guia usa a mesma coleta da vitrine.
 - Os cartões abrem a ficha da edição em `/jogos/<slug>/`. `npm run atualizar` alimenta `src/data/historico.json` com preços confirmados em reais, registra mudanças e mantém fichas que saíram da vitrine. O menor preço se refere ao período observado pelo Zexy. O número de pontos cresce com as próximas coletas. A busca abre a eShop para itens do índice que ainda não têm ficha.
 - Todas as fichas usam uma capa oficial, o histórico observado pelo Zexy e os campos técnicos que a Nintendo eShop Brasil fornece para o catálogo inteiro. Capturas oficiais da mesma edição aparecem em um carrossel quando disponíveis. `npm run fichas -- --catalogo` coleta as galerias pelo índice de ofertas e consulta as páginas que faltarem. `npm run fichas` consulta os destaques e `npm run fichas -- <slug>` atualiza uma ficha específica.
@@ -40,7 +42,7 @@ Quando o uso estiver coberto pelos termos, cadastre `IGDB_CLIENT_ID` e `IGDB_CLI
 
 - **Título, descrição e cartão de compartilhamento:** `src/components/Seo.astro` recebe os textos de cada página. Os da ficha saem de `src/lib/seo.js`. O preço fica na descrição, com a data final, e nunca no título.
 - **Preço para os buscadores:** cada ficha leva um `Product` com o preço em oferta e o prazo. Sem oferta, o preço só vai quando é o cheio.
-- **Páginas de promoção:** `/promocoes/<gênero>/` e `/promocoes/switch-2/` para o Switch, `/promocoes/xbox/` e `/promocoes/xbox-<gênero>/` para o Xbox. Um gênero ganha página quando o histórico tem 20 jogos dele (`src/lib/temas.js`).
+- **Páginas de promoção:** `/promocoes/<gênero>/` e `/promocoes/switch-2/` para o Switch, `/promocoes/xbox/` e `/promocoes/xbox-<gênero>/` para o Xbox, `/promocoes/steam/` e `/promocoes/steam-<gênero>/` para a Steam. Um gênero ganha página quando o histórico tem 20 jogos dele (`src/lib/temas.js`).
 - **Sitemap:** a data de cada ficha é a da última troca de preço.
 - **IndexNow:** a cada publicação, `scripts/indexnow.mjs` compara o sitemap no ar com o novo, e o `pages.yml` avisa o Bing só das páginas que mudaram. A chave fica em um arquivo público de `public/` e não é segredo. Uma falha nesse aviso não segura a publicação.
 
@@ -75,7 +77,7 @@ A ficha mostra a oferta de `src/data/shopee.json` quando ela está dentro do pra
 4. Configure `PUBLIC_SUPABASE_URL`, `SUPABASE_SECRET_KEY` e `TELEGRAM_BOT_TOKEN` no ambiente privado do serviço local `zexy-avisos.service`. O timer local roda a cada 30 minutos.
 5. Na conta do Zexy, conecte o Telegram e toque em **Iniciar** no bot. Siga uma edição com oferta ativa e execute o serviço local para validar o primeiro aviso. Rode novamente para verificar a deduplicação.
 
-O agendamento verifica apenas os jogos seguidos por contas com Telegram conectado. Os jogos que já têm ficha são consultados em lotes pelo ID, na Nintendo e no Xbox. Os outros exigem abrir a página de cada um, por até 10 minutos por execução. A reserva por conta, jogo e promoção evita envios repetidos. Um envio sem confirmação do Telegram ganha uma única nova tentativa depois de 10 minutos. Cada conta pode seguir até 300 jogos. O agendamento de avisos é independente da publicação da vitrine.
+O agendamento verifica apenas os jogos seguidos por contas com Telegram conectado. Os jogos que já têm ficha são consultados em lotes pelo ID, na loja de cada um. Os outros exigem abrir a página de cada um, por até 10 minutos por execução. A reserva por conta, jogo e promoção evita envios repetidos. Um envio sem confirmação do Telegram ganha uma única nova tentativa depois de 10 minutos. Cada conta pode seguir até 300 jogos. O agendamento de avisos é independente da publicação da vitrine.
 
 ## Projetos guardados
 

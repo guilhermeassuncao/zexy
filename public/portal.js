@@ -293,18 +293,24 @@
       }
     }
     find('.hero').hidden = watching;
+    find('.free-now').hidden = watching;
     find('#clear').hidden = !search.value;
     following.setAttribute('aria-pressed', String(watching));
     find('#ofertas').classList.toggle('watching', watching);
     find('.sort').hidden = watching;
     sort.disabled = !waitingForOffers && !total && !term;
     syncFilterControls(sidebar, filters);
-    for (const tab of document.querySelectorAll('[data-console]')) tab.setAttribute('aria-pressed', String(tab.dataset.console === platform));
+    const tabs = [...document.querySelectorAll('[data-console]')];
+    const chosenTab = tabs.find(tab => tab.dataset.console === platform);
+    const changedTab = chosenTab?.getAttribute('aria-pressed') !== 'true';
+    for (const tab of tabs) tab.setAttribute('aria-pressed', String(tab === chosenTab));
     choose.dataset.store = platform === 'all' ? 'all' : onPlatform(platform, 'Nintendo') ? 'nintendo' : platform.toLowerCase();
     choose.querySelector('.store-name').textContent = { all: 'Lojas', nintendo: 'Nintendo', xbox: 'Xbox', steam: 'Steam' }[choose.dataset.store];
     const filterCount = Object.keys(filters).filter(key => filters[key] !== defaultFilters[key]).length;
     find('#filter-count').textContent = filterCount;
     find('#filter-count').hidden = !filterCount;
+    // No celular as abas rolam para o lado, e a escolhida precisa aparecer. O contador ao lado muda o espaço delas.
+    if (chosenTab && changedTab) chosenTab.parentElement.scrollLeft = chosenTab.offsetLeft - chosenTab.parentElement.offsetLeft - 60;
     updateFilterLayout();
     if (filterDrawer.open) renderDraftFilters();
     find('#offers-title span').textContent = watching ? 'Seguindo' : 'Jogos em oferta';
@@ -490,7 +496,13 @@
       update();
     }
   };
+  // O jogo grátis some no fim do prazo, e o próximo já conhecido aparece no lugar.
+  const showFreeGames = () => {
+    for (const item of document.querySelectorAll('.free-now [data-end]')) item.hidden = Number(item.dataset.start) > Date.now() || Number(item.dataset.end) <= Date.now();
+  };
+  showFreeGames();
   setInterval(() => {
+    showFreeGames();
     if (nextExpiry <= Date.now()) update();
   }, 60000);
   window.addEventListener('popstate', readView);
