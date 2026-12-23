@@ -40,7 +40,7 @@ const picks = [
     <article>
       <small>Guias de compra · {catalogue.updatedAt.split('-').reverse().join('/')}</small>
       <h1>{title}</h1>
-      <a class="primary" href="../../index.html?preco=50#ofertas">Filtrar ofertas até R$ 50</a>
+      <a class="primary" href="../../index.html?console=Nintendo&preco=50#ofertas">Filtrar ofertas até R$ 50</a>
       <p>Para montar uma lista com orçamento de R$ 50, olhe primeiro o preço final. Um desconto de 80% em um jogo de R$ 300 ainda custa R$ 60. Já 25% em um de R$ 60 deixa o preço em R$ 45.</p>
       {picks.length>0 && <section><h2>Por onde começar</h2>{picks.map(pick=><p>{pick.text}</p>)}</section>}
       <h2>Destaques até R$ 50</h2>
@@ -55,7 +55,7 @@ const picks = [
       <h2>Como selecionamos</h2>
       <p>O Zexy Games consulta o filtro de ofertas do catálogo da <a href="https://www.nintendo.com/pt-br/store/sales-and-deals/">Nintendo eShop Brasil</a> e verifica também jogos selecionados nas páginas individuais. A lista inclui edições com preço promocional de até R$ 50 e data de término informada. A economia é a diferença em relação ao preço cheio da mesma edição.</p>
       <p>Confira o preço final na loja. A seleção muda a cada coleta e pode deixar de fora outras ofertas da eShop.</p>
-      <a class="primary" href="../../index.html?preco=50#ofertas">Ver todas até R$ 50</a>
+      <a class="primary" href="../../index.html?console=Nintendo&preco=50#ofertas">Ver todas até R$ 50</a>
     </article>
   </main>
   <footer>

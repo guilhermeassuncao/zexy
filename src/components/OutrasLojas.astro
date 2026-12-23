@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+import { storeOf } from '../lib/lojas.js';
+
+interface Props { games: { slug: string; platform: string; price: number; deal?: { regularPrice: number; price: number; endsAt: string } }[] }
+const { games } = Astro.props;
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+---
+<section class="shop-panel other-stores" aria-labelledby="other-stores-title">
+  <h2 id="other-stores-title">O mesmo jogo em outros consoles</h2>
+  <ul>
+    {games.map(({ slug, platform, price, deal }) => <li>
+      <a href={`../../jogos/${slug}/index.html`}>
+        <span class:list={['store-mark', storeOf(slug).key]}><Icon name={storeOf(slug).icon} size={17} /></span>
+        <span class="other-platform">{platform}<small>{storeOf(slug).link}</small></span>
+        {deal && <em>−{Math.round(100 * (1 - deal.price / deal.regularPrice))}%</em>}
+        <strong>{money.format(price)}</strong>
+        <Icon name="chevron" size={12} />
+      </a>
+    </li>)}
+  </ul>
+</section>
+<style>
+  .other-stores { margin-top: 14px; }
+  h2 { margin: 0 0 6px; font: 700 14px/1.3 Space, sans-serif; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li + li { border-top: 1px solid var(--line); }
+  a { display: flex; align-items: center; gap: 10px; min-height: 52px; }
+  a:hover strong, a:hover .other-platform { color: var(--lime); }
+  .other-platform { flex: 1; min-width: 0; font-weight: 700; font-size: 14px; }
+  .other-platform small { display: block; color: #bcaed2; font-size: 12px; font-weight: 500; }
+  .other-platform small::first-letter { text-transform: uppercase; }
+  em { padding: 2px 7px; border-radius: 5px; color: #192900; background: var(--lime); font-size: 12px; font-style: normal; font-weight: 800; }
+  strong { font-size: 17px; white-space: nowrap; }
+  a :global(.i-chevron) { transform: rotate(-90deg); color: #bcaed2; }
+</style>

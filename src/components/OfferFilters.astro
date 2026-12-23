@@ -8,7 +8,7 @@ interface Props {
 }
 const { genres, categories, location } = Astro.props;
 const groups = [
-  { key: 'platform', label: 'Console', choices: true, options: [['all', 'Todos os consoles'], ['Switch', 'Nintendo Switch'], ['Switch 2', 'Nintendo Switch 2']] },
+  { key: 'platform', label: 'Console', choices: true, options: [['all', 'Todos os consoles'], ['Nintendo', 'Switch e Switch 2'], ['Switch', 'Nintendo Switch'], ['Switch 2', 'Nintendo Switch 2'], ['Xbox', 'Xbox']] },
   { key: 'genre', label: 'Gênero', choices: location === 'sidebar', options: [['', 'Todos os gêneros'], ...genres.map(genre => [genre, genre])] },
   { key: 'category', label: 'Tipo de produto', choices: false, options: [['', 'Todos os tipos'], ...categories] },
   { key: 'price', label: 'Preço', choices: false, options: [['', 'Qualquer preço'], ['50', 'Até R$ 50'], ['100', 'Até R$ 100'], ['200', 'Até R$ 200'], ['200+', 'Acima de R$ 200']] },

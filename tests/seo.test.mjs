@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { descriptionLimit, gameSeo, productSchema, shareImage, titleLimit } from '../src/lib/seo.js';
+import { shareImage, stores } from '../src/lib/lojas.js';
+import { descriptionLimit, gameSeo, productSchema, titleLimit } from '../src/lib/seo.js';
 
 const plain = text => text.replace(/\u00a0/g, ' ');
 const offer = { price: 44.99, regularPrice: 59.99, endsAt: '2027-01-04T07:59:59Z' };
@@ -17,6 +18,15 @@ test('sem oferta, o texto fala em último preço e não promete desconto', () =>
   const seo = gameSeo({ name: 'Tunic', platform: 'Switch', lastPrice: 29.99 });
   assert.match(plain(seo.description), /^Último preço de Tunic para Switch na Nintendo eShop Brasil: R\$ 29,99\./);
   assert.doesNotMatch(`${seo.shareTitle} ${seo.description}`, /desconto|%/);
+});
+
+test('a ficha do Xbox fala da loja certa e não promete o aviso que ainda não existe', () => {
+  const game = { name: 'Tunic', platform: 'Xbox', store: stores.xbox, lastPrice: 44.99 };
+  const seo = gameSeo({ ...game, offer });
+  assert.equal(seo.title, 'Tunic para Xbox: preço e histórico | Zexy Games');
+  assert.match(plain(seo.description), /^Tunic para Xbox por R\$ 44,99, 25% de desconto na loja Xbox Brasil até 04\/01\/2027\./);
+  assert.doesNotMatch(`${seo.description} ${gameSeo(game).description}`, /eShop|Telegram|siga/);
+  assert.equal(gameSeo({ ...game, name: 'NHL 27 para XBOX Series X|S' }).title.match(/xbox/gi).length, 1);
 });
 
 test('o console não se repete quando já está no nome', () => {
@@ -45,6 +55,8 @@ test('a capa vira JPG de 1200 por 630, e endereço de fora não é aceito', () =
   assert.equal(shareImage(`${base}c_limit,w_768,q_auto,f_auto/store/a/b`), `${base}c_fill,w_1200,h_630,f_jpg,q_auto/store/a/b`);
   assert.equal(shareImage('https://exemplo.test/capa.jpg'), null);
   assert.equal(shareImage(null), null);
+  const xbox = 'https://store-images.s-microsoft.com/image/apps.1.2.abc';
+  assert.equal(shareImage(xbox), `${xbox}?w=1200&h=630&q=80&mode=crop&format=jpg`);
 });
 
 test('o preço para os buscadores vale até o fim da oferta, e promoção vencida fica de fora', () => {

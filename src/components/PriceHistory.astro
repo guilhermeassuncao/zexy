@@ -1,13 +1,15 @@
 ---
 import Icon from './Icon.astro';
 import type { ArchiveRecord, PriceObservation } from '../lib/editorial';
+import type { Store } from '../lib/lojas.js';
 
 interface Props {
   points: PriceObservation[];
   checkedAt: number;
   corrections: ArchiveRecord[];
+  store: Store;
 }
-const { points, checkedAt, corrections } = Astro.props;
+const { points, checkedAt, corrections, store } = Astro.props;
 const low = points.reduce((best, point) => point.price <= best.price ? point : best);
 const high = points.reduce((best, point) => point.price >= best.price ? point : best);
 const samePrice = low.price === high.price;
@@ -19,7 +21,7 @@ const iso = (time: number) => new Date(time).toISOString();
 ---
 <section class="price-history" id="historico" aria-labelledby="history-title">
   <div class="history-heading">
-    <h2 id="history-title"><Icon name="chart" size={23}/>Preços na eShop</h2>
+    <h2 id="history-title"><Icon name="chart" size={23}/>Preços na {store.brief}</h2>
     <p>Última coleta do Zexy em <time datetime={iso(checkedAt)}>{preciseDate.format(checkedAt)}</time></p>
   </div>
   <div class="history-body">
@@ -50,7 +52,7 @@ const iso = (time: number) => new Date(time).toISOString();
         </div>
       </div>
       <figcaption>
-        <span>● Coleta do Zexy na Nintendo eShop Brasil</span>
+        <span>● Coleta do Zexy na {store.inText}</span>
         {hasArchive && <span data-history-archive-key>● Preço antigo com fonte</span>}
         <span class="history-line-key" data-history-line-key hidden>Tracejado entre preços registrados</span>
       </figcaption>
@@ -59,14 +61,14 @@ const iso = (time: number) => new Date(time).toISOString();
       <summary>Ver datas, preços e fontes</summary>
       <table class="history-table">
         <thead>
-          <tr><th scope="col">Data e fonte</th><th scope="col">Preço na eShop</th><th scope="col">Desconto</th></tr>
+          <tr><th scope="col">Data e fonte</th><th scope="col">Preço na {store.brief}</th><th scope="col">Desconto</th></tr>
         </thead>
         <tbody>
           {points.toReversed().map(({time, price, regular, reference}) => (
             <tr data-price={price} data-checked={time} data-archive={reference ? '' : undefined}>
               <td>
                 <time datetime={reference?.date ?? iso(time)}>{reference ? shortDate.format(time) : preciseDate.format(time)}</time>
-                {reference ? <a href={reference.url} target="_blank" rel="noopener noreferrer">{reference.source} ↗</a> : <small>Zexy · Nintendo eShop</small>}
+                {reference ? <a href={reference.url} target="_blank" rel="noopener noreferrer">{reference.source} ↗</a> : <small>Zexy · {store.link}</small>}
               </td>
               <td>{money.format(price / 100)}</td>
               <td>{regular ? (price < regular ? `−${Math.round(100 * (1 - price / regular))}%` : 'Preço cheio') : '—'}</td>

@@ -32,3 +32,14 @@ test('a busca recebe os mesmos preços, prazos, gêneros e capas da coleta', () 
     if (firstCover) assert.deepEqual([firstCover, firstSmallCover], [cover, smallCover]);
   }
 });
+
+test('o jogo de Xbox leva o link da loja junto com a capa', () => {
+  const image = 'https://store-images.s-microsoft.com/image/apps.1.2.abc-def';
+  const offer = { id: '9NB8Z7TGS7LB', slug: 'jogo-xbox', title: 'Jogo', price: 10, regularPrice: 20, endsAt: '2027-01-05T07:59:59.000Z', genres: [], category: 'game',
+    cover: `${image}?w=768&h=432&q=80&mode=crop`, smallCover: `${image}?w=384&h=216&q=80&mode=crop` };
+  const [game] = plain(expandOffers(plain(compactOffers([offer], 1))));
+  assert.equal(game.platform, 'Xbox');
+  assert.equal(game.url, 'https://www.xbox.com/pt-BR/games/store/jogo/9NB8Z7TGS7LB');
+  assert.deepEqual([game.cover, game.smallCover], [offer.cover, offer.smallCover]);
+  assert.equal(plain(expandCover(coverBlocks([offer])[0]['jogo-xbox'])).url, game.url);
+});

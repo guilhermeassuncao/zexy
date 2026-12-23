@@ -7,7 +7,7 @@ const { path, title, description, shareTitle = title.replace(/ \| Zexy Games$/, 
 const url = new URL(path, Astro.site);
 const picture = new URL(image ?? '/midia/compartilhar.jpg', Astro.site);
 const data = [schema].flat().filter(Boolean);
-const alt = (image && imageAlt) || 'Zexy Games: promoções de Nintendo Switch e Switch 2 na eShop Brasil';
+const alt = (image && imageAlt) || 'Zexy Games: promoções de Nintendo Switch e Xbox no Brasil';
 ---
 <title>{title}</title>
 <meta name="description" content={description} />

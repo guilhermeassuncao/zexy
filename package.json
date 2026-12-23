@@ -11,6 +11,7 @@
     "start": "node scripts/servidor.mjs",
     "test": "node --test",
     "atualizar": "node scripts/atualizar.mjs",
+    "xbox": "node scripts/atualizar-xbox.mjs",
     "avisos": "node --env-file-if-exists=.env scripts/avisos-telegram.mjs",
     "curadoria:igdb": "node --env-file-if-exists=.env scripts/curadoria-igdb.mjs"
   },

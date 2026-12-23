@@ -7,12 +7,12 @@ import controller from '../../assets/zexy-games-icone.png';
 import BuscaJogos from '../../components/BuscaJogos.astro';
 import Icon from '../../components/Icon.astro';
 import Seo from '../../components/Seo.astro';
-import history from '../../data/historico.json';
+import { editions } from '../../lib/edicoes';
 import { byInitial } from '../../lib/indice.js';
 
 // Sem estas páginas, quase nenhuma ficha recebe um link em HTML e os buscadores só as acham pelo sitemap.
 export async function getStaticPaths() {
-  const groups = byInitial(history);
+  const groups = byInitial(editions);
   const initials = groups.map(([initial]) => initial);
   return groups.map(([initial, games]) => ({ params: { letra: initial }, props: { games, initials } }));
 }
@@ -23,7 +23,7 @@ const label = (initial: string) => initial.toUpperCase();
 const local = (src: string) => src.replace(/^\//, '../../');
 const logo = await getImage({ src: brand, width: 450, format: 'webp' });
 const favicon = await getImage({ src: controller, width: 64, format: 'png' });
-const title = `Jogos de Switch com ${letra === '0-9' ? 'números' : `a letra ${label(letra!)}`}`;
+const title = `Jogos de Switch e Xbox com ${letra === '0-9' ? 'números' : `a letra ${label(letra!)}`}`;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -32,7 +32,7 @@ const title = `Jogos de Switch com ${letra === '0-9' ? 'números' : `a letra ${l
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#100b1d" />
     <Seo path={`/catalogo/${letra}/`} title={`${title}: preços | Zexy Games`}
-      description={`${title} na Nintendo eShop Brasil. Abra a ficha para ver o preço em reais, o histórico e a data final da promoção.`} />
+      description={`${title}. Abra a ficha para ver o preço em reais, o histórico e a data final da promoção.`} />
     <link rel="icon" href={local(favicon.src)} />
     <link rel="stylesheet" href="../../portal.css" is:inline />
     <style is:inline set:html={`

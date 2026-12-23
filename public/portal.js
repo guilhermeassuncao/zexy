@@ -20,7 +20,7 @@
   let draftFilters = null;
   let sidebarExpanded = true;
   const filterChips = [...document.querySelectorAll('[data-clear-filter]')];
-  const filterLabels = { platform: { all: 'Todos os consoles', Switch: 'Nintendo Switch', 'Switch 2': 'Nintendo Switch 2' } };
+  const filterLabels = { platform: { all: 'Todos os consoles', Nintendo: 'Nintendo', Switch: 'Nintendo Switch', 'Switch 2': 'Nintendo Switch 2', Xbox: 'Xbox' } };
   for (const control of sidebar.querySelectorAll('[data-offer-filter]')) {
     const key = control.dataset.offerFilter;
     filterLabels[key] ||= {};
@@ -32,15 +32,16 @@
   const following = find('#following');
   const empty = find('#empty');
   const picker = find('#platforms');
+  const choose = find('#choose');
   const toast = find('.toast');
   let account = null;
   const prepare = games => games.map((game, position) => ({
     ...game, position, normalizedTitle: searchText(game.title),
-    alias: searchText(game.slug.replace(/-switch(-2)?$/, '')), end: Date.parse(game.endsAt),
+    alias: searchText(game.slug.replace(platformSuffix, '')), end: Date.parse(game.endsAt),
   }));
   let all = prepare(offers);
   let catalogState = all.length < totalOffers ? 'idle' : 'ready';
-  const initialCovers = new Map(offers.map(({ slug, cover, smallCover }) => [slug, { cover, smallCover }]));
+  const initialCovers = new Map(offers.map(({ slug, cover, smallCover, url }) => [slug, { cover, smallCover, url }]));
   const coverAt = createCoverLoader({ release, size: pageSize });
   const number = new Intl.NumberFormat('pt-BR');
   const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -67,7 +68,7 @@
     const requested = Number(params.get('pagina'));
     page = Number.isSafeInteger(requested) && requested > 0 ? requested - 1 : 0;
     returnSlug = params.get('voltar') || history.state?.card;
-    if (!/^[a-z0-9-]+-switch(-2)?$/.test(returnSlug)) returnSlug = null;
+    if (!gameSlug.test(returnSlug)) returnSlug = null;
     update();
   }
 
@@ -161,9 +162,10 @@
     update();
   });
 
-  async function showCover(image, game) {
+  async function showCover(image, game, link) {
     try {
-      if (!game.cover) Object.assign(game, await coverAt(game));
+      if (!game.cover || !game.url) Object.assign(game, await coverAt(game));
+      if (game.url) link.href = game.url;
       if (game.smallCover !== game.cover) image.srcset = `${game.smallCover} 384w, ${game.cover} 768w`;
       image.src = game.cover;
     } catch { /* O cartão continua útil sem a capa. */ }
@@ -172,8 +174,7 @@
   function createCard(game) {
     const card = template.content.firstElementChild.cloneNode(true);
     card.dataset.slug = game.slug;
-    showCover(card.querySelector('.cover img'), game);
-    card.querySelector('.system-flag b').hidden = game.platform !== 'Switch 2';
+    card.dataset.platform = game.platform;
     card.querySelector('.deal').textContent = `-${game.discount}%`;
     card.querySelector('.console-name').textContent = game.platform;
     const time = card.querySelector('time');
@@ -185,8 +186,13 @@
     card.querySelector('.prices s').textContent = money.format(game.regularPrice);
     card.querySelector('.prices strong').textContent = money.format(game.price);
     const link = card.querySelector('.buy a');
-    link.href = game.url;
-    link.setAttribute('aria-label', `Ver ${game.title} na Nintendo eShop`);
+    const store = game.platform === 'Xbox' ? 'loja Xbox' : 'Nintendo eShop';
+    link.href = game.url ?? gameLink.href;
+    link.title = `Ver na ${store}`;
+    link.setAttribute('aria-label', `Ver ${game.title} na ${store}`);
+    link.querySelector('span').textContent = game.platform === 'Xbox' ? 'Ver na loja' : 'eShop';
+    card.querySelector('.watch-card').hidden = !canFollow(game.slug);
+    showCover(card.querySelector('.cover img'), game, link);
     return card;
   }
 
@@ -209,7 +215,7 @@
     const term = search.value.trim();
     const score = term ? gameQuery(term) : null;
     return all.filter(game => game.end > now && !watching
-      && (selection.platform === 'all' || selection.platform === game.platform)
+      && onPlatform(game.platform, selection.platform)
       && (!selection.genre || game.genres.includes(selection.genre))
       && (!selection.category || selection.category === game.category)
       && (!selection.price || (selection.price === '200+' ? game.price > 200 : game.price <= Number(selection.price)))
@@ -295,6 +301,8 @@
     sort.disabled = !waitingForOffers && !total && !term;
     syncFilterControls(sidebar, filters);
     for (const tab of document.querySelectorAll('[data-console]')) tab.setAttribute('aria-pressed', String(tab.dataset.console === platform));
+    choose.dataset.store = platform === 'all' ? 'all' : platform === 'Xbox' ? 'xbox' : 'nintendo';
+    choose.querySelector('.store-name').textContent = { all: 'Lojas', nintendo: 'Nintendo', xbox: 'Xbox' }[choose.dataset.store];
     const filterCount = Object.keys(filters).filter(key => filters[key] !== defaultFilters[key]).length;
     find('#filter-count').textContent = filterCount;
     find('#filter-count').hidden = !filterCount;
@@ -309,7 +317,7 @@
     const summary = watching ? (watch.size() === 1 ? '1 jogo seguido' : `${watch.size()} jogos seguidos`) : results;
     find('#summary').textContent = waitingForOffers
       ? (catalogState === 'error' ? 'Não foi possível carregar todas as ofertas.' : 'Carregando ofertas…')
-      : term && watching ? 'Buscando na eShop' : summary;
+      : term && watching ? 'Buscando no catálogo' : summary;
     retryOffers.hidden = !waitingForOffers || catalogState !== 'error';
     empty.hidden = waitingForOffers || total > 0 || (watching && !term);
     if (waitingForOffers) {
@@ -454,7 +462,7 @@
       focusFilterToggle();
     }
   });
-  find('#choose').addEventListener('click', () => picker.showModal());
+  choose.addEventListener('click', () => picker.showModal());
   function changePage(step) {
     page += step;
     update();
@@ -466,7 +474,14 @@
   picker.addEventListener('click', event => {
     if (event.target === picker) picker.close();
   });
-  picker.querySelector('.platform-tile:not(:disabled)').addEventListener('click', () => showCollection(false));
+  for (const tile of picker.querySelectorAll('.platform-tile:not(:disabled)')) {
+    tile.addEventListener('click', () => {
+      showCollection(false);
+      filters.platform = tile.dataset.store;
+      update();
+      find('#ofertas').scrollIntoView();
+    });
+  }
   window.zexyLists = {
     notify,
     setAccount(user, entries) {

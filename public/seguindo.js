@@ -22,6 +22,14 @@ function gameQuery(term) {
   };
 }
 
+const gameSlug = /^[a-z0-9-]+-(?:switch(?:-2)?|xbox)$/;
+const platformSuffix = /-(?:switch(?:-2)?|xbox)$/;
+const platformOf = slug => slug.endsWith('-xbox') ? 'Xbox' : slug.endsWith('-switch-2') ? 'Switch 2' : 'Switch';
+// O filtro Nintendo reúne os dois consoles.
+const onPlatform = (platform, choice) => choice === 'all' || platform === choice || (choice === 'Nintendo' && platform !== 'Xbox');
+// Os avisos ainda só existem para a Nintendo.
+const canFollow = slug => !slug.endsWith('-xbox');
+
 // Desfaz o formato compacto criado por src/lib/busca.js.
 function expandOffers(payload) {
   return payload.slugs.map((slug, position) => {
@@ -33,8 +41,8 @@ function expandOffers(payload) {
       genres: payload.genre[position].map(genre => payload.genres[genre]),
       category: payload.categories[payload.category[position]],
       discount: Math.round(100 * (1 - price / regularPrice)),
-      platform: slug.endsWith('-switch-2') ? 'Switch 2' : 'Switch',
-      url: `https://www.nintendo.com/pt-br/store/products/${slug}/`,
+      platform: platformOf(slug),
+      ...(canFollow(slug) && { url: `https://www.nintendo.com/pt-br/store/products/${slug}/` }),
       ...(payload.covers[position] && expandCover(payload.covers[position])),
     };
   });
@@ -42,6 +50,11 @@ function expandOffers(payload) {
 
 function expandCover(entry) {
   if (Array.isArray(entry)) return { cover: entry[0], smallCover: entry[1] };
+  const xbox = entry.match(/^x\/([A-Z0-9]+)\/(.+)$/);
+  if (xbox) {
+    const picture = width => `https://store-images.s-microsoft.com/image/${xbox[2]}?w=${width}&h=${width * 9 / 16}&q=80&mode=crop`;
+    return { cover: picture(768), smallCover: picture(384), url: `https://www.xbox.com/pt-BR/games/store/jogo/${xbox[1]}` };
+  }
   const address = width => `https://assets.nintendo.com/image/upload/c_limit,w_${width},q_auto,f_auto/store/software/${entry}`;
   return { cover: address(768), smallCover: address(384) };
 }
@@ -87,7 +100,6 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
   const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
   const deadline = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
   const currency = value => money.format(value);
-  const platformOf = slug => slug.endsWith('-switch-2') ? 'Switch 2' : 'Switch';
   const onSale = game => game?.price < game?.regularPrice && (!game.endsAt || Date.parse(game.endsAt) > Date.now());
   const local = location.protocol === 'file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
   const api = location.protocol === 'file:' ? 'http://127.0.0.1:4738/api/preco' : './api/preco';
@@ -108,7 +120,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
   function readLocal(key) {
     try {
       const saved = JSON.parse(localStorage.getItem(key) || '[]');
-      return new Map(saved.filter(([slug, state]) => /^[a-z0-9-]+-switch(-2)?$/.test(slug) && state));
+      return new Map(saved.filter(([slug, state]) => gameSlug.test(slug) && state));
     } catch { return new Map(); }
   }
   function setAccount(user, slugs) {
@@ -139,7 +151,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
 
   function titleOf(slug) {
     return tracked.get(slug)?.title || known.get(slug)?.title ||
-      slug.replace(/(-7\d{13})?-switch(-2)?$/, '').split('-').filter(Boolean)
+      slug.replace(/(-7\d{13})?-(switch(-2)?|xbox)$/, '').split('-').filter(Boolean)
         .map((word,i) => {
           if (i && ['a','of','the','and','in','to','for','de','da','do'].includes(word)) return word;
           if (word === 'pokemon') return 'Pokémon';
@@ -171,8 +183,8 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
       searchable = Object.assign([...new Set([...known.keys(), ...index || []])], { known: known.size, index });
     }
     for (const slug of searchable) {
-      if (platform !== 'all' && platformOf(slug) !== platform) continue;
-      if (!aliases.has(slug)) aliases.set(slug, searchText(slug.replace(/-switch(-2)?$/, '')));
+      if (!onPlatform(platformOf(slug), platform)) continue;
+      if (!aliases.has(slug)) aliases.set(slug, searchText(slug.replace(platformSuffix, '')));
       const rank = score(slug, '', aliases.get(slug));
       if (rank >= 0) results.push({ slug, rank });
     }
@@ -213,12 +225,13 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
     const button = node.querySelector('.follow');
     const cover = known.get(slug)?.cover || game?.cover;
     node.dataset.slug = slug;
+    node.dataset.platform = platformOf(slug);
+    button.hidden = !canFollow(slug);
     const productLink = node.querySelector('a');
     const hasDetails = withDetails.has(slug);
     productLink.href = hasDetails ? `./jogos/${slug}/index.html` : store + slug + '/';
     if (hasDetails) productLink.removeAttribute('target');
     node.querySelector('.row-info small').textContent = platformOf(slug);
-    node.querySelector('.system-flag b').hidden = platformOf(slug) !== 'Switch 2';
     node.querySelector('.row-info strong').textContent = title;
     const img = node.querySelector('img');
     img.onload = () => { img.hidden = false; };
@@ -251,7 +264,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
       }
       value.title = 'Consultado em ' + new Date(game.checkedAt).toLocaleDateString('pt-BR', { timeZone:'UTC' });
     } else {
-      detail.textContent = local ? 'Consultando…' : 'Ver preço na eShop';
+      detail.textContent = !canFollow(slug) ? 'Fora de promoção' : local ? 'Consultando…' : 'Ver preço na eShop';
     }
     if (failed.has(slug)) {
       detail.textContent = value.textContent ? 'Último preço conhecido' : 'Preço indisponível';
@@ -288,18 +301,18 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
       loadIndex();
       results = matches(term, platform);
       if (!watching) results = results.filter(slug => !offerSlugs.has(slug));
-      heading.textContent = total ? 'Outros resultados na eShop' : 'Jogos na eShop';
+      heading.textContent = total ? 'Outros resultados' : 'Jogos fora de promoção';
       hint.textContent = 'Siga um jogo para ver aqui quando ele entrar em promoção.';
       if (results.length || !index) find('#empty').hidden = true;
       if (!results.length) {
-        if (indexError) hint.textContent = 'O índice da eShop está indisponível. Tente recarregar a página.';
+        if (indexError) hint.textContent = 'O catálogo está indisponível. Tente recarregar a página.';
         else if (!index) hint.textContent = 'Buscando no catálogo…';
         else panel.hidden = true;
       }
     } else {
       const first = !tracked.size;
-      results = (first ? [...known.keys()].slice(0,6) : [...tracked.keys()])
-        .filter(slug => platform === 'all' || platformOf(slug) === platform)
+      results = (first ? [...known.keys()].filter(canFollow).slice(0,6) : [...tracked.keys()])
+        .filter(slug => onPlatform(platformOf(slug), platform))
         .sort((a,b) => Number(onSale(tracked.get(b))) - Number(onSale(tracked.get(a))));
       heading.textContent = first ? 'Sugestões para seguir' : 'Seus jogos';
       hint.textContent = local ? 'Conferimos os preços ao abrir o site e a cada hora com a página aberta.'
@@ -341,8 +354,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
   }
 
   function schedule(slug) {
-    if (!local) return;
-    if (waiting.has(slug)) return;
+    if (!local || !canFollow(slug) || waiting.has(slug)) return;
     queue.add(slug);
     drain();
   }

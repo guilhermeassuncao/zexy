@@ -8,16 +8,17 @@ import BuscaJogos from '../../components/BuscaJogos.astro';
 import Icon from '../../components/Icon.astro';
 import ListaPromocoes from '../../components/ListaPromocoes.astro';
 import Seo from '../../components/Seo.astro';
-import catalogue from '../../data/offers.json';
-import history from '../../data/historico.json';
+import { editions } from '../../lib/edicoes';
 import { breadcrumbSchema } from '../../lib/seo.js';
 import { saleThemes, themeOffers } from '../../lib/temas.js';
-import { getOffers } from '../../lib/vitrine';
+import { getOffers, updatedAt } from '../../lib/vitrine';
 
 export async function getStaticPaths() {
-  const themes = saleThemes(history);
+  const themes = saleThemes(editions);
   const offers = await getOffers();
-  return themes.map(theme => ({ params: { tema: theme.slug }, props: { theme, themes, games: themeOffers(theme, offers) } }));
+  return themes.map(theme => ({ params: { tema: theme.slug }, props: { theme, games: themeOffers(theme, offers),
+    // Os gêneros da mesma loja e a porta de entrada da outra.
+    themes: themes.filter(other => other.store === theme.store || !other.genre) } }));
 }
 
 const { theme, themes, games } = Astro.props;
@@ -31,7 +32,7 @@ const biggest = Math.max(...games.map(game => game.discount));
 // Na vitrine entram também DLC e pacotes. Aqui os jogos completos vêm primeiro.
 const shown = [...games.filter(game => game.category === 'game'), ...games.filter(game => game.category !== 'game')].slice(0, 48);
 const summary = games.length > 1
-  ? `${count} ofertas na Nintendo eShop Brasil, a partir de ${lowest} e com até ${biggest}% de desconto.`
+  ? `${count} ofertas na ${theme.store.inText}, a partir de ${lowest} e com até ${biggest}% de desconto.`
   : 'Nenhuma promoção confirmada na última coleta. Veja os outros gêneros.';
 ---
 <!doctype html>
@@ -67,7 +68,7 @@ const summary = games.length > 1
       <h2>Destaques</h2>
       <ListaPromocoes games={shown} eager={4} />
       {games.length > shown.length && <p class="all"><a class="primary" href={`../../index.html?${theme.search}#ofertas`}>Ver as {count} ofertas</a></p>}
-      <p class="checked">Preços consultados em {catalogue.updatedAt.split('-').reverse().join('/')}. Confira o valor final na Nintendo eShop.</p>
+      <p class="checked">Preços consultados em {updatedAt.split('-').reverse().join('/')}. Confira o valor final na loja.</p>
     </main>
     <footer><div class="frame">
       <p>Zexy Games · Projeto independente</p>
@@ -95,7 +96,7 @@ const summary = games.length > 1
   @media (max-width: 700px) {
     .sale-page { padding-top: 28px; }
     /* Uma linha que desliza, com o gênero aberto na frente, para os jogos aparecerem na primeira tela. */
-    .sale-page nav { flex-wrap: nowrap; margin-inline: -6.8vw; padding: 4px 6.8vw; overflow-x: auto; scrollbar-width: none; }
+    .sale-page nav { flex-wrap: nowrap; margin-inline: -12px; padding: 4px 12px; overflow-x: auto; scrollbar-width: none; }
     .sale-page nav a { flex: none; }
     .sale-page nav a[aria-current] { order: -1; }
     h2 { margin-top: 24px; }

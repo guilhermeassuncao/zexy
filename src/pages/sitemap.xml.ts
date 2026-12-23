@@ -1,17 +1,18 @@
 import type { APIRoute } from 'astro';
 import catalogue from '../data/offers.json';
-import history from '../data/historico.json';
+import xbox from '../data/xbox.json';
+import { editions } from '../lib/edicoes';
 import { byInitial } from '../lib/indice.js';
 import { saleThemes } from '../lib/temas.js';
+import { checkedAt } from '../lib/vitrine';
 
 // O Google só leva a data a sério quando ela acompanha uma mudança de verdade. Por isso a ficha usa
 // a última troca de preço, e não a da coleta, e as páginas de texto ficam sem data.
 export const GET: APIRoute = ({ site }) => {
-  const editions: Record<string, { title: string; prices: number[][] }> = history;
-  const collected = catalogue.checkedAt;
+  const collected = { nintendo: catalogue.checkedAt, xbox: xbox.checkedAt };
   const pages: [path: string, changedAt?: number][] = [
-    ['/', collected], ['/guias/jogos-switch-ate-50-reais/', collected], ['/como-funciona/'], ['/privacidade/'],
-    ...saleThemes(history).map(({ path }): [string, number] => [path, collected]),
+    ['/', checkedAt], ['/guias/jogos-switch-ate-50-reais/', collected.nintendo], ['/como-funciona/'], ['/privacidade/'],
+    ...saleThemes(editions).map(({ path, store }): [string, number] => [path, collected[store.key]]),
     ...byInitial(editions).map(([initial, games]): [string, number] => [
       `/catalogo/${initial}/`, Math.max(...games.map(({ slug }) => editions[slug].prices[0][0]))]),
     ...Object.entries(editions).map(([slug, { prices }]): [string, number] => [`/jogos/${encodeURIComponent(slug)}/`, prices.at(-1)![0]]),

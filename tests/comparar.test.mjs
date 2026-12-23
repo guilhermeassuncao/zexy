@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { gameKey, sameGame } from '../src/lib/comparar.js';
+
+test('o nome fica igual sem o que cada loja acrescenta', () => {
+  const same = [
+    ['Grand Theft Auto V (Xbox One e Xbox Series X|S)', 'Grand Theft Auto V'],
+    ['DAVE THE DIVER™', 'Dave the Diver'],
+    ["Baldur's Gate", 'Baldur’s Gate'],
+    ['Hollow Knight: Silksong - Nintendo Switch 2 Edition', 'Hollow Knight Silksong'],
+    ['Persona 5 Royal para Nintendo Switch', 'Persona 5 Royal'],
+    ['NHL 27 Standard Edition para XBOX Series X|S', 'NHL 27'],
+    ['Edição Standard do EA SPORTS FC™ 27 para Xbox One & Xbox Series X|S', 'EA SPORTS FC™ 27'],
+    ['Ori & the Blind Forest', 'Ori and the Blind Forest'],
+  ];
+  for (const [a, b] of same) assert.equal(gameKey(a), gameKey(b), `${a} / ${b}`);
+  assert.notEqual(gameKey('Mortal Kombat 11'), gameKey('Mortal Kombat 11 Ultimate'));
+  assert.notEqual(gameKey('Hades'), gameKey('Hades II'));
+  assert.notEqual(gameKey('Hollow Knight: Deluxe Edition'), gameKey('Hollow Knight'));
+});
+
+test('liga a mesma edição entre as lojas, sem misturar tipos nem nomes repetidos', () => {
+  const others = sameGame({
+    'hades-switch': { title: 'Hades', category: 'game' }, 'hades-xbox': { title: 'Hades', category: 'game' },
+    'hades-switch-2': { title: 'HADES', category: 'game' },
+    'trilha-switch': { title: 'Hades', category: 'dlc' },
+    'inside-switch': { title: 'Inside', category: 'game' }, 'inside-1-xbox': { title: 'INSIDE', category: 'game' }, 'inside-2-xbox': { title: 'Inside', category: 'game' },
+  });
+  assert.deepEqual(others('hades-switch').sort(), ['hades-switch-2', 'hades-xbox']);
+  assert.deepEqual(others('trilha-switch'), []);
+  assert.deepEqual(others('inside-switch'), []);
+  assert.deepEqual(others('inside-1-xbox'), []);
+});

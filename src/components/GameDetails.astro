@@ -1,16 +1,18 @@
 ---
 import Icon from './Icon.astro';
 import type { GameEditorial } from '../lib/editorial';
+import type { Store } from '../lib/lojas.js';
 
 interface Props {
-  eshop: string;
+  product: string;
+  store: Store;
   platform: string;
   productType: string;
   facts: { label: string; value: string }[];
   themes: { slug: string; label: string }[];
   igdb?: GameEditorial;
 }
-const { eshop, platform, productType, facts, themes, igdb } = Astro.props;
+const { product, store, platform, productType, facts, themes, igdb } = Astro.props;
 const rating = igdb?.ratings?.find(entry => entry.source === 'IGDB');
 const scores = rating?.metrics ?? [];
 const time = igdb?.duration?.source === 'IGDB' ? igdb.duration : undefined;
@@ -37,7 +39,7 @@ function formatDuration(minutes: number) {
       {themes.length > 0 && <div><dt>Gênero</dt><dd class="genre-links">{themes.map(({ slug, label }) => <a href={`../../promocoes/${slug}/index.html`}>{label}</a>)}</dd></div>}
       {facts.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
     </dl>
-    <a class="detail-source" href={eshop} target="_blank" rel="noopener noreferrer">Dados da Nintendo eShop <Icon name="link" size={13} /></a>
+    <a class="detail-source" href={product} target="_blank" rel="noopener noreferrer">Dados da {store.link} <Icon name="link" size={13} /></a>
   </div>
   {igdbUrl && (scores.length > 0 || hasDurations) && <section class="fact-panel igdb-panel" aria-labelledby="igdb-title">
     <h3 id="igdb-title">Dados do IGDB</h3>

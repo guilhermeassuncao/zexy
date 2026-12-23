@@ -3,7 +3,7 @@
   const back = document.querySelector('.back-offers');
   const from = document.referrer && new URL(document.referrer);
   if (back && from && from.origin === location.origin && ['/', '/index.html'].includes(from.pathname)) {
-    const slug = document.querySelector('#game-follow')?.dataset.slug;
+    const slug = document.body.dataset.slug;
     const target = new URL(back.href);
     let source = from.searchParams;
     try {
@@ -23,7 +23,7 @@
     back.href = target.href;
   }
   if (back && from && from.origin === location.origin && from.pathname.startsWith('/guias/jogos-switch-ate-50-reais/')) {
-    back.href = '../../index.html?preco=50#ofertas';
+    back.href = '../../index.html?console=Nintendo&preco=50#ofertas';
   }
   if (back && from && from.origin === location.origin && from.pathname.startsWith('/promocoes/')) back.href = from.pathname;
   const copy = document.querySelector('.copy-link');

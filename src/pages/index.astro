@@ -11,12 +11,12 @@ import Conta from '../components/Conta.astro';
 import OfferCard from '../components/OfferCard.astro';
 import OfferFilters from '../components/OfferFilters.astro';
 import Seo from '../components/Seo.astro';
-import SwitchBadge from '../components/SwitchBadge.astro';
-import catalogue from '../data/offers.json';
-import history from '../data/historico.json';
+import PlatformBadge from '../components/PlatformBadge.astro';
 import suggestions from '../data/sugestoes.json';
+import { editions } from '../lib/edicoes';
+import { stores } from '../lib/lojas.js';
 import { saleThemes } from '../lib/temas.js';
-import { getOffers } from '../lib/vitrine';
+import { checkedAt, getOffers, updatedAt } from '../lib/vitrine';
 import { pageSize } from '../lib/busca.js';
 
 const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/capas/*.jpg', { eager: true });
@@ -40,15 +40,18 @@ const examples = await Promise.all(suggestions.map(async game => {
     : ('cover' in game && typeof game.cover === 'string' ? game.cover : null);
   return { ...game, cover };
 }));
-const release = process.env.GITHUB_SHA?.slice(0, 12) ?? catalogue.checkedAt;
+const release = process.env.GITHUB_SHA?.slice(0, 12) ?? checkedAt;
 const gamesJson = JSON.stringify({
-  offers: offers.slice(0, pageSize), totalOffers: offers.length, examples, checkedAt: catalogue.checkedAt, release,
+  offers: offers.slice(0, pageSize), totalOffers: offers.length, examples, checkedAt, release,
 }).replace(/</g, '\\u003c');
 const platforms = [
   { name: 'Nintendo', icon: 'switch', color: '#ff414f', live: true },
+  { name: 'Xbox', icon: 'xbox', color: '#36bc69', live: true },
   { name: 'PlayStation', icon: 'playstation', color: '#5087ff', live: false },
-  { name: 'Xbox', icon: 'xbox', color: '#36bc69', live: false },
 ] as const;
+const themes = saleThemes(editions);
+const themeGroups = Object.values(stores).map(store => ({ store, themes: themes.filter(theme => theme.store === store) }))
+  .filter(group => group.themes.length);
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -56,8 +59,8 @@ const platforms = [
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#100b1d" />
-  <Seo path="/" title="Promoções de Switch e Switch 2 na eShop Brasil | Zexy Games"
-    description="Veja os jogos de Nintendo Switch e Switch 2 em promoção na eShop Brasil, com preço em reais e data final. Siga um jogo e receba o aviso no Telegram."
+  <Seo path="/" title="Promoções de Nintendo Switch e Xbox no Brasil | Zexy Games"
+    description="Veja os jogos de Nintendo Switch, Switch 2 e Xbox em promoção no Brasil, com preço em reais, data final e histórico. Compare o preço entre as lojas."
     schema={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Zexy Games', alternateName: 'Zexy', url: 'https://zexy.com.br/' }} />
   <link rel="icon" type="image/png" sizes="64x64" href={local(favicon.src)} />
   <style is:inline set:html={`
@@ -83,9 +86,9 @@ const platforms = [
           <Icon name="bell" size={21}/><span>Seguindo</span><b id="unread" hidden></b>
         </button>
         <span class="divider"></span>
-        <button id="choose" aria-haspopup="dialog" aria-controls="platforms" aria-label="Plataforma atual Nintendo, escolher plataforma">
-          <span class="switch-mark"><Icon name="switch" size={21} /></span>
-          <span>Nintendo</span><Icon name="chevron" size={15} />
+        <button id="choose" data-store="all" aria-haspopup="dialog" aria-controls="platforms" title="Escolher a loja">
+          <span class="store-mark"><Icon name="bag" size={19} /><Icon name="switch" size={21} /><Icon name="xbox" size={21} /></span>
+          <span class="store-name">Lojas</span><Icon name="chevron" size={15} />
         </button>
       <Conta />
       </nav>
@@ -105,8 +108,8 @@ const platforms = [
         <span class="glint"></span><span class="glint"></span><span class="glint"></span>
       </div>
       <div class="frame hero-copy">
-        <h1 id="hero-title">Mais jogo.<br/><em>Menos gasto.</em><span class="sr-only"> Ofertas da Nintendo eShop para Switch e Switch 2</span></h1>
-        <p>As melhores ofertas da Nintendo eShop Brasil.</p>
+        <h1 id="hero-title">Mais jogo.<br/><em>Menos gasto.</em><span class="sr-only"> Ofertas de Nintendo Switch, Switch 2 e Xbox</span></h1>
+        <p>As melhores ofertas de Nintendo e Xbox no Brasil.</p>
         <div class="hero-actions">
           <a class="primary" href="#ofertas">Explorar ofertas <Icon name="down" size={19} /></a>
           <a class="guide-link" href="./index.html?preco=50#ofertas">Jogos até R$ 50</a>
@@ -119,10 +122,10 @@ const platforms = [
           <Icon name="fire" size={34} /><Icon name="bell" size={30} />
           <span>Jogos em oferta</span>
         </h2>
-        <form role="search" id="search-form" aria-label="Catálogo da Nintendo eShop">
+        <form role="search" id="search-form" aria-label="Catálogo de jogos">
           <label class="search" for="search">
             <Icon name="search" size={21} />
-            <input id="search" type="search" autocomplete="off" placeholder="Buscar jogos na eShop" aria-label="Buscar jogos" aria-keyshortcuts="/" />
+            <input id="search" type="search" autocomplete="off" placeholder="Buscar jogos" aria-label="Buscar jogos" aria-keyshortcuts="/" />
             <kbd aria-hidden="true">/</kbd>
           </label>
           <button type="button" id="clear" aria-label="Limpar busca" hidden><Icon name="close" size={16} /></button>
@@ -139,6 +142,7 @@ const platforms = [
           <button type="button" data-console="all" aria-pressed="true">Todos</button>
           <button type="button" data-console="Switch" aria-pressed="false"><Icon name="switch" size={15} />Switch</button>
           <button type="button" data-console="Switch 2" aria-pressed="false"><Icon name="switch" size={15} />Switch 2</button>
+          <button type="button" data-console="Xbox" aria-pressed="false"><Icon name="xbox" size={15} />Xbox</button>
         </div>
       </div>
       <div class="offer-layout">
@@ -193,7 +197,7 @@ const platforms = [
       <template id="watch-template">
         <article class="watch-row">
           <a target="_blank" rel="noopener noreferrer">
-            <span class="thumb"><Icon name="switch" size={27}/><img alt="" hidden /><SwitchBadge /></span>
+            <span class="thumb"><Icon name="switch" size={27}/><Icon name="xbox" size={27}/><img alt="" hidden /><PlatformBadge /></span>
             <span class="row-info">
               <span class="row-meta">
                 <small></small>
@@ -215,13 +219,16 @@ const platforms = [
       </template>
         </div>
       </div>
-      <p class="snapshot">Preços consultados em <time datetime={catalogue.updatedAt}>{catalogue.updatedAt.split('-').reverse().join('/')}</time>. Confira o valor final na Nintendo eShop.</p>
+      <p class="snapshot">Preços consultados em <time datetime={updatedAt}>{updatedAt.split('-').reverse().join('/')}</time>. Confira o valor final na loja.</p>
     </section>
     <section class="frame sale-themes" aria-labelledby="themes-title">
       <h2 id="themes-title">Promoções por gênero</h2>
-      <nav aria-label="Promoções por gênero">
-        {saleThemes(history).map(({ slug, label }) => <a href={`./promocoes/${slug}/index.html`}>{label}</a>)}
-      </nav>
+      {themeGroups.map(({ store, themes }) => <>
+        <h3 id={`themes-${store.key}`}><Icon name={store.icon} size={17} />{store.console}</h3>
+        <nav aria-labelledby={`themes-${store.key}`}>
+          {themes.map(({ slug, label }) => <a href={`./promocoes/${slug}/index.html`}>{label}</a>)}
+        </nav>
+      </>)}
     </section>
   </main>
   <footer>
@@ -257,7 +264,7 @@ const platforms = [
       <h2 id="dialog-title">Escolha seu lado</h2>
       <div class="platform-grid">
         {platforms.map(platform => (
-          <button class="platform-tile" disabled={!platform.live} style={`--console:${platform.color}`}>
+          <button class="platform-tile" data-store={platform.name} disabled={!platform.live} style={`--console:${platform.color}`}>
             <span><Icon name={platform.icon} size={32}/></span>
             <strong>{platform.name}</strong><small>{platform.live ? 'Ver ofertas' : 'Em breve'}</small>
           </button>

@@ -5,8 +5,13 @@
 export const pageSize = 36;
 const nintendoCovers = 'https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/';
 
-// As capas guardadas no site têm uma versão menor própria. Nas da Nintendo, basta trocar a largura.
-function compactCover({ cover, smallCover }) {
+const xboxCover = /^https:\/\/store-images\.s-microsoft\.com\/image\/([a-zA-Z0-9.-]+)\?/;
+
+// As capas guardadas no site têm uma versão menor própria. Nas das lojas, basta trocar a largura.
+// O link do Xbox usa o código do produto, que não comprime. Por isso ele também vem com a capa.
+function compactCover({ id, cover, smallCover }) {
+  const image = cover.match(xboxCover)?.[1];
+  if (image) return `x/${id}/${image}`;
   return cover.startsWith(nintendoCovers) ? cover.slice(nintendoCovers.length) : [cover, smallCover];
 }
 

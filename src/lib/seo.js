@@ -1,3 +1,5 @@
+import { stores } from './lojas.js';
+
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const day = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'America/Sao_Paulo' });
 
@@ -11,40 +13,35 @@ const firstThatFits = (options, limit) => options.find(text => text.length <= li
 /**
  * Textos da ficha para a busca e para o link compartilhado. O preço fica fora do título,
  * porque o buscador pode demorar a ler a página de novo; na descrição ele vai com a data final.
- * @param {{ name: string, platform: string, lastPrice: number,
+ * @param {{ name: string, platform: string, store?: import('./lojas.js').Store, lastPrice: number,
  *   offer?: { price: number, regularPrice: number, endsAt: string } }} game preços em reais
  */
-export function gameSeo({ name, platform, lastPrice, offer }) {
+export function gameSeo({ name, platform, store = stores.nintendo, lastPrice, offer }) {
   const title = name.replace(/\s+/g, ' ').trim();
-  const full = /\bswitch\b/i.test(title) ? title : `${title} para ${platform}`;
+  const full = new RegExp(`\\b${store.console}\\b`, 'i').test(title) ? title : `${title} para ${platform}`;
   const pageTitle = firstThatFits([
     `${full}: preço e histórico | Zexy Games`, `${full}: preço e histórico`, `${full}: preço`, full,
   ], titleLimit);
   if (!offer) {
-    const start = `Último preço de ${full} na Nintendo eShop Brasil: ${money.format(lastPrice)}.`;
+    const start = `Último preço de ${full} na ${store.inText}: ${money.format(lastPrice)}.`;
     return {
       title: pageTitle, shareTitle: `${title}: preço e histórico`,
       description: firstThatFits([
-        `${start} Veja o histórico e siga o jogo para saber quando entrar em promoção.`, `${start} Veja o histórico de preços.`, start,
+        ...(store === stores.nintendo ? [`${start} Veja o histórico e siga o jogo para saber quando entrar em promoção.`] : []),
+        `${start} Veja o histórico de preços.`, start,
       ], descriptionLimit),
     };
   }
   const price = money.format(offer.price);
   const discount = Math.round(100 * (1 - offer.price / offer.regularPrice));
   const cut = discount > 0 ? `, ${discount}% de desconto` : '';
-  const start = `${full} por ${price}${cut} na eShop Brasil até ${day.format(new Date(offer.endsAt))}.`;
+  const start = `${full} por ${price}${cut} na ${store.brief} Brasil até ${day.format(new Date(offer.endsAt))}.`;
   return {
     title: pageTitle, shareTitle: `${title} por ${price}${discount > 0 ? ` (−${discount}%)` : ''}`,
     description: firstThatFits([
-      `${start} Veja o histórico de preços e receba avisos no Telegram.`, `${start} Veja o histórico de preços.`, start,
+      ...(store === stores.nintendo ? [`${start} Veja o histórico de preços e receba avisos no Telegram.`] : []), `${start} Veja o histórico de preços.`, start,
     ], descriptionLimit),
   };
-}
-
-/** Pede à Nintendo a capa em JPG no tamanho do cartão de compartilhamento. @param {string | null} cover */
-export function shareImage(cover) {
-  const match = cover?.match(/^(https:\/\/assets\.nintendo\.com\/image\/upload\/)[^/]*[_,][^/]*\/(.+)$/);
-  return match ? `${match[1]}c_fill,w_1200,h_630,f_jpg,q_auto/${match[2]}` : null;
 }
 
 const site = 'https://zexy.com.br';
@@ -61,9 +58,9 @@ export const breadcrumbSchema = steps => ({
  * Preço no formato que os buscadores leem. Sem oferta, o preço só vai quando é o cheio:
  * o valor de uma promoção que já acabou enganaria quem busca.
  * @param {{ id: string, slug: string, name: string, description: string, image: string | null, publisher?: string | null,
- *   genres?: string[], store: string, lastPrice: number, lastRegular: number, offer?: { price: number, endsAt: string } }} game
+ *   genres?: string[], store: string, seller?: string, lastPrice: number, lastRegular: number, offer?: { price: number, endsAt: string } }} game
  */
-export function productSchema({ id, slug, name, description, image, publisher, genres, store, lastPrice, lastRegular, offer }) {
+export function productSchema({ id, slug, name, description, image, publisher, genres, store, seller = stores.nintendo.name, lastPrice, lastRegular, offer }) {
   const price = offer ? offer.price : lastPrice === lastRegular ? lastPrice : null;
   if (price === null || !image) return null;
   return {
@@ -74,7 +71,7 @@ export function productSchema({ id, slug, name, description, image, publisher, g
     offers: {
       '@type': 'Offer', url: store, price: price.toFixed(2), priceCurrency: 'BRL', availability: 'https://schema.org/InStock',
       ...(offer && { priceValidUntil: new Date(offer.endsAt).toISOString() }),
-      seller: { '@type': 'Organization', name: 'Nintendo eShop Brasil' },
+      seller: { '@type': 'Organization', name: seller },
     },
   };
 }

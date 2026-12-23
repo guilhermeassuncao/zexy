@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
-import SwitchBadge from './SwitchBadge.astro';
+import PlatformBadge from './PlatformBadge.astro';
+import { storeOf } from '../lib/lojas.js';
 
 interface Props {
   game?: { id: string; slug: string; title: string; platform: string; price: number;
@@ -8,18 +9,19 @@ interface Props {
   eager?: boolean;
 }
 const { game, eager = false } = Astro.props;
+const store = game && storeOf(game.slug);
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
 ---
-<article class="card" data-id={game?.id} data-slug={game?.slug}>
+<article class="card" data-id={game?.id} data-slug={game?.slug} data-platform={game?.platform}>
   <div class="cover">
     <img src={game?.cover} srcset={game && game.smallCover !== game.cover ? `${game.smallCover} 384w, ${game.cover} 768w` : undefined} sizes="(max-width: 349px) 92vw, (max-width: 760px) 48vw, 360px" alt="" width="768" height="432" loading={eager ? 'eager' : 'lazy'} />
-    <SwitchBadge platform={game?.platform} />
+    <PlatformBadge />
     <span class="deal">{game && `-${game.discount}%`}</span>
   </div>
   <div class="card-body">
     <div class="meta">
-      <span><Icon name="switch" size={15}/><span class="console-name">{game?.platform}</span></span>
+      <span><Icon name="switch" size={15}/><Icon name="xbox" size={15}/><span class="console-name">{game?.platform}</span></span>
       <span><Icon name="clock" size={13}/><time datetime={game?.endsAt}>{game && `Até ${date.format(new Date(game.endsAt))}`}</time></span>
     </div>
     <h3><a class="card-game" href={game && `./jogos/${game.slug}/index.html`}>{game?.title}</a></h3>
@@ -28,11 +30,11 @@ const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit'
         <s>{game && money.format(game.regularPrice)}</s>
         <strong>{game && money.format(game.price)}</strong>
       </div>
-      <button class="watch-card" aria-label={game && `Seguir ${game.title}`} aria-pressed="false" title="Seguir este jogo">
+      <button class="watch-card" hidden={store?.key === 'xbox'} aria-label={game && `Seguir ${game.title}`} aria-pressed="false" title="Seguir este jogo">
         <Icon name="bell" size={17}/><span>Seguir</span>
       </button>
-      <a href={game?.url} target="_blank" rel="noopener noreferrer" aria-label={game && `Ver ${game.title} na Nintendo eShop`} title="Ver na Nintendo eShop">
-        <span>eShop</span><Icon name="link" size={18}/>
+      <a href={game?.url} target="_blank" rel="noopener noreferrer" aria-label={game && `Ver ${game.title} na ${store!.link}`} title={store && `Ver na ${store.link}`}>
+        <span>{store?.key === 'xbox' ? 'Ver na loja' : 'eShop'}</span><Icon name="link" size={18}/>
       </a>
     </div>
   </div>

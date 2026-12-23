@@ -23,6 +23,7 @@
 .game-heading h1.long-name { font-size: clamp(36px,3.3vw,48px) }
 .game-console { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; font-size: 13px; font-weight: 600; color: #ddd1ee; overflow-wrap: anywhere }
 .game-console span { display: flex; gap: 7px; align-items: center; background: #d60c26; color: white; border-radius: 5px; padding: 5px 9px; font-weight: 700; font-size: 12px }
+.game-console .xbox { background: #107c10 }
 .game-purchase { grid-area: purchase; align-self: start }
 .game-art { grid-area: gallery; align-self: start; min-width: 0 }
 .game-image-stage { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 12px 36px #0a051d61,0 0 0 1px #dfc5ff42 }

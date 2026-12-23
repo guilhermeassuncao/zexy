@@ -62,7 +62,10 @@ nav { gap: 24px; flex-shrink: 0; font-weight: 700; font-size: 15px }
 .divider { height: 24px; width: 1px; background: #3e3152 }
 #choose { height: 44px; gap: 10px; padding: 0 13px 0 9px }
 #choose .i-chevron { margin-left: 5px; color: #e6dbf7 }
-.switch-mark { background: #ed1626; border-radius: 5px; display: grid; width: 27px; height: 27px; place-items: center }
+.store-mark { background: #ed1626; border-radius: 5px; display: grid; flex: none; width: 27px; height: 27px; place-items: center }
+[data-store=all] .store-mark { background: #6a35b1 }
+[data-store=xbox] .store-mark, .store-mark.xbox { background: #107c10 }
+#choose:not([data-store=all]) .i-bag, #choose:not([data-store=nintendo]) .i-switch, #choose:not([data-store=xbox]) .i-xbox { display: none }
 #choose:hover { border-color: #9468cd; background-color: #32234e }
 
 /* Cenário e tipografia do título */
@@ -176,6 +179,9 @@ h2 .icon { filter: drop-shadow(0 3px #34133d) }
   background: #e60012; color: #fff; border-bottom-right-radius: 5px;
   gap: 1px; padding: 5px 6px; box-shadow: 0 1px 4px #19042140;
 }
+/* O cartão traz os dois símbolos e mostra o da plataforma dele. */
+[data-platform=Xbox] .i-switch, [data-platform]:not([data-platform=Xbox]) .i-xbox, [data-platform]:not([data-platform="Switch 2"]) .system-flag b { display: none }
+[data-platform=Xbox] .system-flag { background: #107c10 }
 .system-flag svg { width: var(--symbol); height: var(--symbol) }
 .system-flag b { font: 700 var(--symbol)/1 Space, sans-serif; letter-spacing: -.045em }
 .deal {
@@ -194,9 +200,10 @@ h2 .icon { filter: drop-shadow(0 3px #34133d) }
 .prices s { font-size: 13px; color: #afa3c3; text-decoration-thickness: 1px }
 .prices strong { font-size: 25px; font-weight: 700; line-height: 1.08; color: var(--lime); letter-spacing: -.04em }
 .buy a { position: relative; z-index: 2; background: #372153; color: #e3caff; display: flex; justify-content: center; align-items: center; gap: 6px; min-width: 44px; min-height: 44px; padding-inline: 13px; font-weight: 700; font-size: 14px; border-radius: 7px }
+[data-platform=Xbox] .buy a { grid-column: 1/-1 }
 @container (max-width: 200px) {
   .buy a { padding: 0 }
-  .buy a span { display: none }
+  [data-platform]:not([data-platform=Xbox]) .buy a span { display: none }
 }
 @container (max-width: 162px) {
   .prices { flex-direction: column; align-items: flex-start }
@@ -235,12 +242,13 @@ dialog h2 { justify-content: center; margin: 20px 0 24px }
 .platform-tile { display: grid; justify-items: center; gap: 10px; border-radius: 8px; padding: 20px 4px; background-color: #130e26; border: 1px solid var(--console) }
 .platform-tile span { padding: 8px; display: grid; place-items: center; background: var(--console); border-radius: 9px }
 .platform-tile:disabled { opacity: .7 }
-.platform-tile:not(:disabled):hover { background: #481934 }
+.platform-tile:not(:disabled):hover { background: color-mix(in srgb, var(--console) 24%, #130e26) }
 .platform-tile small { color: #d8cde7 }
 .platform-tile:not(:disabled) small { color: var(--lime) }
 .toast { position: fixed; z-index: 5; bottom: 24px; left: 50%; translate: -50% 0; width: max-content; max-width: 90%; padding: 13px 20px; border-radius: 6px; border: 1px solid #9865d9; background: #2b1847; box-shadow: 0 4px 18px #0005; font-size: 14px; text-align: center; pointer-events: none }
 .sale-themes { padding-block: 6px 46px }
 .sale-themes h2 { margin-bottom: 16px; font-size: clamp(28px,4vw,36px) }
+.sale-themes h3 { display: flex; align-items: center; gap: 8px; margin: 20px 0 10px; font-size: 16px }
 .sale-themes nav { flex-wrap: wrap; gap: 6px }
 .sale-themes a { display: grid; place-items: center; min-height: 44px; padding: 0 13px; border: 1px solid var(--line); border-radius: 6px; font-size: 14px }
 .sale-themes a:hover { border-color: #a363f6 }
@@ -300,7 +308,7 @@ footer .i-down { transform: rotate(180deg) }
   nav { gap: 8px }
   #choose { margin-left: 3px; font-size: 14px; padding: 0 9px; height: 39px; gap: 6px }
   #choose .i-chevron { margin: 0 }
-  .switch-mark { width: 25px; height: 25px }
+  .store-mark { width: 25px; height: 25px }
   .scene img { object-position: 66% center }
   .hero-copy { min-height: 234px; padding-block: 18px }
   .hero-copy p { font-size: 15px }
