@@ -61,7 +61,7 @@ A página inicial traz só a primeira página de ofertas. Ao buscar, filtrar ou 
 O site saiu do GitHub Pages porque ele não aceita sites voltados a transações comerciais. O plano gratuito da Cloudflare não cobra por acesso a arquivos estáticos e aceita até 20 mil arquivos por versão.
 
 - **Publicação:** o GitHub Actions gera o site e o envia pelo `wrangler.jsonc`, com os segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` do repositório. A coleta usa o mesmo caminho.
-- **Domínio:** continua registrado no Registro.br e usa os servidores de DNS da Cloudflare. Os quatro registros `A` do GitHub Pages continuam lá. A nuvem laranja do primeiro (`185.199.108.153`) vale para os quatro, e a rota do `wrangler.jsonc` responde na frente deles. Desligar essa nuvem devolve o site para a cópia de reserva. O `www` redireciona para `zexy.com.br` por uma regra criada no painel.
+- **Domínio:** continua registrado no Registro.br e usa os servidores de DNS da Cloudflare. Os quatro registros `A` do GitHub Pages continuam lá. A nuvem laranja do primeiro (`185.199.108.153`) vale para os quatro, e a rota do `wrangler.jsonc` responde na frente deles. Desligar essa nuvem devolve o site para a cópia de reserva. O `www` ainda aponta para o GitHub Pages, que redireciona para `zexy.com.br`. Antes de retirar a cópia de reserva, ele precisa de uma regra de redirecionamento na Cloudflare.
 - **Robôs:** os de busca e de IA ficam liberados no painel. Um bloqueio ali tira o site da busca do ChatGPT, mesmo com o `robots.txt` aberto.
 - **Reserva:** o `pages.yml` ainda publica uma cópia no GitHub Pages, para voltar atrás. Ela precisa sair antes do primeiro link de afiliado.
 
