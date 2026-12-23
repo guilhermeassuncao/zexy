@@ -183,9 +183,7 @@
 9-years-of-shadows-switch
 90-soccer-switch
 9000-diamond-pack-70050000052431-switch
-911-cannibal-switch
 911-operator-switch
-911-prey-switch
 99-percent-cant-spot-it-common-sense-battle-switch
 99vidas-definitive-edition-switch
 9th-dawn-remake-switch
@@ -379,9 +377,6 @@ aca-neogeo-waku-waku-7-switch
 aca-neogeo-world-heroes-perfect-switch
 aca-neogeo-world-heroes-switch
 aca-neogeo-zed-blade-switch
-academic-stories-1-70050000050407-switch
-academic-stories-2-70050000050436-switch
-academic-stories-3-70050000050437-switch
 acceptance-switch
 access-denied-escape-switch
 accessory-25-glasses-70050000032223-switch
@@ -885,7 +880,6 @@ ai-tycoon-switch
 aidan-in-danger-switch
 ailuri-switch
 aim-for-1-million-influencer-dream-switch
-aimis-secrets-70050000049958-switch
 air-aces-switch
 air-battle-switch
 air-bounce-the-jump-n-run-challenge-switch
@@ -1325,12 +1319,6 @@ anime-avatars-70050000057273-switch
 anime-beauty-girl-puzzle-extended-edition-switch
 anime-beauty-girl-puzzle-love-game-history-adventure-switch
 anime-boys-dating-the-night-before-christmas-and-the-tree-switch
-anime-clock-switch
-anime-codex-collection-4-in-1-switch
-anime-codex-final-pose-switch
-anime-codex-shy-girls-switch
-anime-codex-triple-pleasure-switch
-anime-codex-whispered-lips-switch
 anime-dance-off-around-the-world-switch
 anime-dance-off-dungeons-and-dancers-switch
 anime-dance-off-ghost-party-switch
@@ -2737,7 +2725,6 @@ beach-paradise-70050000057350-switch
 beach-volleyball-boys-hot-spike-switch
 beach-volleyball-challenge-switch
 beach-volleyball-girls-hot-spike-switch
-beach-yui-70050000052080-switch
 beachy-waves-hairstyle-70050000025339-switch
 beacon-pines-switch
 beagle-training-pack-70050000054091-switch
@@ -2861,9 +2848,6 @@ best-of-upscale-studio-bundle-5-in-1-switch
 best-served-cold-switch
 best-sniper-legacy-dino-hunt-and-shooter-3d-switch
 best-sniper-shooting-hunter-switch
-best-stories-1-70050000050100-switch
-best-stories-2-70050000050102-switch
-best-stories-3-70050000050103-switch
 bestial-reception-switch
 betomis-switch
 better-listening-better-connections-switch
@@ -3207,7 +3191,6 @@ blitz-smash-ultimate-switch
 blizzard-arcade-collection-switch
 blob-quest-switch
 blobufo-switch
-block-and-shot-switch
 block-blaster-dx-switch
 block-buster-billy-switch
 block-dlc-1-70050000012202-switch
@@ -3518,7 +3501,6 @@ boti-byteland-overclocked-artbook-70050000048892-switch
 boti-byteland-overclocked-deluxe-edition-switch
 boti-byteland-overclocked-soundtrack-70050000048891-switch
 boti-byteland-overclocked-switch
-bottle-logic-puzzle-switch
 bottle-tap-switch
 bottled-potion-set-70050000028003-switch
 botworld-odyssey-switch
@@ -4078,7 +4060,6 @@ calico-complete-switch
 calico-neat-things-70050000052994-switch
 calico-switch
 caligo-switch
-call-of-beauty-switch
 call-of-cthulhu-switch
 call-of-duty-modern-warfare-4-standard-edition-70070000038823-switch-2
 call-of-duty-modern-warfare-4-vault-edition-switch-2
@@ -4484,14 +4465,12 @@ cards-lie-switch
 cards-of-the-dead-switch
 cards-pack-1-70050000038199-switch
 cards-pack-1-70050000048637-switch
-cards-pack-1-70050000049970-switch
 cards-pack-1-70050000065383-switch
 cards-pack-1-70050000069247-switch
 cards-pack-1-70050000070021-switch
 cards-pack-1-70050000073959-switch
 cards-pack-2-70050000038198-switch
 cards-pack-2-70050000048638-switch
-cards-pack-2-70050000049971-switch
 cards-pack-2-70050000065384-switch
 cards-pack-2-70050000070025-switch
 cards-pack-2-70050000071007-switch
@@ -4704,9 +4683,6 @@ catch-beshi-scooping-game-switch
 catch-the-stars-switch
 catch-to-fish-switch
 catching-spirits-switch
-catgirls-midnight-paradise-switch
-catgirls-neon-city-switch
-catgirls-secret-operation-switch
 catgotchi-virtual-pet-deluxe-edition-switch
 catgotchi-virtual-pet-switch
 cathedral-switch
@@ -4977,7 +4953,6 @@ checkers-master-switch
 checkers-minimal-switch
 checkers-quest-bundle-switch
 cheek-tusk-face-paint-70050000027506-switch
-cheerful-puppy-tsubaki-70050000047528-switch
 cheerleader-costume-in-2-color-varieties-usable-by-either-machine-girl-70050000061112-switch-2
 cheerleaders-boys-naughty-school-spirit-switch
 cheerleaders-girls-naughty-school-spirit-switch
@@ -5085,7 +5060,6 @@ chippy-switch
 chippys-stash-switch
 chips-challenge-switch
 chivalware-switch-2
-chiyo-70050000040864-switch
 cho-aniki-bakuretsu-ranto-hen-switch
 cho-aniki-collection-switch
 cho-jin-switch
@@ -5307,7 +5281,6 @@ cleaning-pack-70050000072915-switch
 cleaning-queens-2-sparkling-palace-switch
 cleaning-queens-switch
 cleaning-up-switch
-cleaning-yui-70050000042372-switch
 clear-bonus-early-unlock-dlc-70050000052115-switch
 clear-it-you-can-switch
 clearing-blade-switch
@@ -6584,7 +6557,6 @@ cyber-city-science-crime-mystery-switch
 cyber-clock-70050000031872-switch
 cyber-engine-switch
 cyber-hook-switch
-cyber-love-story-switch
 cyber-mission-switch
 cyber-neon-bundle-switch
 cyber-pool-switch
@@ -7228,7 +7200,6 @@ demon-turf-bundle-switch
 demon-turf-neon-splash-switch
 demon-turf-switch
 demon-turf-switch-2
-demoness-ayame-70050000044084-switch
 demoniaca-everlasting-night-switch
 demonic-designations-summoner-titles-70050000054038-switch
 demonic-designations-summoner-titles-70050000056746-switch-2
@@ -7814,9 +7785,6 @@ doki-doki-family-switch
 doki-doki-literature-club-plus-switch
 doki-monsters-fairy-island-adventure-switch
 doki-monsters-quest-switch
-doku-girls-2-switch
-doku-girls-3-switch
-doku-girls-switch
 dokyusei-bangin-summer-home-edition-switch
 dole-logo-sticker-ball-70050000054051-switch
 doll-defenders-switch
@@ -8204,7 +8172,6 @@ draw-and-go-switch
 draw-king-switch-2
 draw-li-switch
 draw-pack-draw-by-hand-unwind-and-recharge-15-plus-whiteboards-70050000074702-switch
-draw-rider-remake-switch
 draw-save-puzzle-switch
 draw-shooter-switch
 drawful-2-switch
@@ -8245,7 +8212,6 @@ dreamland-solitaire-dragons-fury-switch
 dreamland-solitaire-switch
 dreamless-girl-deluxe-edition-switch
 dreamless-girl-switch
-dreamless-switch
 dreamout-switch
 dreams-of-a-geisha-switch
 dreamscaper-switch
@@ -8678,7 +8644,6 @@ edna-and-harvey-harveys-new-eyes-switch
 edna-and-harvey-the-breakout-anniversary-edition-switch
 educational-family-games-switch
 educational-games-for-kids-switch
-eerie-darkness-70050000051187-switch
 effugium-70050000028384-switch
 efootball-kick-off-switch-2
 egg-over-it-fall-flat-from-the-top-switch
@@ -8772,7 +8737,6 @@ emergency-call-the-attack-squad-switch
 emergency-driver-simulator-switch
 emergency-rush-switch
 emerland-solitaire-2-collectors-edition-switch
-emikos-secrets-70050000050039-switch
 emils-magic-training-part-1-70050000054102-switch
 emils-magic-training-part-2-70050000054103-switch
 emils-magic-training-part-3-70050000054105-switch
@@ -9361,7 +9325,6 @@ fairy-tail-dungeons-switch
 fairy-tail-season-pass-70070000010765-switch
 fairy-tail-switch
 fairy-tale-fighters-switch
-fairy-whale-switch
 fairytale-theatre-momotaros-adventure-switch
 fairywood-survivors-switch
 faith-the-unholy-trinity-switch
@@ -9435,7 +9398,6 @@ famous-duo-bundle-switch
 fancy-solitaire-switch
 fangtopia-switch-2
 fantasian-neo-dimension-switch
-fantastic-beasts-70050000051186-switch
 fantastical-mystery-adventure-ultimate-jumbo-jet-murder-case-switch
 fantasy-70050000070096-switch
 fantasy-70050000082560-switch
@@ -10474,8 +10436,6 @@ four-kings-video-poker-switch
 fowl-damage-switch
 fox-costume-70050000025077-switch
 fox-mask-hunter-layered-armor-piece-70050000025327-switch
-foxy-akane-70050000042017-switch
-foxy-etsuko-70050000045877-switch
 foxyland-collection-switch
 foxyrush-switch
 foxys-coin-hunt-switch
@@ -10768,7 +10728,6 @@ funny-farm-animal-jigsaw-puzzle-game-for-kids-and-toddlers-switch
 funny-folks-cafe-switch
 funny-hamster-cafe-switch
 funny-jokes-switch
-funny-moments-70050000051242-switch
 funny-sunny-switch
 funny-truck-switch
 funtasia-switch
@@ -10912,7 +10871,6 @@ game-the-strongest-job-is-apparently-not-a-hero-or-a-sage-but-an-appraiser-provi
 game-type-dx-switch
 game-with-balls-switch
 gamedec-definitive-edition-switch
-gamer-etsuko-70050000052076-switch
 gamer-professor-and-mecha-girl-costumes-70050000043856-switch
 games-advent-calendar-2025-bundle-switch
 games-advent-calendar-25-days-25-surprises-switch
@@ -10952,7 +10910,6 @@ garden-of-the-sea-switch
 garden-pack-70050000052128-switch
 garden-paws-switch
 garden-puzzle-70050000037606-switch
-garden-queen-shirayuki-70050000052079-switch
 garden-simulator-switch
 garden-story-switch
 garden-witch-life-switch
@@ -11460,12 +11417,6 @@ golden-sunshine-beside-you-switch
 golden-tee-arcade-classics-switch
 golden-warden-switch
 golem-lights-switch
-golf-ball-set-1-70050000051631-switch
-golf-ball-set-2-70050000051675-switch
-golf-ball-set-3-70050000051676-switch
-golf-ball-set-4-70050000051677-switch
-golf-ball-set-5-70050000051679-switch
-golf-ball-set-6-70050000051681-switch
 golf-club-nostalgia-and-the-cub-bundle-switch
 golf-club-nostalgia-switch
 golf-club-wasteland-aspire-inas-tale-bundle-switch
@@ -11690,7 +11641,6 @@ great-ambition-of-the-slimes-switch
 great-baggi-crest-hairstyle-70050000025340-switch
 great-expedition-pack-70050000005725-switch
 great-god-grove-switch
-great-warriors-70050000051185-switch
 greed-2-forbidden-experiments-switch
 greed-3-old-enemies-returning-switch
 greed-series-switch
@@ -12017,7 +11967,6 @@ harry-potter-quidditch-champions-deluxe-edition-switch
 harry-potter-quidditch-champions-deluxe-pack-70050000048477-switch
 harry-potter-quidditch-champions-firebolt-supreme-broom-skin-70050000048478-switch
 harry-potter-quidditch-champions-switch
-harus-secrets-70050000050041-switch
 harvest-cafe-switch
 harvest-days-switch
 harvest-moon-30th-anniversary-pack-70050000082487-switch
@@ -12322,8 +12271,6 @@ hidden-in-my-paradise-plus-hidden-around-the-world-bundle-switch
 hidden-in-my-paradise-switch
 hidden-in-plain-sight-switch
 hidden-kittens-kingdom-of-cats-switch
-hidden-legends-2-switch
-hidden-legends-switch
 hidden-object-adventure-bundle-2-switch
 hidden-object-adventure-bundle-3-switch
 hidden-object-adventure-bundle-switch
@@ -12430,7 +12377,6 @@ hinoa-hunter-layered-armor-set-70050000038012-switch
 hinoa-long-hairstyle-70050000032055-switch
 hip-hop-70050000050500-switch
 hip-hop-vol-2-70050000050501-switch
-hippo-little-red-riding-hood-switch
 hiragana-word-challenge-switch
 hirai-nya-switch
 hirelings-and-landmarks-70050000064024-switch
@@ -13088,8 +13034,6 @@ idol-hell-switch
 idol-manager-switch
 idol-pose-set-70050000026621-switch
 idol-stage-70050000031105-switch
-idol-symphony-switch
-idol-tsubaki-70050000044106-switch
 idoldays-switch
 if-found-switch
 if-my-heart-had-wings-switch
@@ -14020,8 +13964,6 @@ kitty-cat-adventures-bundle-switch
 kitty-crew-pack-70050000084506-switch
 kitty-farm-island-switch
 kitty-patrol-paw-showtime-switch
-kitty-rose-70050000042051-switch
-kitty-shirayuki-70050000045874-switch
 kiyo-bunny-tyranny-switch
 kizuna-ai-touch-the-beat-dlc-costume-1-hello-world-2020-70050000042040-switch
 kizuna-ai-touch-the-beat-dlc-costume-2-a-i-party-2018-70050000042041-switch
@@ -14266,7 +14208,6 @@ kuukiyomi-4-consider-it-nintendo-switch-2-edition-upgrade-pack-switch-2
 kuukiyomi-4-consider-it-plus-dire-situations-dlc-bundle-switch
 kuukiyomi-4-consider-it-switch
 kuukiyomi-consider-it-world-thailand-ver-switch
-kuznetsk-1997-detective-visual-novel-switch
 kuzunoha-village-trainings-70050000054033-switch
 kuzunoha-village-trainings-70050000056740-switch-2
 kvark-switch
@@ -14311,7 +14252,6 @@ lake-nintendo-switch-2-edition-switch-2
 lake-nintendo-switch-2-edition-upgrade-pack-switch-2
 lake-seasons-greetings-70050000065226-switch
 lake-switch
-lakeside-fairways-70050000046691-switch
 lakeview-cabin-collection-switch
 lalulu-island-survival-switch
 lambs-on-the-road-the-beginning-switch
@@ -14989,7 +14929,6 @@ littlewood-switch
 live-a-live-switch
 live-by-the-sword-tactics-switch
 live-event-pass-dlc-70050000050331-switch
-live-factory-switch
 live-the-posh-hunter-life-luxury-furniture-set-70050000031221-switch
 lively-party-pack-70050000049725-switch
 livestream-2-escape-from-togaezuka-happy-place-switch
@@ -15040,7 +14979,6 @@ lone-fungus-switch
 lone-mclonegan-a-western-adventure-switch
 lone-ruin-switch
 lonely-guardian-switch
-lonely-kitty-ran-70050000047525-switch
 lonely-mountains-downhill-complete-bundle-switch
 lonely-mountains-downhill-eldfjall-island-70050000023340-switch
 lonely-mountains-downhill-misty-peak-70050000034855-switch
@@ -15199,7 +15137,6 @@ love-and-legends-switch
 love-anime-boys-club-language-and-date-zodiac-signs-switch
 love-at-first-sight-switch
 love-chronicles-70050000050328-switch
-love-collection-4-in-1-switch
 love-death-and-mummies-zombie-romance-visual-novel-switch
 love-delivery-switch
 love-esquire-switch
@@ -15811,11 +15748,6 @@ medical-herbs-bundle-bio-inc-redemption-plus-weedcraft-inc-switch
 medical-lab-science-anime-doctor-love-in-the-public-hospital-switch
 medical-lab-science-anime-nurse-love-in-the-public-hospital-switch
 medieval-castle-siege-defense-vs-invaders-switch
-medieval-fantasy-jigsaw-puzzle-emperor-edition-switch
-medieval-fantasy-jigsaw-puzzle-graph-edition-switch
-medieval-fantasy-jigsaw-puzzle-king-edition-switch
-medieval-fantasy-jigsaw-puzzle-knight-edition-switch
-medieval-fantasy-jigsaw-puzzle-switch
 medieval-grandmaster-tavern-board-battle-switch
 medieval-lords-switch
 medieval-market-simulator-switch
@@ -17731,7 +17663,6 @@ night-in-the-woods-switch
 night-lights-switch
 night-ops-modern-assault-switch
 night-reverie-switch
-night-rider-ran-70050000044104-switch
 night-slashers-remake-switch
 night-strike-resistance-ww2-switch
 night-striker-gear-switch
@@ -19832,7 +19763,6 @@ play-and-learn-my-first-kanji-switch
 play-and-learn-my-first-katakana-switch
 play-and-learn-my-first-korean-switch
 play-doh-create-abcs-switch
-playful-etsuko-70050000042374-switch
 please-be-happy-switch
 please-fix-the-road-switch
 please-touch-the-artwork-2-switch
@@ -20119,18 +20049,6 @@ portal-knights-portal-pioneer-pack-70050000000761-switch
 portal-knights-switch
 portal-knights-weddings-and-galas-70050000011801-switch
 portal-switch
-portraits-pack-1-70050000067228-switch
-portraits-pack-1-70050000068342-switch
-portraits-pack-1-70050000068347-switch
-portraits-pack-1-70050000068349-switch
-portraits-pack-2-70050000068758-switch
-portraits-pack-2-70050000069942-switch
-portraits-pack-2-70050000070007-switch
-portraits-pack-2-70050000070239-switch
-portraits-pack-3-70050000069943-switch
-portraits-pack-3-70050000071245-switch
-portraits-pack-3-70050000071509-switch
-portraits-pack-3-70050000071894-switch
 portuguese-br-voice-pack-70050000061653-switch-2
 portuguese-language-pack-70050000030567-switch
 possessor-s-switch-2
@@ -20228,7 +20146,6 @@ pragmata-deluxe-edition-switch-2
 pragmata-mega-man-pack-70050000077501-switch-2
 pragmata-shelter-variety-pack-70050000059628-switch-2
 pragmata-switch-2
-prairie-greens-70050000046689-switch
 precious-pets-pack-70050000022869-switch
 prehistoric-decoration-70050000071006-switch
 prehistoric-fish-pack-and-aquarium-70050000071559-switch
@@ -20502,8 +20419,6 @@ puppet-of-pain-switch
 puppy-balloon-ride-switch
 puppy-cars-games-for-kids-edition-animal-adventure-switch
 puppy-cross-switch
-puppy-nanami-70050000042019-switch
-puppy-yui-70050000045875-switch
 pups-and-purrs-animal-hospital-switch
 pups-and-purrs-pet-shop-switch
 pupus-adventure-park-switch
@@ -20610,14 +20525,6 @@ puzzle-plowing-a-field-switch
 puzzle-quest-immortal-edition-switch
 puzzle-vacations-ireland-switch
 puzzle-wars-switch
-puzzle-world-bundle-switch
-puzzle-world-cute-cats-switch
-puzzle-world-funny-dogs-switch
-puzzle-world-neko-girls-switch
-puzzle-x-elegant-girls-switch
-puzzle-x-fashion-girls-switch
-puzzle-x-luxury-girls-switch
-puzzle-x-premium-girls-switch
 puzzlecore-switch
 puzzlepet-feed-your-cat-switch
 puzzlerio-switch
@@ -21078,11 +20985,6 @@ real-estate-simulator-from-bum-to-millionaire-office-redesign-70050000080809-swi
 real-estate-simulator-from-bum-to-millionaire-street-survival-switch
 real-estate-simulator-from-bum-to-millionaire-switch
 real-farm-premium-edition-switch
-real-girls-burning-whisper-switch
-real-girls-forbidden-glow-switch
-real-girls-midnight-desire-switch
-real-girls-silent-heat-switch
-real-girls-velvet-flame-switch
 real-time-battle-shogi-online-switch
 real-truck-simulator-usa-and-ultimate-4x4-offroad-and-real-car-driving-simulator-bundle-switch
 real-truck-simulator-usa-car-games-cash-infusion-pack-70050000051766-switch
@@ -21241,7 +21143,6 @@ rento-fortune-switch
 rento-shares-and-bonds-70050000064608-switch
 renzo-racer-switch
 repentant-switch
-repit-switch
 replica-switch
 replikator-switch
 reposition-defense-switch
@@ -21516,7 +21417,6 @@ river-city-saga-three-kingdoms-next-switch
 river-city-saga-three-kingdoms-switch
 river-pirates-switch
 river-tails-stronger-together-switch
-rivers-edge-70050000046690-switch
 riviera-the-promised-land-switch
 ro-plus-fire-race-plus-scrap-bolts-plus-milk-seller-plus-home-sweet-home-plus-rafa-s-world-switch
 ro-switch
@@ -22181,7 +22081,6 @@ sayonara-wild-hearts-nintendo-switch-2-edition-switch-2
 sayonara-wild-hearts-nintendo-switch-2-edition-upgrade-pack-switch-2
 sayonara-wild-hearts-plus-lorelei-and-the-laser-eyes-bundle-switch
 sayonara-wild-hearts-switch
-sayuri-70050000040853-switch
 scandal-in-the-spotlight-switch
 scandinavian-cottage-survival-simulator-bonus-funds-70050000073031-switch
 scandinavian-cottage-survival-simulator-summer-challenges-switch
@@ -22779,7 +22678,6 @@ shy-cats-hidden-orchestra-2-switch
 shy-cats-hidden-orchestra-switch
 shy-dogs-hidden-orchestra-2-switch
 shy-dogs-hidden-orchestra-switch
-shy-fox-ayame-70050000047505-switch
 siamese-skin-70050000029208-switch
 sid-meiers-civilization-vi-anthology-switch
 sid-meiers-civilization-vi-anthology-upgrade-bundle-70070000013051-switch
@@ -22920,9 +22818,6 @@ since-memories-off-the-starry-sky-switch
 sindel-70050000011731-switch
 sine-mora-ex-switch
 sine-switch
-singing-fox-ayame-70050000047523-switch
-singing-kitty-ran-70050000047527-switch
-singing-puppy-tsubaki-70050000047529-switch
 single-stroke-cheek-face-paint-70050000035587-switch
 sinister-mansion-switch
 sinner-sacrifice-for-redemption-switch
@@ -23201,13 +23096,6 @@ snapcat-cozy-deluxe-edition-switch
 snapcat-cozy-extended-edition-switch
 snapcat-cozy-ultimate-edition-switch
 snapcat-mias-cozy-adventure-switch
-snapshot-girls-2-switch
-snapshot-girls-3-switch
-snapshot-girls-4-switch
-snapshot-girls-5-switch
-snapshot-girls-6-switch
-snapshot-girls-collection-6-in-1-switch
-snapshot-girls-switch
 snapshot-oddities-find-whats-wrong-switch
 sneaky-all-nighter-2-switch
 sneaky-all-nighter-switch
@@ -23675,7 +23563,6 @@ southern-sky-map-70050000044212-switch
 souvenirs-switch
 sovereign-axiom-outfit-set-70050000058248-switch-2
 sovereign-tower-switch
-soviet-project-switch
 sowon-the-toy-wonderland-switch
 sp-l-r-ite-switch
 sp-l-r-ite-switch-2
@@ -24869,7 +24756,6 @@ sunseed-island-switch
 sunset-70050000047714-switch
 sunset-beach-70050000047504-switch
 sunset-motel-switch
-sunset-pines-70050000046692-switch
 sunset-racer-switch
 sunshine-farm-switch
 sunshine-manor-switch
@@ -24959,7 +24845,6 @@ super-kirby-clash-switch
 super-kiwi-64-switch
 super-korotama-switch
 super-lone-survivor-switch
-super-long-cat-switch
 super-loop-drive-switch
 super-mabus-mania-switch
 super-magbot-switch
@@ -26416,7 +26301,6 @@ the-last-hero-of-nostalgaia-the-rise-of-evil-70050000039772-switch
 the-last-kids-on-earth-and-the-staff-of-doom-switch
 the-last-light-switch
 the-last-ninja-collection-plus-bonus-games-switch
-the-last-of-touch-switch
 the-last-run-dead-zombie-shooter-switch
 the-last-salvage-squad-switch
 the-last-salvage-squad-switch-2
@@ -26962,7 +26846,6 @@ theme-colors-3-70050000046999-switch
 theme-of-phantom-r-from-rhythm-thief-and-the-emperors-treasure-70050000041518-switch
 theme-park-jam-switch
 themes-70050000054851-switch
-themes-pack-70050000049972-switch
 thems-fightin-herds-deluxe-edition-70070000032377-switch
 thems-fightin-herds-season-1-pass-70070000032373-switch
 thems-fightin-herds-switch
@@ -27241,7 +27124,6 @@ together-switch
 together-we-live-switch
 togges-switch
 tohu-switch
-toilet-hero-switch
 toki-no-meiro-from-the-age-of-dinosaurs-to-the-edo-period-by-gentaro-kagawa-switch
 toki-switch
 tokimeki-reverie-battle-track-70050000043727-switch
@@ -27292,7 +27174,6 @@ tomba-special-edition-switch-2
 tombs-of-myra-switch
 tome-of-the-damned-switch
 tomodachi-life-living-the-dream-switch
-tomoes-secrets-70050000050043-switch
 tomomi-another-story-70050000070585-switch
 tomomi-switch
 tongtong-switch
@@ -27776,9 +27657,6 @@ trios-lofi-beats-numbers-to-chill-to-switch
 trip-hop-walking-70050000066075-switch
 trip-to-europe-12-romantic-tour-collectors-edition-switch
 trip-world-dx-switch
-triple-trouble-locker-room-secrets-switch
-triple-trouble-midnight-club-switch
-triple-trouble-private-lesson-switch
 triple-zombie-collection-switch
 trippy-trader-schedule-and-sell-candy-switch
 tristia-chronicles-switch
@@ -28583,7 +28461,6 @@ vertical-blast-vol-1-switch
 vertical-kingdom-switch
 vertical-strike-endless-challenge-switch
 very-difficult-requests-set-70050000021066-switch
-very-scary-game-switch
 very-very-valet-switch
 vesper-zero-light-edition-switch
 vessels-of-decay-switch
@@ -28810,7 +28687,6 @@ waffle-kitty-switch
 waffle-kitty-wafflemania-collection-switch
 wagashi-whispers-70050000051844-switch
 wait-less-stone-70050000005730-switch
-waiting-shirayuki-70050000042373-switch
 wake-up-lia-switch
 wakusei-switch
 walk-the-frog-switch
@@ -29464,7 +29340,6 @@ wordbuzz-6-switch
 wordhive-2-switch
 wordhive-3-switch
 wordhive-switch
-words-in-word-switch
 words-of-wisdom-switch
 words-with-freds-switch
 work-from-home-70010000102276-switch
@@ -29964,7 +29839,6 @@ yu-gi-oh-rush-duel-dawn-of-the-battle-royale-switch
 yu-gi-oh-tag-force-gx-switch
 yu-gi-oh-tag-force-gx-switch-2
 yu-jin-costume-70050000069930-switch
-yuinas-secrets-70050000050044-switch
 yukar-from-the-abyss-switch
 yukata-set-marriage-candidates-70050000025092-switch
 yukata-set-protagonists-70050000025090-switch

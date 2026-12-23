@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { adultProduct } from '../scripts/adulto.mjs';
+import { adultList, adultListPath, adultProduct } from '../scripts/adulto.mjs';
 import { productsIn, store } from '../scripts/eshop.mjs';
 import { productSlug } from '../scripts/historico.mjs';
 import { activeIndexedOffers } from '../scripts/promocoes.mjs';
@@ -40,6 +40,25 @@ test('a coleta da Nintendo recusa o jogo adulto nas ofertas e no índice da busc
     { ...offer, nsuid: '70010000000003', urlKey: 'very-scary-game-switch', title: 'Very Scary Game', softwarePublisher: '17Studio' },
   ], now);
   assert.deepEqual([...games.keys()], ['tunic-switch']);
+});
+
+test('o jogo que só a editora ou o nome completo entregam entra na lista, e a regra o recusa pelo endereço', () => {
+  // O endereço que já diz tudo não precisa da lista, e o que não é de jogo de Switch não entra nela.
+  assert.deepEqual(adultList([
+    { urlKey: 'very-scary-game-switch', title: 'Very Scary Game', softwarePublisher: '17Studio' },
+    { urlKey: 'office-romance-switch-2', title: 'Hentai: Office Romance', softwarePublisher: 'Outra' },
+    { urlKey: 'hentai-waifu-5-switch', title: 'Hentai Waifu 5', softwarePublisher: 'Pakotime' },
+    { urlKey: 'aplicativo-ios', title: 'Aplicativo', softwarePublisher: 'Secret.Games' },
+    { urlKey: 'tunic-switch', title: 'Tunic', softwarePublisher: 'Finji' },
+    { title: 'Sem endereço', softwarePublisher: '17Studio' },
+  ]), ['office-romance-switch-2', 'very-scary-game-switch']);
+
+  const listed = readFileSync(adultListPath, 'utf8').split('\n').filter(Boolean);
+  assert.ok(listed.length > 50, `${listed.length} jogos na lista`);
+  for (const slug of listed) {
+    assert.match(slug, /^[a-z0-9-]+-switch(-2)?$/);
+    assert.equal(adultProduct({ slug }), true, slug);
+  }
 });
 
 test('os dados publicados da Nintendo não têm jogo adulto', () => {

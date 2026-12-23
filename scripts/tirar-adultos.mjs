@@ -20,7 +20,7 @@ const [history, offers, sheets, index] = await Promise.all([
 ]);
 
 // A ficha só tem o endereço. Ela sai junto com o jogo que a editora ou o nome já tiraram. O índice da busca
-// segue só o nome, como na coleta, que o regrava a partir da loja.
+// segue o endereço e a lista de `eshop-adultos.txt`, como na coleta, que o regrava a partir da loja.
 const removed = new Set([
   ...Object.entries(history).filter(([slug, game]) => adultProduct({ ...game, slug })).map(([slug]) => slug),
   ...offers.games.filter(game => adultProduct({ ...game, slug: productSlug(game) })).map(productSlug),
