@@ -231,12 +231,14 @@ const themeGroups = Object.values(stores).map(store => ({ store, themes: themes.
     </section>
     <section class="frame sale-themes" aria-labelledby="themes-title">
       <h2 id="themes-title">Promoções por preço e gênero</h2>
-      {themeGroups.map(({ store, themes }) => <>
-        <h3 id={`themes-${store.key}`}><Icon name={store.icon} size={17} />{store === stores.steam ? 'PC (Steam)' : store.console}</h3>
-        <nav aria-labelledby={`themes-${store.key}`}>
-          {themeLinks(themes).map(({ path, label }) => <a href={`.${path}index.html`}>{label}</a>)}
-        </nav>
-      </>)}
+      <div class="theme-stores">
+        {themeGroups.map(({ store, themes }) => <details>
+          <summary><Icon name={store.icon} size={17} /><span id={`themes-${store.key}`}>{store === stores.steam ? 'PC (Steam)' : store.console}</span><Icon name="chevron" size={14} /></summary>
+          <nav aria-labelledby={`themes-${store.key}`}>
+            {themeLinks(themes).map(({ path, label }) => <a href={`.${path}index.html`}>{label}</a>)}
+          </nav>
+        </details>)}
+      </div>
     </section>
   </main>
   <Rodape base="./" top="#inicio">
