@@ -1,6 +1,6 @@
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
-import { conditions, memberOf, offerOf, record, refreshMembers, stillOnSale, trustworthy, withStart } from './loja.mjs';
+import { conditions, memberOf, offerOf, record, refreshMembers, sheetOf, stillOnSale, trustworthy, withStart } from './loja.mjs';
 import { steam } from './steam.mjs';
 import { xbox } from './xbox.mjs';
 
@@ -80,11 +80,7 @@ if (members) console.log(`${members.games.length} jogos com desconto só para as
 // As imagens de um jogo quase não mudam. Só o que ainda não tem ficha é lido.
 const missing = [...deals, ...newMembers].filter(({ slug }) => !sheets[slug]);
 const found = await store.readSheets(missing.map(({ id }) => id));
-for (const { slug, id } of missing) {
-  if (!found.has(id)) continue;
-  const { cover, screenshots } = found.get(id);
-  sheets[slug] = { id, cover, screenshots };
-}
+for (const { slug, id, cover } of missing) if (found.has(id)) sheets[slug] = sheetOf(id, found.get(id), cover);
 
 if (!found.size && before === records() && isDeepStrictEqual(conditions(previous.games), conditions(deals))
   && isDeepStrictEqual(previous.members, members)) {

@@ -70,10 +70,12 @@ test('o aviso do Xbox leva à loja certa, com a capa dela', async () => {
   assert.deepEqual(notice.buttons.inline_keyboard[0][0], { text: 'Ver na loja Xbox ↗', url: 'https://www.xbox.com/pt-BR/games/store/jogo/9NB8Z7TGS7LB' });
   const realFetch = globalThis.fetch;
   const asked = [];
-  const picture = await sharp({ create: { width: 960, height: 540, channels: 3, background: 'green' } }).jpeg().toBuffer();
+  const picture = await sharp({ create: { width: 960, height: 540, channels: 3, background: 'white' } }).jpeg().toBuffer();
   globalThis.fetch = async url => { asked.push(String(url)); return new Response(picture, { headers: { 'content-type': 'image/jpeg' } }); };
   try {
-    assert(await promotionImage(xbox, notice));
+    const image = await promotionImage(xbox, notice);
+    const [red, green, blue] = await sharp(image).extract({ left: 98, top: 120, width: 1, height: 1 }).raw().toBuffer();
+    assert.ok(Math.abs(red - 16) < 12 && Math.abs(green - 124) < 12 && Math.abs(blue - 16) < 12, 'o canto da capa leva o verde do Xbox');
     assert.equal(await promotionImage({ ...xbox, cover: 'https://exemplo.test/capa.jpg' }, notice), null);
   } finally { globalThis.fetch = realFetch; }
   assert.deepEqual(asked, [`${cover}?w=960&h=540&q=80&mode=crop&format=jpg`]);

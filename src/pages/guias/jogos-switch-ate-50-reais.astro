@@ -5,6 +5,7 @@ import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-
 import art from '../../assets/zexy-games-pixel-v2.png';
 import icon from '../../assets/zexy-games-icone.png';
 import Seo from '../../components/Seo.astro';
+import { stores } from '../../lib/lojas.js';
 import catalogue from '../../data/offers.json';
 const logo = await getImage({src:art,width:552,format:'webp'});
 const favicon = await getImage({src:icon,width:64,format:'png'});
@@ -25,7 +26,7 @@ const picks = [
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <Seo path="/guias/jogos-switch-ate-50-reais/" title="Jogos de Switch até R$ 50 na eShop Brasil | Zexy Games"
+  <Seo path="/guias/jogos-switch-ate-50-reais/" store={stores.nintendo} title="Jogos de Switch até R$ 50 na eShop Brasil | Zexy Games"
     description="Jogos de Nintendo Switch e Switch 2 em oferta na eShop Brasil por até R$ 50, em ordem de preço, com a economia em reais e a data final da promoção." />
   <link rel="icon" href={local(favicon.src)}/>
   <link rel="stylesheet" href="../../portal.css" />

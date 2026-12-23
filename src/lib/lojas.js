@@ -1,20 +1,21 @@
 // O que muda de uma loja para outra. A plataforma sai do fim do endereço da ficha, e a loja sai dela.
 /**
  * `name` e `inText` vão nas frases; `brief` cabe em títulos curtos, e `local` é ele com o país; `button` é o rótulo do cartão;
+ * `color` é o fundo do símbolo, igual ao `.system-flag` do `portal.css`;
  * `console` completa "em promoção no …"; `filter` é o valor do filtro da vitrine.
  * @typedef {'nintendo' | 'xbox' | 'steam'} StoreKey
- * @typedef {{ key: StoreKey, name: string, inText: string, brief: string, local: string, link: string, button: string, icon: 'switch' | 'xbox' | 'steam',
+ * @typedef {{ key: StoreKey, name: string, inText: string, brief: string, local: string, link: string, button: string, icon: 'switch' | 'xbox' | 'steam', color: string,
  *   console: string, filter: string, sales: string, platforms: string[] }} Store
  */
 
 /** @type {Record<StoreKey, Store>} */
 export const stores = {
   nintendo: { key: 'nintendo', name: 'Nintendo eShop Brasil', inText: 'Nintendo eShop Brasil', brief: 'eShop', local: 'eShop Brasil', link: 'Nintendo eShop', button: 'eShop',
-    icon: 'switch', console: 'Switch', filter: 'Nintendo', sales: 'Jogos de Switch em promoção no Brasil', platforms: ['Switch', 'Switch 2'] },
+    icon: 'switch', color: '#e60012', console: 'Switch', filter: 'Nintendo', sales: 'Jogos de Switch em promoção no Brasil', platforms: ['Switch', 'Switch 2'] },
   xbox: { key: 'xbox', name: 'Loja Xbox Brasil', inText: 'loja Xbox Brasil', brief: 'loja Xbox', local: 'loja Xbox Brasil', link: 'loja Xbox', button: 'Loja',
-    icon: 'xbox', console: 'Xbox', filter: 'Xbox', sales: 'Jogos de Xbox em promoção no Brasil', platforms: ['Xbox'] },
+    icon: 'xbox', color: '#107c10', console: 'Xbox', filter: 'Xbox', sales: 'Jogos de Xbox em promoção no Brasil', platforms: ['Xbox'] },
   steam: { key: 'steam', name: 'Steam', inText: 'Steam', brief: 'Steam', local: 'Steam', link: 'Steam', button: 'Steam',
-    icon: 'steam', console: 'PC', filter: 'Steam', sales: 'Jogos de PC em promoção na Steam', platforms: ['Steam'] },
+    icon: 'steam', color: '#1b5a8c', console: 'PC', filter: 'Steam', sales: 'Jogos de PC em promoção na Steam', platforms: ['Steam'] },
 };
 
 /** Endereço de uma ficha, de qualquer loja. */
@@ -38,6 +39,16 @@ export const steamImage = /^https:\/\/shared\.akamai\.steamstatic\.com\/store_it
 export function storePicture(url, width) {
   if (xboxImage.test(url)) return `${url}?w=${width}&h=${Math.round(width * 9 / 16)}&q=80&mode=crop`;
   return width <= 600 ? url.replace(/(\/ss_[a-f0-9]+)\.jpg$/, '$1.600x338.jpg') : url;
+}
+
+/**
+ * O tamanho real da imagem de compartilhamento. O Xbox e a Nintendo cortam no tamanho pedido, e a Steam tem três prontos.
+ * @param {string} picture @returns {[number, number]}
+ */
+export function shareSize(picture) {
+  if (!steamImage.test(picture)) return [1200, 630];
+  if (/\/header(?:_[a-z]+)?\.jpg$/.test(picture)) return [460, 215];
+  return /_2x\.jpg$/.test(picture) ? [1232, 706] : [616, 353];
 }
 
 /** A capa em JPG no tamanho do cartão de compartilhamento. @param {string | null | undefined} cover */

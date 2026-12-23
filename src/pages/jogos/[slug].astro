@@ -154,7 +154,7 @@ const gameScript = release ? `../../jogo.js?v=${release}` : '../../jogo.js';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#100b1d" />
-    <Seo path={`/jogos/${slug}/`} {...seo} schema={schema} image={picture} imageAlt={`Capa de ${edition.title}`} />
+    <Seo path={`/jogos/${slug}/`} {...seo} schema={schema} image={picture} imageAlt={`Capa de ${edition.title}`} store={shop} />
     <link rel="icon" href={relative(icon)} />
     <link rel="preload" href={relative(arcade)} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={relative(space)} as="font" type="font/woff2" crossorigin />

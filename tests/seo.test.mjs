@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { shareImage, stores } from '../src/lib/lojas.js';
+import { shareImage, shareSize, stores } from '../src/lib/lojas.js';
 import { descriptionLimit, gameSeo, productSchema, titleLimit } from '../src/lib/seo.js';
 
 const plain = text => text.replace(/\u00a0/g, ' ');
@@ -57,6 +57,10 @@ test('a capa vira JPG de 1200 por 630, e endereço de fora não é aceito', () =
   assert.equal(shareImage(null), null);
   const xbox = 'https://store-images.s-microsoft.com/image/apps.1.2.abc';
   assert.equal(shareImage(xbox), `${xbox}?w=1200&h=630&q=80&mode=crop&format=jpg`);
+  assert.deepEqual(shareSize(shareImage(xbox)), [1200, 630]);
+  const steam = name => shareSize(shareImage(`https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/10/abc/${name}.jpg`));
+  assert.deepEqual(['capsule_616x353', 'capsule_616x353_brazilian', 'capsule_616x353_2x', 'capsule_616x353_brazilian_2x', 'header'].map(steam),
+    [[616, 353], [616, 353], [1232, 706], [1232, 706], [460, 215]], 'a Steam só tem tamanhos prontos');
 });
 
 test('o preço para os buscadores vale até o fim da oferta, e promoção vencida fica de fora', () => {

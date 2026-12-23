@@ -19,6 +19,7 @@ function services(answers, { followed = slug, xbox = () => [], steam = () => [] 
   const notices = [];
   const sent = [];
   const pages = [];
+  const bot = { short_description: 'texto antigo', description: '' };
   const tests = {
     eq: (value, other) => String(value) === other, is: value => value === null,
     gt: (value, other) => value > other, lt: (value, other) => value < other,
@@ -26,6 +27,11 @@ function services(answers, { followed = slug, xbox = () => [], steam = () => [] 
   globalThis.fetch = async (input, options = {}) => {
     const url = new URL(input);
     if (url.hostname === 'api.telegram.org') {
+      if (/\/[gs]etMy\w+$/.test(url.pathname)) {
+        const change = JSON.parse(options.body);
+        if (Object.keys(change).length) (bot.changes ??= []).push(Object.assign(bot, change) && Object.keys(change)[0]);
+        return Response.json({ ok: true, result: { short_description: bot.short_description, description: bot.description } });
+      }
       const answer = answers.shift();
       if (answer === null) throw new Error('sem resposta');
       sent.push(url.pathname);
@@ -59,7 +65,7 @@ function services(answers, { followed = slug, xbox = () => [], steam = () => [] 
     if (options.method === 'DELETE') found.forEach(row => notices.splice(notices.indexOf(row), 1));
     return Response.json(found);
   };
-  return { notices, sent, pages };
+  return { notices, sent, pages, bot };
 }
 
 let runs = 0;
@@ -97,6 +103,15 @@ test('a nova tentativa entregue e o envio recusado encerram o aviso', async () =
     await run();
     assert.equal(sent.length, 1);
   }
+});
+
+test('os textos do bot citam as três lojas, cabem no Telegram e só são gravados quando mudam', async () => {
+  const { bot } = services([{ ok: true }]);
+  await run();
+  await run();
+  assert.deepEqual(bot.changes, ['short_description', 'description']);
+  for (const text of [bot.short_description, bot.description]) assert.match(text, /Nintendo Switch, Xbox e PC \(Steam\)/);
+  assert.ok(bot.short_description.length <= 120 && bot.description.length <= 512);
 });
 
 test('um token recusado não encerra os avisos', async () => {

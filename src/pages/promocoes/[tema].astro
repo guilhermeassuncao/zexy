@@ -41,7 +41,7 @@ const summary = games.length > 1
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#100b1d" />
-    <Seo path={theme.path} title={`${theme.title} | Zexy Games`} schema={breadcrumbSchema([[theme.title, theme.path]])}
+    <Seo path={theme.path} store={theme.store} title={`${theme.title} | Zexy Games`} schema={breadcrumbSchema([[theme.title, theme.path]])}
       description={`${theme.title.replace(' na eShop Brasil', '')}: ${summary.charAt(0).toLowerCase()}${summary.slice(1)}`} />
     <link rel="icon" href={local(favicon.src)} />
     <link rel="stylesheet" href="../../portal.css" is:inline />

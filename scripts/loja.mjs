@@ -72,6 +72,12 @@ export function stillOnSale(confirmed, known, previous) {
   });
 }
 
+/** As imagens da ficha. Um jogo sem capa nenhuma na loja usa a primeira captura no lugar dela. */
+export function sheetOf(id, { cover, screenshots }, listedCover) {
+  if (cover || listedCover || !screenshots.length) return { id, cover, screenshots };
+  return { id, cover: screenshots[0], screenshots: screenshots.slice(1) };
+}
+
 /** O desconto de assinante de cada jogo, com o preço para todos do lado. */
 export const memberOf = ({ id, slug, price, regularPrice, offers }) => ({ id, slug, price, regularPrice, offers });
 

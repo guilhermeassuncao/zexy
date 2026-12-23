@@ -39,7 +39,7 @@ Quando o uso estiver coberto pelos termos, cadastre `IGDB_CLIENT_ID` e `IGDB_CLI
 
 ## Google, Bing e ChatGPT
 
-- **Título, descrição e cartão de compartilhamento:** `src/components/Seo.astro` recebe os textos de cada página. Os da ficha saem de `src/lib/seo.js`. O preço fica na descrição, com a data final, e nunca no título.
+- **Título, descrição e cartão de compartilhamento:** `src/components/Seo.astro` recebe os textos de cada página. Os da ficha saem de `src/lib/seo.js`. O preço fica na descrição, com a data final, e nunca no título. A ficha compartilha a capa do jogo, as páginas de uma loja só usam `public/midia/compartilhar-<loja>.jpg` e as demais, `compartilhar-lojas.jpg`. Ao trocar uma dessas imagens, mude o nome do arquivo, porque os aplicativos de conversa guardam a antiga.
 - **Preço para os buscadores:** cada ficha leva um `Product` com o preço em oferta e o prazo. Sem oferta, o preço só vai quando é o cheio.
 - **Páginas de promoção:** `/promocoes/<gênero>/` e `/promocoes/switch-2/` para o Switch, `/promocoes/xbox/` e `/promocoes/xbox-<gênero>/` para o Xbox, `/promocoes/steam/` e `/promocoes/steam-<gênero>/` para a Steam. Um gênero ganha página quando o histórico tem 20 jogos dele (`src/lib/temas.js`).
 - **Sitemap:** a data de cada ficha é a da última troca de preço.
@@ -72,7 +72,7 @@ A ficha mostra a oferta de `src/data/shopee.json` quando ela está dentro do pra
 
 1. Registre o bot no [BotFather](https://t.me/BotFather). Defina `PUBLIC_TELEGRAM_BOT_USERNAME` no `.env` local e como variável do GitHub Actions. Informe o nome sem `@`. Essa variável habilita o controle de conexão na conta.
 2. Publique a função `telegram` pelo Supabase CLI com `supabase functions deploy telegram --project-ref <ref-do-projeto>`. A função valida o segredo do webhook antes de ler a atualização enviada pelo bot.
-3. Configure o mesmo `TELEGRAM_WEBHOOK_SECRET` no Supabase e no ambiente do comando `npm run avisos -- --vincular-webhook`. Execute esse comando com `PUBLIC_SUPABASE_URL` e `TELEGRAM_BOT_TOKEN` configurados.
+3. Configure o mesmo `TELEGRAM_WEBHOOK_SECRET` no Supabase e no ambiente do comando `npm run avisos -- --vincular-webhook`. Execute esse comando com `PUBLIC_SUPABASE_URL` e `TELEGRAM_BOT_TOKEN` configurados. Os textos do perfil do bot ficam em `botTexts`, no mesmo script, e o envio de avisos os grava no Telegram quando mudam.
 4. Configure `PUBLIC_SUPABASE_URL`, `SUPABASE_SECRET_KEY` e `TELEGRAM_BOT_TOKEN` no ambiente privado do serviço local `zexy-avisos.service`. O timer local roda a cada 30 minutos.
 5. Na conta do Zexy, conecte o Telegram e toque em **Iniciar** no bot. Siga uma edição com oferta ativa e execute o serviço local para validar o primeiro aviso. Rode novamente para verificar a deduplicação.
 

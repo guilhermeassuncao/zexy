@@ -40,6 +40,20 @@ if (process.argv.includes('--vincular-webhook')) {
   process.exit(0);
 }
 
+// Os textos do bot no Telegram. Eles só são gravados quando estão diferentes destes, e uma falha aqui não segura os avisos.
+const botTexts = {
+  // O perfil do bot, que também aparece ao compartilhar o link dele.
+  ShortDescription: ['short_description', 'Avisos de promoção dos seus jogos de Nintendo Switch, Xbox e PC (Steam) no Brasil. https://zexy.com.br/'],
+  // A conversa antes de tocar em Iniciar.
+  Description: ['description', 'Siga seus jogos de Nintendo Switch, Xbox e PC (Steam) no Zexy Games e receba uma mensagem quando eles entrarem em promoção no Brasil.\n\nPara conectar sua conta, abra https://zexy.com.br/como-funciona/'],
+};
+for (const [name, [field, text]] of Object.entries(botTexts)) {
+  const current = await telegram(`getMy${name}`, {});
+  if (!current?.ok || current.result[field] === text) continue;
+  const saved = await telegram(`setMy${name}`, { [field]: text });
+  console.log(saved?.ok ? `Texto do bot atualizado no Telegram. Antes: ${JSON.stringify(current.result[field])}` : 'O Telegram não aceitou o texto do bot.');
+}
+
 if (!SUPABASE_SECRET_KEY) throw new Error('Configure SUPABASE_SECRET_KEY para a coleta de avisos.');
 const db = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY, {
   auth: { persistSession: false, autoRefreshToken: false },

@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
+import { storeIcons } from '../src/lib/icones-lojas.js';
 import { deviceOf, steamImage, storeOf, storePicture, stores, xboxImage } from '../src/lib/lojas.js';
 import { store as eshop } from './eshop.mjs';
 import { productUrl as steamUrl } from './steam.mjs';
@@ -80,6 +81,11 @@ export async function promotionImage(game, template) {
       .resize(896, 504, { fit: 'contain', background: '#0e0a18' })
       .composite([{ input: frame, blend: 'dest-in' }]).png().toBuffer();
     const logo = await sharp(await readFile(brand)).trim().resize({ height: 78 }).png().toBuffer();
+    // O mesmo símbolo que o cartão do site mostra no canto da capa.
+    const flag = Buffer.from(`<svg width="76" height="72" xmlns="http://www.w3.org/2000/svg">
+      <path d="M18 0H76V60a12 12 0 0 1-12 12H0V18A18 18 0 0 1 18 0Z" fill="${template.store.color}"/>
+      <svg x="16" y="14" width="44" height="44" viewBox="0 0 16 16" fill="#fff">${storeIcons[template.store.icon]}</svg>
+    </svg>`);
     const { store, platform, price, regular, percent, deadline } = template;
     const background = Buffer.from(`<svg width="960" height="808" viewBox="0 0 960 808" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -104,6 +110,7 @@ export async function promotionImage(game, template) {
     return await sharp(background).composite([
       { input: logo, top: 18, left: 30 },
       { input: art, top: 113, left: 32 },
+      { input: flag, top: 113, left: 32 },
     ]).jpeg({ quality: 88, mozjpeg: true }).toBuffer();
   } catch {
     return null;

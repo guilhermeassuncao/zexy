@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { conditions, offerOf, record, refreshMembers, slugFor, stillOnSale, trustworthy, withSlugs, withStart } from '../scripts/loja.mjs';
+import { conditions, offerOf, record, refreshMembers, sheetOf, slugFor, stillOnSale, trustworthy, withSlugs, withStart } from '../scripts/loja.mjs';
 import { gamePattern } from '../src/lib/lojas.js';
 
 const now = Date.parse('2026-12-22T12:00:00Z');
@@ -48,6 +48,13 @@ test('o desconto de assinante acompanha a loja e não some por uma falha de leit
   const current = new Map([['mudou', { price: 200, regularPrice: 200, offers: [{ plans: ['EA Play'], price: 100 }] }], ['acabou', { price: 200, regularPrice: 200, offers: [] }]]);
   const games = refreshMembers([game('mudou'), game('acabou'), game('sem-resposta', later), game('vencido', '2026-12-20T00:00:00.000Z')], current, now);
   assert.deepEqual(games.map(({ id, slug, offers }) => [id, slug, offers[0].price]), [['mudou', 'mudou-xbox', 100], ['sem-resposta', 'sem-resposta-xbox', 180]]);
+});
+
+test('um jogo sem capa na loja usa a primeira captura, sem repetir a imagem na galeria', () => {
+  assert.deepEqual(sheetOf('A', { cover: null, screenshots: ['1', '2'] }, null), { id: 'A', cover: '1', screenshots: ['2'] });
+  assert.deepEqual(sheetOf('A', { cover: null, screenshots: ['1'] }, 'capa da lista'), { id: 'A', cover: null, screenshots: ['1'] });
+  assert.deepEqual(sheetOf('A', { cover: 'arte', screenshots: ['1'] }, null), { id: 'A', cover: 'arte', screenshots: ['1'] });
+  assert.deepEqual(sheetOf('A', { cover: null, screenshots: [] }, null), { id: 'A', cover: null, screenshots: [] });
 });
 
 test('uma lista pela metade é recusada, e o fim confirmado das ofertas é aceito', () => {
