@@ -20,7 +20,7 @@ const dates = steamDates(Date.now());
 const next = dates.find(sale => !sale.running);
 const salePage = { nintendo: 'switch', xbox: 'xbox', steam: 'steam' };
 ---
-<Guia path="/guias/proximas-promocoes/" title="Próxima promoção da Steam, da eShop e do Xbox: o que se sabe" updatedAt={oldestUpdate}
+<Guia path="/guias/proximas-promocoes/" title="Próximas promoções da Steam, da eShop e do Xbox" updatedAt={oldestUpdate}
   heading="Quando é a próxima promoção da eShop, do Xbox e da Steam?"
   description={`${next ? `A próxima promoção da Steam vai de ${short(next.starts)} a ${short(next.ends)}. ` : ''}Veja também quando acabam as promoções de agora na eShop, no Xbox e na Steam.`}>
   {next && <p>A próxima com data confirmada é a <strong>{next.name} da Steam</strong>, {span(next.starts, next.ends)}. Para a Nintendo eShop e a loja Xbox, não encontramos uma data oficial.</p>}
