@@ -253,7 +253,7 @@ dialog form { padding: 28px; background: radial-gradient(ellipse at top, #50288e
 .close { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 44px; height: 44px; color: #c9b5eb }
 dialog .logo { margin: auto }
 dialog h2 { justify-content: center; margin: 20px 0 24px }
-.platform-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px }
+.platform-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px }
 .platform-tile { display: grid; justify-items: center; gap: 10px; border-radius: 8px; padding: 20px 4px; background-color: #130e26; border: 1px solid var(--console) }
 .platform-tile span { padding: 8px; display: grid; place-items: center; background: var(--console); border-radius: 9px }
 .every-store { --console: #7a3fc4; grid-column: 1/-1; display: flex; align-items: center; padding: 12px 16px }
@@ -388,7 +388,7 @@ footer .i-down { transform: rotate(180deg) }
   footer span { display: none }
   dialog form { padding: 24px 18px }
   dialog h2 { font-size: 35px }
-  .platform-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .platform-grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
   .platform-tile { gap: 6px; padding: 12px 6px; font-size: 14px }
   .every-store { padding-inline: 14px }
   .platform-tile span { padding: 6px }

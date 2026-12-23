@@ -52,7 +52,6 @@ const platforms = [
   { name: 'Nintendo', icon: 'switch', color: '#ff414f', live: true },
   { name: 'Xbox', icon: 'xbox', color: '#36bc69', live: true },
   { name: 'Steam', icon: 'steam', color: '#66a9e0', live: true },
-  { name: 'PlayStation', icon: 'playstation', color: '#5087ff', live: false },
 ] as const;
 const themes = saleThemes(editions);
 const themeGroups = Object.values(stores).map(store => ({ store, themes: themes.filter(theme => theme.store === store) }))
