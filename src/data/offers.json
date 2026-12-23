@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-23",
-  "checkedAt": 1798028858780,
+  "checkedAt": 1798038221218,
   "games": [
     {
       "id": "70010000105851",
@@ -15103,6 +15103,23 @@
       "publisher": "Downmeadowstreet",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000091700",
+      "title": "BEAST: Bio Exo Arena Suit Team",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 49.99,
+      "startsAt": "2026-12-21T17:00:00Z",
+      "endsAt": "2027-01-04T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/beast-bio-exo-arena-suit-team-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000091700/22e4a9afd497535499abc94a0e5a9c3d18cb4eb9a7e5679e3a927fb69c110232",
+      "publisher": "Oh BiBi",
+      "genres": [
+        "Ação",
+        "Tiro"
       ],
       "category": "game"
     },
@@ -83505,23 +83522,6 @@
       "publisher": "Critical Reflex",
       "genres": [
         "Aventura"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000135636",
-      "title": "Guidus Zero",
-      "platform": "Switch",
-      "price": 29.6,
-      "regularPrice": 37,
-      "startsAt": "2026-12-09T15:00:00Z",
-      "endsAt": "2026-12-23T14:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/guidus-zero-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000135636/dcd6cb58772746351e10707bdd61560d16cb65214eee5daa256ad2efbecd82f6",
-      "publisher": "Com2uS Holdings",
-      "genres": [
-        "Ação",
-        "RPG"
       ],
       "category": "game"
     },
