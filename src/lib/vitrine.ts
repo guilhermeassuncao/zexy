@@ -3,14 +3,13 @@ import type { ImageMetadata } from 'astro';
 import controller from '../assets/zexy-games-icone.png';
 import catalogue from '../data/offers.json';
 import { offerCategory } from '../../scripts/promocoes.mjs';
+import { discountOf } from './busca.js';
 import { collections } from './colecoes';
 import { platformOf, storePicture, type StoreKey } from './lojas.js';
 import { filterGenres } from './temas.js';
 
 const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/capas/*.jpg', { eager: true });
 const relative = (src: string) => src.replace(/^\//, './');
-
-const discountOf = (price: number, regularPrice: number) => Math.round(100 * (1 - price / regularPrice));
 
 export interface Offer { id: string; slug: string; title: string; url: string; platform: string; price: number; regularPrice: number;
   endsAt: string; cover: string; smallCover: string; discount: number; genres: string[]; category: string;

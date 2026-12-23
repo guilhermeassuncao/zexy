@@ -1,3 +1,4 @@
+import { readFile, rename, writeFile } from 'node:fs/promises';
 import { setTimeout } from 'node:timers/promises';
 
 const endpoint = 'https://api.ec.nintendo.com/v1/price';
@@ -64,4 +65,29 @@ export async function collectTrackedPrices(products) {
     const price = found.get(product.id);
     return price ? [{ ...product, ...price }] : [];
   });
+}
+
+/**
+ * Os jogos seguidos cujo ID só foi achado abrindo a página da loja. É só um atalho: sem o arquivo, ou com ele
+ * estragado, a página é aberta de novo.
+ */
+export async function readKnownGames(file) {
+  try {
+    const entries = Object.entries(JSON.parse(await readFile(file, 'utf8')));
+    return Object.fromEntries(entries.filter(([, game]) => /^7\d{13}$/.test(game?.id) && typeof game.title === 'string'
+      && (game.cover === null || typeof game.cover === 'string')));
+  } catch (error) {
+    if (error.code !== 'ENOENT') console.warn(`A lista local de jogos seguidos não pôde ser lida e será refeita (${error.code ?? error.name}).`);
+    return {};
+  }
+}
+
+export async function saveKnownGames(file, games) {
+  const temp = `${file}.${process.pid}.tmp`;
+  try {
+    await writeFile(temp, `${JSON.stringify(games)}\n`);
+    await rename(temp, file);
+  } catch (error) {
+    console.warn(`A lista local de jogos seguidos não pôde ser salva (${error.code ?? error.name}).`);
+  }
 }

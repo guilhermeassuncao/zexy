@@ -3,8 +3,8 @@
 .game-page .top .logo { width: min(152px, 37vw) }
 .detail-nav, .back-offers { font-size: 14px; font-weight: 600 }
 .detail-nav { margin-left: auto; gap: 30px; color: #dbd2eb }
-.detail-nav a { padding: 10px 0 }
-.back-offers { display: flex; align-items: center; gap: 9px; padding: 10px 14px; border-radius: 7px; border: 1px solid #50366c; background: #231736 }
+.detail-nav a { padding: 12px 0 }
+.back-offers { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 10px 14px; border-radius: 7px; border: 1px solid #50366c; background: #231736 }
 .back-offers .icon { transform: rotate(90deg); color: var(--accent) }
 .back-offers:hover, .detail-nav a:hover, .game-page footer a:hover { color: var(--lime) }
 .game-hero { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(#291744, #100b1d) }
@@ -34,6 +34,8 @@
 .game-slides:focus-visible { outline-offset: -3px }
 .game-cover, .placeholder-cover { width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover }
 .game-cover { display: block; scroll-snap-align: start }
+.game-slides picture { display: contents }
+.game-slides source { display: none }
 .placeholder-cover { display: grid; place-items: center; color: #b57ee9; background: radial-gradient(ellipse at center,#42225a,#1d142b 80%) }
 .game-image-stage.has-trailer :is(.game-slides, .game-cover, .placeholder-cover) { height: 100% }
 .game-image-stage.has-trailer .game-slides { grid-template-rows: minmax(0,1fr) }
@@ -54,7 +56,7 @@
 .game-trailer-links { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; padding: 7px 11px; line-height: 16px; background: #1c152d }
 .game-trailer-links a { font-size: 12px }
 .game-thumbs { flex: 1; min-width: 0; display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none }
-.game-thumbs button { flex: 0 0 clamp(61px,7.5vw,92px); display: block; overflow: hidden; border: 2px solid transparent; border-radius: 7px; background: #2d2040; opacity: .8 }
+.game-thumbs button { flex: 0 0 clamp(77px,7.5vw,92px); display: block; overflow: hidden; border: 2px solid transparent; border-radius: 7px; background: #2d2040; opacity: .8 }
 .game-thumbs button img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover }
 .game-thumbs button:hover, .game-thumbs button[aria-pressed="true"] { opacity: 1 }
 .game-thumbs button[aria-pressed="true"] { border-color: var(--accent) }
@@ -98,7 +100,7 @@
 .game-follow-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #634685 }
 .game-follow-copy { flex: 1 1 140px; min-width: 0 }
 .game-follow-panel h2 { display: flex; align-items: center; gap: 7px; margin: 0 0 3px; font: 700 14px/1.3 Space,sans-serif; color: #f3eaff }
-.game-follow-panel h2 .icon { color: var(--accent) }
+.game-follow-panel h2 .icon { width: 16px; height: 16px; color: var(--accent) }
 .game-follow-panel[data-alerts="active"] h2 .icon { color: var(--lime) }
 .game-follow-status { margin: 0; color: #d5c9e9; font-size: 12px; line-height: 1.45 }
 .game-follow-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px }
@@ -106,6 +108,19 @@
 .game-follow:hover, #game-alert-settings:hover { border-color: var(--accent); background: #442d66 }
 .game-follow-panel[data-following="true"] .game-follow { border-color: transparent; background: none; color: #d5c9e9; padding-inline: 6px }
 .game-follow-panel[data-following="true"] .game-follow:hover { text-decoration: underline }
+
+.follow-more { display: none }
+/* Sem promoção, seguir é a ação principal. A cor só muda depois que a conta carrega: até lá, a loja é o único botão que funciona. */
+.shop-panel[data-deal="none"] .offer-amounts strong { color: #fcfaff }
+.shop-panel[data-deal="none"] .deal-comparison strong { color: var(--lime) }
+.shop-panel[data-deal="none"] .game-follow-panel { margin: 0 0 16px }
+.shop-panel[data-deal="none"] .game-follow-panel:not([data-following="true"]) :is(.game-follow-actions, .game-follow) { flex: 1 1 100% }
+.shop-panel[data-deal="none"] .game-follow-panel:not([data-following="true"]) .game-follow { min-height: 50px; font-size: 15px }
+.shop-panel[data-deal="none"] .game-follow-panel:not([data-following="true"]) .follow-more { display: inline }
+.game-follow-panel[data-following="false"]:is([data-deal="none"] *) .game-follow { border-color: transparent; background: var(--lime); color: #1b1128 }
+.game-follow-panel[data-following="false"]:is([data-deal="none"] *) .game-follow:hover { background: #d2ff48 }
+.shop-panel[data-deal="none"]:has(.game-follow-panel[data-following="false"]) .shop-actions .primary { padding-bottom: 0; border: 1px solid #8a63b3; border-radius: 8px; clip-path: none; background: #38264f; color: #f3eaff; box-shadow: none }
+.shop-panel[data-deal="none"]:has(.game-follow-panel[data-following="false"]) .shop-actions .primary:hover { background: #533673 }
 
 .game-main { padding-bottom: 55px }
 .search-wide { flex: 0 1 330px; margin-left: auto }
@@ -123,8 +138,8 @@
 .history-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 12px }
 .history-heading p { color: var(--muted); font-size: 12px; margin-bottom: 14px }
 .history-body, .fact-panel { background: var(--surface); border: 1px solid var(--edge); border-radius: 12px; padding: clamp(17px,1.9vw,27px) }
-.history-log { border-top: 1px solid var(--edge); padding-top: 14px; margin-top: 16px; font-size: 13px; color: #c8bbdb }
-.history-log summary { cursor: pointer }
+.history-log { border-top: 1px solid var(--edge); padding-top: 4px; margin-top: 16px; font-size: 13px; color: #c8bbdb }
+.history-log summary { cursor: pointer; padding-block: 13px }
 .history-log summary:hover { color: white }
 .history-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-bottom: 16px }
 .history-summary:has([data-history-high-card][hidden]) { grid-template-columns: minmax(0, 1fr) }
@@ -138,7 +153,7 @@
 .price-answer h3 { margin: 0 0 6px; font-size: 17px }
 .price-answer p { margin: 0; max-width: 70ch; color: #c8bbdb; font-size: 14px; line-height: 1.6 }
 .history-periods { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 13px }
-.history-periods button { min-height: 36px; padding: 0 11px; border-radius: 6px; color: #dfd1ec; font-size: 13px; border: 1px solid var(--line) }
+.history-periods button { min-height: 44px; padding: 0 11px; border-radius: 6px; color: #dfd1ec; font-size: 13px; border: 1px solid var(--line) }
 .history-periods button:hover { border-color: #a47cca }
 .history-periods button[aria-pressed="true"] { background: #3a2853; color: #f4e7ff; border-color: #8a5eb5 }
 .history-plot { margin: 0 0 15px; background: #110d1e; border: 1px solid #322443; border-radius: 7px }
@@ -147,13 +162,13 @@
 .history-points { position: absolute; inset: 0; pointer-events: none }
 .history-point { position: absolute; transform: translate(-50%,-50%); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; pointer-events: auto }
 .history-point:focus-visible { z-index: 1 }
-.history-point > span { display: grid; place-items: center; min-width: 10px; min-height: 10px; border-radius: 50%; background: var(--lime); color: #1b2605; font-weight: 700; font-size: 10px }
+.history-point > span { display: grid; place-items: center; min-width: 10px; min-height: 10px; border-radius: 50%; background: var(--lime); color: #1b2605; font-weight: 700; font-size: 12px }
 .history-point.is-archive > span { background: var(--accent); color: #210d36 }
-.history-point.has-many > span { min-width: 17px; min-height: 17px; padding: 0 2px }
+.history-point.has-many > span { min-width: 20px; min-height: 20px; padding: 0 3px }
 .history-point:hover > span, .history-point:focus-visible > span { box-shadow: 0 0 0 2px #110d1e, 0 0 0 3px #f4e7ff }
 .history-tooltip { position: absolute; z-index: 2; width: max-content; max-width: calc(100% - 16px); padding: 7px 9px; border: 1px solid #5c437e; border-radius: 7px; background: #251737; color: #f4e7ff; box-shadow: 0 5px 16px #08041580; font-size: 12px; pointer-events: none }
-.history-tooltip > div { display: grid; gap: 2px; margin-top: 3px; color: #d6c8e9; font-size: 11px }
-.history-plot figcaption { display: flex; flex-wrap: wrap; gap: 5px 15px; padding: 0 12px 13px; color: #d7f880; font-size: 11px }
+.history-tooltip > div { display: grid; gap: 2px; margin-top: 3px; color: #d6c8e9; font-size: 12px }
+.history-plot figcaption { display: flex; flex-wrap: wrap; gap: 5px 15px; padding: 0 12px 13px; color: #d7f880; font-size: 12px }
 .history-plot [data-history-archive-key] { color: var(--accent) }
 .history-line-key:not([hidden]) { display: inline-flex; align-items: center; gap: 5px; color: var(--muted) }
 .history-line-key::before { content: ""; width: 15px; border-top: 1px dashed #ab9cbc }
@@ -162,15 +177,14 @@
 .history-table th { color: var(--muted); font-weight: 600 }
 .history-table td:nth-child(2) { font-weight: 700 }
 .history-table th:last-child, .history-table td:last-child { text-align: right }
-.history-table td:first-child :is(a,small) { display: block; color: #c5b5d9; font-size: 11px }
+.history-table td:first-child :is(a,small) { display: block; color: #c5b5d9; font-size: 12px }
 .history-table td:first-child a, .history-corrections a { text-decoration: underline; text-underline-offset: 2px }
 .history-corrections { margin-top: 13px; color: #d5c9e9; font-size: 13px }
 .detail-source { display: inline-flex; align-items: center; gap: 7px; color: #d9b6fa; font-size: 13px; font-weight: 700; overflow-wrap: anywhere }
 .detail-source:hover { color: var(--lime) }
 .history-note { color: var(--muted); font-size: 13px }
 .game-section { margin-top: 36px }
-.detail-rows { width: 100% }
-.detail-rows { margin: 0 0 11px }
+.detail-rows { width: 100%; max-width: 560px; margin: 0 0 11px }
 .detail-rows > div { display: grid; grid-template-columns: minmax(90px,.8fr) minmax(0,1fr); gap: 7px 14px; padding: 9px 0; border-bottom: 1px solid #382847; font-size: 13px; overflow-wrap: anywhere }
 .detail-rows dt { color: #bdaed1 }
 .detail-rows dd { margin: 0; color: #f2eafb; text-align: right }
@@ -181,12 +195,15 @@
 .igdb-score p { margin: 4px 0 0; color: var(--muted); font-size: 13px }
 .igdb-dial { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 85px; aspect-ratio: 1; border-radius: 50%; color: var(--lime); background: radial-gradient(closest-side,#21182f 82%,transparent 84%),conic-gradient(var(--lime) var(--igdb-score),#433356 var(--igdb-score)); box-shadow: 0 0 20px #bcff0014 }
 .igdb-dial strong { font-size: 33px; letter-spacing: -.06em; line-height: 1 }
-.igdb-dial small { color: #e1d4ef; margin-top: 3px; font-size: 11px }
+.igdb-dial small { color: #e1d4ef; margin-top: 3px; font-size: 12px }
 .igdb-time { flex: 1 1 250px; min-width: 0; margin: 0 }
 .game-page footer .frame { flex-wrap: wrap; gap: 8px 16px }
 .game-page footer a { color: #dbc0ff }
 .game-page footer .igdb-credit { margin-left: 0 }
 
+@media (min-width: 1001px) {
+  .fact-panel > .detail-rows { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; column-gap: 48px; max-width: 1168px }
+}
 @media (max-width: 1100px) {
   .game-overview { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px 25px }
   .shop-panel { padding: 15px }
@@ -207,7 +224,9 @@
   .history-heading p { flex-basis: auto; margin-top: 0 }
   .game-page .top { flex-wrap: wrap; gap: 8px; padding-block: 9px }
   .detail-nav { order: 3; width: 100%; justify-content: space-between; gap: 6px }
-  .detail-nav a { padding: 5px 0 }
+  .detail-nav a { min-width: 44px; padding: 14px 0 }
+  .genre-links a, .similar-heading a, .fact-panel > .detail-source { display: inline-flex; align-items: center; min-height: 44px }
+  .detail-rows > div:has(.genre-links) { align-items: center; padding-block: 0 }
 }
 @media (max-width: 700px) {
   .game-overview { grid-template-areas: "heading" "gallery" "purchase"; grid-template-columns: minmax(0,1fr); gap: 18px; padding-block: 21px 30px }
@@ -216,7 +235,7 @@
   .back-offers { font-size: 12px; padding: 8px 10px }
   .detail-nav { font-size: 12px }
   .game-console { gap: 6px 9px; font-size: 12px }
-  .game-console span { font-size: 11px; padding: 3px 7px }
+  .game-console span { padding: 3px 7px }
   .shop-name { font-size: 13px }
   .shop-actions .primary { font-size: 14px }
   .history-table th, .history-table td { padding-inline: 4px; font-size: 12px }
@@ -225,7 +244,6 @@
   .game-page .frame { max-width: 540px }
 }
 @media (max-width: 410px) {
-  .detail-nav { font-size: 11px }
   .shop-panel { padding: 13px }
   .shop-actions .primary { font-size: 13px; gap: 7px }
   .offer-value { column-gap: 10px }

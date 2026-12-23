@@ -2,7 +2,10 @@
   color-scheme: dark;
   --bg: #100b1d;
   --panel: #1d152f;
-  --line: #413259;
+  /* Campos e botões precisam de 3:1 contra o fundo. Cartões e divisórias não são controles e ficam mais discretos. */
+  --line: #735c9b;
+  --card-line: #584479;
+  --rule: #413259;
   --muted: #b2a7c8;
   --lime: #bdff00;
   --violet: #8c33f6;
@@ -53,11 +56,11 @@ header { position: sticky; top: 0; z-index: 4; background: #110b20; border-botto
 input::placeholder { color: #a79abb }
 input::-webkit-search-cancel-button { display: none }
 kbd { border: 1px solid #4d4160; border-radius: 4px; font: 500 14px/22px Space,sans-serif; width: 23px; text-align: center }
-#clear { position: absolute; right: 3px; top: 2px; width: 40px; height: 40px; display: grid; place-items: center }
-.search:has(input:not(:placeholder-shown)) { padding-right: 40px }
+#clear { position: absolute; right: 0; top: 0; width: 44px; height: 45px; display: grid; place-items: center }
+.search:has(input:not(:placeholder-shown)) { padding-right: 44px }
 .search:has(input:not(:placeholder-shown)) kbd { display: none }
 nav { gap: 24px; flex-shrink: 0; font-weight: 700; font-size: 15px }
-#focus-search { display: grid; place-items: center; min-height: 44px; min-width: 34px }
+#focus-search { display: grid; place-items: center; min-height: 44px; min-width: 44px }
 #focus-search:hover { color: var(--lime) }
 .divider { height: 24px; width: 1px; background: #3e3152 }
 #choose { height: 44px; gap: 10px; padding: 0 13px 0 9px }
@@ -75,7 +78,7 @@ nav { gap: 24px; flex-shrink: 0; font-weight: 700; font-size: 15px }
 .scene { z-index: -1; overflow: hidden; margin-inline: auto; max-width: 1750px }
 .scene img { object-fit: cover; object-position: 50% 22% }
 .scene::after { content: ""; background: linear-gradient(90deg,#16082d82,#17073556 30%,transparent 57%),linear-gradient(0deg,#110b2080,transparent 16%) }
-.hero-copy { min-height: clamp(342px,28.6vw,445px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-block: 32px 36px }
+.hero-copy { min-height: clamp(260px,20vw,300px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-block: 22px }
 h1 {
   font: 400 clamp(68px,6.6vw,103px)/.78 var(--arcade);
   text-transform: uppercase;
@@ -91,7 +94,7 @@ h1 em {
   color: var(--lime);
   text-shadow: 0 .047em #51a013, 0 .085em #190a31, .038em .085em #190a31;
 }
-.hero-copy p { font-size: clamp(16px,1.3vw,20px); margin: 20px 0 24px; color: #f0e8ff; text-shadow: 0 2px 4px #160630; text-wrap: balance }
+.hero-copy p { font-size: clamp(16px,1.3vw,20px); margin: 14px 0 16px; color: #f0e8ff; text-shadow: 0 2px 4px #160630; text-wrap: balance }
 .primary {
   display: inline-flex; justify-content: center; align-items: center; gap: 16px;
   font-size: 16px; font-weight: 700; color: #1b1128;
@@ -104,23 +107,26 @@ h1 em {
 .glint { position: absolute; top: 22%; left: 49%; width: 15px; aspect-ratio: 1; z-index: 1; background: #f8dbff; clip-path: polygon(40% 0,60% 0,60% 36%,100% 36%,100% 64%,60% 64%,60% 100%,40% 100%,40% 64%,0 64%,0 36%,40% 36%) }
 .glint:nth-of-type(2) { left: 85%; top: 15%; width: 10px; animation-delay: -1.3s }
 .glint:nth-of-type(3) { left: 59%; top: 67%; width: 12px; animation-delay: -.8s; background: #ffed7c }
+@media (min-width: 901px) {
+  .hero h1 { font-size: clamp(56px,5vw,76px) }
+}
 @media (min-width: 1751px) {
   .scene { mask-image: linear-gradient(90deg,transparent,#000 14%,#000 91%,transparent) }
 }
 
 /* Catálogo */
-.offers { padding: 36px 0 46px; scroll-margin-top: 0 }
+.offers { padding: 24px 0 46px; scroll-margin-top: 0 }
 h2 { display: flex; align-items: center }
 h2 { gap: 13px; font: 400 clamp(40px,3.4vw,52px)/1 var(--arcade) }
-.offer-heading { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin-bottom: 25px }
+.offer-heading { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin-bottom: 16px }
 .offer-heading #search-form { width: min(43%, 460px); flex-shrink: 0 }
 #summary { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums }
 h2 .icon { filter: drop-shadow(0 3px #34133d) }
-.offer-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-bottom: 14px; margin-bottom: 24px; border-bottom: 1px solid var(--line) }
-.filter-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #544064; border-radius: 6px; min-height: 40px; padding: 0 12px; color: #e2d3f1; font-size: 13px; font-weight: 700 }
+.offer-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--rule) }
+.filter-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); border-radius: 6px; min-height: 40px; padding: 0 12px; color: #e2d3f1; font-size: 13px; font-weight: 700 }
 .filter-toggle:hover { background: #2e1d40; border-color: #a473d0 }
 #open-filters { display: none }
-#filter-count { min-width: 17px; padding: 1px 4px; border-radius: 4px; background: #bd92ec; color: #241033; font-size: 11px }
+#filter-count { min-width: 17px; padding: 1px 4px; border-radius: 4px; background: #bd92ec; color: #241033; font-size: 12px }
 .filter-toggle { flex: none }
 .console-tabs { display: flex; align-items: stretch; gap: 3px; min-width: 0; margin-left: auto; overflow-x: auto; scrollbar-width: none }
 .console-tabs button { flex: none; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 43px; padding: 9px 19px; border-bottom: 2px solid transparent; color: var(--muted); font-size: 13px; font-weight: 700; white-space: nowrap }
@@ -130,7 +136,8 @@ h2 .icon { filter: drop-shadow(0 3px #34133d) }
 .offer-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 27px; align-items: start }
 .offer-layout.filters-hidden { grid-template-columns: minmax(0, 1fr) }
 .offer-results { min-width: 0 }
-#offer-sidebar { min-width: 0; padding-right: 20px; border-right: 1px solid #362845 }
+/* Acompanha a rolagem abaixo do cabeçalho fixo. A folga nas bordas deixa o contorno do foco inteiro. */
+#offer-sidebar { position: sticky; top: 97px; align-self: start; min-width: 0; max-height: calc(100vh - 113px); margin: -6px 0 0 -6px; padding: 6px 20px 6px 6px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #654a7d transparent; border-right: 1px solid #362845 }
 .filter-group { border-bottom: 1px solid #362845; padding: 0 0 12px; margin-bottom: 9px }
 .filter-group:last-child { border: 0 }
 .filter-group > summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; list-style: none; cursor: pointer; padding: 9px 0 12px; font-size: 13px; font-weight: 700; color: #e0d2ed }
@@ -149,7 +156,7 @@ h2 .icon { filter: drop-shadow(0 3px #34133d) }
 .filter-select option { background: var(--panel) }
 .filter-select .icon { position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none }
 .filter-select .i-chevron { right: 9px }
-.offer-results-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 42px; margin: 0 0 19px }
+.offer-results-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 38px; margin: 0 0 12px }
 .sort { width: 158px; flex-shrink: 0; border-color: transparent; background: transparent }
 .sort select { padding-left: 8px; min-height: 38px; font-size: 12px }
 .sort:hover { border-color: transparent; color: white }
@@ -166,12 +173,16 @@ h2 .icon { filter: drop-shadow(0 3px #34133d) }
 .offer-layout .grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
 .offer-layout.filters-hidden .grid { grid-template-columns: repeat(4,minmax(0,1fr)) }
 #offer-pages { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 24px 0 }
-#offer-pages button { color: var(--lime); padding: 8px 12px; font-weight: 700 }
+#offer-pages button { min-width: 44px; min-height: 44px; color: var(--lime); padding: 8px 10px; border-radius: 6px; font-weight: 700; font-variant-numeric: tabular-nums }
+#offer-pages button:not(:disabled):hover { background: #372153 }
+#page-numbers { display: flex; align-items: center; justify-content: center; gap: 2px; margin: 0; padding: 0; list-style: none; color: var(--muted) }
+#page-numbers [aria-hidden] { width: 16px; text-align: center }
+#offer-pages #page-numbers [aria-current] { background: var(--lime); color: #1c2610 }
 #offer-pages button:disabled { opacity: .45 }
 .card {
   position: relative; display: flex; flex-direction: column; isolation: isolate;
   background: var(--panel); border-radius: 10px;
-  border: 1px solid #3e2d59; box-shadow: 0 4px 0 #090510;
+  border: 1px solid var(--card-line); box-shadow: 0 4px 0 #090510;
 }
 .cover { position: relative; aspect-ratio: 16/9; background: #291943; border-radius: 9px 9px 0 0; overflow: hidden }
 .cover img { width: 100%; height: 100%; object-fit: cover }
@@ -197,6 +208,7 @@ h2 .icon { filter: drop-shadow(0 3px #34133d) }
 .meta, .meta span, .buy { display: flex; justify-content: space-between; align-items: center; gap: 5px }
 .meta { font-size: 12px; font-weight: 500; color: #bcaed2 }
 .meta span:first-child { font-weight: 700; color: #c7a7ff }
+.meta time { font-size: 13px; white-space: nowrap }
 .card h3 { margin: 7px 0 16px; font-size: 18px; letter-spacing: -.025em; line-height: 1.22; font-weight: 700 }
 .buy { margin-top: auto; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 11px 8px; container-type: inline-size }
 .prices { grid-column: 1/-1; display: flex; flex-direction: row-reverse; justify-content: flex-end; flex-wrap: wrap; align-items: baseline; gap: 2px 8px }
@@ -224,26 +236,28 @@ dialog::backdrop { backdrop-filter: blur(5px); background: #0c0319c9 }
 body:has(dialog[open]) { overflow: hidden }
 #offer-filter-drawer { position: fixed; inset: 0; margin: 0 0 0 auto; width: min(420px,100%); max-width: 100%; height: 100dvh; max-height: 100dvh; border: 0; border-left: 1px solid #65437e; border-radius: 0; background: #1b1229; box-shadow: -20px 0 70px #0005 }
 #offer-filter-drawer[open] { display: flex; flex-direction: column }
-.filter-drawer-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px; border-bottom: 1px solid var(--line) }
+.filter-drawer-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px; border-bottom: 1px solid var(--rule) }
 .filter-drawer-heading h2 { margin: 0; font: 400 38px/1 var(--arcade); justify-content: flex-start }
-#close-filters { display: grid; place-items: center; flex-shrink: 0; width: 38px; height: 38px; border: 1px solid #604775; border-radius: 6px }
+#close-filters { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 6px }
 #close-filters:hover { background: #3a254b }
 .filter-drawer-body { flex: 1; overflow-y: auto; padding: 24px; overscroll-behavior: contain }
 .filter-drawer-body .filter-group { padding: 0; margin-bottom: 27px; border: 0 }
 .filter-drawer-body h3 { font-size: 13px; font-weight: 700; margin-bottom: 12px; color: #d7c5e7 }
-.filter-drawer-body .filter-choice { min-height: 42px; font-size: 14px; gap: 11px }
+.filter-drawer-body .filter-choice { min-height: 44px; font-size: 14px; gap: 11px }
 .filter-drawer-body select { min-height: 46px; font-size: 13px }
-.filter-drawer-actions { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid var(--line); padding: 20px 24px max(20px,env(safe-area-inset-bottom)); background: #21152e }
-#clear-draft-filters { padding: 10px 0; font-size: 13px; color: #cfabf1 }
+.filter-drawer-actions { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid var(--rule); padding: 20px 24px max(20px,env(safe-area-inset-bottom)); background: #21152e }
+#clear-draft-filters { min-width: 44px; min-height: 44px; padding: 10px 0; font-size: 13px; color: #cfabf1 }
 #apply-filters { min-height: 44px; padding: 10px 17px; background: var(--lime); border-radius: 6px; color: #1c2610; font-size: 14px; font-weight: 700 }
 #apply-filters:hover { background: #d6ff60 }
 dialog form { padding: 28px; background: radial-gradient(ellipse at top, #50288e66, transparent 74%) }
-.close { position: absolute; top: 10px; right: 10px; padding: 10px; color: #c9b5eb }
+.close { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 44px; height: 44px; color: #c9b5eb }
 dialog .logo { margin: auto }
 dialog h2 { justify-content: center; margin: 20px 0 24px }
-.platform-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px }
+.platform-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px }
 .platform-tile { display: grid; justify-items: center; gap: 10px; border-radius: 8px; padding: 20px 4px; background-color: #130e26; border: 1px solid var(--console) }
 .platform-tile span { padding: 8px; display: grid; place-items: center; background: var(--console); border-radius: 9px }
+.every-store { --console: #7a3fc4; grid-column: 1/-1; display: flex; align-items: center; padding: 12px 16px }
+.every-store small { margin-left: auto }
 .platform-tile:disabled { opacity: .7 }
 .platform-tile:not(:disabled):hover { background: color-mix(in srgb, var(--console) 24%, #130e26) }
 .platform-tile small { color: #d8cde7 }
@@ -259,8 +273,8 @@ footer { border-top: 1px solid #312045; color: var(--muted); font-size: 14px }
 footer .frame,footer a { display: flex; align-items: center; gap: 16px }
 footer .frame { padding-block: 22px; flex-wrap: wrap }
 footer a { gap: 7px; margin-left: auto; font-weight: 700 }
-footer .footer-links { max-width: 100%; margin-left: auto; gap: 8px 16px; flex-wrap: wrap }
-footer .footer-links a { margin-left: 0 }
+footer .footer-links { max-width: 100%; margin-left: auto; gap: 0 18px; flex-wrap: wrap }
+footer .footer-links a { margin-left: 0; min-height: 44px }
 footer a:hover, #reset:hover, .close:hover { color: white }
 footer .i-down { transform: rotate(180deg) }
 @media (hover:hover) {
@@ -282,24 +296,23 @@ footer .i-down { transform: rotate(180deg) }
   nav { gap: 15px }
   .grid { gap: 18px 15px }
   .scene img { object-position: 55% 30% }
+  #offer-sidebar { top: 89px; max-height: calc(100vh - 105px) }
   .card-body { padding: 13px }
   .card h3 { font-size: 17px }
 }
 @media (max-width: 1030px) {
-  .grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
   .offer-layout { grid-template-columns: 190px minmax(0,1fr); gap: 22px }
   #offer-sidebar { padding-right: 16px }
-  .offer-layout .grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
-  .offer-layout.filters-hidden .grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
-  .hero-copy { min-height: 318px }
 }
 @media (max-width: 900px) {
   .top { gap: 20px }
   .divider, kbd { display: none }
   .scene img { object-position: 62% center }
   h1 { font-size: 7.4vw }
-  .hero-copy { min-height: 304px }
-  .hero-copy p { max-width: 44%; margin-block: 16px 19px }
+  .grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .offer-layout .grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .offer-layout.filters-hidden .grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
+  .hero-copy p { max-width: 44% }
   .primary { font-size: 15px; min-height: 48px }
   h2 { font-size: 37px; gap: 9px }
   .offers { padding-top: 28px }
@@ -309,7 +322,7 @@ footer .i-down { transform: rotate(180deg) }
   .top { flex-wrap: wrap; gap: 0 8px; min-height: 69px; padding-block: 9px }
   .brand { width: 150px }
   nav { gap: 8px }
-  #choose { margin-left: 3px; font-size: 14px; padding: 0 9px; height: 39px; gap: 6px }
+  #choose { margin-left: 3px; font-size: 14px; padding: 0 9px; gap: 6px }
   #choose .i-chevron { margin: 0 }
   .store-mark { width: 25px; height: 25px }
   .scene img { object-position: 66% center }
@@ -319,18 +332,25 @@ footer .i-down { transform: rotate(180deg) }
   .offer-heading { flex-direction: column; align-items: stretch; gap: 19px; margin-bottom: 17px }
   .offer-heading #search-form { width: 100% }
   #toggle-filters { display: none }
-  #open-filters { display: inline-flex; min-height: 40px; padding-inline: 11px; font-size: 12px }
+  #open-filters { display: inline-flex; min-height: 44px; padding-inline: 11px; font-size: 12px }
   .offer-toolbar { gap: 10px; padding-bottom: 13px; margin-bottom: 17px }
   .console-tabs { gap: 1px }
-  .console-tabs button { min-height: 40px; padding: 8px 12px; font-size: 12px; gap: 6px }
+  .console-tabs button { min-height: 44px; padding: 8px 12px; font-size: 12px; gap: 6px }
   .offer-layout, .offer-layout.filters-hidden { display: block }
   .offer-layout .grid, .offer-layout.filters-hidden .grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
   #offer-sidebar { display: none }
-  .offer-results-heading { margin-bottom: 14px; min-height: 36px }
+  .offer-results-heading { margin-bottom: 8px; min-height: 44px }
   #summary { font-size: 12px }
   .sort { width: 142px }
-  .sort select { font-size: 12px; min-height: 36px }
-  .active-filters button { font-size: 11px }
+  .sort select { font-size: 12px; min-height: 44px }
+  /* O toque alcança 44 px sem aumentar o desenho do botão. */
+  .active-filters { gap: 12px 6px }
+  .active-filters button { position: relative; min-width: 44px; justify-content: center; font-size: 12px }
+  .active-filters button::before { content: ""; position: absolute; inset: -7px 0 }
+  #account { position: relative }
+  #account::after { content: ""; position: absolute; inset-block: calc(50% - 22px); inset-inline: min(0px,calc(50% - 22px)) }
+  #offer-pages { flex-wrap: wrap; gap: 8px 24px }
+  #page-numbers { order: -1; width: 100% }
 }
 @media (max-width: 580px) {
   .frame { width: calc(100% - 32px) }
@@ -338,14 +358,14 @@ footer .i-down { transform: rotate(180deg) }
   #choose span:nth-child(2) { display: none }
   #choose { padding: 0 7px; gap: 5px }
   .hero { background: #210c50 }
-  .hero-copy { min-height: clamp(208px,54vw,252px); justify-content: center; padding-block: 17px }
+  .hero-copy { min-height: clamp(208px,54vw,252px); justify-content: center; padding-block: 14px 12px }
   .scene img { height: 90%; width: 100%; top: auto; object-position: 68% bottom; mask-image: linear-gradient(transparent,black 22%) }
-  .scene::after { background: linear-gradient(90deg,#1a083ee6,#1a083e96 43%,transparent 65%) }
+  .scene::after { background: linear-gradient(90deg,#1a083ee6,#1a083e96 43%,transparent 65%),linear-gradient(0deg,#1a083ee6,#1a083e96 24%,transparent 48%) }
   .glint { left: 88%; top: 10%; width: 11px }
   .glint:nth-of-type(2) { left: 74%; top: 19% }
   .glint:nth-of-type(3) { top: 48%; left: 52% }
   h1 { font-size: min(10.1vw,51px); line-height: .82 }
-  .hero-copy p { font-size: clamp(13px,3.5vw,16px); max-width: 48%; margin-block: 10px 12px }
+  .hero-copy p { font-size: clamp(13px,3.5vw,16px); max-width: 58%; margin-block: 10px }
   .primary { padding-inline: 14px; gap: 8px; font-size: 14px; min-height: 45px }
   .primary svg { width: 16px }
   .offers { padding-block: 18px 32px }
@@ -357,9 +377,7 @@ footer .i-down { transform: rotate(180deg) }
   .card-body { padding: 11px }
   .card h3 { font-size: 15px; margin-bottom: 12px; overflow-wrap: anywhere }
   .prices strong { font-size: 20px }
-  .prices s { font-size: 11px }
-  .plan { font-size: 11px }
-  .meta { font-size: 10px }
+  .prices s { font-size: 12px }
   .meta span { gap: 3px }
   .meta span:nth-child(2) svg { display: none }
   .system-flag { --symbol: 18px; padding: 3px 4px }
@@ -370,11 +388,11 @@ footer .i-down { transform: rotate(180deg) }
   footer span { display: none }
   dialog form { padding: 24px 18px }
   dialog h2 { font-size: 35px }
-  .platform-grid { grid-template-columns: 1fr }
-  .platform-tile { display: flex; align-items: center; padding: 12px; font-size: 14px }
+  .platform-grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .platform-tile { gap: 6px; padding: 12px 6px; font-size: 14px }
+  .every-store { padding-inline: 14px }
   .platform-tile span { padding: 6px }
   .platform-tile svg { height: 23px; width: 23px }
-  .platform-tile small { margin-left: auto }
 }
 @media (max-width: 375px) {
   .frame { width: calc(100% - 24px) }
@@ -385,29 +403,38 @@ footer .i-down { transform: rotate(180deg) }
   .card-body { padding: 9px }
   .prices strong { font-size: 18px }
   .meta span:first-child .icon { display: none }
-  .console-tabs button { font-size: 11px; padding-inline: 10px }
+  .console-tabs button { padding-inline: 10px }
   .console-tabs button .icon { display: none }
-  #open-filters { padding-inline: 9px; font-size: 11px; gap: 6px }
+  #open-filters { padding-inline: 9px; gap: 6px }
 }
 @media (max-width: 349px) {
   .grid { grid-template-columns: 1fr }
   .offer-layout .grid, .offer-layout.filters-hidden .grid { grid-template-columns: 1fr }
   .card-body { padding: 14px }
   .card h3, .prices strong { font-size: 19px }
-  .meta { font-size: 12px }
 }
 @media (max-height: 480px) {
   html { scroll-padding-top: 0 }
   header { position: relative }
+  #offer-sidebar { top: 12px; max-height: calc(100vh - 24px) }
 }
-.hero-actions { display: flex; gap: 22px; align-items: center }
-.guide-link { font-size: 15px; font-weight: 700; color: white; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #b577ff }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0 22px; align-items: center }
+.hero-copy .hero-alert { max-width: 580px; margin: 12px 0 0; font-size: 15px }
+/* O respiro aumenta a área de toque do link sem afastar as linhas. */
+.hero-alert a { padding-block: 13px; font-weight: 700; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #b577ff }
+.hero-alert a:hover { color: var(--lime) }
+.guide-link { display: inline-flex; align-items: center; min-height: 44px; text-shadow: 0 2px 4px #160630; font-size: 15px; font-weight: 700; color: white; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #b577ff }
 .guide-link:hover { color: var(--lime) }
+@media(max-width: 900px) {
+  .hero-copy .hero-alert { max-width: 48%; margin-top: 8px; font-size: 14px }
+}
 @media(max-width: 760px) {
-  .hero-actions { flex-direction: column; gap: 8px; align-items: start }
-  .guide-link { padding: 5px 0; font-size: 13px }
+  .hero-actions { column-gap: 14px }
+  .guide-link { font-size: 13px }
 }
 @media(max-width:580px) {
+  .hero-copy .hero-alert { max-width: none; font-size: 12px; text-wrap: pretty }
+  #account { margin-left: 5px }
   .top:has(#account:not([hidden])) .brand {width:min(37vw,calc(100% - 215px))}
   .top:has(#account:not([hidden])) nav {gap:1px}
 }

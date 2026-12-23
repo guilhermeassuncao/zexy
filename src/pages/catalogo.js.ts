@@ -1,4 +1,5 @@
 import index from '../data/eshop.txt?raw';
+import { compactEditions } from '../lib/busca.js';
 import { editions } from '../lib/edicoes';
 import { storeOf, stores } from '../lib/lojas.js';
 import { getOffers } from '../lib/vitrine';
@@ -10,8 +11,7 @@ export async function GET() {
   // O índice da Nintendo tem todo o catálogo. Das outras lojas, entram os jogos que já passaram por uma promoção.
   const catalogue = new Set([...index.trim().split('\n'), ...Object.keys(editions).filter(slug => storeOf(slug) !== stores.nintendo)]);
   const slugs = [...catalogue].filter(slug => !offered.has(slug)).sort();
-  const withDetails = slugs.flatMap((slug, position) => Object.hasOwn(editions, slug) ? [position] : []);
-  return new Response(`window.eshopIndex=${JSON.stringify(slugs.join('\n'))};window.eshopDetails=${JSON.stringify(withDetails)};`, {
+  return new Response(`window.eshopIndex=${JSON.stringify(slugs.join('\n'))};window.eshopDetails=${JSON.stringify(compactEditions(slugs, editions))};`, {
     headers: { 'Content-Type': 'text/javascript; charset=utf-8' },
   });
 }

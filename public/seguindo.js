@@ -28,6 +28,8 @@ const platformOf = slug => slug.endsWith('-steam') ? 'Steam' : slug.endsWith('-x
 // O filtro Nintendo reúne os dois consoles.
 const onPlatform = (platform, choice) => choice === 'all' || platform === choice || (choice === 'Nintendo' && platform.startsWith('Switch'));
 const onNintendo = slug => platformOf(slug).startsWith('Switch');
+// O mesmo limite de src/lib/busca.js: só o que é de graça chega a 100%.
+const discountOf = (price, regularPrice) => Math.min(price > 0 ? 99 : 100, Math.round(100 * (1 - price / regularPrice)));
 const storePage = (platform, id) => platform === 'Steam' ? `https://store.steampowered.com/app/${id}/` : `https://www.xbox.com/pt-BR/games/store/jogo/${id}`;
 
 // Desfaz o formato compacto criado por src/lib/busca.js.
@@ -41,13 +43,33 @@ function expandOffers(payload) {
       genres: payload.genre[position].map(genre => payload.genres[genre]),
       category: payload.categories[payload.category[position]],
       plans: payload.plans[payload.plan[position]] ?? [],
-      discount: Math.round(100 * (1 - price / regularPrice)),
+      discount: discountOf(price, regularPrice),
       platform: platformOf(slug),
       ...(position >= payload.members && { memberOnly: true }),
       ...(onNintendo(slug) && { url: `https://www.nintendo.com/pt-br/store/products/${slug}/` }),
       ...(payload.covers[position] && expandCover(payload.covers[position], slug)),
     };
   });
+}
+
+// Os jogos fora de promoção que têm ficha chegam com o catálogo, com nome, preço cheio e capa.
+function expandEditions(entries, slugs) {
+  return entries.map(([position, title, cents, checkedAt, cover]) => {
+    const slug = slugs[position];
+    return { slug, title, price: cents / 100, regularPrice: cents / 100, checkedAt, cover: cover ? expandCover(cover, slug).cover : null };
+  });
+}
+
+// As páginas que a navegação mostra: a primeira, a última e as vizinhas da atual. O zero marca um salto.
+function pageNumbers(current, count) {
+  const shown = [];
+  for (let page = 1; page <= count; page += 1) {
+    // Um salto de uma página só ocuparia o mesmo lugar que o número dela.
+    const near = Math.abs(page - current) <= 1 || (page === 2 && current === 4) || (page === count - 1 && current === count - 3);
+    if (page === 1 || page === count || near) shown.push(page);
+    else if (shown.at(-1) !== 0) shown.push(0);
+  }
+  return shown;
 }
 
 function expandCover(entry, slug) {
@@ -119,6 +141,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
   let index;
   let searchable = [];
   const aliases = new Map();
+  const titles = new Map();
   let loading = false;
   let indexError = false;
   let limit = 8;
@@ -143,8 +166,8 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
     for (const game of games) {
       const current = known.get(game.slug);
       withDetails.add(game.slug);
-      if ((current?.checkedAt ?? 0) > checkedAt) continue;
-      const snapshot = { ...game, checkedAt };
+      const snapshot = { checkedAt, ...game };
+      if ((current?.checkedAt ?? 0) > snapshot.checkedAt) continue;
       known.set(game.slug, snapshot);
       if (tracked.has(game.slug)) applyPrice(game.slug, snapshot);
     }
@@ -174,7 +197,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
     script.src = `./catalogo.js?v=${release}`;
     script.onload = () => {
       index = window.eshopIndex ? window.eshopIndex.split('\n') : [];
-      for (const position of window.eshopDetails || []) if (index[position]) withDetails.add(index[position]);
+      addGames(expandEditions(window.eshopDetails || [], index));
       indexError = !index.length;
       update();
     };
@@ -192,10 +215,12 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
     for (const slug of searchable) {
       if (!onPlatform(platformOf(slug), platform)) continue;
       if (!aliases.has(slug)) aliases.set(slug, searchText(slug.replace(platformSuffix, '')));
-      const rank = score(slug, '', aliases.get(slug));
+      const title = known.get(slug)?.title ?? '';
+      if (!titles.has(title)) titles.set(title, searchText(title));
+      const rank = score(slug, titles.get(title), aliases.get(slug));
       if (rank >= 0) results.push({ slug, rank });
     }
-    return results.sort((a,b) => a.rank - b.rank || a.slug.length - b.slug.length).map(result => result.slug);
+    return results.sort((a,b) => a.rank - b.rank || withDetails.has(b.slug) - withDetails.has(a.slug) || a.slug.length - b.slug.length).map(result => result.slug);
   }
 
   function showAlerts(viewing) {
@@ -238,6 +263,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
     const hasDetails = !onNintendo(slug) || withDetails.has(slug);
     productLink.href = hasDetails ? `./jogos/${slug}/index.html` : store + slug + '/';
     if (hasDetails) productLink.removeAttribute('target');
+    node.querySelector('.row-store').hidden = hasDetails;
     node.querySelector('.row-info small').textContent = platformOf(slug);
     node.querySelector('.row-info strong').textContent = title;
     const img = node.querySelector('img');
@@ -253,7 +279,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
         node.classList.add('discounted');
         const tag = node.querySelector('.discount-tag');
         const original = node.querySelector('.price-amount s');
-        const percent = Math.round(100 * (1 - game.price / game.regularPrice));
+        const percent = discountOf(game.price, game.regularPrice);
         tag.textContent = `-${percent}%`;
         tag.setAttribute('aria-label', `${percent}% de desconto`);
         original.textContent = currency(game.regularPrice);
@@ -267,11 +293,12 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
           time.hidden = false;
         }
       } else {
-        detail.textContent = 'Preço cheio';
+        detail.textContent = 'Sem promoção';
       }
       value.title = 'Consultado em ' + new Date(game.checkedAt).toLocaleDateString('pt-BR', { timeZone:'UTC' });
     } else {
-      detail.textContent = !onNintendo(slug) ? 'Ver preço na loja' : local ? 'Consultando…' : 'Ver preço na eShop';
+      // Sem ficha, o próprio link da linha já diz que o preço está na eShop.
+      detail.textContent = local && onNintendo(slug) ? 'Consultando…' : hasDetails ? 'Ver preço na ficha' : '';
     }
     if (failed.has(slug)) {
       detail.textContent = value.textContent ? 'Último preço conhecido' : 'Preço indisponível';
@@ -280,6 +307,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
       retry.textContent = 'Tentar novamente';
       node.querySelector('.price-amount').append(retry);
     }
+    node.querySelector('.row-price').hidden = !value.textContent && !detail.textContent;
     button.setAttribute('aria-pressed', String(following));
     button.setAttribute('aria-label', `${following ? 'Deixar de seguir' : 'Seguir'} ${title} · ${platformOf(slug)}`);
     button.title = following ? 'Deixar de seguir' : 'Seguir este jogo';
@@ -287,6 +315,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
     return node;
   }
 
+  /** Devolve quantos jogos a lista encontrou, ou zero enquanto ela não aparece. */
   function render({ term, platform, watching, total, categorized, offerSlugs }) {
     const view = [term, platform, watching].join('|');
     if (lastView !== view) limit = 8;
@@ -299,7 +328,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
     panel.hidden = !watching && (!term || categorized);
     if (panel.hidden) {
       items.replaceChildren();
-      return;
+      return 0;
     }
     const heading = find('#watch-title');
     const hint = find('.watch-hint');
@@ -346,6 +375,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
         if (!failed.has(slug) && (!game || expired || Date.now() - game.checkedAt >= 3600000)) schedule(slug);
       }
     }, 300);
+    return results.length;
   }
 
   function applyPrice(slug, data) {

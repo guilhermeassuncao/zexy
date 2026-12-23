@@ -5,6 +5,7 @@
   const pages = find('#offer-pages');
   const previousPage = find('#previous-offers');
   const nextPage = find('#next-offers');
+  const pageLinks = find('#page-numbers');
   const pageSize = Number(pages.dataset.size);
   const { offers, totalOffers, examples, checkedAt, release } = JSON.parse(find('#offer-data').textContent);
   const retryOffers = find('#retry-offers');
@@ -14,6 +15,7 @@
   const toggleFilters = find('#toggle-filters');
   const openFilters = find('#open-filters');
   const filterDrawer = find('#offer-filter-drawer');
+  const smallScreen = window.matchMedia('(max-width: 580px)');
   const mobileFilters = window.matchMedia('(max-width: 760px)');
   const defaultFilters = { platform: 'all', genre: '', plan: '', category: '', price: '' };
   let filters = { ...defaultFilters };
@@ -50,6 +52,7 @@
   let toastTimer;
   let page = 0;
   let pageCount = 0;
+  let focusGrid = false;
   let nextExpiry = Infinity;
 
   const filterParams = { platform: 'console', genre: 'genero', plan: 'assinatura', category: 'tipo', price: 'preco' };
@@ -214,6 +217,31 @@
     while (grid.children.length > games.length) grid.lastElementChild.remove();
   }
 
+  function showPageNumbers(disabled) {
+    const view = `${page + 1}/${pageCount}`;
+    // A lista só é refeita quando muda, para não tirar o foco de quem está nela.
+    if (pageLinks.dataset.view !== view) {
+      pageLinks.dataset.view = view;
+      pageLinks.replaceChildren(...pageNumbers(page + 1, pageCount).map(target => {
+        const item = document.createElement('li');
+        if (!target) {
+          item.textContent = '…';
+          item.setAttribute('aria-hidden', 'true');
+          return item;
+        }
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.page = target;
+        button.textContent = number.format(target);
+        button.setAttribute('aria-label', `Página ${number.format(target)}`);
+        if (target === page + 1) button.setAttribute('aria-current', 'page');
+        item.append(button);
+        return item;
+      }));
+    }
+    for (const button of pageLinks.querySelectorAll('button')) button.disabled = disabled;
+  }
+
   function matchingGames(selection, now = Date.now()) {
     const term = search.value.trim();
     const score = term ? gameQuery(term) : null;
@@ -287,6 +315,7 @@
     pages.hidden = watching || pageCount <= 1;
     previousPage.disabled = waitingForOffers || page === 0;
     nextPage.disabled = waitingForOffers || page + 1 >= pageCount;
+    showPageNumbers(waitingForOffers);
     find('#offer-page').textContent = `Página ${number.format(page + 1)} de ${number.format(pageCount)}`;
 
     for (const chip of filterChips) {
@@ -319,7 +348,7 @@
     updateFilterLayout();
     if (filterDrawer.open) renderDraftFilters();
     find('#offers-title span').textContent = watching ? 'Seguindo' : 'Jogos em oferta';
-    const results = total === 1 ? '1 oferta' : `${number.format(total)} ofertas`;
+    const results = !total ? 'Nenhuma oferta agora' : total === 1 ? '1 oferta' : `${number.format(total)} ofertas`;
     const hasFilters = categorized || platform !== 'all';
     reset.textContent = hasFilters ? 'Limpar filtros' : 'Ver todas as ofertas';
     reset.hidden = !hasFilters && !watching;
@@ -334,9 +363,16 @@
       find('.watch-results').hidden = find('#watch-intro').hidden = true;
       return;
     }
-    watch.render({ term, platform, watching, total, categorized,
+    const others = watch.render({ term, platform, watching, total, categorized,
       offerSlugs: term && !categorized ? new Set(games.map(game => game.slug)) : null });
+    if (term && !watching && !total && others) {
+      find('#summary').textContent = `${results} · ${number.format(others)} ${others === 1 ? 'jogo' : 'jogos'} fora de promoção`;
+    }
     restoreCard();
+    if (focusGrid) {
+      focusGrid = false;
+      grid.querySelector('.card-game')?.focus({ preventScroll: true });
+    }
   }
 
   function showCollection(followOnly = false) {
@@ -421,7 +457,11 @@
     page = 0;
     update();
   });
-  search.addEventListener('focus', loadOffers);
+  search.addEventListener('focus', () => {
+    loadOffers();
+    // No celular, o teclado cobre os resultados se o campo ficar no meio da tela. A rolagem espera o toque terminar.
+    if (smallScreen.matches) requestAnimationFrame(() => find('#ofertas').scrollIntoView({ behavior: 'instant' }));
+  });
   find('#search-form').addEventListener('submit', event => {
     event.preventDefault();
     search.blur();
@@ -473,14 +513,19 @@
     }
   });
   choose.addEventListener('click', () => picker.showModal());
-  function changePage(step) {
-    page += step;
+  function changePage(target) {
+    page = target;
+    // O foco vai para o primeiro jogo quando a página pedida aparece, o que pode depender do carregamento.
+    focusGrid = true;
     update();
     find('#ofertas').scrollIntoView();
-    grid.querySelector('.card-game')?.focus({ preventScroll: true });
   }
-  previousPage.addEventListener('click', () => changePage(-1));
-  nextPage.addEventListener('click', () => changePage(1));
+  previousPage.addEventListener('click', () => changePage(page - 1));
+  nextPage.addEventListener('click', () => changePage(page + 1));
+  pageLinks.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (button) changePage(Number(button.dataset.page) - 1);
+  });
   picker.addEventListener('click', event => {
     if (event.target === picker) picker.close();
   });

@@ -1,4 +1,6 @@
 ---
+import Rodape from '../../components/Rodape.astro';
+import { versioned } from '../../lib/versao.js';
 import { getImage } from 'astro:assets';
 import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
 import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
@@ -33,7 +35,7 @@ const title = `Jogos de Switch, Xbox e PC com ${letra === '0-9' ? 'números' : `
     <Seo path={`/catalogo/${letra}/`} title={`${title}: preços | Zexy Games`}
       description={`${title}. Abra a ficha para ver o preço em reais, o histórico e a data final da promoção.`} />
     <Icones />
-    <link rel="stylesheet" href="../../portal.css" is:inline />
+    <link rel="stylesheet" href={`../../${versioned('portal.css')}`} is:inline />
     <style is:inline set:html={`
       @font-face{font-family:Arcade;src:url("${local(arcade)}") format("woff2");font-display:swap}
       @font-face{font-family:Space;src:url("${local(space)}") format("woff2");font-weight:300 700;font-display:swap}
@@ -54,14 +56,39 @@ const title = `Jogos de Switch, Xbox e PC com ${letra === '0-9' ? 'números' : `
         {initials.map(initial => <a href={`../${initial}/index.html`} aria-current={initial === letra ? 'page' : undefined}>{label(initial)}</a>)}
       </nav>
       <h2>{title}</h2>
-      <ul>
+      <div class="letter-filter" id="letter-filter" hidden>
+        <label for="letter-search">Filtrar nesta letra</label>
+        <input id="letter-search" type="search" autocomplete="off" aria-controls="letter-games" />
+        <p id="letter-count" role="status"></p>
+      </div>
+      <ul id="letter-games">
         {games.map(({ slug, title: name, platform }) => <li><a href={`../../jogos/${slug}/index.html`}>{name} <small>{platform}</small></a></li>)}
       </ul>
+      <script is:inline>
+        (() => {
+          const find = id => document.getElementById(id);
+          const plain = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+          const games = [...find('letter-games').children].map(item => ({ item, name: plain(item.textContent) }));
+          const search = find('letter-search');
+          function filter() {
+            const words = plain(search.value).split(' ');
+            let total = 0;
+            for (const { item, name } of games) {
+              item.hidden = !words.every(word => name.includes(word));
+              if (!item.hidden) total += 1;
+            }
+            find('letter-count').textContent = !total ? 'Nenhum jogo encontrado nesta letra'
+              : total === 1 ? '1 jogo' : `${total.toLocaleString('pt-BR')} jogos`;
+          }
+          search.addEventListener('input', filter);
+          // Ao voltar de uma ficha, o navegador pode devolver o texto que estava no campo.
+          window.addEventListener('pageshow', filter);
+          find('letter-filter').hidden = false;
+          filter();
+        })();
+      </script>
     </main>
-    <footer><div class="frame">
-      <p>Zexy Games · Projeto independente</p>
-      <a href="../../privacidade/index.html">Privacidade e contato</a>
-    </div></footer>
+    <Rodape base="../../" />
   </body>
 </html>
 <style>
@@ -75,8 +102,13 @@ const title = `Jogos de Switch, Xbox e PC com ${letra === '0-9' ? 'números' : `
   nav a { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; font-weight: 700; }
   nav a:hover { border-color: #a363f6; }
   nav a[aria-current] { color: #100b1d; background: var(--lime); border-color: var(--lime); }
+  .letter-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 14px; }
+  .letter-filter label { font-size: 15px; font-weight: 700; }
+  .letter-filter input { flex: 0 1 300px; height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: 7px; background: #211932; font-size: 16px; }
+  .letter-filter p { color: var(--muted); font-size: 14px; }
+  @media (max-width: 580px) { .letter-filter input { flex-basis: 100%; } }
   ul { margin: 0; padding: 0; list-style: none; columns: 3 280px; column-gap: 32px; }
-  li { break-inside: avoid; border-bottom: 1px solid var(--line); }
+  li { break-inside: avoid; border-bottom: 1px solid var(--rule); }
   li a { display: block; padding: 11px 0; line-height: 1.4; overflow-wrap: anywhere; }
   li a:hover { color: var(--lime); }
   li small { color: var(--muted); white-space: nowrap; }

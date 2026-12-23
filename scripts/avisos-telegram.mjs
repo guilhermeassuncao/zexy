@@ -1,15 +1,17 @@
 import { readFile } from 'node:fs/promises';
+import { setTimeout } from 'node:timers/promises';
+import { isDeepStrictEqual } from 'node:util';
 import { createClient } from '@supabase/supabase-js';
 import { getPrice, indexPath } from './eshop.mjs';
 import { readPriceHistory } from './historico.mjs';
-import { collectTrackedPrices } from './precos-nintendo.mjs';
+import { collectTrackedPrices, readKnownGames, saveKnownGames } from './precos-nintendo.mjs';
 import { promotionSender, promotionTemplate } from './modelo-aviso-telegram.mjs';
 import { cents } from './loja.mjs';
 import { steam } from './steam.mjs';
 import { xbox } from './xbox.mjs';
 import { storeOf, stores } from '../src/lib/lojas.js';
 
-const { PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET } = process.env;
+const { PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET, ZEXY_JOGOS_SEGUIDOS } = process.env;
 if (!PUBLIC_SUPABASE_URL || !TELEGRAM_BOT_TOKEN) throw new Error('Configure a URL do Supabase e o token do bot.');
 
 async function telegram(method, body) {
@@ -77,18 +79,20 @@ if (!watches.size) {
   process.exit(0);
 }
 
-// Os jogos que já passaram pela vitrine têm ID conhecido e são consultados em lotes.
+// Os jogos que já passaram pela vitrine têm ID conhecido e são consultados em lotes. Os outros da Nintendo entram no
+// lote depois da primeira leitura da página, se houver um arquivo local para guardar o ID.
+const known = ZEXY_JOGOS_SEGUIDOS ? await readKnownGames(ZEXY_JOGOS_SEGUIDOS) : {};
 const fromHistory = (history, sheets = {}) => [...watches.keys()].filter(slug => history[slug])
   .map(slug => ({ slug, id: history[slug].id, title: history[slug].title, cover: sheets[slug]?.cover ?? history[slug].cover }));
-for (const game of await collectTrackedPrices(fromHistory(nintendoHistory))) watches.set(game.slug, game);
-let unavailable = 0;
+for (const game of await collectTrackedPrices(fromHistory({ ...known, ...nintendoHistory }))) watches.set(game.slug, game);
+const unpriced = new Set();
 for (const { store, history, sheets } of others) {
   const games = fromHistory(history, sheets);
   const prices = await store.readPrices(games.map(({ id }) => id));
   for (const game of games) {
     const current = prices.get(game.id);
     if (!current) {
-      unavailable++;
+      unpriced.add(game.slug);
       continue;
     }
     // A Steam não informa quando a promoção começou, e o prazo dela pode mudar no meio. Vale a coleta em que o
@@ -103,15 +107,27 @@ for (const { store, history, sheets } of others) {
 // Os outros da Nintendo exigem abrir a página do jogo. O prazo garante que os avisos já confirmados saiam, e a
 // ordem sorteada faz cada execução alcançar jogos diferentes.
 const missing = [...watches].filter(([slug, deal]) => !deal && storeOf(slug) === stores.nintendo).map(([slug]) => slug).sort(() => Math.random() - 0.5);
+const found = {};
 const pagesDeadline = Date.now() + 10 * 60000;
 await Promise.all(Array.from({ length: 4 }, async () => {
   for (let slug; (slug = missing.pop());) {
+    if (Date.now() > pagesDeadline) {
+      unpriced.add(slug);
+      continue;
+    }
     try {
-      if (Date.now() > pagesDeadline) throw new Error('Prazo esgotado');
-      watches.set(slug, await getPrice(slug));
-    } catch { unavailable++; }
+      const game = await getPrice(slug);
+      watches.set(slug, game);
+      // Em promoção, a página continua sendo a fonte até o fim. O começo informado no lote pode ser outro, e o aviso sairia de novo.
+      if (game.price === game.regularPrice) found[slug] = { id: game.id, title: game.title, cover: game.cover };
+    } catch { unpriced.add(slug); }
+    if (missing.length) await setTimeout(500);
   }
 }));
+if (ZEXY_JOGOS_SEGUIDOS) {
+  const current = Object.fromEntries(Object.entries({ ...known, ...found }).filter(([slug]) => watches.has(slug) && !nintendoHistory[slug]));
+  if (!isDeepStrictEqual(current, known)) await saveKnownGames(ZEXY_JOGOS_SEGUIDOS, current);
+}
 
 const notices = db.from('telegram_avisos');
 // Um envio pode ficar sem resposta do Telegram ou ser cortado no meio. Ele ganha uma única nova
@@ -133,6 +149,21 @@ async function closeNotice(notice) {
   return data.length > 0;
 }
 
+// Quem bloqueou o bot não recebe mais nada. A conexão sai depois de cada jogo, e não no meio da lista paginada.
+const blocked = new Set();
+async function unlinkBlocked() {
+  for (const chat of blocked) {
+    const { error } = await db.rpc('telegram_desvincular', { p_chat: chat });
+    // Sem a migração 202612230001, a função não existe no banco e a conexão fica como estava.
+    if (error && error.code !== 'PGRST202') console.warn(`A conexão de quem bloqueou o bot não pôde ser apagada (${error.code}).`);
+  }
+  blocked.clear();
+}
+
+// Um registro só pode sair quando a promoção dele não volta a ser avisada. São 13 meses, contados com folga.
+const expired = new Date(Date.now() - 13 * 31 * 86400000).toISOString();
+const longRunning = [];
+
 let sent = 0;
 let rejected = 0;
 let uncertain = 0;
@@ -143,6 +174,7 @@ for (const [slug, game] of watches) {
   const start = Date.parse(game.startsAt);
   if (!(end > Date.now()) || start > Date.now()) continue;
   const promotion = new Date(Number.isFinite(start) ? start : end).toISOString();
+  if (promotion < expired) longRunning.push(slug);
   const sendPromotion = promotionSender(telegram, promotionTemplate(slug, game), game);
 
   for (let offset = 0; end > Date.now(); offset += 500) {
@@ -173,17 +205,32 @@ for (const [slug, game] of watches) {
         if (result.error_code === 429) {
           const { error: releaseError } = await notices.delete().match(notice);
           if (releaseError) throw new Error('Falha ao reagendar o aviso.');
+          await unlinkBlocked();
           console.log(`${sent} avisos enviados. Limite do Telegram atingido, a próxima coleta continuará.`);
           process.exit(0);
         }
         await closeNotice(notice);
+        if (result.error_code === 403) blocked.add(chat_id);
       } else {
         uncertain++;
       }
     }
     if (subscribers.length < 500) break;
   }
+  await unlinkBlocked();
 }
 
-console.log(`${sent} avisos enviados, ${rejected} recusados, ${uncertain} sem confirmação e ${unavailable} jogos sem preço verificado.`);
-if (uncertain || unavailable === watches.size) process.exitCode = 1;
+let cleanup = notices.delete().lt('promocao_em', expired).or(`enviado_em.is.null,enviado_em.lt."${expired}"`);
+if (longRunning.length) cleanup = cleanup.not('jogo', 'in', `(${longRunning})`);
+const { error: cleanupError } = await cleanup;
+if (cleanupError) console.warn(`Os registros antigos de avisos não puderam ser apagados (${cleanupError.code}).`);
+
+console.log(`${sent} avisos enviados, ${rejected} recusados, ${uncertain} sem confirmação e ${unpriced.size} jogos sem preço verificado.`);
+if (uncertain || unpriced.size === watches.size) process.exitCode = 1;
+// Uma loja inteira sem resposta não pode passar por normal só porque as outras responderam.
+for (const store of Object.values(stores)) {
+  const followed = [...watches.keys()].filter(slug => storeOf(slug) === store);
+  if (followed.length < 3 || followed.some(slug => !unpriced.has(slug))) continue;
+  console.error(`Falha: nenhum dos ${followed.length} jogos seguidos da ${store.inText} teve o preço verificado.`);
+  process.exitCode = 1;
+}

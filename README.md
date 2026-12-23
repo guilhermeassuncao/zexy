@@ -46,7 +46,7 @@ Quando o uso estiver coberto pelos termos, cadastre `IGDB_CLIENT_ID` e `IGDB_CLI
 - **Próximas promoções:** `/guias/proximas-promocoes/` usa as datas de `src/lib/agenda.js`, copiadas da agenda oficial da Steam. Confira a agenda quando a lista ficar curta. A Nintendo e o Xbox não têm agenda oficial conhecida.
 - **Sitemap:** a data de cada ficha é a da última troca de preço.
 - **Ícone:** `src/components/Icones.astro` aponta para `public/favicon.png`. O endereço é fixo de propósito, porque o Google leva dias ou semanas para buscar um ícone novo.
-- **IndexNow:** a cada publicação, `scripts/indexnow.mjs` compara o sitemap no ar com o novo, e o `pages.yml` avisa o Bing só das páginas que mudaram. A chave fica em um arquivo público de `public/` e não é segredo. Uma falha nesse aviso não segura a publicação.
+- **IndexNow:** a cada publicação, `scripts/indexnow.mjs` compara o sitemap no ar com o novo, e o `pages.yml` avisa o Bing só das páginas que mudaram. A chave fica em um arquivo público de `public/` e não é segredo. Acima de 10 mil páginas, o aviso vai em lotes. Uma falha nesse aviso não segura a publicação.
 
 ## Dados da busca
 
@@ -55,7 +55,7 @@ A página inicial traz só a primeira página de ofertas. Ao buscar, filtrar ou 
 | Arquivo | Conteúdo |
 | --- | --- |
 | `ofertas.js` | Nome, preços, prazo, gênero e tipo de todas as ofertas, com as capas da primeira página de cada ordenação |
-| `catalogo.js` | Os demais jogos da eShop, para seguir a preço cheio |
+| `catalogo.js` | Os demais jogos da eShop, para seguir a preço cheio, com o nome, o preço e a capa dos que têm ficha |
 | `capas/<n>.js` | Endereço da capa de cada jogo de um bloco de 36 ofertas, baixado quando um jogo do bloco aparece na tela |
 
 ## Hospedagem na Cloudflare
@@ -65,7 +65,11 @@ O site saiu do GitHub Pages porque ele não aceita sites voltados a transações
 - **Publicação:** o GitHub Actions gera o site e o envia pelo `wrangler.jsonc`, com os segredos `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` do repositório. A coleta usa o mesmo caminho.
 - **Domínio:** continua registrado no Registro.br e usa os servidores de DNS da Cloudflare. Os quatro registros `A` do GitHub Pages continuam lá. A nuvem laranja do primeiro (`185.199.108.153`) vale para os quatro, e a rota do `wrangler.jsonc` responde na frente deles. Desligar essa nuvem devolve o site para a cópia de reserva. O `www` ainda aponta para o GitHub Pages, que redireciona para `zexy.com.br`. Antes de retirar a cópia de reserva, ele precisa de uma regra de redirecionamento na Cloudflare.
 - **Robôs:** os de busca e de IA ficam liberados no painel. Um bloqueio ali tira o site da busca do ChatGPT, mesmo com o `robots.txt` aberto.
-- **Reserva:** o `pages.yml` ainda publica uma cópia no GitHub Pages, para voltar atrás. Ela precisa sair antes do primeiro link de afiliado.
+- **Reserva:** o `pages.yml` ainda publica uma cópia no GitHub Pages, para voltar atrás. Ela para de receber o site sozinha quando o `shopee.json` tem ofertas, e precisa sair antes do primeiro link de afiliado.
+- **Teto de páginas:** cada jogo com ficha é um arquivo. O `src/lib/teto.js` mantém no máximo 18 mil fichas: acima disso, perdem a página os conteúdos extras sem oferta e depois os jogos sem oferta com o preço parado há mais tempo. Uma oferta ativa sempre tem página.
+- **Cache e segurança:** o `public/_headers` liga o HSTS e o `nosniff` e guarda por um ano os arquivos de `public/` pedidos com a versão do conteúdo no endereço. Toda página pede esses arquivos por `versioned()`, de `src/lib/versao.js`. O `public/_redirects` leva `/promocoes/`, `/jogos/`, `/catalogo/` e `/guias/` para uma página que existe.
+- **Conferência:** antes de publicar, o `scripts/conferir-site.mjs` confere no site montado os links internos e a versão desses arquivos. Um problema segura a publicação.
+- **Vigia:** o `vigia.yml` roda uma vez por dia, em segundos, e falha quando os dados estão há mais de 36 horas sem atualização. O GitHub avisa por e-mail. A coleta continua neste PC.
 
 ## Mídia física na Shopee
 
@@ -80,6 +84,10 @@ A ficha mostra a oferta de `src/data/shopee.json` quando ela está dentro do pra
 5. Na conta do Zexy, conecte o Telegram e toque em **Iniciar** no bot. Siga uma edição com oferta ativa e execute o serviço local para validar o primeiro aviso. Rode novamente para verificar a deduplicação.
 
 O agendamento verifica apenas os jogos seguidos por contas com Telegram conectado. Os jogos que já têm ficha são consultados em lotes pelo ID, na loja de cada um. Os outros exigem abrir a página de cada um, por até 10 minutos por execução. A reserva por conta, jogo e promoção evita envios repetidos. Um envio sem confirmação do Telegram ganha uma única nova tentativa depois de 10 minutos. Cada conta pode seguir até 300 jogos. O agendamento de avisos é independente da publicação da vitrine.
+
+Quem envia `/stop` ou `/parar` ao bot deixa de receber os avisos, e quem bloqueia o bot é desconectado no envio seguinte. Isso depende da migração `202612230001_telegram_desvincular.sql` e da função `telegram` publicada de novo. Os registros de avisos com mais de 13 meses são apagados a cada execução.
+
+Com `ZEXY_JOGOS_SEGUIDOS` apontando para um arquivo local, o serviço guarda ali os jogos seguidos que nunca estiveram em promoção e deixa de abrir a página de cada um a cada execução. O Collector já define essa variável.
 
 ## Projetos guardados
 

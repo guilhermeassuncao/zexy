@@ -31,6 +31,7 @@ jobs:
     timeout-minutes: 25
     outputs:
       mudou: ${{ steps.mudancas.outputs.mudou }}
+      afiliados: ${{ steps.afiliados.outputs.ativos }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -40,6 +41,10 @@ jobs:
           node-version: 24
       - run: npm ci --ignore-scripts
       - run: npm test
+      - id: afiliados
+        name: Ver se o site tem links de afiliado
+        run: |
+          if jq -e '(.ofertas // {}) | length > 0' src/data/shopee.json > /dev/null; then echo "ativos=true" >> "$GITHUB_OUTPUT"; fi
       # Uma importação por dia basta. As outras publicações reaproveitam o arquivo, e uma queda do
       # IGDB usa os dados da última importação em vez de segurar os preços.
       - id: igdb-dia
@@ -80,6 +85,8 @@ jobs:
           PUBLIC_ZEXY_RESPONSAVEL: ${{ vars.PUBLIC_ZEXY_RESPONSAVEL }}
           PUBLIC_ZEXY_EMAIL_CONTATO: ${{ vars.PUBLIC_ZEXY_EMAIL_CONTATO }}
       - run: node scripts/enderecos.mjs dist
+      - name: Conferir os links e as versões dos arquivos
+        run: node scripts/conferir-site.mjs dist
       - name: Avisar antes do limite de arquivos da Cloudflare
         run: |
           arquivos=$(find dist -type f | wc -l)
@@ -151,17 +158,23 @@ jobs:
       - name: Avisar o Bing e os buscadores do IndexNow
         if: needs.build.outputs.mudou == 'true' && steps.lista.outcome == 'success'
         run: |
-          # Logo depois da publicação, os buscadores podem ainda não enxergar a chave ou o site novo.
-          for tentativa in 1 2 3; do
-            codigo=$(curl -sS --max-time 60 -o resposta.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
-              -H 'Content-Type: application/json; charset=utf-8' --data-binary @indexnow.json || true)
-            case "$codigo" in 200|202) echo "Aviso aceito ($codigo)."; exit 0 ;; esac
-            if [ "$tentativa" -lt 3 ]; then sleep 30; fi
-          done
-          echo "::warning::O IndexNow respondeu $codigo. O site foi publicado normalmente."
-  # Cópia de reserva da hospedagem antiga, para voltar atrás se a mudança der problema. Sai antes do primeiro link de afiliado.
+          # Cada linha do arquivo é um aviso completo, com até 10 mil endereços.
+          while IFS= read -r lote; do
+            aceito=
+            # Logo depois da publicação, os buscadores podem ainda não enxergar a chave ou o site novo.
+            for tentativa in 1 2 3; do
+              codigo=$(printf '%s' "$lote" | curl -sS --max-time 60 -o resposta.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+                -H 'Content-Type: application/json; charset=utf-8' --data-binary @- || true)
+              case "$codigo" in 200|202) echo "Aviso aceito ($codigo)."; aceito=1; break ;; esac
+              if [ "$tentativa" -lt 3 ]; then sleep 30; fi
+            done
+            if [ -z "$aceito" ]; then echo "::warning::O IndexNow respondeu $codigo. O site foi publicado normalmente."; fi
+          done < indexnow.json
+  # Cópia de reserva da hospedagem antiga, para voltar atrás se a mudança der problema. Para de receber o site quando
+  # entra o primeiro link de afiliado.
   reserva:
     needs: build
+    if: needs.build.outputs.afiliados != 'true'
     runs-on: ubuntu-latest
     continue-on-error: true
     permissions:

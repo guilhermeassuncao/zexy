@@ -1,3 +1,4 @@
+import { discountOf } from './busca.js';
 import { stores } from './lojas.js';
 
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -34,7 +35,7 @@ export function gameSeo({ name, platform, store = stores.nintendo, lastPrice, of
     };
   }
   const price = money.format(offer.price);
-  const discount = Math.round(100 * (1 - offer.price / offer.regularPrice));
+  const discount = discountOf(offer.price, offer.regularPrice);
   const cut = discount > 0 ? `, ${discount}% de desconto` : '';
   const start = `${full} por ${price}${cut} na ${store.local} até ${day.format(new Date(offer.endsAt))}.`;
   return {
@@ -63,7 +64,7 @@ export function priceAnswer({ name, platform, store, checkedAt, points, latest, 
   if (offer) {
     const until = day.format(new Date(offer.endsAt));
     return { question, record,
-      now: `Está por ${money.format(offer.price)} na ${store.local} até ${until}, com ${Math.round(100 * (1 - offer.price / offer.regularPrice))}% de desconto. Fora da promoção, custa ${money.format(offer.regularPrice)}.`,
+      now: `Está por ${money.format(offer.price)} na ${store.local} até ${until}, com ${discountOf(offer.price, offer.regularPrice)}% de desconto. Fora da promoção, custa ${money.format(offer.regularPrice)}.`,
       ended: `A última promoção que o Zexy viu acabou em ${until}. O preço cheio era ${money.format(offer.regularPrice)}.` };
   }
   return { question, record, now: latest.price < latest.regular
@@ -103,13 +104,37 @@ export const breadcrumbSchema = steps => ({
   })),
 });
 
+/** Quanto tempo sem conferência indica que a loja parou de vender o jogo. */
+const staleAfter = 14 * 86400_000;
+
+/**
+ * Destaques para a ficha de um jogo sem parecidos. O ID decide onde a escolha começa,
+ * para que as fichas não apontem todas para os mesmos jogos e cada uma repita os seus a cada publicação.
+ * @template {{ id: string, title: string }} Game
+ * @param {Game[]} games @param {string} id @param {number} [count]
+ */
+export function pickHighlights(games, id, count = 4) {
+  let hash = 0;
+  for (const letter of id) hash = (hash * 31 + letter.charCodeAt(0)) >>> 0;
+  /** @type {Game[]} */
+  const chosen = [];
+  for (let step = 0; step < games.length && chosen.length < count; step++) {
+    const game = games[(hash + step) % games.length];
+    if (game.id !== id && !chosen.some(({ title }) => title === game.title)) chosen.push(game);
+  }
+  return chosen;
+}
+
 /**
  * Preço no formato que os buscadores leem. Sem oferta, o preço só vai quando é o cheio:
- * o valor de uma promoção que já acabou enganaria quem busca.
+ * o valor de uma promoção que já acabou enganaria quem busca. O jogo que a loja parou de vender deixa de ser
+ * conferido, e também fica de fora: `checkedAt` é a última conferência dele, e `newestCheck`, a mais nova da loja.
  * @param {{ id: string, slug: string, name: string, description: string, image: string | null, publisher?: string | null,
- *   genres?: string[], store: string, seller?: string, lastPrice: number, lastRegular: number, offer?: { price: number, endsAt: string } }} game
+ *   genres?: string[], store: string, seller?: string, lastPrice: number, lastRegular: number, offer?: { price: number, endsAt: string },
+ *   checkedAt?: number, newestCheck?: number }} game
  */
-export function productSchema({ id, slug, name, description, image, publisher, genres, store, seller = stores.nintendo.name, lastPrice, lastRegular, offer }) {
+export function productSchema({ id, slug, name, description, image, publisher, genres, store, seller = stores.nintendo.name, lastPrice, lastRegular, offer, checkedAt = 0, newestCheck = checkedAt }) {
+  if (newestCheck - checkedAt > staleAfter) return null;
   const price = offer ? offer.price : lastPrice === lastRegular ? lastPrice : null;
   if (price === null || !image) return null;
   return {

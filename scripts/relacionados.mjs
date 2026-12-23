@@ -1,3 +1,14 @@
+const shown = 4;
+// Um a mais do que aparece, porque o próprio jogo sai da lista dele.
+const enough = shown + 1;
+
+/** Sempre o mesmo número para o mesmo jogo, para a ficha não mudar de um build para o outro. */
+function positionOf(id, length) {
+  let hash = 2166136261;
+  for (const char of String(id)) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
+  return ((hash ^ (hash >>> 15)) >>> 0) % length;
+}
+
 // Index once for the static build. Within each genre, retain storefront order.
 export function relatedGames(games) {
   const groups = new Map();
@@ -20,14 +31,24 @@ export function relatedGames(games) {
           scores.set(game, (scores.get(game) || 0) + 1);
         }
       }
-      const ranked = [...scores.keys()].sort((a, b) => scores.get(b) - scores.get(a));
       const unique = new Map();
-      for (const game of ranked) {
+      for (const game of [...scores.keys()].sort((a, b) => scores.get(b) - scores.get(a))) {
         if (!unique.has(game.title)) unique.set(game.title, game);
-        if (unique.size === 5) break;
       }
-      cache.set(key, [...unique.values()]);
+      // Entram todos os que combinam tanto quanto os primeiros. Além deles, a sugestão perderia o gênero em comum.
+      const all = [...unique.values()];
+      const least = scores.get(all[Math.min(all.length, enough) - 1]);
+      cache.set(key, all.filter(game => scores.get(game) >= least));
     }
-    return cache.get(key).filter(game => game.id !== id && game.title !== title).slice(0, 4);
+    const ranked = cache.get(key);
+    const chosen = [];
+    const add = game => {
+      if (game.id !== id && game.title !== title && !chosen.includes(game)) chosen.push(game);
+    };
+    for (let i = 0; i < ranked.length && !chosen.length; i++) add(ranked[i]);
+    // O resto começa em um ponto diferente para cada jogo. Sem isso, todas as fichas do gênero apontariam para os mesmos.
+    const start = positionOf(id, ranked.length || 1);
+    for (let i = 0; i < ranked.length && chosen.length < shown; i++) add(ranked[(start + i) % ranked.length]);
+    return chosen;
   };
 }

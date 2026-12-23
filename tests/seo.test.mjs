@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { shareImage, shareSize, stores } from '../src/lib/lojas.js';
-import { descriptionLimit, gameSeo, listDescription, priceAnswer, productSchema, siteTitle, titleLimit } from '../src/lib/seo.js';
+import { descriptionLimit, gameSeo, listDescription, pickHighlights, priceAnswer, productSchema, siteTitle, titleLimit } from '../src/lib/seo.js';
 
 const plain = text => text.replace(/\u00a0/g, ' ');
 const offer = { price: 44.99, regularPrice: 59.99, endsAt: '2027-01-04T07:59:59Z' };
@@ -107,4 +107,31 @@ test('o preço para os buscadores vale até o fim da oferta, e promoção vencid
   const full = productSchema({ ...game, lastPrice: 145.99 });
   assert.equal(full.offers.price, '145.99');
   assert.equal('priceValidUntil' in full.offers, false);
+});
+
+test('o jogo que a loja parou de vender perde o preço para os buscadores', () => {
+  const now = Date.parse('2026-12-23T12:00:00Z');
+  const day = 86400_000;
+  const game = { id: '1', slug: 'tunic-switch', name: 'Tunic', description: 'Texto', image: 'https://a.test/capa.jpg',
+    store: 'https://a.test/', lastPrice: 145.99, lastRegular: 145.99, newestCheck: now };
+  assert.ok(productSchema({ ...game, checkedAt: now }));
+  assert.ok(productSchema({ ...game, checkedAt: now - 14 * day }));
+  assert.equal(productSchema({ ...game, checkedAt: now - 15 * day }), null);
+  assert.equal(productSchema({ ...game, checkedAt: now - 15 * day, offer }), null);
+});
+
+test('os destaques mudam de uma ficha para outra, são sempre os mesmos na mesma ficha e não incluem o próprio jogo', () => {
+  const games = Array.from({ length: 80 }, (_, index) => ({ id: String(70010000000000 + index), title: `Jogo ${index}` }));
+  const linked = new Set();
+  for (const { id } of games) {
+    const chosen = pickHighlights(games, id);
+    assert.deepEqual(chosen, pickHighlights(games, id));
+    assert.equal(new Set(chosen).size, 4);
+    assert.ok(chosen.every(game => game.id !== id));
+    for (const game of chosen) linked.add(game.id);
+  }
+  assert.ok(linked.size > 60, `só ${linked.size} jogos receberam links`);
+  assert.deepEqual(pickHighlights(games.slice(0, 1), games[0].id), []);
+  const editions = [{ id: 'a', title: 'Tunic' }, { id: 'b', title: 'Tunic' }, { id: 'c', title: 'PEAK' }];
+  assert.equal(pickHighlights(editions, 'z').length, 2);
 });

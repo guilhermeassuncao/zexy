@@ -1,0 +1,9 @@
+# Lido pela Cloudflare. Estas pastas não têm página própria, e quem encurta o endereço chegava num erro.
+/promocoes / 302
+/promocoes/ / 302
+/jogos /catalogo/a/ 302
+/jogos/ /catalogo/a/ 302
+/catalogo /catalogo/a/ 302
+/catalogo/ /catalogo/a/ 302
+/guias /guias/proximas-promocoes/ 302
+/guias/ /guias/proximas-promocoes/ 302

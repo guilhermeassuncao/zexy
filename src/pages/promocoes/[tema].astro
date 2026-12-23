@@ -1,4 +1,6 @@
 ---
+import Rodape from '../../components/Rodape.astro';
+import { versioned } from '../../lib/versao.js';
 import { getImage } from 'astro:assets';
 import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
 import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
@@ -30,7 +32,11 @@ const lowest = money.format(Math.min(...games.map(game => game.price)));
 // Um jogo de R$ 0,01 arredonda para 100%, mas não é de graça.
 const biggest = Math.min(99, Math.max(...games.map(game => game.discount)));
 // Na vitrine entram também DLC e pacotes. Aqui os jogos completos vêm primeiro.
-const shown = [...games.filter(game => game.category === 'game'), ...games.filter(game => game.category !== 'game')].slice(0, 48);
+// Em ordem de desconto, os primeiros seriam jogos de preço cheio inflado. A página dos maiores descontos começa por
+// quem mais baixou em reais, e assim não repete a página de preço baixo. Nas outras vale o destaque da vitrine.
+const ranked = theme.minDiscount ? games.toSorted((a, b) => (b.regularPrice - b.price) - (a.regularPrice - a.price)) : games;
+const shown = [...ranked.filter(game => game.category === 'game'), ...ranked.filter(game => game.category !== 'game')].slice(0, 48);
+const elsewhere = new Set(themes.filter(other => other.store !== theme.store).map(other => other.path));
 const range = `a partir de ${lowest} e com até ${biggest}% de desconto.`;
 const summary = games.length > 1 ? `${count} ofertas na ${theme.store.inText}, ${range}` : 'Nenhuma promoção confirmada na última coleta. Veja as outras promoções.';
 const description = games.length > 1 ? listDescription(`${theme.title}: ${count} ofertas ${range}`, shown.map(game => game.title)) : `${theme.title}. ${summary}`;
@@ -44,7 +50,7 @@ const description = games.length > 1 ? listDescription(`${theme.title}: ${count}
     <Seo path={theme.path} store={theme.store} title={siteTitle(theme.title)} schema={breadcrumbSchema([[theme.title, theme.path]])}
       description={description} />
     <Icones />
-    <link rel="stylesheet" href="../../portal.css" is:inline />
+    <link rel="stylesheet" href={`../../${versioned('portal.css')}`} is:inline />
     <style is:inline set:html={`
       @font-face{font-family:Arcade;src:url("${local(arcade)}") format("woff2");font-display:swap}
       @font-face{font-family:Space;src:url("${local(space)}") format("woff2");font-weight:300 700;font-display:swap}
@@ -63,7 +69,7 @@ const description = games.length > 1 ? listDescription(`${theme.title}: ${count}
       <p class="summary">{summary}</p>
       <BuscaJogos />
       <nav aria-label="Outras promoções">
-        {themeLinks(themes).map(({ path, label }) => <a href={`../..${path}index.html`} aria-current={path === theme.path ? 'page' : undefined}>{label}</a>)}
+        {themeLinks(themes).map(({ path, label }) => <a href={`../..${path}index.html`} class:list={{ elsewhere: elsewhere.has(path) }} aria-current={path === theme.path ? 'page' : undefined}>{label}</a>)}
       </nav>
       <h2>Destaques</h2>
       <ListaPromocoes games={shown} eager={4} />
@@ -71,13 +77,7 @@ const description = games.length > 1 ? listDescription(`${theme.title}: ${count}
       <p class="checked">Preços consultados em {updatedAt[theme.store.key].split('-').reverse().join('/')}. Confira o valor final na loja.
         {' '}<a href="../../guias/proximas-promocoes/index.html">Quando é a próxima promoção?</a></p>
     </main>
-    <footer><div class="frame">
-      <p>Zexy Games · Projeto independente</p>
-      <nav class="footer-links" aria-label="Sobre o Zexy">
-        <a href="../../catalogo/a/index.html">Jogos de A a Z</a>
-        <a href="../../privacidade/index.html">Privacidade e contato</a>
-      </nav>
-    </div></footer>
+    <Rodape base="../../" />
   </body>
 </html>
 <style>
@@ -98,9 +98,13 @@ const description = games.length > 1 ? listDescription(`${theme.title}: ${count}
   @media (max-width: 700px) {
     .sale-page { padding-top: 28px; }
     /* Uma linha que desliza, com o gênero aberto na frente, para os jogos aparecerem na primeira tela. */
-    .sale-page nav { flex-wrap: nowrap; margin-inline: -12px; padding: 4px 12px; overflow-x: auto; scrollbar-width: none; }
+    .sale-page nav { flex-wrap: nowrap; margin-inline: -12px; padding: 4px 44px 4px 12px; overflow-x: auto; scrollbar-width: none;
+      /* A última opção some aos poucos, para mostrar que a fila continua. */
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
     .sale-page nav a { flex: none; }
-    .sale-page nav a[aria-current] { order: -1; }
+    /* Depois do recorte aberto vêm as outras lojas, que ficariam no fim de uma fila longa. */
+    .sale-page nav a[aria-current] { order: -2; }
+    .sale-page nav a.elsewhere { order: -1; }
     h2 { margin-top: 24px; }
   }
 </style>

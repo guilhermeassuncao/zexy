@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { conditions, offerOf, record, refreshMembers, sheetOf, slugFor, stillOnSale, trustworthy, withSlugs, withStart } from '../scripts/loja.mjs';
+import { conditions, offerOf, record, refreshMembers, sheetOf, showcase, slugFor, stillOnSale, trustworthy, withSlugs, withStart } from '../scripts/loja.mjs';
 import { gamePattern } from '../src/lib/lojas.js';
 
 const now = Date.parse('2026-12-22T12:00:00Z');
@@ -64,6 +64,18 @@ test('uma lista pela metade é recusada, e o fim confirmado das ofertas é aceit
   const ended = new Map([['0', { price: 20, regularPrice: 20 }]]);
   assert.equal(trustworthy(previous, previous.slice(3), ended, now), true);
   assert.equal(trustworthy(previous, [], new Map(), Date.parse('2027-02-01T00:00:00Z')), true);
+});
+
+test('o teto da vitrine não faz as ofertas cortadas parecerem perdidas', () => {
+  const deals = (count, prefix) => Array.from({ length: count }, (_, i) => ({ id: `${prefix}${i}`, endsAt: '2027-01-07T09:59:59.000Z' }));
+  // Uma promoção grande troca os mais procurados, e as ofertas de antes continuam valendo.
+  const previous = deals(3800, 'antes');
+  const available = [...deals(3000, 'nova'), ...previous];
+  const confirmed = new Map(previous.map(({ id }) => [id, { price: 10, regularPrice: 20 }]));
+  assert.deepEqual(showcase(available, previous, confirmed, now, { most: 3800 }), available.slice(0, 3800));
+  assert.equal(showcase(available.slice(0, 3000), previous, new Map(), now, { most: 3800 }), null, 'a lista pela metade continua recusada');
+  assert.equal(showcase(available.slice(0, 3000), previous, new Map(), now, { most: 3800, accept: true }).length, 3000);
+  assert.equal(showcase(available, previous, confirmed, now).length, 6800, 'loja sem teto');
 });
 
 test('o histórico guarda só mudanças de preço e não troca o jogo de um endereço', () => {

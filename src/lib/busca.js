@@ -1,8 +1,14 @@
+import { storePicture } from './lojas.js';
+
 // Formato dos dados que a vitrine baixa para buscar e filtrar. A leitura fica em public/seguindo.js.
 // Os valores repetidos viram posições em uma lista e as capas ficam em blocos separados, porque o
 // endereço de cada imagem tem um código longo que não comprime.
 // Cada bloco cobre uma página da vitrine.
 export const pageSize = 36;
+
+// O arredondamento levaria um jogo de R$ 0,01 a 100%, que só vale para o que é de graça.
+export const discountOf = (price, regularPrice) => Math.min(price > 0 ? 99 : 100, Math.round(100 * (1 - price / regularPrice)));
+
 const nintendoCovers = 'https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/';
 
 const steamCover = /^https:\/\/shared\.akamai\.steamstatic\.com\/store_item_assets\/steam\/apps\/(\d+)\/(.+)$/;
@@ -23,7 +29,7 @@ function compactCover({ id, slug, cover, smallCover }) {
 function firstCovers(offers) {
   const covers = {};
   const games = offers.map((game, position) => ({ position, price: game.price, end: Date.parse(game.endsAt),
-    discount: -Math.round(100 * (1 - game.price / game.regularPrice)) }));
+    discount: -discountOf(game.price, game.regularPrice) }));
   for (const field of ['discount', 'price', 'end']) {
     const page = games.toSorted((a, b) => a[field] - b[field] || a.position - b.position).slice(0, pageSize);
     for (const { position } of page) covers[position] = compactCover(offers[position]);
@@ -56,6 +62,20 @@ export function compactOffers(offers, checkedAt, memberOffers = []) {
     endings: [...lists.endings.keys()], genres: [...lists.genres.keys()], categories: [...lists.categories.keys()],
     plans: [...lists.plans.keys()].map(plans => plans.split('|')),
   };
+}
+
+/**
+ * Os jogos fora de promoção que têm ficha: posição no índice, nome, preço cheio em centavos, dia da consulta e capa.
+ * Quando a oferta acabou depois da última leitura, o preço que vale é o cheio.
+ */
+export function compactEditions(slugs, editions) {
+  return slugs.flatMap((slug, position) => {
+    if (!Object.hasOwn(editions, slug)) return [];
+    const { id, title, cover, prices, checkedAt } = editions[slug];
+    const [, price, regularPrice] = prices.at(-1);
+    const art = cover && compactCover({ id, slug, cover: storePicture(cover, 768), smallCover: storePicture(cover, 384) });
+    return [[position, title, regularPrice || price, checkedAt, art || 0]];
+  });
 }
 
 // A capa é achada pelo jogo, e não pela posição: uma nova publicação durante a visita muda as posições.

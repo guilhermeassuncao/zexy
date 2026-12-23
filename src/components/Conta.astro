@@ -59,11 +59,32 @@ const Content = inline ? 'div' : 'form';
 </style>
 <script>
   import { startAccount } from '../lib/conta.js';
-  if (location.protocol !== 'file:' && import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
-    window.addEventListener('DOMContentLoaded', () => startAccount(
-      import.meta.env.PUBLIC_SUPABASE_URL,
-      import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY,
-      import.meta.env.PUBLIC_TELEGRAM_BOT_USERNAME,
-    ));
+  const url = import.meta.env.PUBLIC_SUPABASE_URL;
+  const key = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (location.protocol !== 'file:' && url && key) {
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      startAccount(url, key, import.meta.env.PUBLIC_TELEGRAM_BOT_USERNAME);
+    };
+    // O programa de login pesa mais de 200 KB. Quem já entrou, está voltando do login ou abriu uma página da conta
+    // precisa dele na hora. Para os outros, ele espera a página terminar de carregar ou o primeiro toque.
+    const signedIn = () => {
+      try { return Object.keys(localStorage).some(name => /^sb-.+-auth-token/.test(name)); }
+      catch { return false; }
+    };
+    const ready = () => {
+      const parameters = new URLSearchParams(location.search);
+      const urgent = signedIn() || ['code', 'error', 'error_code'].some(name => parameters.has(name))
+        || document.querySelector('#account-dialog.inline-account, #account-dialog.dashboard-account');
+      if (urgent) return start();
+      for (const event of ['pointerdown', 'keydown']) addEventListener(event, start, { once: true, capture: true, passive: true });
+      const idle = () => 'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 4000 }) : setTimeout(start, 1500);
+      if (document.readyState === 'complete') idle();
+      else addEventListener('load', idle, { once: true });
+    };
+    if (document.readyState === 'loading') addEventListener('DOMContentLoaded', ready, { once: true });
+    else ready();
   }
 </script>

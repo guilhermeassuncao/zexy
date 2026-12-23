@@ -1,4 +1,5 @@
 ---
+import { discountOf } from '../lib/busca.js';
 import Icon from './Icon.astro';
 import { storeOf } from '../lib/lojas.js';
 
@@ -12,8 +13,8 @@ const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL
     {games.map(({ slug, platform, price, deal }) => <li data-end={deal && Date.parse(deal.endsAt)}>
       <a href={`../../jogos/${slug}/index.html`}>
         <span class:list={['store-mark', storeOf(slug).key]}><Icon name={storeOf(slug).icon} size={17} /></span>
-        <span class="other-platform">{platform}<small>{storeOf(slug).link}</small></span>
-        {deal && <em>−{Math.round(100 * (1 - deal.price / deal.regularPrice))}%</em>}
+        <span class="other-platform">{platform}{storeOf(slug).link !== platform && <small>{storeOf(slug).link}</small>}</span>
+        {deal && <em>−{discountOf(deal.price, deal.regularPrice)}%</em>}
         <strong>{money.format(price)}</strong>
         <Icon name="chevron" size={12} />
       </a>

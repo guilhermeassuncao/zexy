@@ -7,6 +7,9 @@ import { getOffers, oldestUpdate } from '../../lib/vitrine';
 const day = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' });
 const long = (value: string) => day.format(new Date(`${value}T00:00:00Z`));
 const short = (value: string) => value.split('-').reverse().join('/');
+// No mesmo mês, o período sai como "de 18 a 25 de março de 2027".
+const span = (starts: string, ends: string) => starts.slice(0, 7) === ends.slice(0, 7)
+  ? `de ${Number(starts.slice(8))} a ${long(ends)}` : `de ${long(starts)} a ${long(ends)}`;
 const offers = await getOffers();
 const now = Object.values(stores).flatMap(store => {
   const games = offers.filter(game => store.platforms.includes(game.platform));
@@ -17,10 +20,10 @@ const dates = steamDates(Date.now());
 const next = dates.find(sale => !sale.running);
 const salePage = { nintendo: 'switch', xbox: 'xbox', steam: 'steam' };
 ---
-<Guia path="/guias/proximas-promocoes/" title="Próxima promoção da eShop, Xbox e Steam: datas" updatedAt={oldestUpdate}
+<Guia path="/guias/proximas-promocoes/" title="Próxima promoção da Steam, da eShop e do Xbox: o que se sabe" updatedAt={oldestUpdate}
   heading="Quando é a próxima promoção da eShop, do Xbox e da Steam?"
   description={`${next ? `A próxima promoção da Steam vai de ${short(next.starts)} a ${short(next.ends)}. ` : ''}Veja também quando acabam as promoções de agora na eShop, no Xbox e na Steam.`}>
-  {next && <p>A próxima com data confirmada é a <strong>{next.name} da Steam</strong>, de {long(next.starts)} a {long(next.ends)}. Para a Nintendo eShop e a loja Xbox, não encontramos uma data oficial.</p>}
+  {next && <p>A próxima com data confirmada é a <strong>{next.name} da Steam</strong>, {span(next.starts, next.ends)}. Para a Nintendo eShop e a loja Xbox, não encontramos uma data oficial.</p>}
   <h2>Quando acabam as promoções de agora</h2>
   <p>Cada jogo tem a própria data final. Este é o dia em que mais ofertas acabam em cada loja.</p>
   <div class="list">
@@ -32,7 +35,7 @@ const salePage = { nintendo: 'switch', xbox: 'xbox', steam: 'steam' };
   {dates.length > 0 && <>
     <h2>Datas das promoções da Steam</h2>
     <ul>
-      {dates.map(sale => <li><strong>{sale.name}</strong>: {long(sale.starts)} a {long(sale.ends)}{sale.running && ' (no ar agora)'}</li>)}
+      {dates.map(sale => <li><strong>{sale.name}</strong>: {span(sale.starts, sale.ends)}{sale.running && ' (no ar agora)'}</li>)}
     </ul>
     <p>As datas são da <a href={steamAgenda} target="_blank" rel="noopener noreferrer">agenda oficial da Steam</a>, conferida em {short(agendaCheckedAt)}. A loja pode mudar os dias.</p>
   </>}

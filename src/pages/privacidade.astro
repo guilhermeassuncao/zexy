@@ -1,4 +1,6 @@
 ---
+import Rodape from '../components/Rodape.astro';
+import { versioned } from '../lib/versao.js';
 import { getImage } from 'astro:assets';
 import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
 import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
@@ -23,7 +25,7 @@ const telegramAvailable = /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(import.meta.env.PU
     <Seo path="/privacidade/" title="Privacidade e contato | Zexy Games"
       description="Veja como o Zexy Games usa os dados de login e jogos seguidos e como solicitar informações sobre sua conta." />
     <Icones />
-    <link rel="stylesheet" href="../portal.css" is:inline />
+    <link rel="stylesheet" href={`../${versioned('portal.css')}`} is:inline />
     <style is:inline set:html={`
       @font-face{font-family:Arcade;src:url("${local(arcade)}") format("woff2");font-display:swap}
       @font-face{font-family:Space;src:url("${local(space)}") format("woff2");font-weight:300 700;font-display:swap}
@@ -61,8 +63,8 @@ const telegramAvailable = /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(import.meta.env.PU
         </section>
         {telegramAvailable && <section aria-labelledby="telegram-privacy-title">
           <h2 id="telegram-privacy-title">Avisos no Telegram</h2>
-          <p>Ao conectar o Telegram, o Zexy guarda o identificador da conversa com o bot para enviar avisos sobre os jogos que você segue. Também registra os avisos processados para evitar mensagens repetidas.</p>
-          <p>Você pode interromper os avisos e remover o vínculo com a conversa em <strong>Minha conta → Desconectar Telegram</strong>.</p>
+          <p>Ao conectar o Telegram, o Zexy guarda o identificador da conversa com o bot para enviar avisos sobre os jogos que você segue. Também registra os avisos processados para evitar mensagens repetidas, e apaga esses registros depois de cerca de 13 meses.</p>
+          <p>Você pode interromper os avisos e remover o vínculo com a conversa em <a href="../minha-conta/index.html">Minha conta</a>, no botão <strong>Desconectar Telegram</strong>.</p>
         </section>}
         <section id="contato" aria-labelledby="contato-title">
           <h2 id="contato-title">Contato e seus direitos</h2>
@@ -75,6 +77,7 @@ const telegramAvailable = /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(import.meta.env.PU
         </section>
       </article>
     </main>
+    <Rodape base="../" />
   </body>
 </html>
 
@@ -82,7 +85,7 @@ const telegramAvailable = /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(import.meta.env.PU
   .top { min-height: 74px; gap: 12px }
   .top .logo { width: min(155px, 38vw) }
   .back-link { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700 }
-  .back-link svg { rotate: 90deg; color: #c398ff }
+  .back-link :global(svg) { rotate: 90deg; color: #c398ff }
   .back-link:hover { color: var(--lime) }
   .privacy-page { max-width: 760px; padding-block: clamp(26px, 5vw, 62px) 64px }
   h1 { font: 400 clamp(38px, 6vw, 58px)/.95 var(--arcade); letter-spacing: 0; text-transform: none; transform: none; margin-bottom: 24px }

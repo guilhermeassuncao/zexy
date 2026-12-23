@@ -18,7 +18,7 @@ const picks = [
   description="Jogos de Nintendo Switch e Switch 2 em oferta na eShop Brasil por até R$ 50, em ordem de preço, com a economia em reais e a data final da promoção.">
   <a class="primary" href="../../index.html?console=Nintendo&preco=50#ofertas">Filtrar ofertas até R$ 50</a>
   <p>Para montar uma lista com orçamento de R$ 50, olhe primeiro o preço final. Um desconto de 80% em um jogo de R$ 300 ainda custa R$ 60. Já 25% em um de R$ 60 deixa o preço em R$ 45.</p>
-  {picks.length>0 && <section><h2>Por onde começar</h2>{picks.map(pick=><p>{pick.text}</p>)}</section>}
+  {picks.length>0 && <section><h2>Por onde começar</h2>{picks.map(pick=><p>{pick.text} <a href={`../../jogos/${offers.find(g=>g.title===pick.title)!.url.split('/').at(-2)}/index.html`}>Ver o preço de {pick.title}</a></p>)}</section>}
   <h2>Destaques até R$ 50</h2>
   <p>Abra a ficha da edição para consultar o histórico de preços ou seguir o jogo.</p>
   <div class="list">

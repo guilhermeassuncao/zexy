@@ -20,19 +20,22 @@
 #grid:has(.card) ~ .watch-results { margin-top: 34px }
 .watch-hint { margin-top: 6px; color: var(--muted); font-size: 14px }
 .watch-items { display: grid; margin-top: 17px; gap: 10px }
-.watch-row { display: flex; align-items: center; gap: 18px; border: 1px solid var(--line); background: var(--panel); padding: 12px 20px 12px 12px; border-radius: 9px }
+.watch-row { display: flex; align-items: center; gap: 18px; border: 1px solid var(--card-line); background: var(--panel); padding: 12px 20px 12px 12px; border-radius: 9px }
 .watch-row a { display: flex; align-items: center; gap: 18px; flex: 1; min-width: 0 }
 .watch-row a:hover strong { color: #d2aeff }
 .thumb { position: relative; background: #32204e; color: #ab87e9; display: grid; place-items: center; flex-shrink: 0; width: 128px; aspect-ratio: 16/9; border-radius: 5px; overflow: hidden }
 .thumb img { display: block; width: 100%; height: 100%; object-fit: cover }
 .thumb:has(img:not([hidden])) > svg { display: none }
 .thumb .system-flag { --symbol: 15px; padding: 3px 4px; border-bottom-right-radius: 3px }
-.retry-price { font-size: 12px; text-decoration: underline; color: #dbc0ff }
+.retry-price { min-height: 44px; font-size: 12px; text-decoration: underline; color: #dbc0ff }
 .row-info { display: grid; gap: 5px; font-weight: 700; font-size: 18px; line-height: 1.28; overflow-wrap: anywhere }
 .row-meta, .row-meta time { display: flex; align-items: center; gap: 5px }
 .row-meta { flex-wrap: wrap; gap: 4px 14px }
 .row-meta small { font-size: 12px; color: #c9a8ff }
 .row-meta time, .price-amount small { font-size: 12px; font-weight: 500; color: var(--muted) }
+.row-store { display: flex; align-items: center; gap: 6px; color: #dbc0ff; font-size: 14px; font-weight: 600 }
+.watch-row a:hover .row-store { text-decoration: underline }
+.row-meta time { font-size: 13px }
 .row-price { display: flex; align-items: center; gap: 16px; margin-right: 12px }
 .price-amount { display: grid; justify-items: end; gap: 3px; font-size: 18px; font-weight: 700; line-height: 1.18; font-variant-numeric: tabular-nums }
 .price-amount s { color: #bfb1d4; font-size: 14px; font-weight: 500 }
@@ -53,17 +56,18 @@
 .follow[aria-pressed=false] .i-bell { color: white }
 .follow[aria-pressed=true] { background: #2c2040; box-shadow: none; border-color: #644c8a }
 .follow:hover { border-color: #dbbcff; background: #6330a8 }
-#more-games { margin: 22px auto 0; display: block; font-weight: 700; color: var(--lime); padding: 10px 22px }
+#more-games { margin: 22px auto 0; display: block; min-height: 44px; font-weight: 700; color: var(--lime); padding: 10px 22px }
 @media (max-width: 1120px) {
   #following span { display: none }
-  #following { justify-content: center; width: 36px }
-  #unread { position: absolute; top: -2px; right: -5px }
+  #following { justify-content: center; width: 44px }
+  #unread { position: absolute; top: -2px; right: 0 }
 }
 @media (max-width: 760px) {
   .watch-row { padding: 12px; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 12px }
   .watch-row a { grid-column: 1/-1; gap: 12px }
   .row-info { font-size: 16px }
   .row-price { margin-right: 0; gap: 10px }
+  .row-price[hidden] + .follow { grid-column: 1/-1 }
   .price-amount { justify-items: start }
   .discounted .price-amount { min-width: 0; font-size: 21px }
   .price-amount s { font-size: 12px }
@@ -88,7 +92,9 @@
   .discounted .price-amount { font-size: 19px }
   .brand { width: min(39vw,155px) }
   nav { gap: 1px }
-  #following, #focus-search { width: 32px }
+}
+@media (max-width: 357px) {
+  #following, #focus-search { width: 40px; min-width: 40px }
 }
 @media (max-width: 360px) {
   .discount-tag { min-width: 0; font-size: 21px; padding-inline: 9px 6px; gap: 4px }

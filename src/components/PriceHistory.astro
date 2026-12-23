@@ -1,4 +1,5 @@
 ---
+import { discountOf } from '../lib/busca.js';
 import Icon from './Icon.astro';
 import type { ArchiveRecord, PriceObservation } from '../lib/editorial';
 import type { Store } from '../lib/lojas.js';
@@ -18,6 +19,9 @@ const hasArchive = points.some(point => point.reference);
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const shortDate = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeZone: 'America/Sao_Paulo' });
 const preciseDate = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
+// Poucos dias de coleta formam uma linha reta, que não ajuda a decidir a compra.
+const sparse = points.length < 3 || points.at(-1)!.time - points[0].time < 30 * 86400_000;
+const firstCheck = points.find(point => !point.reference)!.time;
 const iso = (time: number) => new Date(time).toISOString();
 ---
 <section class="price-history" id="historico" aria-labelledby="history-title">
@@ -26,7 +30,7 @@ const iso = (time: number) => new Date(time).toISOString();
     <p>Última coleta do Zexy em <time datetime={iso(checkedAt)}>{preciseDate.format(checkedAt)}</time></p>
   </div>
   <div class="history-body">
-    <div class="history-summary">
+    {!(sparse && samePrice) && <div class="history-summary">
       <div>
         <span data-history-low-label>{samePrice ? 'Preço registrado' : 'Menor preço registrado'}</span>
         <strong data-history-low>{money.format(low.price / 100)}</strong>
@@ -37,7 +41,8 @@ const iso = (time: number) => new Date(time).toISOString();
         <strong data-history-high>{money.format(high.price / 100)}</strong>
         <time data-history-high-date datetime={iso(high.time)}>{shortDate.format(high.time)}</time>
       </div>
-    </div>
+    </div>}
+    {sparse ? <p class="history-note">Acompanhamos este preço desde <time datetime={iso(firstCheck)}>{shortDate.format(firstCheck)}</time>. O histórico aparece aqui conforme as coletas.</p> : <>
     <div class="history-periods" role="group" aria-label="Período do histórico" hidden>
       {[['3', '3 meses'], ['6', '6 meses'], ['12', '1 ano'], ['all', 'Tudo']].map(([value, label]) => <button type="button" data-period={value} aria-pressed={value === 'all'}>{label}</button>)}
     </div>
@@ -58,6 +63,7 @@ const iso = (time: number) => new Date(time).toISOString();
         <span class="history-line-key" data-history-line-key hidden>Tracejado entre preços registrados</span>
       </figcaption>
     </figure>
+    </>}
     <details class="history-log">
       <summary>Ver datas, preços e fontes</summary>
       <table class="history-table">
@@ -72,7 +78,7 @@ const iso = (time: number) => new Date(time).toISOString();
                 {reference ? <a href={reference.url} target="_blank" rel="noopener noreferrer">{reference.source} ↗</a> : <small>Zexy · {store.link}</small>}
               </td>
               <td>{money.format(price / 100)}</td>
-              <td>{regular ? (price < regular ? `−${Math.round(100 * (1 - price / regular))}%` : 'Preço cheio') : '—'}</td>
+              <td>{regular ? (price < regular ? `−${discountOf(price, regular)}%` : 'Preço cheio') : '—'}</td>
             </tr>
           ))}
         </tbody>
@@ -88,9 +94,8 @@ const iso = (time: number) => new Date(time).toISOString();
     <div class="price-answer">
       <h3>{answer.question}</h3>
       <p>
-        <span data-active-deal={answer.ended ? '' : undefined}>{answer.now}</span>
-        {answer.ended && <span data-ended-deal hidden>{answer.ended}</span>}
-        {' '}{answer.record}
+        <span data-ended-text={answer.ended}>{answer.now}</span>
+        {!(sparse && samePrice) && ` ${answer.record}`}
       </p>
     </div>
   </div>

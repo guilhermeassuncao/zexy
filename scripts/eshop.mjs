@@ -87,7 +87,7 @@ export function readDetails(html, slug) {
 }
 
 async function productPage(slug) {
-  const response = await fetch(store + slug + '/', { signal: AbortSignal.timeout(12000), redirect: 'error' });
+  const response = await fetch(store + slug + '/', { headers: { 'User-Agent': 'ZexyGames/1.0 (+https://zexy.com.br)' }, signal: AbortSignal.timeout(12000), redirect: 'error' });
   if (!response.ok) throw new Error('Loja temporariamente indisponível');
   return response.text();
 }

@@ -1,4 +1,6 @@
 ---
+import Rodape from '../components/Rodape.astro';
+import { versioned } from '../lib/versao.js';
 import { getImage } from 'astro:assets';
 import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
 import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
@@ -24,13 +26,14 @@ const steps = [
     <Seo path="/como-funciona/" title="Aviso de promoção de jogos no Telegram | Zexy Games"
       description="Siga um jogo de Nintendo Switch, Xbox ou PC, conecte o Telegram e receba uma mensagem quando ele entrar em promoção no Brasil. Veja o passo a passo." />
     <Icones />
-    <link rel="stylesheet" href="../portal.css" is:inline />
+    <link rel="stylesheet" href={`../${versioned('portal.css')}`} is:inline />
     <style is:inline set:html={`
       @font-face{font-family:Arcade;src:url("${arcade}") format("woff2");font-display:swap}
       @font-face{font-family:Space;src:url("${space}") format("woff2");font-weight:300 700;font-display:swap}
     `} />
   </head>
   <body class="guide-page">
+    <a class="skip" href="#alerts-guide">Ir para o conteúdo</a>
     <header>
       <div class="top frame">
         <a href="/" aria-label="Início do Zexy Games"><img class="logo" src={logo.src} alt="Zexy Games" width="150" height="50" /></a>
@@ -66,10 +69,7 @@ const steps = [
         <a class="guide-back" href="/#ofertas" data-guide-return>Continuar para as ofertas</a>
       </div>
     </main>
-    <footer><div class="frame">
-      <p>Zexy Games · Projeto independente</p>
-      <a href="/privacidade/">Privacidade e contato</a>
-    </div></footer>
+    <Rodape base="/" />
   </body>
 </html>
 <style>

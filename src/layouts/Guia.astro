@@ -1,4 +1,6 @@
 ---
+import Rodape from '../components/Rodape.astro';
+import { versioned } from '../lib/versao.js';
 import { getImage } from 'astro:assets';
 import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
 import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
@@ -22,31 +24,23 @@ const local = (src: string) => src.replace(/^\//, '../../');
   <meta name="theme-color" content="#100b1d" />
   <Seo path={path} store={store} title={siteTitle(title)} description={description} schema={breadcrumbSchema([[heading, path]])} />
   <Icones />
-  <link rel="stylesheet" href="../../portal.css" is:inline />
+  <link rel="stylesheet" href={`../../${versioned('portal.css')}`} is:inline />
   <style is:inline set:html={`
     @font-face{font-family:Arcade;src:url("${local(arcade)}") format("woff2");font-display:swap}
     @font-face{font-family:Space;src:url("${local(space)}") format("woff2");font-weight:300 700;font-display:swap}
   `}/>
 </head>
 <body class="guide">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header><div class="frame top"><a href="../../index.html"><img src={local(logo.src)} width="165" height="55" alt="Zexy Games"/></a><a href="../../index.html#ofertas">Ver ofertas</a></div></header>
-  <main>
+  <main id="conteudo">
     <article>
       <small>Guias de compra · {updatedAt.split('-').reverse().join('/')}</small>
       <h1>{heading}</h1>
       <slot />
     </article>
   </main>
-  <footer>
-    <div class="frame">
-      <span>Zexy Games · Projeto independente</span>
-      <nav class="footer-links" aria-label="Sobre o Zexy">
-        <a href="../jogos-switch-ate-50-reais/index.html">Guia até R$ 50</a>
-        <a href="../proximas-promocoes/index.html">Próximas promoções</a>
-        <a href="../../privacidade/index.html">Privacidade e contato</a>
-      </nav>
-    </div>
-  </footer>
+  <Rodape base="../../" />
 </body>
 </html>
 <style is:global>

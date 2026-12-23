@@ -1,0 +1,27 @@
+name: Vigia da coleta
+# A coleta roda num PC. Com ele desligado, os preços param e ninguém percebe até abrir o site. Esta verificação leva
+# segundos, falha quando os dados estão há mais de um dia e meio sem atualização, e o GitHub avisa o dono por e-mail.
+on:
+  schedule:
+    # 9h17 de Brasília, todo dia.
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  vigia:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Conferir a data da última coleta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ultima=$(gh api "repos/$GITHUB_REPOSITORY/commits?sha=main&path=src/data&per_page=1" --jq '.[0].commit.committer.date')
+          horas=$(( ($(date +%s) - $(date -d "$ultima" +%s)) / 3600 ))
+          echo "Última atualização dos preços: $ultima (há $horas horas)."
+          if (( horas > 36 )); then
+            echo "::error::Os preços do Zexy estão há $horas horas sem atualização. Veja se o PC da coleta está ligado."
+            exit 1
+          fi

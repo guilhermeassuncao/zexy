@@ -2,11 +2,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { compactOffers, coverBlocks, pageSize } from '../src/lib/busca.js';
+import { compactEditions, compactOffers, coverBlocks, discountOf, pageSize } from '../src/lib/busca.js';
 
 // Carrega a leitura usada pela vitrine estática.
-const { expandOffers, expandCover } = runInNewContext(
-  readFileSync(new URL('../public/seguindo.js', import.meta.url), 'utf8') + '\n({ expandOffers, expandCover })',
+const { expandOffers, expandCover, expandEditions, pageNumbers } = runInNewContext(
+  readFileSync(new URL('../public/seguindo.js', import.meta.url), 'utf8') + '\n({ expandOffers, expandCover, expandEditions, pageNumbers })',
 );
 const plain = value => JSON.parse(JSON.stringify(value));
 
@@ -69,4 +69,39 @@ test('o jogo da Steam leva o link e a capa dela', () => {
   assert.deepEqual([game.platform, game.url, game.cover, game.smallCover], ['Steam', 'https://store.steampowered.com/app/268910/', cover, cover]);
   const fallback = { ...offer, cover: './_astro/a.png', smallCover: './_astro/a.png' };
   assert.equal(plain(expandCover(coverBlocks([fallback])[0]['jogo-steam'], 'jogo-steam')).url, game.url);
+});
+
+test('só o jogo de graça mostra 100% de desconto', () => {
+  const game = price => ({ slug: 'jogo-switch', title: 'Jogo', price, regularPrice: 50, endsAt: '2027-01-05T07:59:59.000Z', genres: [], category: 'game', plans: [],
+    cover: './_astro/a.png', smallCover: './_astro/a.png' });
+  for (const [price, discount] of [[0.01, 99], [0, 100], [25, 50]]) {
+    assert.equal(discountOf(price, 50), discount);
+    assert.equal(expandOffers(plain(compactOffers([game(price)], 1)))[0].discount, discount);
+  }
+});
+
+test('o jogo fora de promoção com ficha chega com nome, preço cheio e capa', () => {
+  const nintendo = 'https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000000001/capa';
+  const xbox = 'https://store-images.s-microsoft.com/image/apps.1.2.abc';
+  const edition = (id, cover, prices) => ({ id, title: `Jogo: ${id}`, cover, prices, checkedAt: 5 });
+  const slugs = ['a-switch', 'b-switch', 'c-xbox', 'd-switch'];
+  const games = plain(expandEditions(plain(compactEditions(slugs, {
+    'a-switch': edition('1', nintendo, [[1, 1000, 38990], [2, 38990, 38990]]),
+    'c-xbox': edition('9NB8Z7TGS7LB', xbox, [[1, 1000, 5000]]),
+    'd-switch': edition('3', null, [[1, 5000, 5000]]),
+  })), slugs));
+  assert.deepEqual(games, [
+    { slug: 'a-switch', title: 'Jogo: 1', price: 389.9, regularPrice: 389.9, checkedAt: 5, cover: nintendo },
+    { slug: 'c-xbox', title: 'Jogo: 9NB8Z7TGS7LB', price: 50, regularPrice: 50, checkedAt: 5, cover: `${xbox}?w=768&h=432&q=80&mode=crop` },
+    { slug: 'd-switch', title: 'Jogo: 3', price: 50, regularPrice: 50, checkedAt: 5, cover: null },
+  ]);
+});
+
+test('a paginação mostra as pontas, as vizinhas e um salto só onde há mais de uma página', () => {
+  const pages = (current, count) => plain(pageNumbers(current, count));
+  assert.deepEqual(pages(1, 407), [1, 2, 0, 407]);
+  assert.deepEqual(pages(4, 407), [1, 2, 3, 4, 5, 0, 407]);
+  assert.deepEqual(pages(6, 407), [1, 0, 5, 6, 7, 0, 407]);
+  assert.deepEqual(pages(404, 407), [1, 0, 403, 404, 405, 406, 407]);
+  assert.deepEqual(pages(1, 4), [1, 2, 3, 4]);
 });

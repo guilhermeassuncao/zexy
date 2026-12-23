@@ -1,4 +1,6 @@
 ---
+import Rodape from '../components/Rodape.astro';
+import { versioned } from '../lib/versao.js';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import arcadeFont from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
@@ -70,11 +72,11 @@ const themeGroups = Object.values(stores).map(store => ({ store, themes: themes.
     @font-face {font-family:Arcade;src:url("${local(arcadeFont)}") format("woff2");font-display:swap}
     @font-face {font-family:Space;src:url("${local(bodyFont)}") format("woff2");font-weight:300 700;font-display:swap}
   `} />
-  <link rel="stylesheet" href={`./portal.css?v=${release}`} is:inline />
-  <link rel="stylesheet" href={`./seguindo.css?v=${release}`} is:inline />
+  <link rel="stylesheet" href={`./${versioned('portal.css')}`} is:inline />
+  <link rel="stylesheet" href={`./${versioned('seguindo.css')}`} is:inline />
   <script id="offer-data" type="application/json" is:inline set:html={gamesJson}></script>
-  <script src={`./seguindo.js?v=${release}`} is:inline defer></script>
-  <script src={`./portal.js?v=${release}`} is:inline defer></script>
+  <script src={`./${versioned('seguindo.js')}`} is:inline defer></script>
+  <script src={`./${versioned('portal.js')}`} is:inline defer></script>
 </head>
 <body id="inicio">
   <a href="#ofertas" class="skip">Ir para as ofertas</a>
@@ -117,6 +119,7 @@ const themeGroups = Object.values(stores).map(store => ({ store, themes: themes.
           <a class="primary" href="#ofertas">Explorar ofertas <Icon name="down" size={19} /></a>
           <a class="guide-link" href="./index.html?preco=50#ofertas">Jogos até R$ 50</a>
         </div>
+        <p class="hero-alert">Siga um jogo e receba aviso no Telegram quando o preço cair. <a href="./como-funciona/index.html">Como funciona</a></p>
       </div>
     </section>
     <section class="frame offers" id="ofertas" aria-labelledby="offers-title">
@@ -188,7 +191,8 @@ const themeGroups = Object.values(stores).map(store => ({ store, themes: themes.
       </div>
       <nav id="offer-pages" data-size={pageSize} aria-label="Páginas de ofertas" hidden>
         <button type="button" id="previous-offers">Anterior</button>
-        <span id="offer-page" aria-live="polite"></span>
+        <ol id="page-numbers"></ol>
+        <span id="offer-page" class="sr-only" aria-live="polite"></span>
         <button type="button" id="next-offers">Próxima</button>
       </nav>
       <template id="offer-card"><OfferCard /></template>
@@ -208,6 +212,7 @@ const themeGroups = Object.values(stores).map(store => ({ store, themes: themes.
                 <time hidden><Icon name="clock" size={13}/><span></span></time>
               </span>
               <strong></strong>
+              <span class="row-store" hidden>Abrir na eShop <Icon name="link" size={13}/><span class="sr-only">(abre em nova aba)</span></span>
             </span>
           </a>
           <div class="row-price">
@@ -235,20 +240,10 @@ const themeGroups = Object.values(stores).map(store => ({ store, themes: themes.
       </>)}
     </section>
   </main>
-  <footer>
-    <div class="frame">
-      <img class="logo" src={local(logo.src)} alt="Zexy Games" width="138" height="46"/>
-      <span>Projeto independente</span>
-      <nav class="footer-links" aria-label="Sobre o Zexy">
-        <a href="./guias/jogos-switch-ate-50-reais/index.html">Guia até R$ 50</a>
-        <a href="./guias/proximas-promocoes/index.html">Próximas promoções</a>
-        <a href="./catalogo/a/index.html">Jogos de A a Z</a>
-        <a href="./privacidade/index.html">Privacidade</a>
-        <a href="./privacidade/index.html#contato">Contato</a>
-        <a href="#inicio">Voltar ao topo <Icon name="down" size={15}/></a>
-      </nav>
-    </div>
-  </footer>
+  <Rodape base="./" top="#inicio">
+    <img slot="brand" class="logo" src={local(logo.src)} alt="Zexy Games" width="138" height="46"/>
+    <span slot="brand">Projeto independente</span>
+  </Rodape>
   <dialog id="offer-filter-drawer" aria-labelledby="filter-drawer-title">
     <div class="filter-drawer-heading">
       <h2 id="filter-drawer-title">Filtrar jogos</h2>
@@ -268,6 +263,10 @@ const themeGroups = Object.values(stores).map(store => ({ store, themes: themes.
       <img src={local(logo.src)} class="logo" width="168" height="56" alt="Zexy Games"/>
       <h2 id="dialog-title">Escolha seu lado</h2>
       <div class="platform-grid">
+        <button class="platform-tile every-store" data-store="all">
+          <span><Icon name="bag" size={24}/></span>
+          <strong>Todas as lojas</strong><small>Ver ofertas</small>
+        </button>
         {platforms.map(platform => (
           <button class="platform-tile" data-store={platform.name} disabled={!platform.live} style={`--console:${platform.color}`}>
             <span><Icon name={platform.icon} size={32}/></span>

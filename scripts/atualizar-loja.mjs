@@ -1,6 +1,6 @@
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
-import { conditions, memberOf, offerOf, record, refreshMembers, sheetOf, stillOnSale, trustworthy, withStart } from './loja.mjs';
+import { conditions, memberOf, offerOf, record, refreshMembers, sheetOf, showcase, stillOnSale, withStart } from './loja.mjs';
 import { steam } from './steam.mjs';
 import { xbox } from './xbox.mjs';
 
@@ -42,8 +42,10 @@ const confirmed = new Map([
   ...await store.readPrices(absent.filter(id => !running.has(id))),
 ]);
 const kept = stillOnSale(confirmed, known, previous.games);
-const offers = [...listed, ...kept].slice(0, store.mostOffers);
-if (offers.length < listed.length + kept.length) console.log(`${listed.length + kept.length - offers.length} ofertas menos procuradas ficaram fora da vitrine: ${name}.`);
+const available = [...listed, ...kept];
+const offers = showcase(available, previous.games, confirmed, checkedAt, { most: store.mostOffers, accept: process.argv.includes('--aceitar-vitrine') });
+if (!offers) throw new Error(`Falha: a lista perdeu ofertas que ainda valem: ${name}. Os dados publicados foram preservados.`);
+if (offers.length < available.length) console.log(`${available.length - offers.length} ofertas menos procuradas ficaram fora da vitrine: ${name}.`);
 
 // Os descontos de assinante são procurados no catálogo inteiro uma vez por dia. Nas outras coletas, só os conhecidos são relidos.
 const lastMembers = previous.members ?? { checkedAt: 0, games: [] };
@@ -58,9 +60,6 @@ const inOffers = new Set(offers.map(({ id }) => id));
 const slugged = store.slugged([...offers, ...(foundMembers ?? []).filter(({ id }) => !inOffers.has(id))], history);
 const newMembers = slugged.slice(offers.length);
 const deals = withStart(slugged.slice(0, offers.length), previous.games, checkedAt);
-if (!process.argv.includes('--aceitar-vitrine') && !trustworthy(previous.games, deals, confirmed, checkedAt)) {
-  throw new Error(`Falha: a lista perdeu ofertas que ainda valem: ${name}. Os dados publicados foram preservados.`);
-}
 console.log(`${deals.length} promoções ativas, ${kept.length} confirmadas só na página do jogo, ${confirmed.size} de ${absent.length} jogos fora da lista relidos: ${name}.`);
 
 const records = () => JSON.stringify(Object.values(history).map(({ id, prices }) => [id, prices.length]));

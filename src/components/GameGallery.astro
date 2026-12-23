@@ -5,20 +5,22 @@ import { storePicture } from '../lib/lojas.js';
 
 interface Props {
   cover: string | null;
+  /** A mesma capa em tamanho maior, só para telas grandes. */
+  largeCover?: string | null;
   screenshots: string[];
   title: string;
   trailer?: GameEditorial['trailer'];
 }
-const { cover, screenshots, title, trailer: sourceVideo } = Astro.props;
+const { cover, largeCover, screenshots, title, trailer: sourceVideo } = Astro.props;
 const trailer = sourceVideo && /^[a-zA-Z0-9_-]{11}$/.test(sourceVideo.videoId) ? sourceVideo : undefined;
 const youtubeUrl = trailer && `https://www.youtube.com/watch?v=${trailer.videoId}`;
 // As capturas da Nintendo são guardadas só com o caminho, e as das outras lojas, com o endereço inteiro.
 const picture = (path: string, width: number) => path.startsWith('https:') ? storePicture(path, width)
   : `https://assets.nintendo.com/image/upload/c_limit,w_${width}/q_auto/f_auto/${path}`;
 const images = [
-  ...(cover ? [{ src: cover, thumbnail: cover, alt: `Capa de ${title}` }] : []),
+  ...(cover ? [{ src: cover, large: largeCover, thumbnail: cover, alt: `Capa de ${title}` }] : []),
   ...screenshots.map((path, index) => ({
-    src: picture(path, 960), thumbnail: picture(path, 180),
+    src: picture(path, 960), large: null, thumbnail: picture(path, 180),
     alt: `Captura ${index + 1} de ${title}`,
   })),
 ];
@@ -28,9 +30,13 @@ const multiple = images.length > 1;
   <div class:list={['game-image-stage', { 'has-trailer': Boolean(trailer) }]}>
     <div class="game-media-images">
       <div class="game-slides" id="game-slides" tabindex={multiple ? 0 : undefined} hidden={!images.length}>
-        {images.map(({ src, alt }, index) => (
-          <img class="game-cover" src={src} alt={alt} width="960" height="540" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'low'} />
-        ))}
+        {images.map(({ src, large, alt }, index) => {
+          const image = <img class="game-cover" src={src} alt={alt} width="960" height="540" loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : 'low'} />;
+          return large ? <picture>
+            <source media="(min-width: 1300px), (min-width: 851px) and (min-resolution: 1.5dppx)" srcset={large} />
+            {image}
+          </picture> : image;
+        })}
       </div>
       <div class="placeholder-cover" hidden={Boolean(images.length)} aria-hidden="true"><Icon name="pad" size={76} /></div>
       {multiple && <div class="game-carousel-controls" hidden>

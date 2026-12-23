@@ -79,6 +79,8 @@
     const visible = visibleThumbnails();
     for (const [offset, thumb] of visible.entries()) {
       thumb.setAttribute('aria-pressed', String(offset === index));
+      // Uma parada de Tab para todas as miniaturas. As setas passam de uma para outra.
+      thumb.tabIndex = offset === Math.max(0, watching ? previousImage : index) ? 0 : -1;
     }
     if (available < 2 || watching) return;
     const label = `${index + 1} / ${available}`;
@@ -119,6 +121,15 @@
     for (const thumbnail of thumbnails) {
       thumbnail.addEventListener('click', () => showSlide(visibleThumbnails().indexOf(thumbnail)));
     }
+    thumbStrip.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const visible = visibleThumbnails();
+      const target = visible.indexOf(document.activeElement) + (event.key === 'ArrowLeft' ? -1 : 1);
+      if (!visible[target]) return;
+      visible[target].focus();
+      showSlide(target);
+    });
     previous.addEventListener('click', () => step(-1));
     next.addEventListener('click', () => step(1));
     slides.addEventListener('scroll', updateGallery, { passive: true });
@@ -150,25 +161,30 @@
   for (const item of others?.querySelectorAll('[data-end]') ?? []) item.hidden = Number(item.dataset.end) <= Date.now();
   if (others) others.hidden = !others.querySelector('li:not([hidden])');
 
-  for (const item of document.querySelectorAll('[data-member-end]')) item.hidden = Number(item.dataset.memberEnd) <= Date.now();
-
-  const sale = document.querySelector('[data-sale-expires]');
-  if (sale) {
-    const end = Number(sale.dataset.saleExpires);
-    function expireSale() {
-      const remaining = end - Date.now();
-      if (remaining > 0) {
-        setTimeout(expireSale, Math.min(remaining, 2147483647));
-        return;
-      }
+  const shop = document.querySelector('[data-deal]');
+  const members = [...shop.querySelectorAll('.member-price')];
+  const saleEnd = Number(shop.dataset.saleExpires ?? 0);
+  // A oferta e o preço de assinante podem vencer com a página aberta.
+  function refreshDeal() {
+    const now = Date.now();
+    for (const item of members) item.hidden = Number(item.dataset.memberEnd ?? Infinity) <= now;
+    if (saleEnd <= now) {
       for (const element of document.querySelectorAll('[data-active-deal]')) element.hidden = true;
-      for (const element of document.querySelectorAll('[data-ended-deal]')) element.hidden = false;
-      sale.querySelector('[data-price-label]').textContent = 'Último preço registrado';
-      const price = sale.querySelector('[data-current-price]');
-      price.textContent = price.dataset.lastPrice;
+      for (const element of document.querySelectorAll('[data-ended-text]')) element.textContent = element.dataset.endedText;
+      const deal = members.some(item => !item.hidden) ? 'members' : 'none';
+      if (shop.dataset.deal !== deal) {
+        shop.dataset.deal = deal;
+        shop.querySelector('.price-label').textContent = deal === 'none' ? 'Sem promoção agora' : 'Preço para todos';
+        if (deal === 'none') {
+          shop.querySelector('[data-record-low]')?.removeAttribute('hidden');
+          shop.querySelector('.game-follow-panel').after(shop.querySelector('.shop-actions'));
+        }
+      }
     }
-    expireSale();
+    const next = Math.min(...[saleEnd, ...members.map(item => Number(item.dataset.memberEnd))].filter(end => end > now));
+    if (next < Infinity) setTimeout(refreshDeal, Math.min(next - now, 2147483647));
   }
+  refreshDeal();
 
   const canvas = document.querySelector('.history-chart');
   const ctx = canvas?.getContext('2d');
@@ -326,7 +342,7 @@
     const ceiling = Math.ceil((maximum + step * .15) / step) * step;
     const marks = Array.from({ length: 1 + (ceiling - floor) / step }, (_, index) => ceiling - index * step);
     const labels = marks.map(price => money.format(price / 100));
-    ctx.font = `${width < 400 ? 10 : 12}px system-ui, sans-serif`;
+    ctx.font = '12px system-ui, sans-serif';
     const start = points[0].x, finish = points.at(-1).x;
     const axisDate = finish - start >= 60 * 86400_000 ? chartDate
       : finish !== start && date.format(start) === date.format(finish) ? clock : date;
@@ -378,7 +394,9 @@
   }
 
   for (const button of choices) button.addEventListener('click', () => showPeriod(button.dataset.period));
-  periods.hidden = false;
+  // Um período que começa antes do primeiro registro mostra o mesmo que "Tudo".
+  for (const button of choices) button.hidden = button.dataset.period !== 'all' && cutoff(button.dataset.period) <= all[0].x;
+  periods.hidden = choices.every(button => button.hidden || button.dataset.period === 'all');
   showPeriod('all');
   new ResizeObserver(draw).observe(canvas);
 })();

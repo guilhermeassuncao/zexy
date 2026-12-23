@@ -16,3 +16,21 @@ test('relacionados priorizam gêneros em comum sem repetir o jogo, misturar cons
   assert.deepEqual(find('Switch', ['Aventura', 'RPG'], '3', 'C').map(g => g.id), ['1', '2']);
   assert.deepEqual(find('Switch', [], '2', 'B'), []);
 });
+
+test('cada ficha mostra um destaque fixo e jogos diferentes, sempre os mesmos no próximo build', () => {
+  const game = i => ({ id: `7001000000${1000 + i}`, title: `Jogo ${i}`, platform: 'Switch', genres: ['RPG'], category: 'game', cover: 'a.jpg' });
+  const games = Array.from({ length: 200 }, (_, i) => game(i));
+  // Só combinam em um dos dois gêneros. Eles não entram enquanto houver quem combine nos dois.
+  const both = games.map((entry, i) => i < 100 ? { ...entry, genres: ['RPG', 'Ação'] } : entry);
+  const links = (list, genres) => { const find = relatedGames(list); return list.map(({ id, title }) => find('Switch', genres, id, title).map(other => other.id)); };
+  const chosen = links(games, ['RPG']);
+  assert.deepEqual(chosen, links(games, ['RPG']));
+  for (const [i, ids] of chosen.entries()) {
+    assert.equal(new Set(ids).size, 4);
+    assert.equal(ids.includes(games[i].id), false);
+    assert.equal(ids[0], games[i ? 0 : 1].id);
+  }
+  assert.ok(new Set(chosen.flat()).size > 180, 'os links alcançam quase todo o gênero');
+  const best = new Set(both.slice(0, 100).map(({ id }) => id));
+  assert.ok(links(both, ['RPG', 'Ação']).flat().every(id => best.has(id)));
+});

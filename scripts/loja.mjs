@@ -101,6 +101,14 @@ export function trustworthy(previous, deals, confirmed, now) {
   return lost.length <= valid.length * 0.2;
 }
 
+/**
+ * As ofertas que vão para o site, ou `null` se a lista não merece confiança. A conferência vem antes do teto da loja:
+ * o que ele corta foi lido e continua valendo, e não pode contar como perdido.
+ */
+export function showcase(available, previous, confirmed, now, { most, accept = false } = {}) {
+  return accept || trustworthy(previous, available, confirmed, now) ? available.slice(0, most) : null;
+}
+
 /** Guarda só as mudanças de preço, em centavos. Um jogo que some da loja não ganha preço nenhum. */
 export function record(history, deals, confirmed, checkedAt) {
   const add = (entry, price, regularPrice, time) => {

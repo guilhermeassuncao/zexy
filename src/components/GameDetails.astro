@@ -11,8 +11,29 @@ interface Props {
   facts: { label: string; value: string }[];
   themes: { slug: string; label: string }[];
   igdb?: GameEditorial;
+  /** Só na Nintendo, e nem todo jogo traz todos os campos. */
+  details: { modes?: string[]; onlineFeatures?: string[]; portugueseBR?: boolean; switch2Compatibility?: string | null;
+    players?: { system: string | null; local: string | null; online: string | null } };
 }
-const { product, store, platform, productType, facts, themes, igdb } = Astro.props;
+const { product, store, platform, productType, facts, themes, igdb, details } = Astro.props;
+const list = new Intl.ListFormat('pt-BR');
+// A loja manda alguns itens só com o código ("3001"), que não diz nada a quem lê.
+const named = (labels: string[] = []) => labels.filter(label => !/^\d+$/.test(label));
+const modes = named(details.modes).map(label => label.replace(/^Modo /, ''));
+const online = named(details.onlineFeatures).map((label, index) => index ? label.toLowerCase() : label);
+// O mesmo dado chega como "1", "4+", "Modo para um jogador" ou "Single Player".
+const players = (label: string) => /^(?:1|single player|(?:modo )?(?:para )?um jogador)$/i.test(label) ? '1'
+  : /^\d+\+$/.test(label) ? `${label.slice(0, -1)} ou mais` : /^\d+$/.test(label) ? `Até ${label}` : label;
+const { system, local, online: remote } = details.players ?? {};
+const features = [
+  ['Jogadores no mesmo console', system && players(system)],
+  ['Jogadores em rede local', local && players(local)],
+  ['Jogadores pela internet', remote && players(remote)],
+  ['Modos de jogo', list.format(modes)],
+  ['Recursos online', list.format(online)],
+  ['Português do Brasil', details.portugueseBR === true && 'Sim'],
+  ['No Nintendo Switch 2', details.switch2Compatibility],
+] as const;
 const rating = igdb?.ratings?.find(entry => entry.source === 'IGDB');
 const scores = rating?.metrics ?? [];
 const time = igdb?.duration?.source === 'IGDB' ? igdb.duration : undefined;
@@ -38,6 +59,7 @@ function formatDuration(minutes: number) {
       <div><dt>Tipo de produto</dt><dd>{productType}</dd></div>
       {themes.length > 0 && <div><dt>Gênero</dt><dd class="genre-links">{themes.map(({ slug, label }) => <a href={`../../promocoes/${slug}/index.html`}>{label}</a>)}</dd></div>}
       {facts.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+      {features.map(([label, value]) => value && <div><dt>{label}</dt><dd>{value}</dd></div>)}
     </dl>
     <a class="detail-source" href={product} target="_blank" rel="noopener noreferrer">Dados da {store.link} <Icon name="link" size={13} /></a>
   </div>
