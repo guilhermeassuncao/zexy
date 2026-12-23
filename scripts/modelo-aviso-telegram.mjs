@@ -54,7 +54,8 @@ async function loadCover(game, store) {
   }
   const url = coverUrl(game, store);
   if (!url) return null;
-  const response = await fetch(url, { signal: AbortSignal.timeout(6000), redirect: 'error' });
+  // A loja prepara a imagem na hora do pedido. Medido em 22/12/2026: até 13 segundos no Xbox.
+  const response = await fetch(url, { signal: AbortSignal.timeout(20000), redirect: 'error' });
   if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) return null;
   const chunks = [];
   let bytes = 0;
