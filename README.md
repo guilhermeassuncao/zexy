@@ -43,6 +43,7 @@ Quando o uso estiver coberto pelos termos, cadastre `IGDB_CLIENT_ID` e `IGDB_CLI
 - **Preço para os buscadores:** cada ficha leva um `Product` com o preço em oferta e o prazo. Sem oferta, o preço só vai quando é o cheio.
 - **Páginas de promoção:** `/promocoes/<gênero>/` e `/promocoes/switch-2/` para o Switch, `/promocoes/xbox/` e `/promocoes/xbox-<gênero>/` para o Xbox, `/promocoes/steam/` e `/promocoes/steam-<gênero>/` para a Steam. Um gênero ganha página quando o histórico tem 20 jogos dele (`src/lib/temas.js`).
 - **Sitemap:** a data de cada ficha é a da última troca de preço.
+- **Ícone:** `src/components/Icones.astro` aponta para `public/favicon.png`. O endereço é fixo de propósito, porque o Google leva dias ou semanas para buscar um ícone novo.
 - **IndexNow:** a cada publicação, `scripts/indexnow.mjs` compara o sitemap no ar com o novo, e o `pages.yml` avisa o Bing só das páginas que mudaram. A chave fica em um arquivo público de `public/` e não é segredo. Uma falha nesse aviso não segura a publicação.
 
 ## Dados da busca

@@ -3,7 +3,7 @@ import { getImage } from 'astro:assets';
 import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
 import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 import brand from '../../assets/zexy-games-pixel-v2.png';
-import controller from '../../assets/zexy-games-icone.png';
+import Icones from '../../components/Icones.astro';
 import BuscaJogos from '../../components/BuscaJogos.astro';
 import Icon from '../../components/Icon.astro';
 import ListaPromocoes from '../../components/ListaPromocoes.astro';
@@ -24,7 +24,6 @@ export async function getStaticPaths() {
 const { theme, themes, games } = Astro.props;
 const local = (src: string) => src.replace(/^\//, '../../');
 const logo = await getImage({ src: brand, width: 450, format: 'webp' });
-const favicon = await getImage({ src: controller, width: 64, format: 'png' });
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const count = games.length.toLocaleString('pt-BR');
 const lowest = money.format(Math.min(...games.map(game => game.price)));
@@ -43,7 +42,7 @@ const summary = games.length > 1
     <meta name="theme-color" content="#100b1d" />
     <Seo path={theme.path} store={theme.store} title={`${theme.title} | Zexy Games`} schema={breadcrumbSchema([[theme.title, theme.path]])}
       description={`${theme.title.replace(' na eShop Brasil', '')}: ${summary.charAt(0).toLowerCase()}${summary.slice(1)}`} />
-    <link rel="icon" href={local(favicon.src)} />
+    <Icones />
     <link rel="stylesheet" href="../../portal.css" is:inline />
     <style is:inline set:html={`
       @font-face{font-family:Arcade;src:url("${local(arcade)}") format("woff2");font-display:swap}

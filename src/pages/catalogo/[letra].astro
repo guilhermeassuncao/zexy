@@ -3,7 +3,7 @@ import { getImage } from 'astro:assets';
 import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
 import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 import brand from '../../assets/zexy-games-pixel-v2.png';
-import controller from '../../assets/zexy-games-icone.png';
+import Icones from '../../components/Icones.astro';
 import BuscaJogos from '../../components/BuscaJogos.astro';
 import Icon from '../../components/Icon.astro';
 import Seo from '../../components/Seo.astro';
@@ -22,7 +22,6 @@ const { letra } = Astro.params;
 const label = (initial: string) => initial.toUpperCase();
 const local = (src: string) => src.replace(/^\//, '../../');
 const logo = await getImage({ src: brand, width: 450, format: 'webp' });
-const favicon = await getImage({ src: controller, width: 64, format: 'png' });
 const title = `Jogos de Switch, Xbox e PC com ${letra === '0-9' ? 'números' : `a letra ${label(letra!)}`}`;
 ---
 <!doctype html>
@@ -33,7 +32,7 @@ const title = `Jogos de Switch, Xbox e PC com ${letra === '0-9' ? 'números' : `
     <meta name="theme-color" content="#100b1d" />
     <Seo path={`/catalogo/${letra}/`} title={`${title}: preços | Zexy Games`}
       description={`${title}. Abra a ficha para ver o preço em reais, o histórico e a data final da promoção.`} />
-    <link rel="icon" href={local(favicon.src)} />
+    <Icones />
     <link rel="stylesheet" href="../../portal.css" is:inline />
     <style is:inline set:html={`
       @font-face{font-family:Arcade;src:url("${local(arcade)}") format("woff2");font-display:swap}

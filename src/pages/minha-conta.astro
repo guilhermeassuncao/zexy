@@ -3,12 +3,11 @@ import { getImage } from 'astro:assets';
 import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
 import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 import brand from '../assets/zexy-games-pixel-v2.png';
-import controller from '../assets/zexy-games-icone.png';
+import Icones from '../components/Icones.astro';
 import Conta from '../components/Conta.astro';
 import Icon from '../components/Icon.astro';
 
 const logo = await getImage({ src: brand, width: 450, format: 'webp' });
-const icon = await getImage({ src: controller, width: 64, format: 'png' });
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -18,7 +17,7 @@ const icon = await getImage({ src: controller, width: 64, format: 'png' });
     <meta name="theme-color" content="#100b1d" />
     <meta name="robots" content="noindex" />
     <title>Minha conta | Zexy Games</title>
-    <link rel="icon" href={icon.src} />
+    <Icones />
     <link rel="stylesheet" href="../portal.css" is:inline />
     <style is:inline set:html={`
       @font-face{font-family:Arcade;src:url("${arcade}") format("woff2");font-display:swap}

@@ -3,13 +3,12 @@ import { getImage } from 'astro:assets';
 import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
 import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 import brand from '../assets/zexy-games-pixel-v2.png';
-import controller from '../assets/zexy-games-icone.png';
+import Icones from '../components/Icones.astro';
 import Conta from '../components/Conta.astro';
 import Icon from '../components/Icon.astro';
 import Seo from '../components/Seo.astro';
 
 const logo = await getImage({ src: brand, width: 450, format: 'webp' });
-const icon = await getImage({ src: controller, width: 64, format: 'png' });
 const steps = [
   { title: 'Siga um jogo', text: 'Busque um jogo e toque em Seguir jogo, mesmo que ele esteja a preço cheio.' },
   { title: 'Conecte o Telegram', text: 'Abra o bot do Zexy e toque em Iniciar. Esse vínculo vale para todos os jogos que você segue.' },
@@ -24,7 +23,7 @@ const steps = [
     <meta name="theme-color" content="#100b1d" />
     <Seo path="/como-funciona/" title="Aviso de promoção de jogos no Telegram | Zexy Games"
       description="Siga um jogo de Nintendo Switch, Xbox ou PC, conecte o Telegram e receba uma mensagem quando ele entrar em promoção no Brasil. Veja o passo a passo." />
-    <link rel="icon" href={icon.src} />
+    <Icones />
     <link rel="stylesheet" href="../portal.css" is:inline />
     <style is:inline set:html={`
       @font-face{font-family:Arcade;src:url("${arcade}") format("woff2");font-display:swap}
