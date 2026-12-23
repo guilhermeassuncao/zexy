@@ -16,15 +16,14 @@ import PriceHistory from '../../components/PriceHistory.astro';
 import PhysicalOffer from '../../components/PhysicalOffer.astro';
 import Seo from '../../components/Seo.astro';
 import storeDetails from '../../data/fichas-nintendo.json';
-import xboxSheets from '../../data/fichas-xbox.json';
 import editorialData from '../../data/curadoria-jogos.json';
 import catalogue from '../../data/offers.json';
 import shopee from '../../data/shopee.json';
-import xbox from '../../data/xbox.json';
+import { collections } from '../../lib/colecoes';
 import { sameGame } from '../../lib/comparar.js';
 import { editions, type Edition } from '../../lib/edicoes';
 import type { GameEditorial, PriceObservation } from '../../lib/editorial';
-import { platformOf, shareImage, storeOf, stores, xboxPicture } from '../../lib/lojas.js';
+import { deviceOf, platformOf, shareImage, storeOf, stores, storePicture } from '../../lib/lojas.js';
 import { breadcrumbSchema, gameSeo, productSchema } from '../../lib/seo.js';
 import { physicalOffer } from '../../lib/shopee.js';
 import { filterGenres, saleThemes } from '../../lib/temas.js';
@@ -32,7 +31,6 @@ import { getOffers } from '../../lib/vitrine';
 import { relatedGames } from '../../../scripts/relacionados.mjs';
 import { store } from '../../../scripts/eshop.mjs';
 import { compareOfferPrice, priceTimeline, productSlug } from '../../../scripts/historico.mjs';
-import { productUrl } from '../../../scripts/xbox.mjs';
 
 type Deal = { id: string; price: number; regularPrice: number; startsAt: string; endsAt: string };
 type Sheet = { id: string; publisher?: string; released?: string; ageRating?: string; cover?: string | null; screenshots?: string[] };
@@ -41,7 +39,8 @@ export async function getStaticPaths() {
   const igdbFiles = import.meta.glob<Record<string, GameEditorial>>('../../data/igdb.local.json', { eager: true, import: 'default' });
   const igdb = Object.values(igdbFiles)[0] ?? {};
   const activeOffers = new Map<string | null, Deal>([
-    ...catalogue.games.map(game => [productSlug(game), game] as const), ...xbox.games.map(game => [game.slug, game] as const),
+    ...catalogue.games.map(game => [productSlug(game), game] as const),
+    ...Object.values(collections).flatMap(({ games }) => games.map(game => [game.slug, game] as const)),
   ].filter(([, game]) => Date.parse(game.endsAt) > Date.now()));
   const logo = await getImage({ src: logoArt, width: 600, format: 'webp', quality: 95 });
   const icon = await getImage({ src: iconArt, width: 64, format: 'png' });
@@ -50,7 +49,7 @@ export async function getStaticPaths() {
     path.split('/').at(-1)?.replace('.jpg', ''), (await getImage({ src: image, width: 1080, format: 'webp', quality: 88 })).src,
   ] as const)));
   const themes = saleThemes(editions);
-  const sheets = { ...storeDetails, ...xboxSheets } as Record<string, Sheet>;
+  const sheets: Record<string, Sheet> = Object.assign({}, storeDetails, ...Object.values(collections).map(store => store.sheets));
   const offers = await getOffers();
   const related = relatedGames(offers);
   const highlights = Object.groupBy(offers.filter(game => game.category === 'game'), game => game.platform);
@@ -96,7 +95,7 @@ export async function getStaticPaths() {
       offer,
       igdb: igdb[slug]?.id === edition.id ? igdb[slug] : undefined,
       facts: Object.entries(fields).flatMap(([label, value]) => value ? [{ label, value }] : []),
-      cover: coverPaths.get(edition.id) || (storeOf(slug) === stores.xbox && art ? xboxPicture(art, 960) : art),
+      cover: coverPaths.get(edition.id) || (storeOf(slug) !== stores.nintendo && art ? storePicture(art, 960) : art),
       picture: shareImage(art),
       logo: logo.src,
       icon: icon.src,
@@ -108,9 +107,8 @@ const { edition, facts, cover, picture, screenshots, logo, icon, igdb, offer, th
 const { slug } = Astro.params;
 const physical = physicalOffer((shopee.ofertas as Record<string, unknown>)[slug!], Date.now());
 const shop = storeOf(slug!);
-const onXbox = shop === stores.xbox;
 const platform = platformOf(slug!);
-const consoleName = onXbox ? 'Xbox' : `Nintendo ${platform}`;
+const consoleName = deviceOf(slug!);
 const typeLabels: Record<string, string> = { game: 'Jogo', dlc: 'Conteúdo extra (DLC)', bundle: 'Pacote', upgrade: 'Pacote de melhoria' };
 const productType = typeLabels[edition.category] ?? 'Produto';
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -129,10 +127,10 @@ const badge = comparison?.kind === 'new-low' ? 'Menor preço histórico'
   : comparison?.kind === 'back-to-low' ? 'De volta ao menor preço' : null;
 const previousPrice = comparison?.point;
 const discount = offer ? Math.round(100 * (1 - offer.price / offer.regularPrice)) : 0;
-const product = onXbox ? productUrl(edition.id) : `${store}${slug}/`;
+const product = shop.key === 'nintendo' ? `${store}${slug}/` : collections[shop.key].url(edition.id);
 const art = cover ? relative(cover).replace('c_limit,w_320/', 'c_limit,w_960/') : null;
 const displayName = edition.title.replace(/: ([AaOo]) /, ': $1\u00a0');
-const seo = gameSeo({ name: edition.title, platform, store: shop, lastPrice: latest[1] / 100, offer });
+const seo = gameSeo({ name: edition.title, platform: shop === stores.nintendo ? platform : shop.console, store: shop, lastPrice: latest[1] / 100, offer });
 const theme = byGenre ? themes[0] : undefined;
 const schema = [
   productSchema({ id: edition.id, slug: slug!, name: edition.title, description: seo.description, image: picture, publisher: edition.publisher,

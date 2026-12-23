@@ -7,7 +7,7 @@ const { games } = Astro.props;
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 ---
 <section class="shop-panel other-stores" aria-labelledby="other-stores-title">
-  <h2 id="other-stores-title">O mesmo jogo em outros consoles</h2>
+  <h2 id="other-stores-title">O mesmo jogo em outras lojas</h2>
   <ul>
     {games.map(({ slug, platform, price, deal }) => <li data-end={deal && Date.parse(deal.endsAt)}>
       <a href={`../../jogos/${slug}/index.html`}>

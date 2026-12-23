@@ -1,0 +1,91 @@
+import { setTimeout } from 'node:timers/promises';
+
+// O que é igual em todas as lojas, menos a Nintendo: endereços, começo da promoção, travas e histórico.
+
+export async function withRetry(operation, attempts = 3) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await operation();
+    } catch (error) {
+      if (attempt === attempts) throw error;
+      await setTimeout(attempt * 3000);
+    }
+  }
+}
+
+export async function requestJson(store, url, options) {
+  const response = await fetch(url, { ...options, signal: AbortSignal.timeout(30000), redirect: 'error' });
+  if (!response.ok) throw new Error(`${store} respondeu HTTP ${response.status}.`);
+  return response.json();
+}
+
+export const cents = value => Math.round(value * 100);
+export const cleanTitle = text => text.replace(/[™®©]/g, '').replace(/\s+/g, ' ').trim();
+
+export function validPrice(price, regularPrice) {
+  return Number.isFinite(price) && Number.isFinite(regularPrice) && price >= 0 && regularPrice > 0 && price <= regularPrice
+    && Number.isSafeInteger(cents(regularPrice));
+}
+
+export function slugFor(title, id, suffix, taken) {
+  const name = title.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 90).replace(/-$/, '');
+  const slug = `${name || 'jogo'}-${suffix}`;
+  return name && !taken.has(slug) ? slug : `${name ? `${name}-` : ''}${id.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${suffix}`;
+}
+
+/** Dá a cada jogo o endereço que ele já tinha. O nome na loja pode mudar, e o link do Zexy não. */
+export function withSlugs(deals, history, suffix, nameOf = deal => deal.title) {
+  const known = new Map(Object.entries(history).map(([slug, { id }]) => [id, slug]));
+  const taken = new Set(known.values());
+  return deals.map(deal => {
+    const slug = known.get(deal.id) ?? slugFor(nameOf(deal), deal.id, suffix, taken);
+    taken.add(slug);
+    return { ...deal, slug };
+  });
+}
+
+/** A lista não informa quando a promoção começou. Vale a primeira coleta em que o Zexy viu este preço. */
+export function withStart(deals, previous, checkedAt) {
+  const before = new Map(previous.map(deal => [deal.id, deal]));
+  return deals.map(deal => {
+    const last = before.get(deal.id);
+    const same = last && last.price === deal.price && last.regularPrice === deal.regularPrice && Date.parse(last.endsAt) > checkedAt;
+    return { ...deal, startsAt: same ? last.startsAt : new Date(checkedAt).toISOString() };
+  });
+}
+
+/** O que muda na oferta. O nome, a capa e o resto ficam no histórico, pelo mesmo endereço. */
+export const offerOf = ({ id, slug, price, regularPrice, startsAt, endsAt }) => ({ id, slug, price, regularPrice, startsAt, endsAt });
+
+export const conditions = deals => Object.fromEntries(deals.map(({ id, price, regularPrice, endsAt }) => [id, [price, regularPrice, endsAt]]));
+
+/** Uma lista pela metade tiraria do site ofertas que ainda valem. */
+export function trustworthy(previous, deals, confirmed, now) {
+  const active = new Set(deals.map(({ id }) => id));
+  const valid = previous.filter(({ endsAt }) => Date.parse(endsAt) > now);
+  const lost = valid.filter(({ id }) => !active.has(id) && !(confirmed.get(id)?.price >= confirmed.get(id)?.regularPrice));
+  return lost.length <= valid.length * 0.2;
+}
+
+/** Guarda só as mudanças de preço, em centavos. Um jogo que some da loja não ganha preço nenhum. */
+export function record(history, deals, confirmed, checkedAt) {
+  const add = (entry, price, regularPrice, time) => {
+    const last = entry.prices.at(-1);
+    if (!last || last[1] !== cents(price) || last[2] !== cents(regularPrice)) entry.prices.push([time, cents(price), cents(regularPrice)]);
+    entry.checkedAt = time;
+  };
+  for (const { slug, id, price, regularPrice, title, cover, publisher, category, consoles, genres, released, ageRating } of deals) {
+    if (!/^[a-z0-9-]+$/.test(slug) || !validPrice(price, regularPrice)) throw new Error(`Registro inválido: ${id}`);
+    if (history[slug] && history[slug].id !== id) throw new Error(`O endereço ${slug} já é de outro jogo.`);
+    const entry = history[slug] = {
+      ...history[slug], id, title, cover: cover ?? history[slug]?.cover ?? null, category, publisher, genres, ...(consoles && { consoles }),
+      ...(released && { released }), ...(ageRating && { ageRating }), checkedAt, prices: history[slug]?.prices ?? [],
+    };
+    add(entry, price, regularPrice, checkedAt);
+  }
+  for (const entry of Object.values(history)) {
+    const current = confirmed.get(entry.id);
+    if (current && current.checkedAt > entry.checkedAt) add(entry, current.price, current.regularPrice, current.checkedAt);
+  }
+  return history;
+}

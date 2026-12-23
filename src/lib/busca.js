@@ -5,14 +5,17 @@
 export const pageSize = 36;
 const nintendoCovers = 'https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/';
 
+const steamCover = /^https:\/\/shared\.akamai\.steamstatic\.com\/store_item_assets\/steam\/apps\/(\d+)\/(.+)$/;
 const xboxCover = /^https:\/\/store-images\.s-microsoft\.com\/image\/([a-zA-Z0-9.-]+)\?/;
 
 // As capas guardadas no site têm uma versão menor própria. Nas das lojas, basta trocar a largura.
-// O link do Xbox usa o código do produto, que não comprime. Por isso ele também vem com a capa.
+// O link do Xbox e o da Steam usam o código do produto, que não comprime. Por isso ele também vem com a capa.
 function compactCover({ id, slug, cover, smallCover }) {
   const image = cover.match(xboxCover)?.[1];
   if (image) return `x/${id}/${image}`;
-  if (slug.endsWith('-xbox')) return [cover, smallCover, id];
+  const steam = cover.match(steamCover);
+  if (steam && steam[1] === id) return `s/${id}/${steam[2]}`;
+  if (!/-switch(?:-2)?$/.test(slug)) return [cover, smallCover, id];
   return cover.startsWith(nintendoCovers) ? cover.slice(nintendoCovers.length) : [cover, smallCover];
 }
 

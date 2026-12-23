@@ -4,7 +4,8 @@ import { getPrice, indexPath } from './eshop.mjs';
 import { readPriceHistory } from './historico.mjs';
 import { collectTrackedPrices } from './precos-nintendo.mjs';
 import { promotionSender, promotionTemplate } from './modelo-aviso-telegram.mjs';
-import { readProductPrice, readProducts } from './xbox.mjs';
+import { steam } from './steam.mjs';
+import { xbox } from './xbox.mjs';
 import { storeOf, stores } from '../src/lib/lojas.js';
 
 const { PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET } = process.env;
@@ -43,10 +44,11 @@ const db = createClient(PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY, {
   auth: { persistSession: false, autoRefreshToken: false },
 });
 const readData = async file => JSON.parse(await readFile(new URL(`../src/data/${file}`, import.meta.url), 'utf8'));
-const [index, nintendoHistory, xboxHistory, xboxSheets] = await Promise.all([
-  readFile(indexPath, 'utf8'), readPriceHistory(), readData('historico-xbox.json'), readData('fichas-xbox.json'),
+const [index, nintendoHistory, ...others] = await Promise.all([
+  readFile(indexPath, 'utf8'), readPriceHistory(),
+  ...[xbox, steam].map(async store => ({ store, history: await readData(`historico-${store.key}.json`), sheets: await readData(`fichas-${store.key}.json`) })),
 ]);
-const allowed = new Set([...index.trim().split('\n'), ...Object.keys(xboxHistory)]);
+const allowed = new Set([...index.trim().split('\n'), ...others.flatMap(({ history }) => Object.keys(history))]);
 const watches = new Map();
 for (let start = 0; ; start += 500) {
   const { data, error } = await db.from('telegram_seguimentos').select('jogo')
@@ -61,18 +63,23 @@ if (!watches.size) {
 }
 
 // Os jogos que já passaram pela vitrine têm ID conhecido e são consultados em lotes.
-const fromHistory = history => [...watches.keys()].filter(slug => history[slug])
-  .map(slug => ({ slug, id: history[slug].id, title: history[slug].title, cover: xboxSheets[slug]?.cover ?? history[slug].cover }));
+const fromHistory = (history, sheets = {}) => [...watches.keys()].filter(slug => history[slug])
+  .map(slug => ({ slug, id: history[slug].id, title: history[slug].title, cover: sheets[slug]?.cover ?? history[slug].cover }));
 for (const game of await collectTrackedPrices(fromHistory(nintendoHistory))) watches.set(game.slug, game);
-const onXbox = fromHistory(xboxHistory);
-const xboxPrices = await readProducts(onXbox.map(({ id }) => id), readProductPrice);
-for (const game of onXbox) if (xboxPrices.has(game.id)) watches.set(game.slug, { ...game, ...xboxPrices.get(game.id) });
+let unavailable = 0;
+for (const { store, history, sheets } of others) {
+  const games = fromHistory(history, sheets);
+  const prices = await store.readPrices(games.map(({ id }) => id));
+  for (const game of games) {
+    if (prices.has(game.id)) watches.set(game.slug, { ...game, ...prices.get(game.id) });
+    else unavailable++;
+  }
+}
 
 // Os outros da Nintendo exigem abrir a página do jogo. O prazo garante que os avisos já confirmados saiam, e a
 // ordem sorteada faz cada execução alcançar jogos diferentes.
 const missing = [...watches].filter(([slug, deal]) => !deal && storeOf(slug) === stores.nintendo).map(([slug]) => slug).sort(() => Math.random() - 0.5);
 const pagesDeadline = Date.now() + 10 * 60000;
-let unavailable = onXbox.filter(({ slug }) => !watches.get(slug)).length;
 await Promise.all(Array.from({ length: 4 }, async () => {
   for (let slug; (slug = missing.pop());) {
     try {

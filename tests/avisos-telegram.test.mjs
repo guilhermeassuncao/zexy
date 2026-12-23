@@ -6,6 +6,7 @@ const read = file => readFileSync(new URL(`../src/data/${file}`, import.meta.url
 const listed = new Set(read('eshop.txt').trim().split('\n'));
 const [slug, { id }] = Object.entries(JSON.parse(read('historico.json'))).find(([key]) => listed.has(key));
 const [xboxSlug, { id: xboxId }] = Object.entries(JSON.parse(read('historico-xbox.json')))[0];
+const [steamSlug, { id: steamId }] = Object.entries(JSON.parse(read('historico-steam.json')))[0];
 const day = 86400000;
 const start = new Date(Date.now() - day).toISOString();
 const end = new Date(Date.now() + day).toISOString();
@@ -13,7 +14,7 @@ const realFetch = globalThis.fetch;
 afterEach(() => { globalThis.fetch = realFetch; });
 
 // Um PostgREST mínimo, com os filtros que o envio usa, e um Telegram com respostas combinadas.
-function services(answers, { followed = slug, xbox = () => [] } = {}) {
+function services(answers, { followed = slug, xbox = () => [], steam = () => [] } = {}) {
   const notices = [];
   const sent = [];
   const pages = [];
@@ -36,6 +37,7 @@ function services(answers, { followed = slug, xbox = () => [] } = {}) {
       }] });
     }
     if (url.hostname === 'displaycatalog.mp.microsoft.com') return Response.json({ Products: xbox(url.searchParams.get('bigIds')) });
+    if (url.hostname === 'api.steampowered.com') return Response.json({ response: { store_items: steam(JSON.parse(url.searchParams.get('input_json')).ids) } });
     if (url.hostname !== 'banco.test') {
       if (url.hostname === 'www.nintendo.com') pages.push(url.pathname);
       return new Response(null, { status: 404 });
@@ -128,4 +130,15 @@ test('sem promoção no Xbox não há aviso, e sem resposta da loja a execução
     assert.equal(await run(), code);
     assert.deepEqual([sent, pages], [[], []]);
   }
+});
+
+test('um jogo da Steam seguido avisa uma vez por promoção', async () => {
+  const ends = Math.floor(Date.parse(end) / 1000);
+  const game = { appid: Number(steamId), success: 1, visible: true, best_purchase_option: { packageid: 1, final_price_in_cents: '4000', original_price_in_cents: '10000',
+    formatted_final_price: 'R$ 40,00', active_discounts: [{ discount_end_date: ends }] } };
+  const { notices, sent, pages } = services([{ ok: true }, { ok: true }], { followed: steamSlug, steam: ids => ids.map(() => game) });
+  assert.equal(await run(), undefined);
+  assert.equal(await run(), undefined);
+  assert.deepEqual([sent.length, notices[0].jogo, Date.parse(notices[0].promocao_em)], [1, steamSlug, ends * 1000]);
+  assert.deepEqual(pages, []);
 });

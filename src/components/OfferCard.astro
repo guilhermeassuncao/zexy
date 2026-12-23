@@ -21,7 +21,7 @@ const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit'
   </div>
   <div class="card-body">
     <div class="meta">
-      <span><Icon name="switch" size={15}/><Icon name="xbox" size={15}/><span class="console-name">{game?.platform}</span></span>
+      <span><Icon name="switch" size={15}/><Icon name="xbox" size={15}/><Icon name="steam" size={15}/><span class="console-name">{game?.platform}</span></span>
       <span><Icon name="clock" size={13}/><time datetime={game?.endsAt}>{game && `Até ${date.format(new Date(game.endsAt))}`}</time></span>
     </div>
     <h3><a class="card-game" href={game && `./jogos/${game.slug}/index.html`}>{game?.title}</a></h3>
@@ -34,7 +34,7 @@ const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit'
         <Icon name="bell" size={17}/><span>Seguir</span>
       </button>
       <a href={game?.url} target="_blank" rel="noopener noreferrer" aria-label={game && `Ver ${game.title} na ${store!.link}`} title={store && `Ver na ${store.link}`}>
-        <span>{store?.key === 'xbox' ? 'Loja' : 'eShop'}</span><Icon name="link" size={18}/>
+        <span>{store?.button}</span><Icon name="link" size={18}/>
       </a>
     </div>
   </div>

@@ -65,7 +65,8 @@ nav { gap: 24px; flex-shrink: 0; font-weight: 700; font-size: 15px }
 .store-mark { background: #ed1626; border-radius: 5px; display: grid; flex: none; width: 27px; height: 27px; place-items: center }
 [data-store=all] .store-mark { background: #6a35b1 }
 [data-store=xbox] .store-mark, .store-mark.xbox { background: #107c10 }
-#choose:not([data-store=all]) .i-bag, #choose:not([data-store=nintendo]) .i-switch, #choose:not([data-store=xbox]) .i-xbox { display: none }
+[data-store=steam] .store-mark, .store-mark.steam { background: #1b5a8c }
+#choose:not([data-store=all]) .i-bag, #choose:not([data-store=nintendo]) .i-switch, #choose:not([data-store=xbox]) .i-xbox, #choose:not([data-store=steam]) .i-steam { display: none }
 #choose:hover { border-color: #9468cd; background-color: #32234e }
 
 /* Cenário e tipografia do título */
@@ -179,9 +180,10 @@ h2 .icon { filter: drop-shadow(0 3px #34133d) }
   background: #e60012; color: #fff; border-bottom-right-radius: 5px;
   gap: 1px; padding: 5px 6px; box-shadow: 0 1px 4px #19042140;
 }
-/* O cartão traz os dois símbolos e mostra o da plataforma dele. */
-[data-platform=Xbox] .i-switch, [data-platform]:not([data-platform=Xbox]) .i-xbox, [data-platform]:not([data-platform="Switch 2"]) .system-flag b { display: none }
+/* O cartão traz os símbolos de todas as lojas e mostra o da plataforma dele. */
+[data-platform]:not([data-platform^=Switch]) .i-switch, [data-platform]:not([data-platform=Xbox]) .i-xbox, [data-platform]:not([data-platform=Steam]) .i-steam, [data-platform]:not([data-platform="Switch 2"]) .system-flag b { display: none }
 [data-platform=Xbox] .system-flag { background: #107c10 }
+[data-platform=Steam] .system-flag { background: #1b5a8c }
 .system-flag svg { width: var(--symbol); height: var(--symbol) }
 .system-flag b { font: 700 var(--symbol)/1 Space, sans-serif; letter-spacing: -.045em }
 .deal {

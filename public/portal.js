@@ -20,7 +20,7 @@
   let draftFilters = null;
   let sidebarExpanded = true;
   const filterChips = [...document.querySelectorAll('[data-clear-filter]')];
-  const filterLabels = { platform: { all: 'Todos os consoles', Nintendo: 'Nintendo', Switch: 'Nintendo Switch', 'Switch 2': 'Nintendo Switch 2', Xbox: 'Xbox' } };
+  const filterLabels = { platform: { all: 'Todas as plataformas', Nintendo: 'Nintendo', Switch: 'Nintendo Switch', 'Switch 2': 'Nintendo Switch 2', Xbox: 'Xbox', Steam: 'PC (Steam)' } };
   for (const control of sidebar.querySelectorAll('[data-offer-filter]')) {
     const key = control.dataset.offerFilter;
     filterLabels[key] ||= {};
@@ -186,11 +186,11 @@
     card.querySelector('.prices s').textContent = money.format(game.regularPrice);
     card.querySelector('.prices strong').textContent = money.format(game.price);
     const link = card.querySelector('.buy a');
-    const store = game.platform === 'Xbox' ? 'loja Xbox' : 'Nintendo eShop';
+    const store = { Xbox: 'loja Xbox', Steam: 'Steam' }[game.platform] ?? 'Nintendo eShop';
     link.href = game.url ?? gameLink.href;
     link.title = `Ver na ${store}`;
     link.setAttribute('aria-label', `Ver ${game.title} na ${store}`);
-    link.querySelector('span').textContent = game.platform === 'Xbox' ? 'Loja' : 'eShop';
+    link.querySelector('span').textContent = { Xbox: 'Loja', Steam: 'Steam' }[game.platform] ?? 'eShop';
     showCover(card.querySelector('.cover img'), game, link);
     return card;
   }
@@ -300,8 +300,8 @@
     sort.disabled = !waitingForOffers && !total && !term;
     syncFilterControls(sidebar, filters);
     for (const tab of document.querySelectorAll('[data-console]')) tab.setAttribute('aria-pressed', String(tab.dataset.console === platform));
-    choose.dataset.store = platform === 'all' ? 'all' : platform === 'Xbox' ? 'xbox' : 'nintendo';
-    choose.querySelector('.store-name').textContent = { all: 'Lojas', nintendo: 'Nintendo', xbox: 'Xbox' }[choose.dataset.store];
+    choose.dataset.store = platform === 'all' ? 'all' : onPlatform(platform, 'Nintendo') ? 'nintendo' : platform.toLowerCase();
+    choose.querySelector('.store-name').textContent = { all: 'Lojas', nintendo: 'Nintendo', xbox: 'Xbox', steam: 'Steam' }[choose.dataset.store];
     const filterCount = Object.keys(filters).filter(key => filters[key] !== defaultFilters[key]).length;
     find('#filter-count').textContent = filterCount;
     find('#filter-count').hidden = !filterCount;

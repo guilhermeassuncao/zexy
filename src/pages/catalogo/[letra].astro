@@ -23,7 +23,7 @@ const label = (initial: string) => initial.toUpperCase();
 const local = (src: string) => src.replace(/^\//, '../../');
 const logo = await getImage({ src: brand, width: 450, format: 'webp' });
 const favicon = await getImage({ src: controller, width: 64, format: 'png' });
-const title = `Jogos de Switch e Xbox com ${letra === '0-9' ? 'números' : `a letra ${label(letra!)}`}`;
+const title = `Jogos de Switch, Xbox e PC com ${letra === '0-9' ? 'números' : `a letra ${label(letra!)}`}`;
 ---
 <!doctype html>
 <html lang="pt-BR">

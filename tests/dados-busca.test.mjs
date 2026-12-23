@@ -28,7 +28,7 @@ test('a busca recebe os mesmos preços, prazos, gêneros e capas da coleta', () 
     assert.deepEqual(game, { position, ...offer });
     assert.equal(platform, position % 2 ? 'Switch 2' : 'Switch');
     const entry = covers[Math.floor(position / pageSize)][offer.slug];
-    assert.deepEqual(plain(expandCover(entry)), { cover, smallCover });
+    assert.deepEqual(plain(expandCover(entry, offer.slug)), { cover, smallCover });
     if (firstCover) assert.deepEqual([firstCover, firstSmallCover], [cover, smallCover]);
   }
 });
@@ -41,7 +41,17 @@ test('o jogo de Xbox leva o link da loja junto com a capa', () => {
   assert.equal(game.platform, 'Xbox');
   assert.equal(game.url, 'https://www.xbox.com/pt-BR/games/store/jogo/9NB8Z7TGS7LB');
   assert.deepEqual([game.cover, game.smallCover], [offer.cover, offer.smallCover]);
-  assert.equal(plain(expandCover(coverBlocks([offer])[0]['jogo-xbox'])).url, game.url);
+  assert.equal(plain(expandCover(coverBlocks([offer])[0]['jogo-xbox'], 'jogo-xbox')).url, game.url);
   const withoutArt = { ...offer, cover: './_astro/a.png', smallCover: './_astro/a.png' };
-  assert.deepEqual(plain(expandCover(coverBlocks([withoutArt])[0]['jogo-xbox'])), { cover: './_astro/a.png', smallCover: './_astro/a.png', url: game.url });
+  assert.deepEqual(plain(expandCover(coverBlocks([withoutArt])[0]['jogo-xbox'], 'jogo-xbox')), { cover: './_astro/a.png', smallCover: './_astro/a.png', url: game.url });
+});
+
+test('o jogo da Steam leva o link e a capa dela', () => {
+  const cover = 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/268910/abc/capsule_616x353.jpg';
+  const offer = { id: '268910', slug: 'jogo-steam', title: 'Jogo', price: 10, regularPrice: 20, endsAt: '2027-01-05T07:59:59.000Z', genres: [], category: 'game',
+    cover, smallCover: cover };
+  const [game] = plain(expandOffers(plain(compactOffers([offer], 1))));
+  assert.deepEqual([game.platform, game.url, game.cover, game.smallCover], ['Steam', 'https://store.steampowered.com/app/268910/', cover, cover]);
+  const fallback = { ...offer, cover: './_astro/a.png', smallCover: './_astro/a.png' };
+  assert.equal(plain(expandCover(coverBlocks([fallback])[0]['jogo-steam'], 'jogo-steam')).url, game.url);
 });

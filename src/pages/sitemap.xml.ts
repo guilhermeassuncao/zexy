@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import catalogue from '../data/offers.json';
-import xbox from '../data/xbox.json';
+import { collections } from '../lib/colecoes';
 import { editions } from '../lib/edicoes';
 import { byInitial } from '../lib/indice.js';
 import { saleThemes } from '../lib/temas.js';
@@ -9,7 +9,7 @@ import { checkedAt } from '../lib/vitrine';
 // O Google só leva a data a sério quando ela acompanha uma mudança de verdade. Por isso a ficha usa
 // a última troca de preço, e não a da coleta, e as páginas de texto ficam sem data.
 export const GET: APIRoute = ({ site }) => {
-  const collected = { nintendo: catalogue.checkedAt, xbox: xbox.checkedAt };
+  const collected = { nintendo: catalogue.checkedAt, xbox: collections.xbox.checkedAt, steam: collections.steam.checkedAt };
   const pages: [path: string, changedAt?: number][] = [
     ['/', checkedAt], ['/guias/jogos-switch-ate-50-reais/', collected.nintendo], ['/como-funciona/'], ['/privacidade/'],
     ...saleThemes(editions).map(({ path, store }): [string, number] => [path, collected[store.key]]),

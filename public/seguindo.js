@@ -22,12 +22,13 @@ function gameQuery(term) {
   };
 }
 
-const gameSlug = /^[a-z0-9-]+-(?:switch(?:-2)?|xbox)$/;
-const platformSuffix = /-(?:switch(?:-2)?|xbox)$/;
-const platformOf = slug => slug.endsWith('-xbox') ? 'Xbox' : slug.endsWith('-switch-2') ? 'Switch 2' : 'Switch';
+const gameSlug = /^[a-z0-9-]+-(?:switch(?:-2)?|xbox|steam)$/;
+const platformSuffix = /-(?:switch(?:-2)?|xbox|steam)$/;
+const platformOf = slug => slug.endsWith('-steam') ? 'Steam' : slug.endsWith('-xbox') ? 'Xbox' : slug.endsWith('-switch-2') ? 'Switch 2' : 'Switch';
 // O filtro Nintendo reúne os dois consoles.
-const onPlatform = (platform, choice) => choice === 'all' || platform === choice || (choice === 'Nintendo' && platform !== 'Xbox');
-const onXbox = slug => slug.endsWith('-xbox');
+const onPlatform = (platform, choice) => choice === 'all' || platform === choice || (choice === 'Nintendo' && platform.startsWith('Switch'));
+const onNintendo = slug => platformOf(slug).startsWith('Switch');
+const storePage = (platform, id) => platform === 'Steam' ? `https://store.steampowered.com/app/${id}/` : `https://www.xbox.com/pt-BR/games/store/jogo/${id}`;
 
 // Desfaz o formato compacto criado por src/lib/busca.js.
 function expandOffers(payload) {
@@ -41,19 +42,23 @@ function expandOffers(payload) {
       category: payload.categories[payload.category[position]],
       discount: Math.round(100 * (1 - price / regularPrice)),
       platform: platformOf(slug),
-      ...(!onXbox(slug) && { url: `https://www.nintendo.com/pt-br/store/products/${slug}/` }),
-      ...(payload.covers[position] && expandCover(payload.covers[position])),
+      ...(onNintendo(slug) && { url: `https://www.nintendo.com/pt-br/store/products/${slug}/` }),
+      ...(payload.covers[position] && expandCover(payload.covers[position], slug)),
     };
   });
 }
 
-function expandCover(entry) {
-  const storePage = id => `https://www.xbox.com/pt-BR/games/store/jogo/${id}`;
-  if (Array.isArray(entry)) return { cover: entry[0], smallCover: entry[1], ...(entry[2] && { url: storePage(entry[2]) }) };
+function expandCover(entry, slug) {
+  if (Array.isArray(entry)) return { cover: entry[0], smallCover: entry[1], ...(entry[2] && { url: storePage(platformOf(slug), entry[2]) }) };
   const xbox = entry.match(/^x\/([A-Z0-9]+)\/(.+)$/);
   if (xbox) {
     const picture = width => `https://store-images.s-microsoft.com/image/${xbox[2]}?w=${width}&h=${width * 9 / 16}&q=80&mode=crop`;
-    return { cover: picture(768), smallCover: picture(384), url: storePage(xbox[1]) };
+    return { cover: picture(768), smallCover: picture(384), url: storePage('Xbox', xbox[1]) };
+  }
+  const steam = entry.match(/^s\/(\d+)\/(.+)$/);
+  if (steam) {
+    const cover = `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${steam[1]}/${steam[2]}`;
+    return { cover, smallCover: cover, url: storePage('Steam', steam[1]) };
   }
   const address = width => `https://assets.nintendo.com/image/upload/c_limit,w_${width},q_auto,f_auto/store/software/${entry}`;
   return { cover: address(768), smallCover: address(384) };
@@ -83,7 +88,7 @@ function createCoverLoader({ release, size }) {
   return async ({ position, slug }) => {
     const covers = await load(Math.floor(position / size));
     if (!Object.hasOwn(covers, slug)) throw new Error('Capa indisponível');
-    return expandCover(covers[slug]);
+    return expandCover(covers[slug], slug);
   };
 }
 
@@ -151,7 +156,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
 
   function titleOf(slug) {
     return tracked.get(slug)?.title || known.get(slug)?.title ||
-      slug.replace(/(-7\d{13})?-(switch(-2)?|xbox)$/, '').split('-').filter(Boolean)
+      slug.replace(/(-7\d{13})?-(switch(-2)?|xbox|steam)$/, '').split('-').filter(Boolean)
         .map((word,i) => {
           if (i && ['a','of','the','and','in','to','for','de','da','do'].includes(word)) return word;
           if (word === 'pokemon') return 'Pokémon';
@@ -227,8 +232,8 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
     node.dataset.slug = slug;
     node.dataset.platform = platformOf(slug);
     const productLink = node.querySelector('a');
-    // Do Xbox, só dá para seguir um jogo que já tem ficha.
-    const hasDetails = onXbox(slug) || withDetails.has(slug);
+    // Das outras lojas, só dá para seguir um jogo que já tem ficha.
+    const hasDetails = !onNintendo(slug) || withDetails.has(slug);
     productLink.href = hasDetails ? `./jogos/${slug}/index.html` : store + slug + '/';
     if (hasDetails) productLink.removeAttribute('target');
     node.querySelector('.row-info small').textContent = platformOf(slug);
@@ -264,7 +269,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
       }
       value.title = 'Consultado em ' + new Date(game.checkedAt).toLocaleDateString('pt-BR', { timeZone:'UTC' });
     } else {
-      detail.textContent = onXbox(slug) ? 'Ver preço na loja' : local ? 'Consultando…' : 'Ver preço na eShop';
+      detail.textContent = !onNintendo(slug) ? 'Ver preço na loja' : local ? 'Consultando…' : 'Ver preço na eShop';
     }
     if (failed.has(slug)) {
       detail.textContent = value.textContent ? 'Último preço conhecido' : 'Preço indisponível';
@@ -355,7 +360,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
 
   function schedule(slug) {
     // O servidor deste PC consulta só a Nintendo.
-    if (!local || onXbox(slug) || waiting.has(slug)) return;
+    if (!local || !onNintendo(slug) || waiting.has(slug)) return;
     queue.add(slug);
     drain();
   }

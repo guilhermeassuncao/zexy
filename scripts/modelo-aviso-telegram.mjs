@@ -1,8 +1,11 @@
 import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
-import { platformOf, storeOf, stores, xboxImage, xboxPicture } from '../src/lib/lojas.js';
+import { deviceOf, steamImage, storeOf, storePicture, stores, xboxImage } from '../src/lib/lojas.js';
 import { store as eshop } from './eshop.mjs';
-import { productUrl } from './xbox.mjs';
+import { productUrl as steamUrl } from './steam.mjs';
+import { productUrl as xboxUrl } from './xbox.mjs';
+
+const productUrl = { nintendo: slug => `${eshop}${slug}/`, xbox: (slug, id) => xboxUrl(id), steam: (slug, id) => steamUrl(id) };
 
 const brand = new URL('../src/assets/zexy-games-pixel-v2.png', import.meta.url);
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -15,7 +18,7 @@ function markup(value) {
 
 export function promotionTemplate(slug, game) {
   const store = storeOf(slug);
-  const platform = store === stores.xbox ? 'Xbox' : `Nintendo ${platformOf(slug)}`;
+  const platform = deviceOf(slug);
   const price = money.format(game.price);
   const regular = money.format(game.regularPrice);
   const percent = Math.round(100 * (1 - game.price / game.regularPrice));
@@ -29,7 +32,7 @@ export function promotionTemplate(slug, game) {
     `Oferta até ${deadline}`,
   ].join('\n');
   const buttons = { inline_keyboard: [
-    [{ text: `Ver na ${store.link} ↗`, url: store === stores.xbox ? productUrl(game.id) : `${eshop}${slug}/` }],
+    [{ text: `Ver na ${store.link} ↗`, url: productUrl[store.key](slug, game.id) }],
     [{ text: 'Meus jogos no Zexy', url: 'https://zexy.com.br/#seguindo' }],
   ] };
   return { caption, buttons, store, platform, price, regular, percent, deadline };
@@ -38,7 +41,8 @@ export function promotionTemplate(slug, game) {
 // O endereço vem dos nossos dados, mas só vale nos servidores de imagem das lojas.
 function coverUrl(game, store) {
   if (!game.cover) return null;
-  if (store === stores.xbox) return xboxImage.test(game.cover) ? `${xboxPicture(game.cover, 960)}&format=jpg` : null;
+  if (store === stores.xbox) return xboxImage.test(game.cover) ? `${storePicture(game.cover, 960)}&format=jpg` : null;
+  if (store === stores.steam) return steamImage.test(game.cover) ? game.cover : null;
   const url = new URL(game.cover);
   const path = /^\/image\/upload\/[a-z0-9_,/]+\/store\/software\/switch2?\/(7\d{13})\/[a-z0-9_-]+$/i;
   if (url.origin !== 'https://assets.nintendo.com' || url.pathname.match(path)?.[1] !== game.id) return null;
@@ -88,7 +92,7 @@ export async function promotionImage(game, template) {
       <rect x="31" y="112" width="898" height="506" rx="19" fill="none" stroke="#74549e" stroke-width="2"/>
       <path d="M32 642H928" stroke="#5d457d" stroke-width="2"/>
       <g font-family="DejaVu Sans, sans-serif">
-        <text x="928" y="51" text-anchor="end" fill="#cbadf0" font-size="17" font-weight="bold" letter-spacing="2.2">OFERTA NA ${store.brief.toUpperCase()}</text>
+        <text x="928" y="51" text-anchor="end" fill="#cbadf0" font-size="17" font-weight="bold" letter-spacing="2.2">OFERTA NA ${store.brief.replace(' Brasil', '').toUpperCase()}</text>
         <text x="928" y="80" text-anchor="end" fill="#fcfaff" font-size="24" font-weight="bold">${markup(platform)}</text>
         <text x="32" y="676" fill="#cab5e0" font-size="20">De <tspan text-decoration="line-through">${markup(regular)}</tspan></text>
         <text x="29" y="754" fill="#bdff00" font-size="68" font-weight="bold" letter-spacing="-2">${markup(price)}</text>

@@ -7,12 +7,15 @@ on:
     paths-ignore:
       - src/data/eshop.txt
       - src/data/fichas-nintendo.json
+      - src/data/fichas-steam.json
       - src/data/fichas-xbox.json
       - src/data/historico.json
+      - src/data/historico-steam.json
       - src/data/historico-xbox.json
       - src/data/offers.json
       - src/data/shopee.json
       - src/data/sugestoes.json
+      - src/data/steam.json
       - src/data/xbox.json
       - 'supabase/**'
       - '**.md'

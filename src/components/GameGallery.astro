@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import type { GameEditorial } from '../lib/editorial';
-import { xboxPicture } from '../lib/lojas.js';
+import { storePicture } from '../lib/lojas.js';
 
 interface Props {
   cover: string | null;
@@ -12,8 +12,8 @@ interface Props {
 const { cover, screenshots, title, trailer: sourceVideo } = Astro.props;
 const trailer = sourceVideo && /^[a-zA-Z0-9_-]{11}$/.test(sourceVideo.videoId) ? sourceVideo : undefined;
 const youtubeUrl = trailer && `https://www.youtube.com/watch?v=${trailer.videoId}`;
-// As capturas da Nintendo são guardadas só com o caminho, e as do Xbox, com o endereço inteiro.
-const picture = (path: string, width: number) => path.startsWith('https:') ? xboxPicture(path, width)
+// As capturas da Nintendo são guardadas só com o caminho, e as das outras lojas, com o endereço inteiro.
+const picture = (path: string, width: number) => path.startsWith('https:') ? storePicture(path, width)
   : `https://assets.nintendo.com/image/upload/c_limit,w_${width}/q_auto/f_auto/${path}`;
 const images = [
   ...(cover ? [{ src: cover, thumbnail: cover, alt: `Capa de ${title}` }] : []),

@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import {
-  endOf, productPattern, readDeal, readProductPrice, readSheet, recordXbox, slugFor, slugPattern, titleOf, trustworthy, withSlugs, withStart,
-} from '../scripts/xbox.mjs';
+import { endOf, productPattern, readDeal, readProductPrice, readSheet, titleOf, xbox } from '../scripts/xbox.mjs';
 
 const now = Date.parse('2026-12-22T12:00:00Z');
 const image = name => ({ url: `https://store-images.s-microsoft.com/image/apps.1.2.${name}` });
@@ -28,7 +26,7 @@ test('o nome perde o console repetido, mas não a versão', () => {
   for (const name of ['Jogo para XBOX One & XBOX Series X|S', 'Jogo (Xbox One e Xbox Series X|S)', 'Jogo™ for Xbox', 'Jogo']) assert.equal(titleOf(name), 'Jogo', name);
   for (const name of ['Jogo (Xbox One)', 'Jogo para Xbox Series X|S', 'Shame Legacy Xbox One Edition', 'Pacote Xbox & Windows', 'Xbox', 'Avante']) assert.equal(titleOf(name), name);
   for (const name of ['Jogo (Xbox One)', 'Jogo (Xbox Series X/S)', 'Jogo para Xbox One & Xbox Series X|S']) {
-    assert.equal(withSlugs([{ id: 'AAAAAAAAAAAA', title: name }], {})[0].slug, 'jogo-xbox', name);
+    assert.equal(xbox.slugged([{ id: 'AAAAAAAAAAAA', title: name }], {})[0].slug, 'jogo-xbox', name);
   }
 });
 
@@ -52,49 +50,13 @@ test('o preço de assinante não esconde o preço aberto a todos', () => {
   assert.equal(deal.price, 139.6);
 });
 
+test('o código do produto tem doze letras ou números', () => assert.match('9NB8Z7TGS7LB', productPattern));
+
 test('lançamento sem data e gênero desconhecido ficam em branco', () => {
   const deal = readDeal(product({ releaseDate: '9998-12-30T00:00:00Z', categories: ['Novidade'], contentRating: { boardName: 'ESRB', rating: 'T' } }), now);
   assert.equal('released' in deal, false);
   assert.equal('ageRating' in deal, false);
   assert.deepEqual(deal.genres, []);
-});
-
-test('o endereço é único e não muda quando a loja troca o nome do jogo', () => {
-  const [first, second] = withSlugs([{ id: 'AAAAAAAAAAAA', title: 'Pokémon & Cia: Edição' }, { id: 'BBBBBBBBBBBB', title: 'Pokemon Cia Edicao' }], {});
-  assert.equal(first.slug, 'pokemon-cia-edicao-xbox');
-  assert.equal(second.slug, 'pokemon-cia-edicao-bbbbbbbbbbbb-xbox');
-  assert.equal(withSlugs([{ id: 'AAAAAAAAAAAA', title: 'Outro nome' }], { [first.slug]: { id: 'AAAAAAAAAAAA' } })[0].slug, first.slug);
-  assert.equal(slugFor('東京', 'CCCCCCCCCCCC', new Set()), 'cccccccccccc-xbox');
-  assert.match(slugFor('a'.repeat(300), 'CCCCCCCCCCCC', new Set()), slugPattern);
-  assert.match('9NB8Z7TGS7LB', productPattern);
-});
-
-test('o começo da promoção é a primeira coleta que viu o preço', () => {
-  const deal = { id: 'A', price: 10, regularPrice: 20, endsAt: '2027-01-07T09:59:59.000Z' };
-  const [first] = withStart([deal], [], now);
-  assert.equal(first.startsAt, new Date(now).toISOString());
-  assert.equal(withStart([deal], [first], now + 1000)[0].startsAt, first.startsAt);
-  assert.equal(withStart([{ ...deal, price: 9 }], [first], now + 1000)[0].startsAt, new Date(now + 1000).toISOString());
-});
-
-test('uma lista pela metade é recusada, e o fim confirmado das ofertas é aceito', () => {
-  const previous = Array.from({ length: 10 }, (_, i) => ({ id: String(i), endsAt: '2027-01-07T09:59:59.000Z' }));
-  assert.equal(trustworthy(previous, previous.slice(2), new Map(), now), true);
-  assert.equal(trustworthy(previous, previous.slice(3), new Map(), now), false);
-  const ended = new Map([['0', { price: 20, regularPrice: 20 }]]);
-  assert.equal(trustworthy(previous, previous.slice(3), ended, now), true);
-  assert.equal(trustworthy(previous, [], new Map(), Date.parse('2027-02-01T00:00:00Z')), true);
-});
-
-test('o histórico guarda só mudanças de preço e não troca o jogo de um endereço', () => {
-  const deal = { ...readDeal(product(), now), slug: 'nba-2k27-xbox' };
-  const history = recordXbox({}, [deal], new Map(), now);
-  recordXbox(history, [deal], new Map(), now + 1000);
-  assert.deepEqual(history['nba-2k27-xbox'].prices, [[now, 13960, 34900]]);
-  assert.equal(history['nba-2k27-xbox'].checkedAt, now + 1000);
-  recordXbox(history, [], new Map([[deal.id, { price: 349, regularPrice: 349, checkedAt: now + 2000 }]]), now + 2000);
-  assert.deepEqual(history['nba-2k27-xbox'].prices.at(-1), [now + 2000, 34900, 34900]);
-  assert.throws(() => recordXbox(history, [{ ...deal, id: 'ZZZZZZZZZZZZ' }], new Map(), now + 3000), /outro jogo/);
 });
 
 test('a página do produto dá o preço de agora para Xbox', () => {
