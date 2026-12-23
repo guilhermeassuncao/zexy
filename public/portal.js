@@ -293,7 +293,7 @@
       }
     }
     find('.hero').hidden = watching;
-    find('.free-now').hidden = watching;
+    find('.luna').hidden = watching;
     find('#clear').hidden = !search.value;
     following.setAttribute('aria-pressed', String(watching));
     find('#ofertas').classList.toggle('watching', watching);
@@ -496,13 +496,7 @@
       update();
     }
   };
-  // O jogo grátis some no fim do prazo, e o próximo já conhecido aparece no lugar.
-  const showFreeGames = () => {
-    for (const item of document.querySelectorAll('.free-now [data-end]')) item.hidden = Number(item.dataset.start) > Date.now() || Number(item.dataset.end) <= Date.now();
-  };
-  showFreeGames();
   setInterval(() => {
-    showFreeGames();
     if (nextExpiry <= Date.now()) update();
   }, 60000);
   window.addEventListener('popstate', readView);

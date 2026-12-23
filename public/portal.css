@@ -108,19 +108,16 @@ h1 em {
   .scene { mask-image: linear-gradient(90deg,transparent,#000 14%,#000 91%,transparent) }
 }
 
-/* Jogos de graça */
-.free-now { padding-top: 22px }
-.free-now ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(290px,1fr)); gap: 14px; margin: 0; padding: 0; list-style: none }
-.free-now a { display: flex; align-items: center; gap: 13px; height: 100%; padding: 9px 14px 9px 9px; border: 1px solid #3d2b52; border-radius: 8px; background: #1b1229; color: #fff; text-decoration: none }
-.free-now a:hover { border-color: #a473d0; background: #251837 }
-.free-now img, .free-mark { flex: none; width: 104px; height: 58px; border-radius: 5px; object-fit: cover }
-.free-mark { display: grid; place-items: center; background: #313131 }
-.free-mark.luna { background: linear-gradient(135deg,#8a3ffc,#4a1fb8) }
-.free-now a > span:not(.free-mark) { display: grid; gap: 3px; min-width: 0; margin-right: auto }
-.free-now strong { overflow: hidden; font-size: 15px; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap }
-.free-now small { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px }
-.free-now small:first-child { color: var(--lime); font-weight: 700 }
-.free-now a > .icon { flex: none; color: #c9a5ee }
+/* Atalho da Amazon Luna */
+.luna { padding-top: 22px }
+.luna a { display: flex; align-items: center; gap: 13px; max-width: 420px; padding: 9px 14px 9px 9px; border: 1px solid #3d2b52; border-radius: 8px; background: #1b1229; color: #fff; text-decoration: none }
+.luna a:hover { border-color: #a473d0; background: #251837 }
+.luna-mark { display: grid; flex: none; place-items: center; width: 104px; height: 58px; border-radius: 5px; background: linear-gradient(135deg,#8a3ffc,#4a1fb8) }
+.luna a > span:not(.luna-mark) { display: grid; gap: 3px; min-width: 0; margin-right: auto }
+.luna strong { font-size: 15px; line-height: 1.2 }
+.luna small { color: var(--muted); font-size: 12px }
+.luna small:first-child { color: var(--lime); font-weight: 700 }
+.luna a > .icon { flex: none; color: #c9a5ee }
 
 /* Catálogo */
 .offers { padding: 36px 0 46px; scroll-margin-top: 0 }
@@ -362,12 +359,9 @@ footer .i-down { transform: rotate(180deg) }
   .primary { padding-inline: 14px; gap: 8px; font-size: 14px; min-height: 45px }
   .primary svg { width: 16px }
   .offers { padding-block: 18px 32px }
-  .free-now { padding-top: 14px }
-  .free-now ul { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity }
-  .free-now li { flex: 0 0 min(82%,300px); scroll-snap-align: start }
-  .free-now ul:not(:has([data-end]:not([hidden]))) li { flex-basis: 100% }
-  .free-now a { gap: 10px; padding: 7px 10px 7px 7px }
-  .free-now img, .free-mark { width: 88px; height: 50px }
+  .luna { padding-top: 14px }
+  .luna a { gap: 10px; max-width: none; padding: 7px 10px 7px 7px }
+  .luna-mark { width: 88px; height: 50px }
   .offer-heading { gap: 12px; margin-bottom: 12px }
   .offer-toolbar { padding-bottom: 8px; margin-bottom: 10px }
   h2 { font-size: 36px }
