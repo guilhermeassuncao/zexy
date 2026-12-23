@@ -127,9 +127,11 @@ jobs:
       - name: Avisar o Bing e os buscadores do IndexNow
         if: needs.build.outputs.mudou == 'true' && steps.lista.outcome == 'success'
         run: |
-          codigo=$(curl -sS --max-time 60 -o resposta.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
-            -H 'Content-Type: application/json; charset=utf-8' --data-binary @indexnow.json || true)
-          case "$codigo" in
-            200|202) echo "Aviso aceito ($codigo)." ;;
-            *) echo "::warning::O IndexNow respondeu $codigo. O site foi publicado normalmente." ;;
-          esac
+          # Logo depois da publicação, os buscadores podem ainda não enxergar a chave ou o site novo.
+          for tentativa in 1 2 3; do
+            codigo=$(curl -sS --max-time 60 -o resposta.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+              -H 'Content-Type: application/json; charset=utf-8' --data-binary @indexnow.json || true)
+            case "$codigo" in 200|202) echo "Aviso aceito ($codigo)."; exit 0 ;; esac
+            if [ "$tentativa" -lt 3 ]; then sleep 30; fi
+          done
+          echo "::warning::O IndexNow respondeu $codigo. O site foi publicado normalmente."
