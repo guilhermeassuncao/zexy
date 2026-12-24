@@ -181,10 +181,13 @@
 .history-point:hover > span, .history-point:focus-visible > span { box-shadow: 0 0 0 2px #110d1e, 0 0 0 3px #f4e7ff }
 .history-tooltip { position: absolute; z-index: 2; width: max-content; max-width: calc(100% - 16px); padding: 7px 9px; border: 1px solid #5c437e; border-radius: 7px; background: #251737; color: #f4e7ff; box-shadow: 0 5px 16px #08041580; font-size: 12px; pointer-events: none }
 .history-tooltip > div { display: grid; gap: 2px; margin-top: 3px; color: #d6c8e9; font-size: 12px }
-.history-plot figcaption { display: flex; flex-wrap: wrap; gap: 5px 15px; padding: 0 12px 13px; color: #d7f880; font-size: 12px }
-.history-plot [data-history-archive-key] { color: var(--accent) }
-.history-line-key:not([hidden]) { display: inline-flex; align-items: center; gap: 5px; color: var(--muted) }
-.history-line-key::before { content: ""; width: 15px; border-top: 1px dashed #ab9cbc }
+/* A legenda repete os desenhos do gráfico: a bolinha de cada cor, a bolinha com número e a linha tracejada. */
+.history-plot figcaption { display: flex; flex-wrap: wrap; gap: 7px 20px; padding: 0 12px 13px; color: #d5c9e9; font-size: 12px }
+.history-plot figcaption span { display: inline-flex; align-items: center; gap: 6px }
+.key-dot { display: grid; place-items: center; flex: none; min-width: 10px; height: 10px; border-radius: 50%; background: var(--lime); color: #1b2605; font: 700 11px/1 Space, sans-serif }
+.key-dot.is-archive { background: var(--accent) }
+.key-dot.has-many { min-width: 18px; height: 18px; padding: 0 3px }
+.history-line-key::before { content: ""; width: 20px; border-top: 2px dashed #9f8bb5 }
 .history-table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums }
 .history-table th, .history-table td { padding: 11px 10px; border-bottom: 1px solid #39294a; font-size: 13px }
 .history-table th { color: var(--muted); font-weight: 600 }

@@ -195,6 +195,7 @@
   const tooltipPrice = tooltip.querySelector('strong');
   const tooltipRecords = tooltip.querySelector('div');
   const connectorKey = plot.querySelector('[data-history-line-key]');
+  const manyKey = plot.querySelector('[data-history-many-key]');
   const periods = document.querySelector('.history-periods');
   const choices = [...periods.querySelectorAll('[data-period]')];
   const status = document.querySelector('[data-history-status]');
@@ -261,7 +262,7 @@
     status.textContent = points.length === 0 ? 'Nenhum preço registrado neste período.'
       : points.length === 1 ? 'Um registro neste período.'
       : samePrice ? `O mesmo preço foi confirmado em ${count}.`
-      : `${count} no período. Pontos próximos ficam agrupados. Abra a tabela para ver todos os registros.`;
+      : `${points.length} preços registrados neste período. A lista completa fica logo abaixo do gráfico.`;
     draw();
   }
 
@@ -320,6 +321,10 @@
       });
       return button;
     });
+    // A legenda da bolinha com número só aparece quando o gráfico tem uma, e mostra o mesmo número.
+    const many = groups.find(group => group.records.length > 1);
+    manyKey.hidden = !many;
+    if (many) manyKey.querySelector('i').textContent = many.records.length;
     tooltip.hidden = true;
     markerLayer.replaceChildren(...buttons);
   }

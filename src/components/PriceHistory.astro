@@ -58,9 +58,10 @@ const iso = (time: number) => new Date(time).toISOString();
         </div>
       </div>
       <figcaption>
-        <span>● Coleta do Zexy na {store.inText}</span>
-        {hasArchive && <span data-history-archive-key>● Preço antigo com fonte</span>}
-        <span class="history-line-key" data-history-line-key hidden>Tracejado entre preços registrados</span>
+        <span><i class="key-dot" aria-hidden="true"></i>Preço visto pelo Zexy</span>
+        {hasArchive && <span data-history-archive-key><i class="key-dot is-archive" aria-hidden="true"></i>Preço antigo, de outra fonte</span>}
+        <span data-history-many-key hidden><i class="key-dot has-many" aria-hidden="true">2</i>Vários preços na mesma bolinha</span>
+        <span class="history-line-key" data-history-line-key hidden>Sem registro entre os pontos</span>
       </figcaption>
     </figure>
     </>}
