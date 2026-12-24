@@ -255,7 +255,12 @@
       && (!score || (game.rank = score(game.slug, game.normalizedTitle, game.alias)) >= 0));
   }
 
+  // A assinatura só existe no Xbox. Com outra loja escolhida, o filtro some e a escolha é desfeita.
+  const showsXbox = platform => platform === 'all' || platform === 'Xbox';
+
   function syncFilterControls(container, selection) {
+    const planGroup = container.querySelector('[data-filter-group="plan"]');
+    if (planGroup) planGroup.hidden = !showsXbox(selection.platform);
     for (const control of container.querySelectorAll('[data-offer-filter]')) {
       const value = selection[control.dataset.offerFilter];
       if (control.type === 'radio') control.checked = control.value === value;
@@ -273,6 +278,7 @@
   }
 
   function renderDraftFilters() {
+    if (!showsXbox(draftFilters.platform)) draftFilters.plan = '';
     syncFilterControls(filterDrawer, draftFilters);
     const apply = find('#apply-filters');
     if (catalogState !== 'ready') {
@@ -288,6 +294,7 @@
   }
 
   function update() {
+    if (!showsXbox(filters.platform)) filters.plan = '';
     const term = search.value.trim();
     const field = sort.value;
     const platform = filters.platform;
