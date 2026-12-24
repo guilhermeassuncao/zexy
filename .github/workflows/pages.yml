@@ -31,7 +31,6 @@ jobs:
     timeout-minutes: 25
     outputs:
       mudou: ${{ steps.mudancas.outputs.mudou }}
-      afiliados: ${{ steps.afiliados.outputs.ativos }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -41,10 +40,6 @@ jobs:
           node-version: 24
       - run: npm ci --ignore-scripts
       - run: npm test
-      - id: afiliados
-        name: Ver se o site tem links de afiliado
-        run: |
-          if jq -e '(.ofertas // {}) | length > 0' src/data/shopee.json > /dev/null; then echo "ativos=true" >> "$GITHUB_OUTPUT"; fi
       # Uma importação por dia basta. As outras publicações reaproveitam o arquivo, e uma queda do
       # IGDB usa os dados da última importação em vez de segurar os preços.
       - id: igdb-dia
@@ -106,6 +101,7 @@ jobs:
           }
           console.log('E-mail público confirmado no HTML da página de privacidade.');
           NODE
+      # O pacote sai no formato do GitHub Pages, com o nome "github-pages". Quem o abre é o job da Cloudflare.
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
@@ -170,20 +166,3 @@ jobs:
             done
             if [ -z "$aceito" ]; then echo "::warning::O IndexNow respondeu $codigo. O site foi publicado normalmente."; fi
           done < indexnow.json
-  # Cópia de reserva da hospedagem antiga, para voltar atrás se a mudança der problema. Para de receber o site quando
-  # entra o primeiro link de afiliado.
-  reserva:
-    needs: build
-    if: needs.build.outputs.afiliados != 'true'
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
