@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { filterGenres, minimumGames, saleThemes, switchGuide, themeLinks, themeOffers } from '../src/lib/temas.js';
+import { filterGenres, minimumGames, saleThemes, switchGuide, themeLinkGroups, themeLinks, themeOffers } from '../src/lib/temas.js';
 
 const history = (ending, genres) => Array.from({ length: minimumGames }, (_, i) => [`${genres.join('-')}-${i}${ending}`, { genres }]);
 const paths = themes => themes.map(theme => theme.path.slice('/promocoes/'.length, -1));
@@ -41,6 +41,15 @@ test('as páginas de preço e de desconto respeitam o limite do título', () => 
 test('o guia de até R$ 50 aparece uma vez, no menu do Switch', () => {
   const links = themeLinks(saleThemes(Object.fromEntries([...history('-switch', ['Ação']), ...history('-xbox', ['Ação'])])));
   assert.deepEqual(links.filter(link => link.label === 'Até R$ 50').map(link => link.path), [switchGuide, '/promocoes/xbox-ate-50-reais/']);
+});
+
+test('os grupos do menu trazem todos os links, uma vez cada, na mesma ordem', () => {
+  const themes = saleThemes(Object.fromEntries(history('-switch', ['Ação', 'RPG'])));
+  const groups = themeLinkGroups(themes);
+  assert.deepEqual(groups.flatMap(group => group.links), themeLinks(themes));
+  assert.deepEqual(groups.map(group => [group.title, group.links.map(link => link.label)]), [
+    ['Plataforma', ['Switch 2', 'Switch']], ['Preço e desconto', ['Até R$ 20', 'Até R$ 50', '75% ou mais']], ['Gênero', ['Ação', 'RPG']],
+  ]);
 });
 
 test('o link para a vitrine usa os mesmos nomes e valores de filtro que ela lê', () => {

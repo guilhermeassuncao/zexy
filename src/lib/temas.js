@@ -81,6 +81,13 @@ export const themeLinks = themes => themes.flatMap(({ path, label, store, maxPri
   { path, label }, ...(store === stores.nintendo && maxPrice === priceLimits[0] ? [{ path: switchGuide, label: 'Até R$ 50' }] : []),
 ]);
 
+/** Os mesmos links, em grupos com título, para o menu longo da página inicial. @param {Theme[]} themes */
+export const themeLinkGroups = themes => [
+  { title: 'Plataforma', links: themeLinks(themes.filter(theme => theme.platform)) },
+  { title: 'Preço e desconto', links: themeLinks(themes.filter(theme => theme.maxPrice || theme.minDiscount)) },
+  { title: 'Gênero', links: themeLinks(themes.filter(theme => theme.genre)) },
+].filter(group => group.links.length > 0);
+
 /** @template {{ platform: string, genres: string[], price: number, discount: number }} T @param {Theme} theme @param {T[]} offers @returns {T[]} */
 export function themeOffers({ store, platform, genre, maxPrice = Infinity, minDiscount = 0 }, offers) {
   const platforms = platform ? [platform] : store.platforms;

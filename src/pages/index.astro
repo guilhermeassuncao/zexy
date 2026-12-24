@@ -17,7 +17,7 @@ import PlatformBadge from '../components/PlatformBadge.astro';
 import suggestions from '../data/sugestoes.json';
 import { editions } from '../lib/edicoes';
 import { stores } from '../lib/lojas.js';
-import { saleThemes, themeLinks } from '../lib/temas.js';
+import { saleThemes, themeLinkGroups } from '../lib/temas.js';
 import { planOrder } from '../../scripts/xbox.mjs';
 import { checkedAt, getMemberOffers, getOffers, oldestUpdate } from '../lib/vitrine';
 import { pageSize } from '../lib/busca.js';
@@ -159,6 +159,8 @@ const themeGroups = Object.values(stores).map(store => ({ store, themes: themes.
           <div class="offer-results-heading">
             <p id="summary" role="status">{offers.length === 1 ? '1 oferta' : `${offers.length.toLocaleString('pt-BR')} ofertas`}</p>
             <label class="sort filter-select">
+              <Icon name="sort" size={14} />
+              <span aria-hidden="true">Ordenar:</span>
               <select id="sort" aria-label="Ordenar ofertas">
                 <option value="position">Destaques</option>
                 <option value="discount">Maior desconto</option>
@@ -235,7 +237,10 @@ const themeGroups = Object.values(stores).map(store => ({ store, themes: themes.
         {themeGroups.map(({ store, themes }) => <details>
           <summary><Icon name={store.icon} size={17} /><span id={`themes-${store.key}`}>{store === stores.steam ? 'PC (Steam)' : store.console}</span><Icon name="chevron" size={14} /></summary>
           <nav aria-labelledby={`themes-${store.key}`}>
-            {themeLinks(themes).map(({ path, label }) => <a href={`.${path}index.html`}>{label}</a>)}
+            {themeLinkGroups(themes).map(({ title, links }) => <div class="theme-group">
+              <h3>{title}</h3>
+              <div>{links.map(({ path, label }) => <a href={`.${path}index.html`}>{label}</a>)}</div>
+            </div>)}
           </nav>
         </details>)}
       </div>
