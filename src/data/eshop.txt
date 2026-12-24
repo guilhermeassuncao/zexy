@@ -1535,6 +1535,7 @@ arcade-archives-2-devastators-switch-2
 arcade-archives-2-dirt-dash-switch-2
 arcade-archives-2-exzisus-switch-2
 arcade-archives-2-final-lap-switch-2
+arcade-archives-2-gaiapolis-switch-2
 arcade-archives-2-galactic-warriors-switch-2
 arcade-archives-2-gee-bee-switch-2
 arcade-archives-2-hyper-crash-switch-2
@@ -1669,6 +1670,7 @@ arcade-archives-finalizer-super-transformation-switch
 arcade-archives-finest-hour-switch
 arcade-archives-flipull-switch
 arcade-archives-football-champ-switch
+arcade-archives-gaiapolis-switch
 arcade-archives-galactic-warriors-switch
 arcade-archives-galaga-switch
 arcade-archives-galaga88-switch
@@ -4053,6 +4055,7 @@ cairn-switch-2
 cake-invaders-switch
 cake-laboratory-switch
 cakeys-twisted-bakery-switch
+caladrius-dark-element-switch
 calamity-angels-special-delivery-digital-art-book-switch
 calamity-angels-special-delivery-digital-deluxe-edition-switch
 calamity-angels-special-delivery-digital-soundtrack-switch
@@ -5693,6 +5696,7 @@ console-archives-ninja-kid-ii-switch-2
 console-archives-nobunaga-oda-den-switch-2
 console-archives-nobunagas-ambition-ii-switch-2
 console-archives-nobunagas-ambition-switch-2
+console-archives-raiden-dx-switch-2
 console-archives-raiden-project-switch-2
 console-archives-rhapsody-ii-ballad-of-the-little-princess-switch-2
 console-archives-ripple-island-switch-2
@@ -6845,6 +6849,7 @@ darq-ultimate-edition-switch
 darts-club-switch
 darwins-paradox-switch-2
 dash-and-roll-switch
+dash-n-cry-bursting-switch
 dashing-dodgems-switch
 dashing-orange-switch
 dashing-outfits-pack-70050000027455-switch
@@ -7765,6 +7770,7 @@ dog-70010000066946-switch
 dog-chaos-switch
 dog-costume-70050000020722-switch
 dog-duty-switch
+dog-from-hell-switch
 dog-man-bark-in-action-switch
 dog-man-mission-impawsible-switch
 dog-puzzle-switch
@@ -8334,6 +8340,7 @@ duck-creator-switch
 duck-dangerous-ultimate-cartridge-kidnapper-switch
 duck-detective-the-ghost-of-glamping-switch
 duck-detective-the-secret-salami-switch
+duck-flood-switch
 duck-life-9-the-flock-switch
 duck-quack-shoot-switch
 duck-race-switch
@@ -11394,6 +11401,7 @@ gods-will-fall-valiant-edition-switch
 gods-will-fall-valley-of-the-dormant-gods-70070000011539-switch
 gods-with-guns-children-of-loki-70050000075151-switch
 gods-with-guns-deluxe-edition-switch
+gods-with-guns-giant-edition-switch
 gods-with-guns-loki-edition-switch
 gods-with-guns-primordial-giants-70050000075152-switch
 gods-with-guns-samurai-spirit-70050000075153-switch
@@ -12163,6 +12171,7 @@ hellboy-web-of-wyrd-switch
 hellbreachers-switch
 hellbrella-switch
 hellcard-switch
+helles-undersea-city-project-switch
 hellgunner-switch
 hello-copter-70050000038908-switch
 hello-engineer-switch
@@ -16382,7 +16391,6 @@ molly-medusa-queen-of-spit-switch
 mom-crush-hidden-hotel-love-story-switch
 mom-hid-my-game-2-switch
 mom-life-simulator-daily-outfits-70050000083370-switch
-mom-life-simulator-family-time-switch
 mom-life-simulator-switch
 mom-simulator-2023-cozy-home-switch
 mom-simulator-2023-new-fence-70050000060216-switch
@@ -19073,6 +19081,7 @@ penguin-flight-beyond-the-clouds-switch
 penguin-flight-switch
 penguin-helper-switch
 penguin-panic-switch
+penguin-restaurant-switch
 penguin-switch
 penko-park-switch
 pennys-big-breakaway-switch
@@ -25160,6 +25169,7 @@ sweet-home-look-and-find-5-collectors-edition-switch
 sweet-home-look-and-find-6-collectors-edition-switch
 sweet-home-look-and-find-7-collectors-edition-switch
 sweet-home-look-and-find-collectors-edition-switch
+sweet-home-switch
 sweet-kittens-70050000047678-switch
 sweet-land-survival-switch
 sweet-puppies-70050000049159-switch
