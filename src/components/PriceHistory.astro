@@ -19,8 +19,8 @@ const hasArchive = points.some(point => point.reference);
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const shortDate = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeZone: 'America/Sao_Paulo' });
 const preciseDate = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
-// Poucos dias de coleta formam uma linha reta, que não ajuda a decidir a compra.
-const sparse = points.length < 3 || points.at(-1)!.time - points[0].time < 30 * 86400_000;
+// Menos de uma semana de coleta, ou só dois registros, forma uma linha reta, que não ajuda a decidir a compra.
+const sparse = points.length < 3 || points.at(-1)!.time - points[0].time < 7 * 86400_000;
 const firstCheck = points.find(point => !point.reference)!.time;
 const iso = (time: number) => new Date(time).toISOString();
 ---
