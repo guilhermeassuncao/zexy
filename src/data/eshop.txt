@@ -628,7 +628,9 @@ additional-map-secret-research-area-aladissia-70050000054215-switch
 additional-mikasa-costume-chinese-dress-outfit-70050000003373-switch
 additional-mikasa-costume-ninja-outfit-70050000003386-switch
 additional-military-unit-scenario-gems-ancient-officers-set-70050000031026-switch
+additional-mission-pack-1lost-days-70050000085504-switch-2
 additional-mission-pack-another-rescube-70050000027127-switch
+additional-mission-pack-visions-of-malice-70050000085506-switch-2
 additional-music-5-piece-set-70070000013879-switch
 additional-music-battle-touken-ranbu-warriors-70050000033394-switch
 additional-music-honmaru-touken-ranbu-warriors-70050000033400-switch
@@ -889,6 +891,8 @@ air-hockey-casual-table-arcade-switch
 air-hockey-puzzles-switch
 air-hunter-switch
 air-jet-fighter-combat-europe-fly-plane-attack-switch
+air-raider-boarding-weapons-eros-no-6-70050000085493-switch-2
+air-raider-boarding-weapons-naegling-no-6-70050000085495-switch-2
 air-raider-piloted-weapon-blacker-5-70050000077647-switch-2
 air-raider-piloted-weapon-powered-exoskeleton-nix-phantasia-shield-70050000077646-switch-2
 air-raider-vehicle-caliban-armored-vehicle-happy-manager-logo-70050000077648-switch-2
@@ -2825,6 +2829,7 @@ bel-dats-crystal-70050000021485-switch
 bell-collar-palico-layered-armor-70050000026612-switch
 bella-umbrella-and-the-mysterious-garden-switch
 belle-boomerang-switch
+beluga-polo-switch
 bem-feito-switch
 bench-simulator-switch
 bendy-and-the-dark-revival-switch
@@ -4000,7 +4005,6 @@ bus-sim-25-city-simulator-pure-driving-switch
 bus-sim-25-city-simulator-switch
 bus-sim-25-city-simulator-urban-sky-70050000075397-switch
 bus-simulator-2023-city-driver-cash-boost-pack-70050000050651-switch
-bus-simulator-2023-city-driver-cruize-bus-edition-switch
 bus-simulator-2023-city-driver-cruize-bus-pack-70050000056462-switch
 bus-simulator-2023-city-driver-new-bus-70050000058717-switch
 bus-simulator-2023-city-driver-switch
@@ -7745,6 +7749,7 @@ dobbyxescape-pirate-adventure-switch
 dobbyxescape-spooky-adventure-switch
 doctor-cat-switch
 doctor-hospital-hypocondriac-simulator-switch
+doctor-in-space-switch
 doctor-odd-duck-switch
 doctor-who-the-edge-of-reality-digital-deluxe-edition-switch
 doctor-who-the-edge-of-reality-switch
@@ -8535,6 +8540,7 @@ early-learning-games-for-kids-toddlers-and-babies-switch
 early-purchase-bonus-70050000074360-switch
 early-spring-70050000039723-switch
 earnest-evans-collection-switch
+earth-defense-force-6-for-nintendo-switch-2-switch-2
 earth-defense-force-world-brothers-2-deluxe-edition-switch
 earth-defense-force-world-brothers-2-season-pass-70070000021061-switch
 earth-defense-force-world-brothers-2-switch
@@ -8544,6 +8550,8 @@ earth-defense-force-world-brothers-switch
 earth-defense-force5-for-nintendo-switch-2-deluxe-edition-switch-2
 earth-defense-force5-for-nintendo-switch-2-seasonpass-70070000038515-switch-2
 earth-defense-force5-for-nintendo-switch-2-switch-2
+earth-defense-force6-for-nintendo-switch-2-deluxe-edition-switch-2
+earth-defense-force6-for-nintendo-switch-2-seasonpass-70070000042582-switch-2
 earth-must-die-switch
 earth-saver-switch
 earthen-dragon-switch
@@ -9709,6 +9717,9 @@ female-nation-takeover-switch
 fencer-support-device-wild-exoskeleton-70050000077644-switch-2
 fencer-weapon-grim-reaper-shield-70050000077591-switch-2
 fencer-weapon-happiness-body-pillow-70050000077643-switch-2
+fencer-weapons-oneechanbara-origin-illustrated-disguised-body-pillow-70050000085534-switch-2
+fencer-weapons-power-blade-zero-70050000085498-switch-2
+fencer-weapons-proto-reflector-70050000085500-switch-2
 feral-flowers-switch
 feral-road-switch
 fernkeep-switch
@@ -10702,7 +10713,6 @@ funko-fusion-jurassic-world-bonus-pack-70050000053636-switch
 funko-fusion-jurassic-world-rebirth-dlc-bundle-70070000029641-switch
 funko-fusion-jurassic-world-rebirth-pack-1-zora-bennett-and-spinosaurus-70050000058420-switch
 funko-fusion-jurassic-world-rebirth-pack-2-dr-henry-loomis-and-raptor-70050000058425-switch
-funko-fusion-kim-pine-70050000054892-switch
 funko-fusion-manchester-city-pack-70050000055960-switch
 funko-fusion-mega-man-pack-70050000054902-switch
 funko-fusion-sun-wukong-70050000054872-switch
@@ -10712,7 +10722,6 @@ funko-fusion-the-bob-ross-pack-70050000053583-switch
 funko-fusion-the-office-cameo-pack-70050000054897-switch
 funko-fusion-the-walking-dead-pack-70050000050214-switch
 funko-fusion-trap-jaw-70050000054882-switch
-funko-fusion-universal-monsters-pack-70050000054917-switch
 funko-fusion-upgrade-bundle-switch
 funko-fusion-upgrade-pack-70050000064476-switch
 funko-fusion-wicked-movie-dlc-bundle-70070000029610-switch
@@ -15375,6 +15384,7 @@ maglam-lord-deluxe-edition-switch
 maglam-lord-switch
 magma-switch
 magnetail-switch
+magnetic-duo-switch
 magnetic-pulse-song-70050000071064-switch
 magnificent-castles-70050000057348-switch
 magnus-trilogy-switch
@@ -15982,7 +15992,9 @@ metroplex-zero-sci-fi-card-battler-switch
 mewgenics-switch-2
 mexican-and-asian-70050000061820-switch
 mezmeratu-switch
+mfc-midnight-fight-club-arena-capital-70050000085579-switch
 mfc-midnight-fight-club-cash-power-70050000065214-switch
+mfc-midnight-fight-club-fight-and-rise-switch
 mfc-midnight-fight-club-fighter-arrival-70050000081353-switch
 mfc-midnight-fight-club-path-to-glory-switch
 mfc-midnight-fight-club-road-of-champions-switch
@@ -20571,6 +20583,7 @@ quarantine-area-zombie-lockdown-switch
 quarantine-lockdown-simulator-zombie-border-biohazard-defense-switch
 quarantine-lockdown-simulator-zombie-border-border-control-switch
 quarantine-lockdown-simulator-zombie-border-checkpoint-overlord-switch
+quarantine-lockdown-simulator-zombie-border-containment-zone-switch
 quarantine-lockdown-simulator-zombie-border-dead-zone-switch
 quarantine-lockdown-simulator-zombie-border-elite-skins-70050000073279-switch
 quarantine-lockdown-simulator-zombie-border-frontline-gear-70050000075088-switch
@@ -20838,11 +20851,16 @@ ran-page-hunter-layered-armor-set-70050000039039-switch
 randomax-switch
 ranger-and-air-raider-weapon-edf-wb-decoy-set-ver-civilian-70050000077844-switch-2
 ranger-and-air-raider-weapon-edf-wb-decoy-set-ver-soldier-70050000077839-switch-2
+ranger-boarding-weapons-free-bike-no-6-70050000085491-switch-2
 ranger-outfits-dlc-set-70070000033497-switch-2
 ranger-piloted-weapon-blacker-4-1-70050000077590-switch-2
 ranger-piloted-weapon-omega-free-bike-70050000077587-switch-2
 ranger-support-device-probe-type-s-70050000077589-switch-2
 ranger-vehicle-light-truck-70050000077588-switch-2
+ranger-weapon-edf-wb-decoy-set-ver-up-and-coming-70050000085545-switch-2
+ranger-weapons-a60-binary-round-70050000085518-switch-2
+ranger-weapons-aerial-reverser-m0-70050000085525-switch-2
+ranger-weapons-broken-mr98-fang-70050000085515-switch-2
 rangerdog-switch
 raptor-boyfriend-a-high-school-romance-switch
 raptor-evolution-celestosaurus-dlc-70050000066650-switch
@@ -24482,6 +24500,7 @@ streets-of-rage-4-switch
 streets-of-rogue-character-pack-70050000024451-switch
 streets-of-rogue-character-pack-edition-switch
 streets-of-rogue-switch
+strengthening-parts-for-fencer-gunners-exoskeleton-70050000085540-switch-2
 strife-veteran-edition-switch
 strike-buster-prototype-switch
 strike-daz-cans-switch
@@ -27595,7 +27614,6 @@ treasures-of-the-roman-empire-switch
 treehouse-riddle-switch
 treflik-is-king-70050000053705-switch
 treflix-comic-book-anger-70050000055236-switch
-treflix-comic-book-calm-70050000055448-switch
 treflix-comic-book-jealousy-70050000057394-switch
 treflix-comic-book-shame-70050000062008-switch
 treflix-games-and-comic-books-for-kids-switch
@@ -28844,6 +28862,7 @@ watering-can-70050000076420-switch
 watermelon-blocks-switch
 watermelon-party-paradise-switch
 watermelon-party-switch
+watermelon-switch
 waterpark-manager-simulator-switch
 waterpark-simulator-25-bonus-funds-70050000071615-switch
 waterpark-simulator-25-business-growth-70050000082471-switch
@@ -29171,6 +29190,7 @@ windswept-switch
 wine-factory-simulator-starter-capital-70050000075938-switch
 wine-factory-simulator-switch
 wine-factory-simulator-winery-manager-switch
+wing-diver-independently-operated-equipment-handy-saber-type-0-70050000085531-switch-2
 wing-diver-support-device-reverse-core-s-70050000077818-switch-2
 wing-of-darkness-switch
 wings-of-bluestar-switch
@@ -29881,12 +29901,12 @@ zellas-gun-switch
 zen-70050000061822-switch
 zen-mindfulness-meditation-and-relax-switch
 zen-pack-1-70050000059346-switch
+zen-wash-switch
 zenful-journey-switch
 zengeon-switch
 zenitsu-agatsuma-entertainment-district-character-pack-70050000035430-switch
 zenitsu-agatsuma-infinity-castle-character-pack-70050000064418-switch
 zenonia-switch
-zenwash-switch
 zeram-capsule-set-1-70050000062437-switch
 zeram-capsule-set-2-70050000062713-switch
 zeram-capsule-set-3-70050000062714-switch
