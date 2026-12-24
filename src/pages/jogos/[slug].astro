@@ -270,8 +270,8 @@ const gameScript = `../../${versioned('jogo.js')}`;
                 return deal === 'none' ? [follow, shopLink] : [shopLink, follow];
               })()}
             </div>
-            {physical && <PhysicalOffer offer={physical} />}
           </div>
+          {physical && <PhysicalOffer offer={physical} />}
           {elsewhere.length > 0 && <OutrasLojas current={slug} games={elsewhere} />}
         </div>
       </section>

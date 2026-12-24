@@ -28,6 +28,8 @@ const multiple = images.length > 1;
 ---
 <div class="game-art" id="midia" role="group" aria-label={trailer ? 'Imagens e trailer do jogo' : 'Imagens do jogo'}>
   <div class:list={['game-image-stage', { 'has-trailer': Boolean(trailer) }]}>
+    {/* Em telas largas a moldura pode ficar mais alta que a imagem. O que sobra mostra a capa desfocada (jogo.css). */}
+    {cover && <img class="stage-backdrop" src={cover} alt="" loading="lazy" decoding="async" />}
     <div class="game-media-images">
       <div class="game-slides" id="game-slides" tabindex={multiple ? 0 : undefined} hidden={!images.length}>
         {images.map(({ src, large, alt }, index) => {
