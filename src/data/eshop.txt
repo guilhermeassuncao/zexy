@@ -4005,6 +4005,7 @@ bus-sim-25-city-simulator-pure-driving-switch
 bus-sim-25-city-simulator-switch
 bus-sim-25-city-simulator-urban-sky-70050000075397-switch
 bus-simulator-2023-city-driver-cash-boost-pack-70050000050651-switch
+bus-simulator-2023-city-driver-cruize-bus-edition-switch
 bus-simulator-2023-city-driver-cruize-bus-pack-70050000056462-switch
 bus-simulator-2023-city-driver-new-bus-70050000058717-switch
 bus-simulator-2023-city-driver-switch
@@ -10713,6 +10714,7 @@ funko-fusion-jurassic-world-bonus-pack-70050000053636-switch
 funko-fusion-jurassic-world-rebirth-dlc-bundle-70070000029641-switch
 funko-fusion-jurassic-world-rebirth-pack-1-zora-bennett-and-spinosaurus-70050000058420-switch
 funko-fusion-jurassic-world-rebirth-pack-2-dr-henry-loomis-and-raptor-70050000058425-switch
+funko-fusion-kim-pine-70050000054892-switch
 funko-fusion-manchester-city-pack-70050000055960-switch
 funko-fusion-mega-man-pack-70050000054902-switch
 funko-fusion-sun-wukong-70050000054872-switch
@@ -10722,6 +10724,7 @@ funko-fusion-the-bob-ross-pack-70050000053583-switch
 funko-fusion-the-office-cameo-pack-70050000054897-switch
 funko-fusion-the-walking-dead-pack-70050000050214-switch
 funko-fusion-trap-jaw-70050000054882-switch
+funko-fusion-universal-monsters-pack-70050000054917-switch
 funko-fusion-upgrade-bundle-switch
 funko-fusion-upgrade-pack-70050000064476-switch
 funko-fusion-wicked-movie-dlc-bundle-70070000029610-switch
@@ -27614,6 +27617,7 @@ treasures-of-the-roman-empire-switch
 treehouse-riddle-switch
 treflik-is-king-70050000053705-switch
 treflix-comic-book-anger-70050000055236-switch
+treflix-comic-book-calm-70050000055448-switch
 treflix-comic-book-jealousy-70050000057394-switch
 treflix-comic-book-shame-70050000062008-switch
 treflix-games-and-comic-books-for-kids-switch

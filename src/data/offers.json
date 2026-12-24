@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-24",
-  "checkedAt": 1798110644373,
+  "checkedAt": 1798137636233,
   "games": [
     {
       "id": "70010000105851",
@@ -47624,22 +47624,6 @@
       "category": "game"
     },
     {
-      "id": "70010000064625",
-      "title": "Rider Among Dead - Mad Zombie Killer Machine Survival",
-      "platform": "Switch",
-      "price": 15.59,
-      "regularPrice": 25.99,
-      "startsAt": "2026-12-13T08:00:00Z",
-      "endsAt": "2026-12-27T07:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/rider-among-dead-mad-zombie-killer-machine-survival-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000064625/40abee38726302d3c60bb92782f9386360a224f4010b32b4188c01c503c369c8",
-      "publisher": "GOGAME CONSOLE PUBLISHER",
-      "genres": [
-        "Ação"
-      ],
-      "category": "game"
-    },
-    {
       "id": "70010000013216",
       "title": "Panda Hero",
       "platform": "Switch",
@@ -50738,6 +50722,20 @@
       "url": "https://www.nintendo.com/pt-br/store/products/hoop-pack-2-70050000047205-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000047205/58a401c936ec10c64db5ce89e544ab9f9c92f553fc310e42e5ab21463a0aa82a",
       "publisher": "Lykke Studios",
+      "genres": [],
+      "category": "dlc"
+    },
+    {
+      "id": "70050000054917",
+      "title": "Funko Fusion - Universal Monsters Pack ",
+      "platform": "Switch",
+      "price": 13.73,
+      "regularPrice": 54.95,
+      "startsAt": "2026-12-21T17:00:00Z",
+      "endsAt": "2027-01-04T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/funko-fusion-universal-monsters-pack-70050000054917-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000054917/c4530b509b47e7d413d0f7fd39ae1b9dd0dcf2f6e6931e138690e67e1ac21bab",
+      "publisher": "10:10 Games",
       "genres": [],
       "category": "dlc"
     },
@@ -64921,6 +64919,22 @@
       "publisher": "Top Hat Studios",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000053733",
+      "title": "Smile For Me",
+      "platform": "Switch",
+      "price": 21.19,
+      "regularPrice": 52.99,
+      "startsAt": "2026-12-22T17:00:00Z",
+      "endsAt": "2027-01-13T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/smile-for-me-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000053733/72a1abe08f06a46bef5363c46bd6f789d6694c828b510ea93fc85b3e1adf3e68",
+      "publisher": "Serenity Forge",
+      "genres": [
+        "Aventura"
       ],
       "category": "game"
     },
@@ -114603,6 +114617,22 @@
       "publisher": "Daedalic Entertainment",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000106676",
+      "title": "CreArt – Painting by Numbers",
+      "platform": "Switch",
+      "price": 70.8,
+      "regularPrice": 118,
+      "startsAt": "2026-12-21T17:00:00Z",
+      "endsAt": "2027-01-04T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/creart-painting-by-numbers-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000106676/e18dd136125a0b91ebba91470a014b90f4d54cf262745d9573536ef3d97ee9a0",
+      "publisher": "TREVA",
+      "genres": [
+        "Aplicativo"
       ],
       "category": "game"
     },
