@@ -6,8 +6,11 @@ interface Props { offer: NonNullable<ReturnType<typeof physicalOffer>> }
 const { offer } = Astro.props;
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
+// Sem o formato, a ficha não afirma cartucho nem cartão-chave: diz o que falta saber.
+const unsure = offer.format === 'A confirmar';
 const details = [
   offer.format === 'Cartão-chave' && 'O cartão libera o jogo, que é baixado pela internet.',
+  unsure && 'O anúncio não diz se a caixa traz cartucho ou cartão-chave. Confira na Shopee antes de comprar.',
   offer.notes.length > 0 && `${offer.notes.join(' · ')}.`,
   `Preço sem frete, visto em ${date.format(offer.seenAt)}.`,
 ].filter(Boolean).join(' ');
@@ -15,7 +18,7 @@ const details = [
 <section class="shop-panel physical-offer" aria-labelledby="physical-title" data-physical-expires={offer.expiresAt}>
   <div class="physical-info">
     <div class="shop-name">
-      <h2 id="physical-title"><span class="store-mark shopee"><Icon name="shopee" size={18} /></span> {offer.format} na Shopee</h2>
+      <h2 id="physical-title"><span class="store-mark shopee"><Icon name="shopee" size={18} /></span> {unsure ? 'Jogo físico' : offer.format} na Shopee</h2>
       <span>{offer.seller}</span>
     </div>
     <div class="offer-value"><div class="offer-amounts"><strong>{money.format(offer.price)}</strong></div></div>

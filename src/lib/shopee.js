@@ -1,4 +1,6 @@
-const formats = ['Mídia física', 'Cartão-chave'];
+// "A confirmar" é o jogo de Switch 2 cujo anúncio não diz se a caixa traz cartucho ou cartão-chave.
+// A ficha mostra a oferta e avisa disso (PhysicalOffer.astro).
+const formats = ['Mídia física', 'Cartão-chave', 'A confirmar'];
 const hosts = ['shopee.com.br', 'www.shopee.com.br', 's.shopee.com.br', 'shope.ee'];
 
 /**
