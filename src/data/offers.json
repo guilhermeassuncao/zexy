@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-23",
-  "checkedAt": 1798058902470,
+  "checkedAt": 1798072833250,
   "games": [
     {
       "id": "70010000105851",
@@ -15067,6 +15067,22 @@
       "genres": [
         "Ação",
         "Simulação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000090266",
+      "title": "Unwording",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 14.47,
+      "startsAt": "2026-12-23T22:00:00Z",
+      "endsAt": "2027-01-09T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/unwording-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000090266/1b7a48c6291b1075911ecdfb4d349c77566d77716bc933a356afd86510d0bc50",
+      "publisher": "Nejcraft",
+      "genres": [
+        "Quebra-cabeça"
       ],
       "category": "game"
     },
@@ -61135,6 +61151,20 @@
       "category": "bundle"
     },
     {
+      "id": "70070000025460",
+      "title": "Dreamland Farm Classic Edition",
+      "platform": "Switch",
+      "price": 16.5,
+      "regularPrice": 55,
+      "startsAt": "2026-12-23T08:00:00Z",
+      "endsAt": "2027-01-07T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/dreamland-farm-classic-edition-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000025460/504d26c39310a973196a2ab8ab4f0264c8029d8de8269139591f672eb3c620b5",
+      "publisher": "REDDEER.GAMES",
+      "genres": [],
+      "category": "bundle"
+    },
+    {
       "id": "70070000025449",
       "title": "Sprout Valley Autumn Collection",
       "platform": "Switch",
@@ -84477,6 +84507,22 @@
       "publisher": "Wales Interactive",
       "genres": [
         "Jogos de mesa"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000086832",
+      "title": "Forgotten Fields",
+      "platform": "Switch",
+      "price": 25.49,
+      "regularPrice": 31.87,
+      "startsAt": "2026-12-23T22:00:00Z",
+      "endsAt": "2027-01-09T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/forgotten-fields-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000086832/7a9e8a8b1a5a74c93147b543f1f815575e4d1c636b39cf18feb24dd45afab516",
+      "publisher": "Nejcraft",
+      "genres": [
+        "Aventura"
       ],
       "category": "game"
     },
@@ -109375,6 +109421,23 @@
       "category": "game"
     },
     {
+      "id": "70010000119034",
+      "title": "Super Woden Rally Edge",
+      "platform": "Switch",
+      "price": 54.8,
+      "regularPrice": 68.5,
+      "startsAt": "2026-12-17T08:00:00Z",
+      "endsAt": "2027-01-01T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/super-woden-rally-edge-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000119034/e27ee3e0b85968fb66a9e8bf37a443b4f60d6973518053cfc248c3a065430918",
+      "publisher": "eastasiasoft",
+      "genres": [
+        "Corrida",
+        "Esporte"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000112331",
       "title": "Dungeon Of Dragon Knight Remake",
       "platform": "Switch",
@@ -110576,6 +110639,22 @@
       "genres": [
         "Ação",
         "RPG"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000099910",
+      "title": "Laysara: Summit Kingdom",
+      "platform": "Switch",
+      "price": 59.19,
+      "regularPrice": 73.99,
+      "startsAt": "2026-12-23T22:00:00Z",
+      "endsAt": "2027-01-09T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/laysara-summit-kingdom-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000099910/cdf8d93b9640210f96eb1cc6026a5c102f986714f9d002e369a163c1cfbb6221",
+      "publisher": "Nejcraft",
+      "genres": [
+        "Simulação"
       ],
       "category": "game"
     },

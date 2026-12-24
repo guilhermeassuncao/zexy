@@ -1,3 +1,1512 @@
 {
-  "ofertas": {}
+  "ofertas": {
+    "drive-rally-switch": {
+      "titulo": "Drive Rally Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 21997,
+      "afiliado": "https://s.shopee.com.br/7pvorLoDqY",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "a-space-for-the-unbound-switch": {
+      "titulo": "A Space for the Unbound Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 24997,
+      "afiliado": "https://s.shopee.com.br/AAJjdjdGBG",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "absolum-switch": {
+      "titulo": "Absolum Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 24997,
+      "afiliado": "https://s.shopee.com.br/7VIySichGK",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "against-the-storm-switch": {
+      "titulo": "Against The Storm Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 32997,
+      "afiliado": "https://s.shopee.com.br/6L714eJ7Ry",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "assassins-creed-iii-remastered-switch": {
+      "titulo": "Assassins Creed III Remastered Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 17997,
+      "afiliado": "https://s.shopee.com.br/2VuIVWQvu9",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "assault-suit-leynos-2-saturn-tribute-switch": {
+      "titulo": "Assault Suit Leynos 2 Saturn Tribute Switch Midia Fisica",
+      "loja": "GAMER HUT STORE",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 32989,
+      "afiliado": "https://s.shopee.com.br/8AYfGE7Ijj",
+      "visto_em": "2026-12-23T21:31:55+00:00",
+      "vence_em": "2026-12-25T09:31:55+00:00"
+    },
+    "atelier-marie-remake-the-alchemist-of-salburg-switch": {
+      "titulo": "Atelier Marie Remake The Alchemist of Salburg Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 51997,
+      "afiliado": "https://s.shopee.com.br/AUwa2J3Fzv",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "atelier-resleriana-the-red-alchemist-and-the-white-guardian-switch": {
+      "titulo": "Atelier Resleriana The Red Alchemist & the White Guardian Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 57997,
+      "afiliado": "https://s.shopee.com.br/9pgtF3BPp2",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "barbie-rewind-switch": {
+      "titulo": "Barbie Rewind Switch Midia Fisica",
+      "loja": "GAMER HUT STORE",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 19997,
+      "afiliado": "https://s.shopee.com.br/1qebiYIx64",
+      "visto_em": "2026-12-23T21:31:55+00:00",
+      "vence_em": "2026-12-25T09:31:55+00:00"
+    },
+    "battlefield-waltz-switch": {
+      "titulo": "Battlefield Waltz Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 20997,
+      "afiliado": "https://s.shopee.com.br/80FF3mXddj",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "bendy-and-the-dark-revival-switch": {
+      "titulo": "Bendy and the Dark Revival Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 21997,
+      "afiliado": "https://s.shopee.com.br/3qPg67nV6S",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "bendy-lone-wolf-switch": {
+      "titulo": "Bendy Lone Wolf Switch Midia Fisica",
+      "loja": "GAMER HUT STORE",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 24989,
+      "afiliado": "https://s.shopee.com.br/80FF3v7w4g",
+      "visto_em": "2026-12-23T21:31:55+00:00",
+      "vence_em": "2026-12-25T09:31:55+00:00"
+    },
+    "berserk-boy-switch": {
+      "titulo": "Berserk Boy Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 29997,
+      "afiliado": "https://s.shopee.com.br/AAJjdfA99C",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "birushana-rising-flower-of-genpei-switch": {
+      "titulo": "Birushana Rising Flower of Genpei Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 24997,
+      "afiliado": "https://s.shopee.com.br/AUwa2LbzVI",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "blazing-strike-switch": {
+      "titulo": "Blazing Strike Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 23997,
+      "afiliado": "https://s.shopee.com.br/9fNT2sHcMo",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "bloodrayne-2-revamped-switch": {
+      "titulo": "Bloodrayne 2 Revamped Switch Limited Run Mídia Física",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 29997,
+      "afiliado": "https://s.shopee.com.br/907mFeK9ik",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "blueys-quest-for-the-gold-pen-switch": {
+      "titulo": "Blueys Quest for The Gold Pen Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 23997,
+      "afiliado": "https://s.shopee.com.br/AAJjdh4Wfp",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "bramble-the-mountain-king-switch": {
+      "titulo": "Bramble The Mountain King Switch Midia Fisica",
+      "loja": "Nintendo",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 19997,
+      "afiliado": "https://s.shopee.com.br/2BHS6nidp3",
+      "visto_em": "2026-12-23T21:38:58+00:00",
+      "vence_em": "2026-12-25T09:38:58+00:00"
+    },
+    "calamity-angels-special-delivery-switch": {
+      "titulo": "Calamity Angels Special Delivery Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 19997,
+      "afiliado": "https://s.shopee.com.br/3g6FtpE3Ms",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "capcom-fighting-collection-switch": {
+      "titulo": "Capcom Fighting Collection - Nintendo Switch",
+      "loja": "Solutions 2GO",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 27990,
+      "afiliado": "https://s.shopee.com.br/7fcOhYsJnb",
+      "visto_em": "2026-12-23T21:40:02+00:00",
+      "vence_em": "2026-12-25T09:40:02+00:00"
+    },
+    "chicory-a-colorful-tale-switch": {
+      "titulo": "Chicory A Colorful Tale Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 34989,
+      "afiliado": "https://s.shopee.com.br/80FF3enaVd",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "cobra-kai-2-dojos-rising-switch": {
+      "titulo": "Cobra Kai 2 Dojos Rising Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 11489,
+      "afiliado": "https://s.shopee.com.br/5VXu53FWNu",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "crash-team-racing-nitro-fueled-switch": {
+      "titulo": "Crash Team Racing Nitro Fueled Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 18989,
+      "afiliado": "https://s.shopee.com.br/1BOuv4AQHy",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "dragon-ball-sparking-zero-switch": {
+      "titulo": "Dragon Ball Sparking Zero Launch Edition Switch Midia Fisica",
+      "loja": "GAMER HUT STORE",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 33989,
+      "afiliado": "https://s.shopee.com.br/2VuIVoSsEW",
+      "visto_em": "2026-12-23T21:31:55+00:00",
+      "vence_em": "2026-12-25T09:31:55+00:00"
+    },
+    "dragon-quest-vii-reimagined-switch": {
+      "titulo": "Dragon Quest VII Reimagined - Nintendo Switch",
+      "loja": "Solutions 2GO",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 39990,
+      "afiliado": "https://s.shopee.com.br/A00JU7C6Lf",
+      "visto_em": "2026-12-23T21:40:02+00:00",
+      "vence_em": "2026-12-25T09:40:02+00:00"
+    },
+    "dairoku-agents-of-sakuratani-switch": {
+      "titulo": "Dairoku Agents of Sakuratani Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 26989,
+      "afiliado": "https://s.shopee.com.br/1CxX3td80",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "dead-of-darkness-switch": {
+      "titulo": "Dead of Darkness Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 25989,
+      "afiliado": "https://s.shopee.com.br/907mFWEaVp",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "death-trick-double-blind-switch": {
+      "titulo": "Death Trick Double Blind Switch",
+      "loja": "GAMER HUT STORE",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 27989,
+      "afiliado": "https://s.shopee.com.br/7pvorb4dxf",
+      "visto_em": "2026-12-23T21:31:55+00:00",
+      "vence_em": "2026-12-25T09:31:55+00:00"
+    },
+    "demon-slayer-kimetsu-no-yaiba-the-hinokami-chronicles-2-switch": {
+      "titulo": "Demon Slayer Kimetsu no Yaiba The Hinokami Chronicles 2 Switch Midia Fisica",
+      "loja": "GAMER HUT STORE",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 34989,
+      "afiliado": "https://s.shopee.com.br/A00JRYnrWs",
+      "visto_em": "2026-12-23T21:31:55+00:00",
+      "vence_em": "2026-12-25T09:31:55+00:00"
+    },
+    "despera-drops-switch": {
+      "titulo": "Despera Drops Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 39989,
+      "afiliado": "https://s.shopee.com.br/LpnvcfxdO",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "digimon-story-time-stranger-switch": {
+      "titulo": "Digimon Story Time Stranger Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 34997,
+      "afiliado": "https://s.shopee.com.br/30qZ6R3RZ9",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "discounty-switch": {
+      "titulo": "Discounty Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 24997,
+      "afiliado": "https://s.shopee.com.br/W9E80Q6mx",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "disney-epic-mickey-rebrushed-switch": {
+      "titulo": "Disney Epic Mickey Rebrushed Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 25997,
+      "afiliado": "https://s.shopee.com.br/7fcOf27GzV",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "dora-rainforest-rescue-switch": {
+      "titulo": "Dora Rainforest Rescue Switch Midia Fisica",
+      "loja": "Nintendo",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 17997,
+      "afiliado": "https://s.shopee.com.br/9KkcdyHMHE",
+      "visto_em": "2026-12-23T21:38:58+00:00",
+      "vence_em": "2026-12-25T09:38:58+00:00"
+    },
+    "double-dragon-gaiden-rise-of-the-dragons-switch": {
+      "titulo": "Double Dragon Gaiden Rise Of The Dragons Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 19989,
+      "afiliado": "https://s.shopee.com.br/8fUvqrYFtR",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "dragon-is-dead-switch": {
+      "titulo": "Dragon is Dead Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 27997,
+      "afiliado": "https://s.shopee.com.br/6L714dOKse",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "emergency-call-the-attack-squad-switch": {
+      "titulo": "Emergency Call The Attack Squad Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 28989,
+      "afiliado": "https://s.shopee.com.br/4qIDHvSlWb",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "equestrian-training-switch": {
+      "titulo": "Equestrian Training Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 14989,
+      "afiliado": "https://s.shopee.com.br/2VuIVfJNYT",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "fairy-tail-2-switch": {
+      "titulo": "Fairy Tail 2 Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 31497,
+      "afiliado": "https://s.shopee.com.br/1qebiTlRGW",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "fantasian-neo-dimension-switch": {
+      "titulo": "Fantasian Neo Dimension Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 35989,
+      "afiliado": "https://s.shopee.com.br/AKd9q2ccqH",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "final-fantasy-tactics-the-ivalice-chronicles-switch": {
+      "titulo": "Final Fantasy Tactics The Ivalice Chronicles Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 33997,
+      "afiliado": "https://s.shopee.com.br/1CxWw5FTZ",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "final-fantasy-xii-the-zodiac-age-switch": {
+      "titulo": "Final Fantasy XII The Zodiac Age - Nintendo Switch",
+      "loja": "Solutions 2GO",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 21990,
+      "afiliado": "https://s.shopee.com.br/AKd9sSiANr",
+      "visto_em": "2026-12-23T21:40:02+00:00",
+      "vence_em": "2026-12-25T09:40:02+00:00"
+    },
+    "fantasy-friends-dream-worlds-switch": {
+      "titulo": "Fantasy Friends Dream Worlds Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 32989,
+      "afiliado": "https://s.shopee.com.br/9pgtF79jO8",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "garfield-kart-2-all-you-can-drift-switch": {
+      "titulo": "Garfield Kart 2 All You Can Drift Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 23997,
+      "afiliado": "https://s.shopee.com.br/3qPg67EIqr",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "garfield-lasagna-party-switch": {
+      "titulo": "Garfield Lasagna Party Switch Mídia Física",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 16997,
+      "afiliado": "https://s.shopee.com.br/5frKHORHGr",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "genso-manege-switch": {
+      "titulo": "Genso Manege Switch Midia Fisica",
+      "loja": "Nintendo",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 43497,
+      "afiliado": "https://s.shopee.com.br/6VQRGmabpD",
+      "visto_em": "2026-12-23T21:38:58+00:00",
+      "vence_em": "2026-12-25T09:38:58+00:00"
+    },
+    "gimmick-2-switch": {
+      "titulo": "Gimmick! 2 Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 32989,
+      "afiliado": "https://s.shopee.com.br/8fUvqvFS8s",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "goodboy-galaxy-switch": {
+      "titulo": "Goodboy Galaxy Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 34997,
+      "afiliado": "https://s.shopee.com.br/6L714Zh8dH",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "goosebumps-terror-in-little-creek-switch": {
+      "titulo": "Goosebumps Terror in Little Creek Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 21489,
+      "afiliado": "https://s.shopee.com.br/AKd9pzV2Pv",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "gravity-circuit-switch": {
+      "titulo": "Gravity Circuit Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 32989,
+      "afiliado": "https://s.shopee.com.br/8poM3LKn3h",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "hauntii-switch": {
+      "titulo": "Hauntii Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 21997,
+      "afiliado": "https://s.shopee.com.br/5Av3ga8LKJ",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "hot-wheels-lets-race-ultimate-speed-switch": {
+      "titulo": "Hot Wheels Lets Race Ultimate Speed Switch Midia Fisica",
+      "loja": "GAMER HUT STORE",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 28989,
+      "afiliado": "https://s.shopee.com.br/7Ag84N7BJT",
+      "visto_em": "2026-12-23T21:31:55+00:00",
+      "vence_em": "2026-12-25T09:31:55+00:00"
+    },
+    "i-hate-this-place-switch": {
+      "titulo": "I Hate This Place Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 20997,
+      "afiliado": "https://s.shopee.com.br/9V42qRCgV0",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "indika-switch": {
+      "titulo": "Indika Switch Midia Fisica",
+      "loja": "Nintendo",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 31997,
+      "afiliado": "https://s.shopee.com.br/60UAfqlEcN",
+      "visto_em": "2026-12-23T21:38:58+00:00",
+      "vence_em": "2026-12-25T09:38:58+00:00"
+    },
+    "inescapable-no-rules-no-rescue-switch": {
+      "titulo": "Inescapable No Rules No Rescue Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 38989,
+      "afiliado": "https://s.shopee.com.br/9fNT2noMoD",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "inscryption-switch": {
+      "titulo": "Inscryption Switch Midia Fisica",
+      "loja": "GAMER HUT STORE",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 31989,
+      "afiliado": "https://s.shopee.com.br/6VQRH99ifH",
+      "visto_em": "2026-12-23T21:31:55+00:00",
+      "vence_em": "2026-12-25T09:31:55+00:00"
+    },
+    "inspector-gadget-mad-time-party-switch": {
+      "titulo": "Inspector Gadget Mad Time Party Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 31989,
+      "afiliado": "https://s.shopee.com.br/AUwa2L7C2C",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "kusan-city-of-wolves-switch": {
+      "titulo": "Kusan City of Wolves Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 26997,
+      "afiliado": "https://s.shopee.com.br/4VfMtGVJbO",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "lunar-remastered-collection-switch": {
+      "titulo": "Lunar Remastered Collection Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 27989,
+      "afiliado": "https://s.shopee.com.br/6L714aYHJH",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "last-time-i-saw-you-switch": {
+      "titulo": "Last Time I Saw You Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 31489,
+      "afiliado": "https://s.shopee.com.br/60UAg2KO7s",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "life-is-strange-double-exposure-switch": {
+      "titulo": "Jogo Life Is Strange: Double Exposure, Nintendo Switch - SE000274NSW",
+      "loja": "Kabum",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 27667,
+      "afiliado": "https://s.shopee.com.br/5qAkajDF5n",
+      "visto_em": "2026-12-23T21:36:26+00:00",
+      "vence_em": "2026-12-25T09:36:26+00:00"
+    },
+    "livestream-2-escape-from-togaezuka-happy-place-switch": {
+      "titulo": "Livestream 2 Escape from Togaezuka Happy Place Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 34989,
+      "afiliado": "https://s.shopee.com.br/BWNjJgayL",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "metal-max-xeno-reborn-switch": {
+      "titulo": "Metal Max Xeno Reborn Switch Mídia Física",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 39989,
+      "afiliado": "https://s.shopee.com.br/9ARCRth4DA",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "maestro-switch": {
+      "titulo": "Maestro Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 28997,
+      "afiliado": "https://s.shopee.com.br/6q3HfUAR7T",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "magical-bakery-switch": {
+      "titulo": "Magical Bakery Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 18989,
+      "afiliado": "https://s.shopee.com.br/1BOuvBgixn",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "mandragora-whispers-of-the-witch-tree-switch": {
+      "titulo": "Mandragora Whispers Of The Witch Tree Switch Midia Fisica",
+      "loja": "GAMER HUT STORE",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 24989,
+      "afiliado": "https://s.shopee.com.br/60UAgEBcg8",
+      "visto_em": "2026-12-23T21:31:55+00:00",
+      "vence_em": "2026-12-25T09:31:55+00:00"
+    },
+    "marsupilami-2-salsa-palombia-switch": {
+      "titulo": "Marsupilami 2 Salsa Palombia Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 28497,
+      "afiliado": "https://s.shopee.com.br/8Ks5SG4jdh",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "mega-man-star-force-legacy-collection-switch": {
+      "titulo": "Mega Man Star Force Legacy Collection Nintendo Switch Midia Fisica",
+      "loja": "Solutions 2GO",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 29990,
+      "afiliado": "https://s.shopee.com.br/5VXu7nPdKC",
+      "visto_em": "2026-12-23T21:40:02+00:00",
+      "vence_em": "2026-12-25T09:40:02+00:00"
+    },
+    "miraculous-paris-under-siege-switch": {
+      "titulo": "Miraculous Paris Under Siege Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 32997,
+      "afiliado": "https://s.shopee.com.br/1LiL7Wx1Ap",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "monopoly-star-wars-heroes-vs-villains-switch": {
+      "titulo": "Monopoly Star Wars Heroes vs Villains Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 19997,
+      "afiliado": "https://s.shopee.com.br/2BHS6z07z5",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "morbid-the-lords-of-ire-switch": {
+      "titulo": "Morbid The Lords of Ire Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 32989,
+      "afiliado": "https://s.shopee.com.br/8fUvr2LQOe",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "morkull-ragasts-rage-switch": {
+      "titulo": "Morkull Ragasts Rage Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 31489,
+      "afiliado": "https://s.shopee.com.br/W9E7ukXhx",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "mortal-kombat-legacy-kollection-switch": {
+      "titulo": "Mortal Kombat Legacy Kollection Switch Midia Fisica",
+      "loja": "GAMER HUT STORE",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 29997,
+      "afiliado": "https://s.shopee.com.br/907mFirfYm",
+      "visto_em": "2026-12-23T21:31:55+00:00",
+      "vence_em": "2026-12-25T09:31:55+00:00"
+    },
+    "nba-bounce-switch": {
+      "titulo": "NBA Bounce Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 17989,
+      "afiliado": "https://s.shopee.com.br/115UiuyHqf",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "nick-jr-party-adventure-switch": {
+      "titulo": "Nick Jr Party Adventure Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 15997,
+      "afiliado": "https://s.shopee.com.br/8AYfG3ksF4",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "nickelodeon-extreme-tennis-next-switch": {
+      "titulo": "Nickelodeon Extreme Tennis Next Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 17997,
+      "afiliado": "https://s.shopee.com.br/9V42qZIFhl",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "nikoderiko-the-magical-world-directors-cut-switch": {
+      "titulo": "Nikoderiko The Magical World Directors Cut Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 19989,
+      "afiliado": "https://s.shopee.com.br/907mFUO7tX",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "ninja-five-o-switch": {
+      "titulo": "Ninja Five-O Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 37489,
+      "afiliado": "https://s.shopee.com.br/5frKHU7K8O",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "no-mans-sky-switch": {
+      "titulo": "No Mans Sky Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 24989,
+      "afiliado": "https://s.shopee.com.br/5qAkTbxS6h",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "no-place-like-home-switch": {
+      "titulo": "No Place Like Home Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 27989,
+      "afiliado": "https://s.shopee.com.br/7Ag84DJsnM",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "noob-the-factionless-switch": {
+      "titulo": "Noob The Factionless Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 17989,
+      "afiliado": "https://s.shopee.com.br/1CxX2lAKa",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "nordic-ashes-the-complete-saga-switch": {
+      "titulo": "Nordic Ashes The Complete Saga Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 25989,
+      "afiliado": "https://s.shopee.com.br/W9E800BrU",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "norn9-last-era-switch": {
+      "titulo": "Norn9 Last Era Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 29989,
+      "afiliado": "https://s.shopee.com.br/8VBVeesoB6",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "norn9-var-commons-switch": {
+      "titulo": "Norn9 Var Commons Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 22989,
+      "afiliado": "https://s.shopee.com.br/2qX8uFaNaP",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "octopath-traveler-switch": {
+      "titulo": "Octopath Traveler Switch EUR Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [
+        "Importado"
+      ],
+      "preco_centavos": 32989,
+      "afiliado": "https://s.shopee.com.br/2qX8uHI6sd",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "one-last-breath-switch": {
+      "titulo": "One Last Breath Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 34989,
+      "afiliado": "https://s.shopee.com.br/9ARCRsqGpI",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "orange-season-switch": {
+      "titulo": "Orange Season Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 15997,
+      "afiliado": "https://s.shopee.com.br/1BOuv7iPPb",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "outward-definitive-edition-switch": {
+      "titulo": "Outward Definitive Edition Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 28989,
+      "afiliado": "https://s.shopee.com.br/60UAg4t7dL",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "paw-patrol-rescue-wheels-championship-switch": {
+      "titulo": "Paw Patrol Rescue Wheels Championship Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 18989,
+      "afiliado": "https://s.shopee.com.br/3VmphVFZWp",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "paw-patrol-on-a-roll-switch": {
+      "titulo": "Paw Patrol On A Roll Switch Mídia Física",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 17989,
+      "afiliado": "https://s.shopee.com.br/3LTPVBgwMq",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "paradigm-paradox-switch": {
+      "titulo": "Paradigm Paradox Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 22989,
+      "afiliado": "https://s.shopee.com.br/3B9zIs3uNY",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "pikuniku-switch": {
+      "titulo": "Pikuniku Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 22989,
+      "afiliado": "https://s.shopee.com.br/7fcOf2TCbP",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "piofiore-episodio-1926-switch": {
+      "titulo": "Piofiore Episodio 1926 Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 30989,
+      "afiliado": "https://s.shopee.com.br/qm4WbyvBe",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "pipistrello-and-the-cursed-yoyo-switch": {
+      "titulo": "Pipistrello and the Cursed Yoyo Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 23989,
+      "afiliado": "https://s.shopee.com.br/6L714aCLh7",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "please-be-happy-switch": {
+      "titulo": "Please Be Happy Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 25989,
+      "afiliado": "https://s.shopee.com.br/W9E7v6TMn",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "pocket-bravery-switch": {
+      "titulo": "Pocket Bravery Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 26989,
+      "afiliado": "https://s.shopee.com.br/8AYfG5X0Ik",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "postal-redux-switch": {
+      "titulo": "Postal Redux Switch Limited Run Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 28989,
+      "afiliado": "https://s.shopee.com.br/3g6FtmXCtW",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "rico-london-switch": {
+      "titulo": "Rico London Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 12989,
+      "afiliado": "https://s.shopee.com.br/50bdUATocf",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "rabbids-party-of-legends-switch": {
+      "titulo": "Rabbids Party of Legends Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 18997,
+      "afiliado": "https://s.shopee.com.br/8Ks5SQMh4g",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "radiant-tale-switch": {
+      "titulo": "Radiant Tale Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 38989,
+      "afiliado": "https://s.shopee.com.br/9ARCRtCGk4",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "radiant-tale-fanfare-switch": {
+      "titulo": "Radiant Tale Fanfare Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 27997,
+      "afiliado": "https://s.shopee.com.br/6q3Hfd2sln",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "rayman-30th-anniversary-edition-switch": {
+      "titulo": "Rayman 30th Anniversary Edition Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 19997,
+      "afiliado": "https://s.shopee.com.br/4qIDHomqg5",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "read-only-memories-neurodiver-switch": {
+      "titulo": "Read Only Memories Neurodiver Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 37487,
+      "afiliado": "https://s.shopee.com.br/7VIySowcD8",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "rick-henderson-switch": {
+      "titulo": "Rick Henderson Switch Midia Fisica",
+      "loja": "GAMER HUT STORE",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 27989,
+      "afiliado": "https://s.shopee.com.br/8poM3S4lNv",
+      "visto_em": "2026-12-23T21:31:55+00:00",
+      "vence_em": "2026-12-25T09:31:55+00:00"
+    },
+    "risk-system-switch": {
+      "titulo": "Risk System Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 27989,
+      "afiliado": "https://s.shopee.com.br/30qZ6Z4XiX",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "rugrats-adventures-in-gameland-switch": {
+      "titulo": "Rugrats Adventures in Gameland Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 25997,
+      "afiliado": "https://s.shopee.com.br/2gDihwb0vM",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "rune-factory-3-special-switch": {
+      "titulo": "Rune Factory 3 Special Switch EUR Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [
+        "Importado"
+      ],
+      "preco_centavos": 17989,
+      "afiliado": "https://s.shopee.com.br/115Uiq4ZLw",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "rune-factory-guardians-of-azuma-switch": {
+      "titulo": "Rune Factory Guardians Of Azuma Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 34997,
+      "afiliado": "https://s.shopee.com.br/8AYfG1C8jd",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "schim-switch": {
+      "titulo": "Schim Switch Mídia Física",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 28989,
+      "afiliado": "https://s.shopee.com.br/6AnasOW9ce",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "since-memories-off-the-starry-sky-switch": {
+      "titulo": "Since Memories Off The Starry Sky Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 38989,
+      "afiliado": "https://s.shopee.com.br/AAJjdkGvUn",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "star-wars-dark-forces-remaster-switch": {
+      "titulo": "Star Wars Dark Forces Remaster Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 19997,
+      "afiliado": "https://s.shopee.com.br/1gLBWAm4bV",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "super-bomberman-r-2-switch": {
+      "titulo": "Super Bomberman R 2 Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 28997,
+      "afiliado": "https://s.shopee.com.br/70Mhrn9nmS",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "saga-of-sins-switch": {
+      "titulo": "Saga of Sins Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 28989,
+      "afiliado": "https://s.shopee.com.br/9V42qSCHRr",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "samurai-academy-paws-of-fury-switch": {
+      "titulo": "Samurai Academy Paws of Fury Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 26997,
+      "afiliado": "https://s.shopee.com.br/3B9zIuFxNj",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "shadows-over-loathing-switch": {
+      "titulo": "Shadows Over Loathing Switch Mídia Física",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 32989,
+      "afiliado": "https://s.shopee.com.br/9pgtF7eWrE",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "shotgun-king-the-final-checkmate-switch": {
+      "titulo": "Shotgun King The Final Checkmate Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 25989,
+      "afiliado": "https://s.shopee.com.br/70MhrorOXL",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "slime-rancher-plortable-edition-switch": {
+      "titulo": "Slime Rancher Plortable Edition Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 27997,
+      "afiliado": "https://s.shopee.com.br/4fyn5YV5Id",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "smile-for-me-switch": {
+      "titulo": "Smile For Me Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 28989,
+      "afiliado": "https://s.shopee.com.br/7pvorQvLXA",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "snow-bros-wonderland-switch": {
+      "titulo": "Snow Bros Wonderland Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 21997,
+      "afiliado": "https://s.shopee.com.br/115Uioj2kY",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "sonic-mania-switch": {
+      "titulo": "Sonic Mania - Nintendo Switch",
+      "loja": "Solutions 2GO",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 19990,
+      "afiliado": "https://s.shopee.com.br/9KkcgclyPZ",
+      "visto_em": "2026-12-23T21:40:02+00:00",
+      "vence_em": "2026-12-25T09:40:02+00:00"
+    },
+    "sophias-animal-clinic-mission-wildlife-park-switch": {
+      "titulo": "Sophias Animal Clinic Mission Wildlife Park Switch EUR Midia Fisica",
+      "loja": "Nintendo",
+      "formato": "Mídia física",
+      "avisos": [
+        "Importado"
+      ],
+      "preco_centavos": 31997,
+      "afiliado": "https://s.shopee.com.br/1qebiCsNHg",
+      "visto_em": "2026-12-23T21:38:58+00:00",
+      "vence_em": "2026-12-25T09:38:58+00:00"
+    },
+    "space-adventure-cobra-the-awakening-switch": {
+      "titulo": "Space Adventure Cobra The Awakening Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 28997,
+      "afiliado": "https://s.shopee.com.br/8AYfFxmxAe",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "street-fighter-30th-anniversary-collection-switch": {
+      "titulo": "Street Fighter 30th Anniversary Collection - Nintendo Switch",
+      "loja": "Solutions 2GO",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 20990,
+      "afiliado": "https://s.shopee.com.br/9pgtHXk4Og",
+      "visto_em": "2026-12-23T21:40:02+00:00",
+      "vence_em": "2026-12-25T09:40:02+00:00"
+    },
+    "the-house-of-the-dead-remake-switch": {
+      "titulo": "The House of the Dead Remake Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 18997,
+      "afiliado": "https://s.shopee.com.br/80FF3oNxka",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "transformers-galactic-trials-switch": {
+      "titulo": "Transformers Galactic Trials Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 32989,
+      "afiliado": "https://s.shopee.com.br/8VBVegNGsR",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "taito-milestones-4-switch": {
+      "titulo": "Taito Milestones 4 Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 32997,
+      "afiliado": "https://s.shopee.com.br/7pvorSz4k1",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "tales-from-toyotoki-arrival-of-the-witch-switch": {
+      "titulo": "Tales from Toyotoki Arrival of the Witch Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 25989,
+      "afiliado": "https://s.shopee.com.br/70MhrupJbR",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "teenage-mutant-ninja-turtles-arcade-wrath-of-the-mutants-switch": {
+      "titulo": "Teenage Mutant Ninja Turtles Arcade Wrath of the Mutants Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 24989,
+      "afiliado": "https://s.shopee.com.br/1W1lJpNBaF",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "teenage-mutant-ninja-turtles-mutants-unleashed-switch": {
+      "titulo": "Teenage Mutant Ninja Turtles Mutants Unleashed Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 17989,
+      "afiliado": "https://s.shopee.com.br/3B9zIlOP7A",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "terrifier-the-artcade-game-switch": {
+      "titulo": "Terrifier The ARTcade Game Switch Midia Fisica",
+      "loja": "GAMER HUT STORE",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 28900,
+      "afiliado": "https://s.shopee.com.br/3VmphdL8kv",
+      "visto_em": "2026-12-23T21:31:55+00:00",
+      "vence_em": "2026-12-25T09:31:55+00:00"
+    },
+    "thank-goodness-youre-here-switch": {
+      "titulo": "Thank Goodness You're Here Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 21997,
+      "afiliado": "https://s.shopee.com.br/A00JRSQ1aJ",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "the-bridge-curse-2-the-extrication-switch": {
+      "titulo": "The Bridge Curse 2 The Extrication Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 29989,
+      "afiliado": "https://s.shopee.com.br/6AnasP5Q7b",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "the-diofield-chronicle-switch": {
+      "titulo": "The Diofield Chronicle - Nintendo Switch",
+      "loja": "Solutions 2GO",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 34990,
+      "afiliado": "https://s.shopee.com.br/20y1xPgYZr",
+      "visto_em": "2026-12-23T21:40:02+00:00",
+      "vence_em": "2026-12-25T09:40:02+00:00"
+    },
+    "the-elf-on-the-shelf-christmas-heroes-switch": {
+      "titulo": "The Elf on the Shelf Christmas Heroes Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 11497,
+      "afiliado": "https://s.shopee.com.br/8AYfFxRIaG",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "the-legend-of-tianding-switch": {
+      "titulo": "The Legend of Tianding Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 26989,
+      "afiliado": "https://s.shopee.com.br/80FF3eRvvF",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "the-legend-of-zelda-tears-of-the-kingdom-switch": {
+      "titulo": "The Legend of Zelda Tears of the Kingdom Switch Midia Fisica",
+      "loja": "Nintendo",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 37997,
+      "afiliado": "https://s.shopee.com.br/907mFNR5kQ",
+      "visto_em": "2026-12-23T21:38:58+00:00",
+      "vence_em": "2026-12-25T09:38:58+00:00"
+    },
+    "the-pathless-switch": {
+      "titulo": "The Pathless Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 32989,
+      "afiliado": "https://s.shopee.com.br/BWNjLkWzd",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "the-rogue-prince-of-persia-switch": {
+      "titulo": "The Rogue Prince of Persia Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 19997,
+      "afiliado": "https://s.shopee.com.br/2BHS6vSD8w",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "the-thing-remastered-switch": {
+      "titulo": "The Thing Remastered Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 21989,
+      "afiliado": "https://s.shopee.com.br/8Ks5SJGioi",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "tomb-raider-i-iii-remastered-starring-lara-croft-switch": {
+      "titulo": "Tomb Raider I-III Remastered Starring Lara Croft Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 21997,
+      "afiliado": "https://s.shopee.com.br/9ARCRovwSq",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "tormented-souls-switch": {
+      "titulo": "Tormented Souls Switch EUR Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [
+        "Importado"
+      ],
+      "preco_centavos": 22989,
+      "afiliado": "https://s.shopee.com.br/7Ag8479B0K",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "touhou-luna-nights-switch": {
+      "titulo": "Touhou Luna Nights Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 28489,
+      "afiliado": "https://s.shopee.com.br/8VBVejM3jj",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "towa-and-the-guardians-of-the-sacred-tree-switch": {
+      "titulo": "Towa and the Guardians of the Sacred Tree Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 24989,
+      "afiliado": "https://s.shopee.com.br/7fcOfAYuJZ",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "trails-in-the-sky-1st-chapter-switch": {
+      "titulo": "Trails in the Sky 1st Chapter Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 29997,
+      "afiliado": "https://s.shopee.com.br/3VmphK6Kpt",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "trails-in-the-sky-2nd-chapter-switch": {
+      "titulo": "Trails in the Sky 2nd Chapter Switch Midia Fisica",
+      "loja": "GAMER HUT STORE",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 34997,
+      "afiliado": "https://s.shopee.com.br/3LTPVJDF3D",
+      "visto_em": "2026-12-23T21:31:55+00:00",
+      "vence_em": "2026-12-25T09:31:55+00:00"
+    },
+    "ugly-switch": {
+      "titulo": "Ugly Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 34989,
+      "afiliado": "https://s.shopee.com.br/BWNjLOX5F",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "voidwrought-switch": {
+      "titulo": "Voidwrought Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 25989,
+      "afiliado": "https://s.shopee.com.br/6L714atvt9",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "windswept-switch": {
+      "titulo": "Windswept Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 20997,
+      "afiliado": "https://s.shopee.com.br/907mFU2CHt",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "world-of-goo-2-switch": {
+      "titulo": "World of Goo 2 Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 25989,
+      "afiliado": "https://s.shopee.com.br/AAJjdimSnO",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    },
+    "zero-to-dance-hero-switch": {
+      "titulo": "Zero to Dance Hero Switch Midia Fisica",
+      "loja": "Gamer Hut",
+      "formato": "Mídia física",
+      "avisos": [],
+      "preco_centavos": 31989,
+      "afiliado": "https://s.shopee.com.br/7pvorRm8uW",
+      "visto_em": "2026-12-23T21:30:16+00:00",
+      "vence_em": "2026-12-25T09:30:16+00:00"
+    }
+  }
 }
