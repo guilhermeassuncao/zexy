@@ -28,7 +28,7 @@ import { editions, type Edition } from '../../lib/edicoes';
 import type { GameEditorial, PriceObservation } from '../../lib/editorial';
 import { deviceOf, platformOf, shareImage, storeOf, stores, storePicture } from '../../lib/lojas.js';
 import { breadcrumbSchema, gameSeo, pickHighlights, priceAnswer, productSchema } from '../../lib/seo.js';
-import { physicalOffer } from '../../lib/shopee.js';
+import { physicalOffers } from '../../lib/shopee.js';
 import { filterGenres, saleThemes } from '../../lib/temas.js';
 import { getOffers } from '../../lib/vitrine';
 import { relatedGames } from '../../../scripts/relacionados.mjs';
@@ -124,7 +124,7 @@ export async function getStaticPaths() {
 
 const { edition, facts, details, cover, largeCover, newestCheck, picture, screenshots, logo, igdb, offer, themes, similar, byGenre, elsewhere, members } = Astro.props;
 const { slug } = Astro.params;
-const physical = physicalOffer((shopee.ofertas as Record<string, unknown>)[slug!], Date.now());
+const physical = physicalOffers((shopee.ofertas as Record<string, unknown>)[slug!], Date.now());
 const shop = storeOf(slug!);
 const platform = platformOf(slug!);
 const consoleName = deviceOf(slug!);
@@ -271,7 +271,7 @@ const gameScript = `../../${versioned('jogo.js')}`;
               })()}
             </div>
           </div>
-          {physical && <PhysicalOffer offer={physical} disc={shop.key === 'xbox'} />}
+          {physical.length > 0 && <PhysicalOffer offers={physical} own={shop === stores.steam ? null : platform} />}
           {elsewhere.length > 0 && <OutrasLojas current={slug} games={elsewhere} />}
         </div>
       </section>

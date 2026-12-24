@@ -2,23 +2,45 @@
 import Icon from './Icon.astro';
 import type { physicalOffer } from '../lib/shopee.js';
 
-// disc: a página é de um jogo de Xbox, que vem em disco.
-interface Props { offer: NonNullable<ReturnType<typeof physicalOffer>>; disc?: boolean }
-const { offer, disc = false } = Astro.props;
+type Offer = NonNullable<ReturnType<typeof physicalOffer>>;
+// own: o console da página. A página da Steam não tem: jogo de PC em caixa, na Shopee, é cópia gravada em DVD.
+interface Props { offers: Offer[]; own: string | null }
+const { offers, own } = Astro.props;
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
+// A oferta sem console vem do formato antigo do Engine, que só mandava a do console da página. A página da Steam nunca
+// teve oferta nesse formato.
+const offer = own === null ? undefined : offers.find(item => item.console === own || item.console === null);
+const others = offers.filter(item => item !== offer && item.console !== null);
 // Sem o formato, a ficha não afirma cartucho nem cartão-chave: diz o que falta saber.
-const unsure = offer.format === 'A confirmar';
-const details = [
+const unsure = offer?.format === 'A confirmar';
+const details = offer && [
   offer.format === 'Cartão-chave' && 'O cartão libera o jogo, que é baixado pela internet.',
   unsure && 'O anúncio não diz se a caixa traz cartucho ou cartão-chave. Confira na Shopee antes de comprar.',
   offer.notes.length > 0 && `${offer.notes.join(' · ')}.`,
   // O Xbox Series S e o One S All-Digital não têm leitor: quem tem um deles não consegue usar o disco.
-  disc && 'Precisa de um Xbox com leitor de disco. O Series S não tem.',
+  own === 'Xbox' && 'Precisa de um Xbox com leitor de disco. O Series S não tem.',
   `Preço sem frete, visto em ${date.format(offer.seenAt)}.`,
 ].filter(Boolean).join(' ');
+// O cartão dos outros consoles só tem uma linha embaixo do nome: a loja e o que o visitante precisa saber antes de clicar.
+const lineOf = (item: Offer) => [item.seller, item.format === 'Cartão-chave' && 'Cartão-chave',
+  item.format === 'A confirmar' && 'Cartucho ou cartão-chave: confira no anúncio', ...item.notes].filter(Boolean).join(' · ');
+const marks: Record<string, { key: string; icon: 'switch' | 'xbox' | 'playstation' }> = {
+  Switch: { key: 'nintendo', icon: 'switch' }, 'Switch 2': { key: 'nintendo', icon: 'switch' }, Xbox: { key: 'xbox', icon: 'xbox' },
+  PS4: { key: 'playstation', icon: 'playstation' }, PS5: { key: 'playstation', icon: 'playstation' },
+};
+// Os consoles vendidos sem leitor de disco. O PS4 sempre tem leitor. O roteiro do fim refaz a frase quando um cartão vence.
+const noDrive: Record<string, string> = { Xbox: 'o Xbox Series S', PS5: 'o PS5 Edição Digital' };
+const driveNote = (names: string[]) => names.length === 0 ? ''
+  : `${names.join(' e ').replace(/^o/, 'O')} não ${names.length > 1 ? 'têm' : 'tem'} leitor de disco.`;
+const footnote = others.length > 0 && [
+  `${others.length > 1 ? 'Preços' : 'Preço'} sem frete, ${others.length > 1 ? 'vistos' : 'visto'} em ${date.format(Math.min(...others.map(item => item.seenAt)))}.`,
+  own === null && 'A caixa é do console: não roda no PC.',
+].filter(Boolean).join(' ');
+const affiliate = `${others.length > 1 ? 'Links' : 'Link'} de afiliado. O Zexy pode receber uma comissão se você comprar por ${others.length > 1 ? 'eles' : 'ele'}.`;
+const alone = 'Mídia física na Shopee';
 ---
-<section class="shop-panel physical-offer" aria-labelledby="physical-title" data-physical-expires={offer.expiresAt}>
+{offer && <section class="shop-panel physical-offer" aria-labelledby="physical-title" data-physical-expires={offer.expiresAt}>
   <div class="physical-info">
     <div class="shop-name">
       {/* A sacola genérica é de propósito: os termos do programa de afiliados da Shopee (2.3 a) não deixam o site cadastrado usar o logotipo dela. */}
@@ -34,7 +56,22 @@ const details = [
     </div>
     <p class="affiliate-note">Link de afiliado. O Zexy pode receber uma comissão se você comprar por ele.</p>
   </div>
-</section>
+</section>}
+{others.length > 0 && <section class="physical-others" aria-labelledby="physical-others-title" data-physical-group>
+  <h2 id="physical-others-title"><Icon name="bag" size={19} /> <span data-physical-heading={alone}>{offer ? 'Na Shopee, para outros consoles' : alone}</span></h2>
+  <ul>
+    {others.map(item => <li data-physical-expires={item.expiresAt} data-physical-drive={noDrive[item.console!]}>
+      <a href={item.url} target="_blank" rel="sponsored noopener">
+        <span class:list={['store-mark', marks[item.console!].key]}><Icon name={marks[item.console!].icon} size={17} /></span>
+        <span class="physical-console">Para {item.console}<small>{lineOf(item)}</small></span>
+        <strong>{money.format(item.price)}</strong>
+        <Icon name="link" size={16} />
+      </a>
+    </li>)}
+  </ul>
+  {/* Com a faixa de cima na página, o aviso de afiliado dela vale para os cartões. Quando ela vence antes deles, o roteiro abaixo mostra este. */}
+  <p>{footnote} <span data-physical-drive-note>{driveNote(others.flatMap(item => noDrive[item.console!] ?? []))}</span> <span data-physical-affiliate hidden={Boolean(offer)}>{affiliate}</span></p>
+</section>}
 <style>
   /* Faixa na largura toda, embaixo da galeria e do preço: dentro da coluna do preço, ela deixava um vazio embaixo da galeria. */
   .physical-offer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 34px; margin-top: 10px; }
@@ -46,12 +83,46 @@ const details = [
   .offer-value { padding-bottom: 6px; }
   p { margin: 0; color: #d5c9e9; font-size: 13px; line-height: 1.5; }
   .affiliate-note { margin-top: 10px; }
+  /* Os outros consoles usam os mesmos cartões de "O mesmo jogo em outras lojas", que ficam logo embaixo. */
+  .physical-others { grid-column: 1 / -1; margin-top: 10px; }
+  .physical-others h2 { margin-bottom: 10px; font-size: 15px; }
+  /* O ícone é de outro componente: sem o :global, a regra não chega nele. */
+  .physical-others h2 :global(.i-bag) { color: #ffab40; }
+  ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 9px; padding: 0; list-style: none; }
+  /* Os cartões da mesma linha ficam da mesma altura, mesmo quando só um deles tem aviso em duas linhas. */
+  li { display: flex; flex: 1 1 290px; min-width: 0; }
+  li a { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 64px; padding: 9px 15px; border: 1px solid #634685; border-radius: 11px; background: linear-gradient(120deg,#2b1e42f5,#1a132bf5); }
+  li a:hover { border-color: var(--accent); }
+  li a:hover :is(strong, .physical-console) { color: var(--lime); }
+  .store-mark.playstation { background: #00439c; }
+  .physical-console { flex: 1; min-width: 0; font-weight: 700; font-size: 14px; }
+  .physical-console small { display: block; color: #bcaed2; font-size: 12px; font-weight: 500; overflow-wrap: anywhere; }
+  li strong { font-size: 17px; white-space: nowrap; }
+  li :global(.i-link) { flex: none; color: #bcaed2; }
   @media (max-width: 700px) { .physical-action { flex-basis: 100%; } }
 </style>
 <script is:inline>
   {
-    const panel = document.querySelector('[data-physical-expires]');
-    const hideExpired = () => { panel.hidden = Date.now() >= Number(panel.dataset.physicalExpires); };
+    // Cada oferta sai da ficha na hora em que vence. O grupo dos outros consoles sai quando a última dele vence.
+    const offers = [...document.querySelectorAll('[data-physical-expires]')];
+    const panel = document.querySelector('.physical-offer');
+    const group = document.querySelector('[data-physical-group]');
+    const hideExpired = () => {
+      for (const offer of offers) offer.hidden = Date.now() >= Number(offer.dataset.physicalExpires);
+      if (!group) return;
+      group.hidden = !group.querySelector('li:not([hidden])');
+      // O aviso do leitor de disco só fala dos consoles que ainda têm cartão na ficha.
+      const names = [...group.querySelectorAll('li:not([hidden])[data-physical-drive]')].map(item => item.dataset.physicalDrive);
+      group.querySelector('[data-physical-drive-note]').textContent = names.length === 0 ? ''
+        : `${names.join(' e ').replace(/^o/, 'O')} não ${names.length > 1 ? 'têm' : 'tem'} leitor de disco.`;
+      // Sem a faixa de cima, os cartões ficam sozinhos: o título deixa de falar em "outros consoles", e o aviso de
+      // afiliado, que estava nela, aparece aqui.
+      if (panel?.hidden) {
+        const heading = group.querySelector('[data-physical-heading]');
+        heading.textContent = heading.dataset.physicalHeading;
+        group.querySelector('[data-physical-affiliate]').hidden = false;
+      }
+    };
     hideExpired();
     setInterval(hideExpired, 60000);
   }

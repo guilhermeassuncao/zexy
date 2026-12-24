@@ -77,9 +77,17 @@ O site saiu do GitHub Pages porque ele não aceita sites voltados a transações
 
 ## Mídia física na Shopee
 
-A ficha mostra a oferta de `src/data/shopee.json` quando ela está dentro do prazo. O Zexy Collector grava esse arquivo com os anúncios aprovados no Zexy Engine, e só depois que a autorização da Shopee é registrada lá. Até isso acontecer, o arquivo fica vazio e nada aparece no site. A leitura fica em `src/lib/shopee.js`.
+A ficha mostra as ofertas de `src/data/shopee.json` que estão dentro do prazo. O Zexy Collector grava esse arquivo com os anúncios aprovados no Zexy Engine, e só depois que a autorização da Shopee é registrada lá. Até isso acontecer, o arquivo fica vazio e nada aparece no site. A leitura fica em `src/lib/shopee.js`.
 
-O Engine procura a caixa de todo jogo do site que tem página de Switch ou de Xbox. Na página do Xbox, a faixa avisa que o disco precisa de um console com leitor. A página da Steam não tem faixa: em 24/12/2026, o que a Shopee vendia como jogo de PC em mídia física era cópia gravada em DVD.
+O Engine procura por título, e não por console: para cada jogo do site, ele procura a caixa de Switch, de Switch 2, de Xbox, de PS4 e de PS5. O arquivo traz, para cada ficha, a lista do que foi achado, uma oferta por console. A ficha mostra todas:
+
+- a do console da própria página fica na faixa "Mídia física na Shopee", com o botão;
+- as dos outros consoles ficam em cartões embaixo dela, em "Na Shopee, para outros consoles";
+- a página da Steam não tem caixa própria, porque em 24/12/2026 o que a Shopee vendia como jogo de PC em mídia física era cópia gravada em DVD. Ela mostra só os cartões dos consoles e avisa que a caixa não roda no PC.
+
+O PlayStation não tem página no site: a caixa de PS4 e a de PS5 aparecem na página que o jogo tiver. A faixa avisa quando o disco pede um console com leitor, que o Xbox Series S e o PS5 Edição Digital não têm. Até 24/12/2026 o arquivo trazia uma oferta só por ficha, sem o console, e a ficha ainda aceita esse formato. Na lista, a oferta sem console ou de um console que o site não conhece fica de fora.
+
+Cada oferta sai da ficha aberta na hora em que vence. Quando a faixa do console da página vence antes dos cartões, eles passam a se chamar "Mídia física na Shopee" e mostram o aviso de link de afiliado, que estava na faixa. O aviso do leitor de disco só cita os consoles que ainda têm cartão.
 
 ## Avisos no Telegram
 
