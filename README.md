@@ -79,6 +79,8 @@ O site saiu do GitHub Pages porque ele não aceita sites voltados a transações
 
 A ficha mostra a oferta de `src/data/shopee.json` quando ela está dentro do prazo. O Zexy Collector grava esse arquivo com os anúncios aprovados no Zexy Engine, e só depois que a autorização da Shopee é registrada lá. Até isso acontecer, o arquivo fica vazio e nada aparece no site. A leitura fica em `src/lib/shopee.js`.
 
+O Engine procura a caixa de todo jogo do site que tem página de Switch ou de Xbox. Na página do Xbox, a faixa avisa que o disco precisa de um console com leitor. A página da Steam não tem faixa: em 24/12/2026, o que a Shopee vendia como jogo de PC em mídia física era cópia gravada em DVD.
+
 ## Avisos no Telegram
 
 1. Registre o bot no [BotFather](https://t.me/BotFather). Defina `PUBLIC_TELEGRAM_BOT_USERNAME` no `.env` local e como variável do GitHub Actions. Informe o nome sem `@`. Essa variável habilita o controle de conexão na conta.

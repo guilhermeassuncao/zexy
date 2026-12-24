@@ -2,8 +2,9 @@
 import Icon from './Icon.astro';
 import type { physicalOffer } from '../lib/shopee.js';
 
-interface Props { offer: NonNullable<ReturnType<typeof physicalOffer>> }
-const { offer } = Astro.props;
+// disc: a página é de um jogo de Xbox, que vem em disco.
+interface Props { offer: NonNullable<ReturnType<typeof physicalOffer>>; disc?: boolean }
+const { offer, disc = false } = Astro.props;
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
 // Sem o formato, a ficha não afirma cartucho nem cartão-chave: diz o que falta saber.
@@ -12,6 +13,8 @@ const details = [
   offer.format === 'Cartão-chave' && 'O cartão libera o jogo, que é baixado pela internet.',
   unsure && 'O anúncio não diz se a caixa traz cartucho ou cartão-chave. Confira na Shopee antes de comprar.',
   offer.notes.length > 0 && `${offer.notes.join(' · ')}.`,
+  // O Xbox Series S e o One S All-Digital não têm leitor: quem tem um deles não consegue usar o disco.
+  disc && 'Precisa de um Xbox com leitor de disco. O Series S não tem.',
   `Preço sem frete, visto em ${date.format(offer.seenAt)}.`,
 ].filter(Boolean).join(' ');
 ---
