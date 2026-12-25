@@ -67,7 +67,7 @@ const checkedOn = checked.conferidoEm.split('-').reverse().join('/');
       for (const link of document.querySelectorAll('.serie-card [data-end]')) {
         if (Number(link.dataset.end) > now) continue;
         link.querySelector('strong').textContent = link.dataset.regular;
-        link.querySelector('em')?.remove();
+        link.querySelector('em:last-of-type')?.remove();
         link.removeAttribute('data-end');
       }
       for (const link of document.querySelectorAll('.serie-card [data-box]')) link.parentElement.hidden = Number(link.dataset.box) <= now;

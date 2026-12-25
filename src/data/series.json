@@ -1,6 +1,6 @@
 {
  "zelda": {
-  "resposta": "Dá para jogar dez jogos de Zelda no Switch 2, seis da série principal e quatro derivados, e oito deles também rodam no primeiro Switch. Comece por Breath of the Wild, que conta uma história completa, roda nos dois consoles e está em português do Brasil. Quem tem o Switch 2 também pode estrear pelo novo Ocarina of Time, o primeiro da série dublado em português.",
+  "resposta": "Há dez jogos de Zelda à venda que rodam no Switch 2, seis da série principal e quatro derivados, e oito deles também rodam no primeiro Switch. Comece por Breath of the Wild, que conta uma história completa, roda nos dois consoles e está em português do Brasil. Quem tem o Switch 2 também pode estrear pelo novo Ocarina of Time, o primeiro da série dublado em português.",
   "comecar": [
    {
     "slug": "the-legend-of-zelda-breath-of-the-wild-switch",
@@ -28,7 +28,7 @@
     "ano_versao": 2021,
     "tipo": "remaster",
     "historia": 1,
-    "texto": "Aventura entre ilhas no céu e a superfície, com espada por movimento, para quem gosta de história."
+    "texto": "Aventura entre ilhas no céu e a superfície, com espada por movimento ou por botões, para quem gosta de história."
    },
    {
     "titulo": "The Legend of Zelda: Ocarina of Time",
@@ -517,7 +517,7 @@
     "ano_versao": 2018,
     "tipo": "remaster",
     "grupo": "Turma do Mario",
-    "texto": "Fases de lado exigentes em ilhas geladas, com um modo mais leve para quem está começando."
+    "texto": "Fases de lado exigentes por várias ilhas, com um modo mais leve para quem está começando."
    },
    {
     "titulo": "Luigi’s Mansion 3",
@@ -550,7 +550,7 @@
     "ano_versao": null,
     "tipo": "derivado",
     "grupo": "Turma do Mario",
-    "texto": "Yoshi descobre criaturas dentro de um livro, sem tempo contado, para criança e para quem quer calma."
+    "texto": "Yoshi descobre criaturas dentro de um livro e não leva dano, para criança e para quem quer calma."
    },
    {
     "titulo": "Yoshi’s Crafted World",
@@ -651,12 +651,12 @@
    {
     "pergunta": "Quantas pessoas jogam Mario juntas no Switch?",
     "resposta": "Até 4 no mesmo console",
-    "nota": "Vale para Mario Kart 8 Deluxe, Super Mario Bros. Wonder, Super Mario 3D World e Super Mario Party Jamboree. Mario Strikers aceita até 8 no mesmo console, e o Mario Kart 8 Deluxe também chega a 8 quando roda no Switch 2."
+    "nota": "Vale para Mario Kart 8 Deluxe, Super Mario Bros. Wonder, Super Mario 3D World e Super Mario Party Jamboree. Mario Strikers e Luigi’s Mansion 3 têm modos para até 8 no mesmo console, e o Mario Kart 8 Deluxe também chega a 8 quando roda no Switch 2."
    },
    {
     "pergunta": "Qual jogo do Mario comprar primeiro?",
     "resposta": "Super Mario Bros. Wonder",
-    "nota": "Serve para jogar sozinho ou em grupo e está em português. Quem quer uma aventura 3D longa pode ir direto para Super Mario Odyssey, que não tem textos em português."
+    "nota": "Serve para jogar sozinho ou em grupo e está em português. Quem quer uma grande aventura 3D pode ir direto para Super Mario Odyssey, que não tem textos em português."
    },
    {
     "pergunta": "Jogo do Mario de Switch roda no Switch 2?",
@@ -696,6 +696,10 @@
    {
     "nome": "Super Mario Wiki, Yoshi and the Mysterious Book",
     "url": "https://www.mariowiki.com/Yoshi_and_the_Mysterious_Book"
+   },
+   {
+    "nome": "Game Informer, análise de Yoshi and the Mysterious Book",
+    "url": "https://gameinformer.com/review/yoshi-and-the-mysterious-book/low-stakes-charm"
    },
    {
     "nome": "Super Mario Wiki, Mario Tennis Fever",
@@ -828,7 +832,7 @@
     ],
     "ano": 2004,
     "ano_versao": 2026,
-    "tipo": "remake",
+    "tipo": "principal",
     "texto": "Duas versões do clássico de Game Boy Advance, vendidas por idioma, para quem gosta de jogo retrô."
    },
    {
@@ -849,7 +853,7 @@
     "ano": 2021,
     "ano_versao": null,
     "tipo": "derivado",
-    "texto": "Passeio guiado para fotografar Pokémon na natureza, calmo e bom para jogar em família."
+    "texto": "Passeio guiado para fotografar Pokémon na natureza, calmo, para uma pessoa por vez e para qualquer idade."
    },
    {
     "titulo": "Detective Pikachu Returns",
@@ -869,7 +873,7 @@
     "ano": 2025,
     "ano_versao": null,
     "tipo": "derivado",
-    "texto": "Quebra-cabeças curtos que rendem pelúcias de Pokémon, pensados para crianças pequenas e partidas rápidas."
+    "texto": "Quebra-cabeças curtos que rendem pelúcias de Pokémon, bons para criança e para partidas rápidas."
    },
    {
     "titulo": "Pokémon Pokopia",
@@ -1025,12 +1029,12 @@
   ]
  },
  "resident-evil": {
-  "resposta": "Hoje dá para jogar 15 jogos de Resident Evil no Switch, no Switch 2 e no Xbox, contando os remakes, e a Steam tem mais três clássicos. Comece por Resident Evil 2, o remake de 2019, que tem controles modernos e uma história fácil de acompanhar sem ter jogado os outros.",
+  "resposta": "Somando Switch, Switch 2 e Xbox, há 15 jogos de Resident Evil para jogar hoje, contando os remakes, e a Steam tem mais três clássicos. Comece por Resident Evil 2, o remake de 2019, que tem controles modernos e uma história fácil de acompanhar sem ter jogado os outros.",
   "comecar": [
    {
     "slug": "resident-evil-2-deluxe-edition-switch-2",
     "para": "Para quem nunca jogou",
-    "texto": "Mostra o que a série tem de melhor, com zumbis, enigmas e pouca munição, e a história se entende sozinha."
+    "texto": "Junta zumbis, enigmas e pouca munição, as marcas da série, e a história se entende sozinha."
    },
    {
     "slug": "resident-evil-4-xbox",
@@ -1053,7 +1057,7 @@
     ],
     "ano": 2002,
     "ano_versao": 2016,
-    "tipo": "principal",
+    "tipo": "remaster",
     "historia": 1,
     "quando": "1998",
     "texto": "Dá para trocar entre dois personagens nos enigmas, ideal para quem gosta de terror lento e clássico."
@@ -1144,7 +1148,7 @@
     ],
     "ano": 2000,
     "ano_versao": 2011,
-    "tipo": "principal",
+    "tipo": "remaster",
     "historia": 5,
     "quando": "1998",
     "texto": "Claire procura o irmão em uma ilha que serve de prisão, em uma aventura longa e difícil."
@@ -1287,7 +1291,7 @@
     "ano_versao": null,
     "tipo": "derivado",
     "quando": "1998",
-    "texto": "Tiro em equipe do lado da Umbrella, fora da história oficial, para quem quer ação com amigos."
+    "texto": "Tiro em equipe do lado da Umbrella, fora da história oficial, para quem quer só ação."
    }
   ],
   "pacotes": [

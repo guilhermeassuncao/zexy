@@ -4,7 +4,7 @@ import steamFacts from '../data/detalhes-steam.json';
 import xboxFacts from '../data/detalhes-xbox.json';
 import type { Facts } from './detalhes.js';
 import { editions } from './edicoes';
-import { lists as definitions, nameOf, type Catalog, type List } from './listas.js';
+import { lists as definitions, nameOf, waitingFor, type Catalog, type List } from './listas.js';
 import { getSeries } from './series';
 import { getGames, type ListedGame } from './vitrine';
 
@@ -22,7 +22,12 @@ const catalog: Catalog = {
 async function buildLists(): Promise<FullList[]> {
   const known = await getGames();
   return definitions.map(list => {
-    const games = list.picks(catalog).flatMap(({ slug, note, modes }) => known.has(slug) ? [{ ...known.get(slug)!, note, ...(list.modes && { modes }) }] : []);
+    const games = list.picks(catalog).flatMap(({ slug, note, modes }) => {
+      if (!known.has(slug)) return [];
+      // Quem ainda não pode jogar precisa saber disso antes de qualquer outra coisa.
+      const release = waitingFor(catalog, slug)?.split('-').reverse().join('/');
+      return [{ ...known.get(slug)!, note: release ? `Pré-venda, sai em ${release}` : note, ...(list.modes && { modes }) }];
+    });
     const count = (some: ListedGame[]) => new Set(some.map(({ slug }) => nameOf(catalog, slug))).size;
     return { ...list, games, total: count(games), onSale: count(games.filter(game => game.price < game.regularPrice)) };
   });

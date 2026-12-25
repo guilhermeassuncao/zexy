@@ -24,6 +24,11 @@ const factsOf = ({ editions, facts }, slug) => facts[slug]?.id === editions[slug
 /** Os jogos. O pacote só entra quando foi conferido à mão: a eShop vende como pacote o It Takes Two, e o Xbox, o Halo: The Master Chief Collection. @param {Catalog} catalog */
 const gamesIn = ({ editions, scores, coop, packs, hidden }) => Object.keys(editions).filter(slug => !hidden?.has(slug) && (editions[slug].category === 'game'
   || (editions[slug].category === 'bundle' && Boolean(scores[slug] || coop.has(slug) || packs?.has(slug)))));
+/** O dia em que o jogo sai, quando ele ainda não saiu. @param {Pick<Catalog, 'editions' | 'today'>} catalog @param {string} slug */
+export const waitingFor = ({ editions, today }, slug) => {
+  const released = editions[slug].details?.released ?? editions[slug].released ?? '';
+  return released > today ? released : undefined;
+};
 /** O nome do jogo sem a edição. @param {Catalog} catalog @param {string} slug */
 export const nameOf = ({ editions, sameAs = {} }, slug) => {
   const name = summaryKey(editions[slug].title);
@@ -156,9 +161,9 @@ export function bestGames(catalog, key) {
   const plain = new Map();
   for (const slug of gamesIn(catalog)) {
     if (storeOf(slug).key !== key || catalog.mixed?.has(slug)) continue;
-    const { title, released, details } = catalog.editions[slug];
+    const { title } = catalog.editions[slug];
     // Jogo que ainda não saiu às vezes já tem nota, dada por quem jogou antes.
-    if ((details?.released ?? released ?? '') > catalog.today) continue;
+    if (waitingFor(catalog, slug)) continue;
     if (key === 'nintendo' ? !catalog.scores[slug] : (factsOf(catalog, slug)?.rating?.count ?? 0) < least) continue;
     const name = nameOf(catalog, slug);
     const other = plain.get(name);

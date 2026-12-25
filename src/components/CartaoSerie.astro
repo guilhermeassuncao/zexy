@@ -25,12 +25,12 @@ const page = (slug: string) => pageLink(base, `jogos/${slug}/`);
     {!why && (edition || game.when) && <p class="serie-facts">{edition && <span>{edition}</span>}{game.when && <span>A história se passa em {game.when}</span>}</p>}
     <p>{text}</p>
     <ul>
-      {game.versions.map(({ slug, platform, price, regularPrice, discount, endsAt }) => {
+      {game.versions.map(({ slug, platform, price, regularPrice, discount, endsAt, preorder }) => {
         const sale = price < regularPrice;
         return <li>
           <a href={page(slug)} data-end={sale && endsAt ? Date.parse(endsAt) : undefined} data-regular={sale ? money.format(regularPrice) : undefined}>
             <span class:list={['store-mark', storeOf(slug).key]}><Icon name={storeOf(slug).icon} size={14} /></span>
-            <span class="where"><strong>{money.format(price)}</strong><small>{platform}{sale && <em>-{discount}%</em>}</small></span>
+            <span class="where"><strong>{money.format(price)}</strong><small>{platform}{preorder && <em>pré-venda</em>}{sale && <em>-{discount}%</em>}</small></span>
           </a>
         </li>;
       })}

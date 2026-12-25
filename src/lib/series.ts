@@ -1,6 +1,8 @@
 import data from '../data/series.json';
 import shopee from '../data/shopee.json';
 import type { Question } from './perguntas-eshop.js';
+import { editions } from './edicoes';
+import { waitingFor } from './listas.js';
 import { stores, type Store } from './lojas.js';
 import { physicalOffers } from './shopee.js';
 import { getGames, type ListedGame } from './vitrine';
@@ -15,7 +17,7 @@ interface SeriesData { resposta: string; comecar: { slug: string; para: string; 
 export interface Series { slug: string; path: string; label: string; heading: string; title: string; description: string; store?: Store;
   /** Os grupos em que os jogos se dividem, na ordem dos botões. Com eles, a página vai do jogo mais novo no console ao mais antigo. */ groups?: string[] }
 /** O preço de um jogo em uma plataforma. */
-export type Version = Pick<ListedGame, 'slug' | 'platform' | 'price' | 'regularPrice' | 'discount' | 'endsAt'>;
+export type Version = Pick<ListedGame, 'slug' | 'platform' | 'price' | 'regularPrice' | 'discount' | 'endsAt'> & { /** Ainda não saiu. */ preorder: boolean };
 export interface SeriesGame { name: string; slug: string; cover: string; smallCover: string; year: number; remade: number | null; kind: string; text: string; group: string | null; story: number | null;
   when: string | null; versions: Version[]; box: { price: number; console: string; slug: string; expiresAt: number } | null }
 export type FullSeries = Series & { games: SeriesGame[]; packs: SeriesGame[]; start: { game: SeriesGame; why: string; text: string }[]; answer: string; missing: string[];
@@ -52,12 +54,13 @@ const icons = ['pad', 'star', 'chat', 'switch'] as const;
 async function buildSeries(): Promise<FullSeries[]> {
   const known = await getGames();
   const now = Date.now();
+  const today = new Date(now).toISOString().slice(0, 10);
   const build = ({ titulo, slugs, ano, ano_versao, tipo, texto, historia = null, quando = null, grupo }: GameEntry): SeriesGame[] => {
     const found = slugs.flatMap(slug => known.get(slug) ?? []);
     if (!found.length) return [];
     // Uma linha por plataforma. Entre a edição comum e a Deluxe, vale a mais barata.
     const versions = platforms.flatMap(platform => found.filter(game => game.platform === platform).sort((a, b) => a.price - b.price).slice(0, 1))
-      .map(({ slug, platform, price, regularPrice, discount, endsAt }) => ({ slug, platform, price, regularPrice, discount, endsAt }));
+      .map(({ slug, platform, price, regularPrice, discount, endsAt }) => ({ slug, platform, price, regularPrice, discount, endsAt, preorder: Boolean(waitingFor({ editions, today }, slug)) }));
     return [{ name: titulo, slug: found[0].slug, cover: found[0].cover, smallCover: found[0].smallCover, year: ano, remade: ano_versao, kind: tipo, text: texto, group: grupo ?? null, story: historia, when: quando,
       versions, box: cheapestBox(slugs, now) }];
   };

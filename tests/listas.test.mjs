@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm';
 import { compactList } from '../src/lib/busca.js';
 import { summaryKey } from '../src/lib/detalhes.js';
 import { filterGroups } from '../src/lib/filtros.js';
-import { bestGames, byFame, dubbedGames, inPortuguese, lists, mostBest, playModes, playTogether } from '../src/lib/listas.js';
+import { bestGames, byFame, dubbedGames, inPortuguese, lists, mostBest, playModes, playTogether, waitingFor } from '../src/lib/listas.js';
 import { platformOf } from '../src/lib/lojas.js';
 import { descriptionLimit, siteTitle, titleLimit } from '../src/lib/seo.js';
 
@@ -77,6 +77,7 @@ test('os melhores: pouca avaliação não passa na frente, e cada jogo aparece u
     'classico-edicao-deluxe-steam': ['Clássico Deluxe Edition', votes(900_000, 97)], 'futuro-steam': ['Futuro', votes(50_000, 99), { released: '2027-01-10' }],
   });
   assert.deepEqual(bestGames(games, 'steam'), [{ slug: 'classico-steam', note: '1º · 97% gostaram' }, { slug: 'novo-steam', note: '2º · 97% gostaram' }]);
+  assert.deepEqual([waitingFor(games, 'futuro-steam'), waitingFor(games, 'novo-steam')], ['2027-01-10', undefined]);
   // O pacote conferido à mão entra; o que ninguém conferiu, não.
   const nintendo = catalog({ 'a-switch': ['A', {}, { category: 'bundle' }], 'b-switch-2': ['B', {}], 'c-switch': ['C', {}], 'd-steam': ['D', { portuguese: true }, { category: 'bundle' }] },
     { scores: { 'a-switch': { nota: 90 }, 'b-switch-2': { nota: 97 } } });
