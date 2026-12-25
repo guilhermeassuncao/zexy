@@ -12,12 +12,14 @@ test('jogo vendido como erótico sai pelo nome, pelo endereço ou pela editora',
     { title: 'Triple Trouble: Panty Secrets' }, { title: 'Bad Girls: Wild Desire' }, { title: ' Sugoi Girls: Mighty Mecha' },
     { slug: 'hentai-girls-office-romance-switch' }, { slug: 'my-sexy-boss-office-romance-girls-switch' },
     { slug: 'hidden-pleasure-closer-and-closer-switch' }, { title: 'Very Scary Game', publisher: '17Studio' },
+    { title: 'Negligee', publisher: 'Gamuzumi' }, { slug: 'sakura-succubus-switch' }, { title: 'NEKOPARA Vol. 2' }, { slug: 'ceo-69-edition-beauties-unveiled-2-switch' },
+    { title: "Queen's Blade Re:Build" }, { title: 'Take Me To The Dungeon!!' }, { title: 'Youth Assemble! High School Girl Montage' }, { title: 'House Party' }, { slug: 'house-party-steam' },
   ]) assert.equal(adultProduct(product), true, JSON.stringify(product));
 
   for (const product of [
     { title: 'The Sexy Brutale', slug: 'the-sexy-brutale-switch' }, { title: 'River City Girls', publisher: 'WayForward' },
     { title: 'SpongeBob SquarePants: Battle for Bikini Bottom - Rehydrated' }, { title: 'Jackbox Naughty Pack' },
-    { title: 'Sonic Triple Trouble' }, { title: 'Pants Quest' }, { slug: 'loot-box-simulator-rpg-anime-girls-switch' },
+    { title: 'Sonic Triple Trouble' }, { title: 'Pants Quest' }, { title: 'Pacote Cosmético Súcubo', slug: 'succubus-cosmetic-pack-switch', publisher: '505 Games' }, { title: 'Find the Four-Leaf Clover', publisher: 'MASK' }, { title: 'My Little House Party' }, { title: 'World’s Finest Art: Sleeping Beauties' }, { slug: 'river-city-girls-2-switch' }, { slug: 'loot-box-simulator-rpg-anime-girls-switch' },
     { title: 'Tunic', slug: 'tunic-switch', publisher: null }, {},
   ]) assert.equal(adultProduct(product), false, JSON.stringify(product));
 });

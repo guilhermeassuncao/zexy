@@ -1,5 +1,6 @@
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
+import { adultProduct } from './adulto.mjs';
 import { conditions, memberOf, offerOf, record, refreshMembers, sheetOf, showcase, stillOnSale, withCategory, withoutTwins, withStart } from './loja.mjs';
 import { steam } from './steam.mjs';
 import { xbox } from './xbox.mjs';
@@ -29,7 +30,9 @@ const [previous, history, sheets] = await Promise.all([
   readData(`${key}.json`, { games: [] }), readData(`historico-${key}.json`, {}), readData(`fichas-${key}.json`, {}),
 ]);
 const checkedAt = Date.now();
-const listed = await store.listDeals(checkedAt);
+// Além da classificação que cada loja dá, vale a mesma regra de nomes da Nintendo.
+const allowed = games => games.filter(({ title }) => !adultProduct({ title }));
+const listed = allowed(await store.listDeals(checkedAt));
 if (!listed.length) throw new Error(`Falha: nenhuma oferta válida: ${name}. Os dados publicados foram preservados.`);
 
 const inList = new Set(listed.map(({ id }) => id));
@@ -52,7 +55,7 @@ if (offers.length < available.length) console.log(`${available.length - offers.l
 const lastMembers = previous.members ?? { checkedAt: 0, games: [] };
 let fromCatalog;
 if (store.findMemberDeals && checkedAt - lastMembers.checkedAt > 20 * 3600000) {
-  fromCatalog = await store.findMemberDeals().catch(error => {
+  fromCatalog = await store.findMemberDeals().then(allowed).catch(error => {
     console.warn(`A busca dos descontos de assinante parou (${error.message}) Valem os da última leitura: ${name}.`);
   });
 }

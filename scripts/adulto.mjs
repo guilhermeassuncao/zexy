@@ -3,10 +3,16 @@ import { readFileSync } from 'node:fs';
 // Jogo vendido como erótico não entra no Zexy. Na Steam, quem decide é a classificação da própria loja
 // (`steam.mjs`). A Nintendo não informa a classificação da maior parte do catálogo, por isso a regra olha o nome.
 // "The Sexy Brutale" é um jogo de mistério.
-const words = /-(?:hentai|waifus?|ecchi|oppai|pant(?:y|ies|su)|eroblast|erotic[a-z]*|lewd|nsfw|kinky|sexy(?!-brutale-))-/;
+const words = /-(?:hentai|waifus?|ecchi|oppai|pant(?:y|ies|su)|eroblast|erotic[a-z]*|lewd|nsfw|kinky|nekopara|sexy(?!-brutale-))-/;
+
+// Jogos e séries conferidos um a um: ou a Steam os classifica como conteúdo sexual, ou a capa vende isso. A editora deles
+// tem também jogo comum, e o nome não traz nenhuma das palavras acima. Vale em qualquer lugar do nome.
+const checked = /-(?:beauties-unveiled|sakura-succubus|succubus-(?:hearts|with-guns)|queen-?s-blade|kirakira-stars-idol-project|take-me-to-the-dungeon|seduce-me-the-complete-story|railbreak-dx|pretty-girls-(?:panic|klondike|battle|escape|breakers|rivers|tile-match|speed|pinball|four-kings|2048)|hot-sento-girls|beautiful-office-lady|beautiful-women-around-the-world|heart-pounding-(?:office|uniform|illustration)|(?:cosplay|dreamy|hot-spring|aqua-park)-beauties|beauties-thrilling-shots|high-school-girl-montage|tempting-life-with-my-neighbor|caught-you-looking|street-corner-heartbeat-snaps|secret-photo-memory)-/;
+/** Aqui o nome inteiro é o do jogo: outro jogo pode ter a mesma palavra. */
+const exact = /^-(?:house-party|succubus)(?:-(?:steam|xbox|switch|switch-2))?-$/;
 
 /** Estas editoras só publicam esse tipo de jogo, com nomes que nem sempre dizem isso. */
-const publishers = new Set(['17Studio', 'Pakotime', 'Secret.Games']);
+const publishers = new Set(['17Studio', 'Pakotime', 'Secret.Games', 'Gamuzumi', 'Somequest', 'qureate']);
 
 // O índice da busca só tem o endereço do jogo, sem a editora. As séries delas saem pelo começo do nome,
 // e o restante pela lista abaixo.
@@ -33,7 +39,7 @@ export function adultByDetails({ title, slug, publisher }) {
   return publishers.has(publisher) || [title, slug].some(text => {
     if (typeof text !== 'string') return false;
     const name = plain(text);
-    return words.test(name) || series.test(name);
+    return words.test(name) || series.test(name) || checked.test(name) || exact.test(name);
   });
 }
 
