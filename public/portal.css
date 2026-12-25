@@ -131,7 +131,7 @@ h2 .icon { filter: drop-shadow(0 3px #34133d) }
 .console-tabs { display: flex; align-items: stretch; gap: 3px; min-width: 0; margin-left: auto; overflow-x: auto; scrollbar-width: none }
 .console-tabs button { flex: none; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 43px; padding: 9px 19px; border-bottom: 2px solid transparent; color: var(--muted); font-size: 13px; font-weight: 700; white-space: nowrap }
 .console-tabs button:hover { color: white }
-.console-tabs button[aria-pressed="true"] { color: #e5c5ff; border-bottom-color: #bd82f7 }
+.console-tabs button[aria-pressed="true"] { color: var(--lime); border-bottom-color: var(--lime) }
 .watching .console-tabs { margin-left: 0 }
 .offer-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 27px; align-items: start }
 .offer-layout.filters-hidden { grid-template-columns: minmax(0, 1fr) }
