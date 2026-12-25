@@ -6,5 +6,5 @@
  */
 export const pageLink = (base, path = '') => base === '/' ? `/${path}` : `${base}${path}index.html`;
 
-/** Um arquivo do site montado, como "/_astro/capa.webp" ou "./_astro/capa.webp". @param {string} base @param {string} src */
+/** Um arquivo do site montado, como "/_site/capa.webp" ou "./_site/capa.webp". @param {string} base @param {string} src */
 export const assetLink = (base, src) => src.replace(/^\.?\//, base);

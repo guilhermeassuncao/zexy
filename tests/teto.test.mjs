@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -47,4 +47,14 @@ test('a versão do arquivo muda só quando o conteúdo que vai ao ar muda', () =
   assert.match(a, /^a\.js\?v=[0-9a-f]{10}$/);
   assert.equal(a.split('=')[1], b.split('=')[1]);
   assert.notEqual(b.split('=')[1], c.split('=')[1]);
+});
+
+test('nenhum arquivo fica guardado por muito tempo sem o navegador conferir de novo', () => {
+  // A regra vale também para o "não encontrado" de quem abre o site no meio de uma publicação.
+  const rules = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8').split('\n').filter(line => /^\s*cache-control\s*:/i.test(line));
+  assert.ok(rules.length >= 7);
+  for (const rule of rules) {
+    assert.doesNotMatch(rule, /immutable|stale-while-revalidate/i);
+    assert.ok(Number(rule.match(/max-age=(\d+)/i)?.[1]) <= 600, rule.trim());
+  }
 });

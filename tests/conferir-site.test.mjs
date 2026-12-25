@@ -10,7 +10,7 @@ test('a página sem problemas passa', () => {
   assert.deepEqual(pageProblems(html, 'jogos/zelda/index.html', files), []);
 });
 
-test('o arquivo com cache longo precisa da versão no endereço', () => {
+test('o arquivo que o navegador guarda precisa da versão no endereço', () => {
   const problems = pageProblems('<link rel="stylesheet" href="../../portal.css"><script src="../../jogo.js?v=abc"></script>', 'jogos/zelda/index.html', files);
   assert.equal(problems.length, 2);
   assert.match(problems[0], /portal\.css sem a versão/);

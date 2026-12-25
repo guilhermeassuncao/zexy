@@ -3,20 +3,25 @@
   Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
 
-# Os arquivos de _astro mudam de nome quando o conteúdo muda.
-/_astro/*
-  Cache-Control: public, max-age=31536000, immutable
+# Nada aqui pode ficar guardado por muito tempo ("immutable" ou um ano). Por um ou dois minutos depois de cada
+# publicação, a Cloudflare atende com a versão velha e a nova ao mesmo tempo. Nesse intervalo, a página nova pode receber
+# o arquivo velho, ou um "não encontrado", que também sai com estas regras. Com 5 minutos, o erro se desfaz sozinho.
+# O stale-while-revalidate também fica de fora: ele mostraria o arquivo errado mais uma vez, até dias depois.
 
-# Estes são pedidos com a versão do conteúdo no endereço (src/lib/versao.js), e por isso podem ficar guardados.
+# Os arquivos de _site mudam de nome quando o conteúdo muda (build.assets, em astro.config.mjs).
+/_site/*
+  Cache-Control: public, max-age=300, must-revalidate
+
+# Estes são pedidos com a versão do conteúdo no endereço (src/lib/versao.js): quando mudam, o navegador baixa na hora.
 /portal.css
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=300, must-revalidate
 /portal.js
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=300, must-revalidate
 /seguindo.css
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=300, must-revalidate
 /seguindo.js
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=300, must-revalidate
 /jogo.css
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=300, must-revalidate
 /jogo.js
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=300, must-revalidate

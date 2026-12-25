@@ -1,11 +1,11 @@
 // Confere o site montado antes de ele ir ao ar. Só olha o que não pode falhar: arquivos essenciais, links internos
-// e a versão no endereço dos arquivos que o navegador guarda por um ano.
+// e a versão no endereço dos arquivos que o navegador guarda.
 // Uso: node scripts/conferir-site.mjs dist
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-/** Os arquivos de `public/` com cache longo em `public/_headers`. Sem a versão, o navegador ficaria com a cópia velha. */
+/** Os arquivos de `public/` que o navegador guarda, por `public/_headers`. Sem a versão, ele mostraria a cópia velha. */
 const cached = /(?:href|src)="([^"]*\/(?:portal|seguindo|jogo)\.(?:css|js))(\?[^"]*)?"/g;
 const links = /<a\b[^>]*?\bhref="([^"]*)"/g;
 const essential = ['index.html', '404.html', 'sitemap.xml', 'robots.txt', '_headers', '_redirects', 'portal.css', 'jogo.css'];
