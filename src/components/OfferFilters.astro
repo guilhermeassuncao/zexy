@@ -8,7 +8,7 @@ interface Props {
   location: 'sidebar' | 'drawer';
 }
 const { groups, chosen, location } = Astro.props;
-const valueOf = (key: string) => chosen[key]?.value ?? groups.find(group => group.key === key)!.options[0][0];
+const valueOf = (key: string) => chosen[key]?.value ?? groups.find(group => group.key === key)?.options[0][0] ?? '';
 // A assinatura só existe no Xbox.
 const usesPlans = ['all', 'Xbox'].includes(valueOf('platform'));
 // Estes aparecem com todas as opções à vista. Os outros são caixas de escolha, porque a lista ocuparia a tela.

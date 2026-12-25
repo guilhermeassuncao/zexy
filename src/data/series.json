@@ -224,6 +224,13 @@
     "nome": "Zelda Wiki, linha do tempo",
     "url": "https://zeldawiki.wiki/wiki/Zelda_Timeline"
    }
+  ],
+  "faltam": [
+   "The Legend of Zelda: Twilight Princess",
+   "Phantom Hourglass",
+   "Spirit Tracks",
+   "A Link Between Worlds",
+   "Tri Force Heroes"
   ]
  },
  "mario": {
@@ -725,7 +732,7 @@
   ]
  },
  "pokemon": {
-  "resposta": "Esta lista tem 12 jogos de Pokémon para jogar hoje, 11 no Switch e o Pokopia só no Switch 2. Para começar, vá de Let’s Go, Pikachu! ou Let’s Go, Eevee!, que têm captura simples e a aventura clássica de Kanto. Quem prefere mundo aberto pode ir direto para Scarlet ou Violet.",
+  "resposta": "Esta lista tem 13 jogos pagos de Pokémon, 12 no Switch e o Pokopia só no Switch 2. Para começar, vá de Let’s Go, Pikachu! ou Let’s Go, Eevee!, que têm captura simples e a aventura clássica de Kanto. Quem prefere mundo aberto pode ir direto para Scarlet ou Violet.",
   "comecar": [
    {
     "slug": "pokemon-lets-go-pikachu-switch",
@@ -873,6 +880,16 @@
     "ano_versao": null,
     "tipo": "derivado",
     "texto": "Um Ditto em forma humana reconstrói o mundo e faz amigos, para quem gosta de Animal Crossing."
+   },
+   {
+    "titulo": "Pokkén Tournament DX",
+    "slugs": [
+     "pokken-tournament-dx-switch"
+    ],
+    "ano": 2015,
+    "ano_versao": 2017,
+    "tipo": "derivado",
+    "texto": "Luta em arena entre dois Pokémon, para quem gosta de jogo de luta e de jogar contra alguém."
    }
   ],
   "pacotes": [

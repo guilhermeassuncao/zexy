@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { compactList } from '../src/lib/busca.js';
+import { summaryKey } from '../src/lib/detalhes.js';
 import { filterGroups } from '../src/lib/filtros.js';
 import { bestGames, byFame, dubbedGames, inPortuguese, lists, mostBest, playModes, playTogether } from '../src/lib/listas.js';
 import { platformOf } from '../src/lib/lojas.js';
@@ -45,6 +46,18 @@ test('jogar junto: a loja diz o coop, e na Nintendo vale a outra loja ou a confe
   assert.ok(Object.values(found).every(([, modes]) => modes.split(' ').every(mode => known.has(mode))), 'todo modo tem opção no filtro');
 });
 
+test('jogar junto: o número é de quem se ajuda, e não de quem disputa', () => {
+  const games = catalog({
+    'muitos-xbox': ['Muitos', { same: 8, coop: ['same'], coopSame: 4 }], 'muitos-switch': ['Muitos', { same: 8 }], 'historia-switch': ['História', { same: 8 }],
+    'antigo-steam': ['Antigo', { coop: ['same'], group: true }], 'fora-xbox': ['Fora', { same: 4, coop: ['same'] }],
+  }, { coop: new Set(['historia-switch']), coopPeople: { 'historia-switch': 2 }, hidden: new Set(['fora-xbox']) });
+  const found = Object.fromEntries(playTogether(games).map(({ slug, note, modes }) => [slug, [note, modes.join(' ')]]));
+  assert.deepEqual(found, {
+    'muitos-xbox': ['Coop para 4, até 8 no sofá', 'coop-tela tela tela-4'], 'muitos-switch': ['Coop para 4, até 8 no sofá', 'coop-tela tela tela-4'],
+    'historia-switch': ['Coop para 2, até 8 no sofá', 'coop-tela tela tela-4'], 'antigo-steam': ['Tem modo coop', ''],
+  });
+});
+
 test('português: só o do Brasil, e a voz só depois de conferida', () => {
   const games = catalog({
     'brasil-switch': ['Brasil', { portuguese: true }], 'portugal-switch': ['Portugal', { european: true }], 'nenhum-steam': ['Nenhum', { portuguese: [] }],
@@ -55,6 +68,7 @@ test('português: só o do Brasil, e a voz só depois de conferida', () => {
     'brasil-switch': 'Textos em português', 'dublado-steam': 'Voz e textos em português', 'mudo-steam': 'Textos em português', 'dublado-xbox': 'Textos em português',
   });
   assert.deepEqual(slugs(dubbedGames(games)).sort(), ['dublado-steam', 'so-voz-xbox'], 'a versão sem voz na loja não entra');
+  assert.ok(slugs(dubbedGames({ ...games, voiced: new Set(['brasil-switch']) })).includes('brasil-switch'), 'no Switch, vale a conferência de cada um');
 });
 
 test('os melhores: pouca avaliação não passa na frente, e cada jogo aparece uma vez', () => {
@@ -63,8 +77,17 @@ test('os melhores: pouca avaliação não passa na frente, e cada jogo aparece u
     'classico-edicao-deluxe-steam': ['Clássico Deluxe Edition', votes(900_000, 97)], 'futuro-steam': ['Futuro', votes(50_000, 99), { released: '2027-01-10' }],
   });
   assert.deepEqual(bestGames(games, 'steam'), [{ slug: 'classico-steam', note: '1º · 97% gostaram' }, { slug: 'novo-steam', note: '2º · 97% gostaram' }]);
-  const nintendo = catalog({ 'a-switch': ['A', {}], 'b-switch-2': ['B', {}], 'c-switch': ['C', {}] }, { scores: { 'a-switch': { nota: 90 }, 'b-switch-2': { nota: 97 } } });
+  // O pacote conferido à mão entra; o que ninguém conferiu, não.
+  const nintendo = catalog({ 'a-switch': ['A', {}, { category: 'bundle' }], 'b-switch-2': ['B', {}], 'c-switch': ['C', {}], 'd-steam': ['D', { portuguese: true }, { category: 'bundle' }] },
+    { scores: { 'a-switch': { nota: 90 }, 'b-switch-2': { nota: 97 } } });
+  assert.deepEqual(inPortuguese(nintendo), []);
   assert.deepEqual(bestGames(nintendo, 'nintendo').map(({ note }) => note), ['1º · nota 97 da crítica', '2º · nota 90 da crítica']);
+  // No Switch, fica a edição de nota maior. Nas outras lojas, a comum, mesmo quando a outra tem nome próprio.
+  const editions = catalog({ 'e-switch-2': ['E', {}], 'e-switch': ['E', {}], 'g-xbox': ['G', { rating: { score: 4.8, count: 3000 } }],
+    'g-expansao-xbox': ['G Expansão', { rating: { score: 4.8, count: 3100 } }], 'pacote-xbox': ['Pacote', { rating: { score: 5, count: 9000 } }] },
+  { scores: { 'e-switch-2': { nota: 86 }, 'e-switch': { nota: 91 } }, sameAs: { 'g expansao': 'g' }, mixed: new Set(['pacote-xbox']) });
+  assert.deepEqual(slugs(bestGames(editions, 'nintendo')), ['e-switch']);
+  assert.deepEqual(slugs(bestGames(editions, 'xbox')), ['g-xbox']);
 });
 
 test('a página e o navegador leem a mesma lista', () => {
@@ -96,8 +119,9 @@ test('os textos das listas cabem no resultado da busca', () => {
 const editions = { ...read('historico.json'), ...read('historico-xbox.json'), ...read('historico-steam.json') };
 
 test('o que foi conferido à mão aponta para jogos que existem', () => {
-  const { coopSwitch, notasSwitch, dublados } = read('listas.json');
-  for (const slug of [...coopSwitch, ...Object.keys(notasSwitch)]) assert.ok(editions[slug]?.category === 'game', slug);
+  const { coopSwitch, notasSwitch, dublados, dubladosSwitch, pessoasNoCoop, mesmoJogo, pacotes, foraDasListas, foraDosMelhores } = read('listas.json');
+  for (const name of Object.entries(mesmoJogo).flat()) assert.equal(summaryKey(name), name);
+  for (const slug of [...coopSwitch, ...dubladosSwitch, ...Object.keys(pessoasNoCoop), ...pacotes, ...foraDasListas, ...foraDosMelhores, ...Object.keys(notasSwitch)]) assert.ok(['game', 'bundle'].includes(editions[slug]?.category), slug);
   for (const { nota } of Object.values(notasSwitch)) assert.ok(nota >= 80 && nota <= 100);
   assert.ok(Object.keys(notasSwitch).length >= mostBest, 'a lista promete os 100 melhores');
   assert.equal(new Set(dublados).size, dublados.length);

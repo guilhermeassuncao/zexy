@@ -10,12 +10,13 @@ interface Props {
   productType: string;
   facts: { label: string; value: string }[];
   themes: { slug: string; label: string }[];
+  /** A página com todos os jogos da série deste. */ series?: { path: string; label: string };
   igdb?: GameEditorial;
   /** Só na Nintendo, e nem todo jogo traz todos os campos. */
   details: { modes?: string[]; onlineFeatures?: string[]; portugueseBR?: boolean; switch2Compatibility?: string | null;
     players?: { system: string | null; local: string | null; online: string | null } };
 }
-const { product, store, platform, productType, facts, themes, igdb, details } = Astro.props;
+const { product, store, platform, productType, facts, themes, series, igdb, details } = Astro.props;
 const list = new Intl.ListFormat('pt-BR');
 // A loja manda alguns itens só com o código ("3001"), que não diz nada a quem lê.
 const named = (labels: string[] = []) => labels.filter(label => !/^\d+$/.test(label));
@@ -58,6 +59,7 @@ function formatDuration(minutes: number) {
       <div><dt>Plataforma</dt><dd>{platform}</dd></div>
       <div><dt>Tipo de produto</dt><dd>{productType}</dd></div>
       {themes.length > 0 && <div><dt>Gênero</dt><dd class="genre-links">{themes.map(({ slug, label }) => <a href={`../../promocoes/${slug}/index.html`}>{label}</a>)}</dd></div>}
+      {series && <div><dt>Série</dt><dd class="genre-links"><a href={`../..${series.path}index.html`}>{series.label}</a></dd></div>}
       {facts.map(({ label, value }) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
       {features.map(([label, value]) => value && <div><dt>{label}</dt><dd>{value}</dd></div>)}
     </dl>

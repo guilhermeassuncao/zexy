@@ -415,6 +415,7 @@ footer .i-down { transform: rotate(180deg) }
 }
 @media (max-width: 375px) {
   .frame { width: calc(100% - 24px) }
+  .offers .list-tabs { margin-inline: -12px; padding-inline: 12px }
   nav { gap: 2px }
   .primary { padding-inline: 11px; font-size: 13px }
   .hero-copy p { font-size: 13px }
@@ -503,7 +504,7 @@ h1#offers-title .i-pad { color: #c398ff }
   .list-lead { margin: -2px 0 12px; font-size: 14px }
   .fact { margin: -6px 0 11px; font-size: 12px }
   /* No celular, as escolhas correm para o lado, como as abas dos consoles. */
-  .list-tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: -4%; padding-inline: 4%; scrollbar-width: none }
+  .list-tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none }
   .list-tabs > * { flex: none; padding-inline: 13px; font-size: 13px }
   :is(.cover, .sale-cover) .needs-game { padding: 0 8px 3px 10px; font-size: 20px; line-height: 22px }
 }

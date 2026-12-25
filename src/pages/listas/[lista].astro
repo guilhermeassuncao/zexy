@@ -5,7 +5,7 @@ import Vitrine from '../../components/Vitrine.astro';
 import Portal from '../../layouts/Portal.astro';
 import { pageSize } from '../../lib/busca.js';
 import { pageLink } from '../../lib/enderecos.js';
-import { playModes } from '../../lib/listas.js';
+import { mostBest, playModes } from '../../lib/listas.js';
 import { getLists } from '../../lib/montar-listas';
 import { breadcrumbSchema, listSchema, siteTitle } from '../../lib/seo.js';
 import { oldestUpdate, updatedAt } from '../../lib/vitrine';
@@ -16,14 +16,16 @@ export async function getStaticPaths() {
 }
 
 const { list, siblings } = Astro.props;
-const { path, heading, games, store } = list;
+const { path, heading, games, store, total, onSale } = list;
 const count = (value: number) => value.toLocaleString('pt-BR');
+// A lista dos cem melhores aparece inteira. As outras têm milhares de cartões e vão por páginas.
+const size = games.length <= mostBest ? mostBest : pageSize;
 ---
 <Portal base="../../" seo={{ path, store, title: siteTitle(list.title), description: list.description,
-  schema: [breadcrumbSchema([['Listas de jogos', '/listas/'], [heading, path]]), listSchema(games.slice(0, pageSize))] }}>
-  <Vitrine base="../../" title={heading} games={games} source={`listas/${list.slug}`} order={list.order} modes={list.modes} search={list.start} updatedAt={store ? updatedAt[store.key] : oldestUpdate}>
+  schema: [breadcrumbSchema([['Listas de jogos', '/listas/'], [heading, path]]), listSchema(games.slice(0, size))] }}>
+  <Vitrine base="../../" title={heading} games={games} source={`listas/${list.slug}`} order={list.order} modes={list.modes} size={size} perStore={total < games.length} search={list.start} updatedAt={store ? updatedAt[store.key] : oldestUpdate}>
     <Fragment slot="lead">
-      <p class="list-lead">{list.lead(count(games.length), count(list.onSale))}</p>
+      <p class="list-lead">{list.lead(count(total))}{onSale > 0 && <span data-on-sale>{` ${count(onSale)} ${onSale === 1 ? 'está' : 'estão'} em promoção agora.`}</span>}</p>
       {list.modes && <div class="list-tabs" role="group" aria-label="Como jogar">
         <button type="button" data-quick-mode="" aria-pressed="true">Todos</button>
         {playModes.map(([value, label]) => <button type="button" data-quick-mode={value} aria-pressed="false">{label}</button>)}

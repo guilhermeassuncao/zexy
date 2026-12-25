@@ -7,7 +7,7 @@
   const nextPage = find('#next-offers');
   const pageLinks = find('#page-numbers');
   const pageSize = Number(pages.dataset.size);
-  const { offers, totalOffers, examples = [], checkedAt, release, root = './', start = {}, bySaving, source } = JSON.parse(find('#offer-data').textContent);
+  const { offers, totalOffers, examples = [], checkedAt, release, root = './', start = {}, bySaving, source, unit } = JSON.parse(find('#offer-data').textContent);
   // Fora da página inicial, a lista já abre com um recorte: um console, um gênero, um preço máximo ou uma lista própria (`source`),
   // que traz também os jogos fora de promoção.
   const isHome = root === './';
@@ -85,6 +85,8 @@
     for (const game of all) {
       if (game.end > now) continue;
       Object.assign(game, { price: game.regularPrice, discount: 0, endsAt: null, end: Infinity });
+      // A frase do alto conta as promoções do dia da coleta, e deixou de valer.
+      document.querySelector('[data-on-sale]')?.remove();
       grid.querySelector(`[data-slug="${game.slug}"]`)?.remove();
     }
   }
@@ -279,7 +281,7 @@
     toggleFilters.querySelector('span').textContent = sidebarExpanded ? 'Ocultar filtros' : 'Mostrar filtros';
   }
 
-  const countOf = total => `${number.format(total)} ${source ? 'jogo' : 'oferta'}${total === 1 ? '' : 's'}`;
+  const countOf = total => `${number.format(total)} ${unit[total === 1 ? 0 : 1]}`;
 
   function renderDraftFilters() {
     if (!showsXbox(draftFilters.platform)) draftFilters.plan = '';
@@ -289,7 +291,8 @@
       apply.textContent = source ? 'Ver jogos' : 'Ver ofertas';
       return;
     }
-    apply.textContent = `Ver ${countOf(matchingGames(draftFilters).length)}`;
+    // Uma escolha que abre a página inicial não tem conta aqui: esta página só conhece os próprios jogos.
+    apply.textContent = source && !fitsPage(draftFilters) ? 'Ver ofertas' : `Ver ${countOf(matchingGames(draftFilters).length)}`;
   }
 
   function focusFilterToggle() {
@@ -363,12 +366,17 @@
     sort.disabled = !waitingForOffers && !total && !term;
     syncFilterControls(sidebar, filters);
     const tabs = [...document.querySelectorAll('[data-console]')];
-    // O filtro Nintendo acende as abas dos dois consoles.
-    const chosen = tab => tab.dataset.console === platform || (platform !== 'all' && onPlatform(tab.dataset.console, platform));
+    // O filtro Nintendo acende as abas dos dois consoles, menos na lista que tem uma aba para os dois juntos.
+    const exact = tabs.some(tab => tab.dataset.console === platform);
+    const chosen = tab => exact ? tab.dataset.console === platform : platform !== 'all' && onPlatform(tab.dataset.console, platform);
     const chosenTab = tabs.find(chosen);
     const changedTab = chosenTab?.getAttribute('aria-pressed') !== 'true';
     for (const tab of tabs) tab.setAttribute('aria-pressed', String(chosen(tab)));
-    for (const button of quickModes) button.setAttribute('aria-pressed', String(button.dataset.quickMode === filters.mode));
+    for (const button of quickModes) {
+      const on = button.dataset.quickMode === filters.mode;
+      if (on && button.getAttribute('aria-pressed') !== 'true') button.parentElement.scrollLeft = button.offsetLeft - button.parentElement.offsetLeft - 60;
+      button.setAttribute('aria-pressed', String(on));
+    }
     choose.dataset.store = platform === 'all' ? 'all' : onPlatform(platform, 'Nintendo') ? 'nintendo' : platform.toLowerCase();
     choose.querySelector('.store-name').textContent = { all: 'Lojas', nintendo: 'Nintendo', xbox: 'Xbox', steam: 'Steam' }[choose.dataset.store];
     const filterCount = Object.keys(filters).filter(key => filters[key] !== defaultFilters[key]).length;
@@ -389,6 +397,8 @@
       : term && watching ? 'Buscando no catálogo' : summary;
     retryOffers.hidden = !waitingForOffers || catalogState !== 'error';
     empty.hidden = waitingForOffers || total > 0 || (watching && !term);
+    empty.querySelector('p').textContent = filters.mode === 'tela-4' && platform === 'Steam'
+      ? 'A Steam não informa quantas pessoas jogam no mesmo PC. Escolha “Na mesma tela” para ver os jogos dela.' : 'Tente outro nome ou altere os filtros.';
     if (waitingForOffers) {
       find('.watch-results').hidden = find('#watch-intro').hidden = true;
       return;

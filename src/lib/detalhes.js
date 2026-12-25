@@ -5,9 +5,10 @@ import { stores } from './lojas.js';
 // Os dados saem de src/data/detalhes-<loja>.json, gravados por scripts/detalhes.mjs.
 /**
  * `portuguese` diz só que há português (Nintendo) ou o que está em português (Xbox e Steam). Sem ele, a loja não lista idiomas.
+ * `coopSame` é quantos se ajudam no mesmo aparelho, quando esse número é menor que o total de `same`.
  * `same`, `near` e `online` são quantos jogam no mesmo aparelho, com outro console por perto e pela internet; `true` é sem o número.
  * @typedef {{ id: string, readAt: string, portuguese?: boolean | string[], european?: boolean, alone?: boolean, corrected?: boolean, same?: number | boolean,
- *   near?: number | boolean, online?: number | boolean, group?: boolean, coop?: string[], cross?: boolean, developer?: string, size?: number, style?: string[],
+ *   near?: number | boolean, online?: number | boolean, group?: boolean, coop?: string[], coopSame?: number, cross?: boolean, developer?: string, size?: number, style?: string[],
  *   deck?: string, rating?: { score?: number, percent?: number, count: number }, square?: string }} Facts
  * @typedef {{ icon: 'chat' | 'pad' | 'bag' | 'star' | 'steam', question: string, answer: string, note?: string }} Card
  */

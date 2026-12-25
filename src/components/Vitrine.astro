@@ -21,28 +21,37 @@ interface Props {
   /** O arquivo com a lista inteira, como "catalogo/a", quando ela traz também jogos fora de promoção. */ source?: string;
   /** O nome da ordem em que a lista abre. */ order?: string;
   /** Mostra o filtro de jogar junto. */ modes?: boolean;
+  /** Quantos cartões por página. */ size?: number;
+  /** O mesmo jogo tem um cartão para cada loja e edição: a conta é de opções, e não de jogos. */ perStore?: boolean;
   /** Primeiro quem mais baixou em reais. */ bySaving?: boolean;
   /** O dia dos preços, em AAAA-MM-DD. */ updatedAt?: string;
 }
-const { base = './', title, games, filtersFrom = games, search = '', source, order = 'Destaques', modes = false, bySaving, updatedAt = oldestUpdate } = Astro.props;
+const { base = './', title, games, filtersFrom = games, search = '', source, order = 'Destaques', modes = false, size = pageSize, perStore = false, bySaving, updatedAt = oldestUpdate } = Astro.props;
 const home = base === './';
 const Title = home ? 'h2' : 'h1';
-const groups = filterGroups({
+const everyGroup = filterGroups({
   genres: [...new Set(filtersFrom.flatMap(game => game.genres))].sort((a, b) => a.localeCompare(b, 'pt-BR')),
   plans: planOrder.filter(plan => filtersFrom.some(game => game.plans.includes(plan))),
   categories: categoryOptions(filtersFrom),
   modes: modes ? playModes : [], fullPrice: Boolean(source),
 });
-const chosen = chosenFilters(search, groups);
+const chosen = chosenFilters(search, everyGroup);
+// A lista própria de uma loja só tem os jogos dela: as outras plataformas sairiam da página, e o tipo tem uma opção só.
+const onlyStore = source ? chosen.platform?.value : undefined;
+const groups = everyGroup.map(group => group.key === 'platform' && onlyStore
+  ? { ...group, options: group.options.filter(([value]) => value === onlyStore || (onlyStore === 'Nintendo' && value.startsWith('Switch'))) } : group)
+  .filter(({ key, options }) => options.length > (key === 'category' ? 2 : 1));
 const platform = chosen.platform?.value ?? 'all';
-const total = `${games.length.toLocaleString('pt-BR')} ${source ? 'jogo' : 'oferta'}${games.length === 1 ? '' : 's'}`;
-const first = games.slice(0, pageSize);
+const unit = perStore ? ['opção', 'opções'] : source ? ['jogo', 'jogos'] : ['oferta', 'ofertas'];
+const total = `${games.length.toLocaleString('pt-BR')} ${unit[games.length === 1 ? 0 : 1]}`;
+const first = games.slice(0, size);
 const data = JSON.stringify({
   offers: first.map(game => ({ ...game, cover: assetLink(base, game.cover), smallCover: assetLink(base, game.smallCover) })),
-  totalOffers: games.length, checkedAt, release, root: base, source, bySaving,
+  totalOffers: games.length, checkedAt, release, root: base, source, unit, bySaving,
   start: Object.fromEntries(Object.entries(chosen).map(([key, { value }]) => [key, value])),
 }).replace(/</g, '\\u003c');
-const tabs = [['all', 'Todos'], ['Switch', 'Switch', 'switch'], ['Switch 2', 'Switch 2', 'switch'], ['Xbox', 'Xbox', 'xbox'], ['Steam', 'Steam', 'steam']] as const;
+const everyTab = [['all', 'Todos'], ['Switch', 'Switch', 'switch'], ['Switch 2', 'Switch 2', 'switch'], ['Xbox', 'Xbox', 'xbox'], ['Steam', 'Steam', 'steam']] as const;
+const tabs = !onlyStore ? everyTab : onlyStore === 'Nintendo' ? [['Nintendo', 'Todos'], everyTab[1], everyTab[2]] as const : [];
 ---
 <section class="frame offers" id="ofertas" aria-labelledby="offers-title">
   <script id="offer-data" type="application/json" is:inline set:html={data}></script>
@@ -69,10 +78,10 @@ const tabs = [['all', 'Todos'], ['Switch', 'Switch', 'switch'], ['Switch 2', 'Sw
     <button type="button" id="open-filters" class="filter-toggle" aria-haspopup="dialog" aria-controls="offer-filter-drawer">
       <Icon name="filter" size={15} />Filtros<b id="filter-count" hidden></b>
     </button>
-    <div class="console-tabs" role="group" aria-label="Plataforma">
+    {tabs.length > 0 && <div class="console-tabs" role="group" aria-label="Plataforma">
       {tabs.map(([value, label, icon]) => <button type="button" data-console={value}
-        aria-pressed={String(value === platform || (platform === 'Nintendo' && value.startsWith('Switch')))}>{icon && <Icon name={icon} size={15} />}{label}</button>)}
-    </div>
+        aria-pressed={String(value === platform || (!onlyStore && platform === 'Nintendo' && value.startsWith('Switch')))}>{icon && <Icon name={icon} size={15} />}{label}</button>)}
+    </div>}
   </div>
   <div class="offer-layout">
     <aside id="offer-sidebar" aria-label="Filtros de ofertas">
@@ -111,7 +120,7 @@ const tabs = [['all', 'Todos'], ['Switch', 'Switch', 'switch'], ['Switch 2', 'Sw
       <div class="grid" id="grid">
         {first.map((game, i) => <OfferCard game={game} eager={i < 4} base={base} />)}
       </div>
-      <nav id="offer-pages" data-size={pageSize} aria-label="Páginas da lista" hidden>
+      <nav id="offer-pages" data-size={size} aria-label="Páginas da lista" hidden>
         <button type="button" id="previous-offers">Anterior</button>
         <ol id="page-numbers"></ol>
         <span id="offer-page" class="sr-only" aria-live="polite"></span>

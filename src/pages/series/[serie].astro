@@ -76,20 +76,42 @@ const checkedOn = checked.conferidoEm.split('-').reverse().join('/');
     setInterval(refresh, 60000);
 
     const list = document.querySelector('[data-games]');
-    const pick = (group, choose) => group?.addEventListener('click', event => {
-      const button = event.target.closest('button');
-      if (!button) return;
-      for (const other of group.children) other.setAttribute('aria-pressed', String(other === button));
-      choose(button.value);
-    });
-    pick(document.querySelector('[data-order]'), value => {
+    const address = new URL(location.href);
+    // A escolha fica no endereço, e a ficha do jogo volta para a lista do jeito que ela estava.
+    const pick = (group, name, choose) => {
+      if (!group) return;
+      const select = button => {
+        for (const other of group.children) other.setAttribute('aria-pressed', String(other === button));
+        choose(button.value);
+      };
+      group.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        select(button);
+        if (button === group.firstElementChild) address.searchParams.delete(name);
+        else address.searchParams.set(name, button.value);
+        history.replaceState(history.state, '', address);
+      });
+      const saved = [...group.children].find(button => button.value === address.searchParams.get(name));
+      if (saved) select(saved);
+    };
+    pick(document.querySelector('[data-order]'), 'ordem', value => {
       // Quem não tem lugar na história vai para o fim, na ordem de lançamento.
       const place = item => value === 'story' ? Number(item.dataset.story ?? 1000) * 100 + Number(item.dataset.release) : Number(item.dataset.release);
       list.append(...[...list.children].sort((a, b) => place(a) - place(b)));
     });
-    pick(document.querySelector('[data-groups]'), value => {
+    pick(document.querySelector('[data-groups]'), 'tipo', value => {
       for (const item of list.children) item.hidden = Boolean(value) && item.dataset.group !== value;
     });
+    // Quem volta da ficha cai no cartão de onde saiu.
+    const back = address.searchParams.get('voltar');
+    if (back) {
+      address.searchParams.delete('voltar');
+      history.replaceState(history.state, '', address);
+      const card = [...list.querySelectorAll('a')].find(link => new URL(link.href).pathname.split('/')[2] === back)?.closest('li');
+      card?.scrollIntoView({ block: 'center' });
+      card?.querySelector('h3 a').focus({ preventScroll: true });
+    }
   }
 </script>
 <style>
@@ -102,15 +124,16 @@ const checkedOn = checked.conferidoEm.split('-').reverse().join('/');
   .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 16px; margin: 0; padding: 0; list-style: none; }
   .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .story { columns: 3 280px; column-gap: 32px; margin: 0; padding: 0 0 0 26px; }
-  .story li { break-inside: avoid; padding: 9px 0; border-bottom: 1px solid var(--rule); line-height: 1.4; }
+  .story li { break-inside: avoid; border-bottom: 1px solid var(--rule); line-height: 1.4; }
   .story li::marker { color: var(--lime); font-weight: 700; }
+  .story a { display: inline-block; padding: 10px 0; }
   .story a:hover { color: var(--lime); }
   .story small { color: var(--muted); font-size: 13px; }
   .missing { max-width: 90ch; margin: 26px 0 0; color: #cbbfdd; font-size: 15px; line-height: 1.6; }
   .sources { max-width: 110ch; margin: 28px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
   .sources a { text-decoration: underline; text-underline-offset: 3px; }
-  @media (max-width: 1180px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 860px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .three li:last-child { grid-column: 1 / -1; } }
-  @media (max-width: 580px) { .cards { grid-template-columns: minmax(0, 1fr); gap: 16px; } section { margin-top: 36px; } .answer { font-size: 17px; } .list-tabs { margin-inline: 0; padding-inline: 0; } }
+  @media (max-width: 1280px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 920px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .three li:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 600px) { .cards { grid-template-columns: minmax(0, 1fr); gap: 16px; } section { margin-top: 36px; } .answer { font-size: 17px; } .list-tabs { margin-inline: 0; padding-inline: 0; } }
   :global(.guide article .game-lists) { width: auto; margin-top: 44px; padding: 0; }
 </style>

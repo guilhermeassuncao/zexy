@@ -38,6 +38,7 @@ import { needsGame, typeLabels } from '../../lib/tipos.js';
 import { breadcrumbSchema, gameSeo, pickHighlights, priceAnswer, productSchema } from '../../lib/seo.js';
 import { physicalOffers } from '../../lib/shopee.js';
 import { filterGenres, saleThemes } from '../../lib/temas.js';
+import { seriesOf } from '../../lib/series';
 import { getOffers } from '../../lib/vitrine';
 import { relatedGames } from '../../../scripts/relacionados.mjs';
 import { store } from '../../../scripts/eshop.mjs';
@@ -326,7 +327,7 @@ const gameScript = `../../${versioned('jogo.js')}`;
       <div class="frame game-main">
         <SobreJogo summary={about} cards={cards} />
         <PriceHistory points={timeline} checkedAt={edition.checkedAt} corrections={corrections} store={shop} answer={answer} />
-        <GameDetails product={product} store={shop} platform={edition.consoles?.join(', ') ?? consoleName} productType={productType} facts={facts} themes={themes} igdb={igdb} details={rest} />
+        <GameDetails product={product} store={shop} platform={edition.consoles?.join(', ') ?? consoleName} productType={productType} facts={facts} themes={themes} series={seriesOf.get(slug!)} igdb={igdb} details={rest} />
         {similar.length > 0 && <section class="game-section" id="outros-jogos" aria-labelledby="similar-title">
           <div class="similar-heading">
             <h2 id="similar-title"><Icon name="pad" size={26} />{theme ? 'Parecidos em promoção' : `Mais promoções de ${platform}`}</h2>

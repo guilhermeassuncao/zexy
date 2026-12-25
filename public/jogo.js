@@ -7,8 +7,7 @@
   if (back && from?.origin === location.origin && (isHome || isList)) {
     const slug = document.body.dataset.slug;
     const target = isHome ? new URL(back.href) : new URL(from.pathname, from.origin);
-    const onSeries = from.pathname.startsWith('/series/');
-    if (onSeries || /^\/(?:catalogo|listas)\//.test(from.pathname)) back.lastChild.textContent = ' Voltar à lista';
+    if (/^\/(?:catalogo|listas|series)\//.test(from.pathname)) back.lastChild.textContent = ' Voltar à lista';
     let source = from.searchParams;
     try {
       const saved = JSON.parse(sessionStorage.getItem('zexy-voltar'));
@@ -23,8 +22,7 @@
     for (const name of ['busca', 'console', 'modo', 'desconto', 'genero', 'assinatura', 'tipo', 'preco', 'ordem', 'pagina']) {
       if (source.has(name)) target.searchParams.set(name, source.get(name));
     }
-    // A página de uma série mostra todos os jogos de uma vez, e não procura o cartão pelo endereço.
-    if (slug && !onSeries) target.searchParams.set('voltar', slug);
+    if (slug) target.searchParams.set('voltar', slug);
     back.href = target.href;
   }
   const copy = document.querySelector('.copy-link');

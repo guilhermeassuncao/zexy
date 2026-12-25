@@ -30,11 +30,11 @@ const definitions: Series[] = [
     description: 'Todos os jogos do Mario para Switch e Switch 2: aventura, Kart, festa e RPG. Veja qual comprar primeiro e quanto custa na eShop e em caixa.',
     groups: ['Aventura', 'Kart e esportes', 'Festa', 'RPG', 'Turma do Mario'] },
   { slug: 'pokemon', path: '/series/pokemon/', label: 'Jogos de Pokémon', heading: 'Jogos de Pokémon no Switch e no Switch 2', store: stores.nintendo,
-    title: 'Jogos de Pokémon no Switch e Switch 2: lista completa',
+    title: 'Jogos de Pokémon no Switch e Switch 2: lista em ordem',
     description: 'Os jogos de Pokémon para Switch e Switch 2: por onde começar, a diferença entre as versões e quanto custa cada um na eShop e em caixa.' },
   { slug: 'resident-evil', path: '/series/resident-evil/', label: 'Resident Evil em ordem', heading: 'Resident Evil em ordem',
     title: 'Ordem dos jogos de Resident Evil: qual jogar primeiro',
-    description: 'A ordem de Resident Evil pelo lançamento e pela história, por onde começar e quanto custa cada jogo no Switch 2, no Xbox, na Steam e em caixa.' },
+    description: 'A ordem de Resident Evil pelo lançamento e pela história, por onde começar e quanto custa cada jogo no Switch, no Xbox, na Steam e em caixa.' },
 ];
 
 /** A caixa mais barata entre as páginas do jogo, com o console dela. */
@@ -76,6 +76,10 @@ async function buildSeries(): Promise<FullSeries[]> {
     };
   });
 }
+
+/** A página da série de cada jogo, para o link da ficha. */
+export const seriesOf = new Map(definitions.flatMap(({ slug, path, label }) => (data as unknown as Record<string, SeriesData>)[slug].jogos
+  .flatMap(({ slugs }) => slugs.map(game => [game, { path, label }] as const))));
 
 let series: ReturnType<typeof buildSeries> | undefined;
 export const getSeries = () => {

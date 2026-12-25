@@ -4,23 +4,27 @@ import steamFacts from '../data/detalhes-steam.json';
 import xboxFacts from '../data/detalhes-xbox.json';
 import type { Facts } from './detalhes.js';
 import { editions } from './edicoes';
-import { lists as definitions, type Catalog, type List } from './listas.js';
+import { lists as definitions, nameOf, type Catalog, type List } from './listas.js';
 import { getSeries } from './series';
 import { getGames, type ListedGame } from './vitrine';
 
 // As listas de `listas.js` com os jogos, os preços e as capas do dia.
-export type FullList = List & { games: ListedGame[]; onSale: number };
+/** `total` conta cada jogo uma vez, mesmo com um cartão para cada loja e edição. */
+export type FullList = List & { games: ListedGame[]; total: number; onSale: number };
 
 const catalog: Catalog = {
   editions, facts: { ...nintendoFacts, ...xboxFacts, ...steamFacts } as Record<string, Facts>, scores: checked.notasSwitch,
   dubbed: new Set(checked.dublados), coop: new Set(checked.coopSwitch), today: new Date().toISOString().slice(0, 10),
+  voiced: new Set(checked.dubladosSwitch), coopPeople: checked.pessoasNoCoop, sameAs: checked.mesmoJogo,
+  packs: new Set(checked.pacotes), hidden: new Set(checked.foraDasListas), mixed: new Set(checked.foraDosMelhores),
 };
 
 async function buildLists(): Promise<FullList[]> {
   const known = await getGames();
   return definitions.map(list => {
     const games = list.picks(catalog).flatMap(({ slug, note, modes }) => known.has(slug) ? [{ ...known.get(slug)!, note, ...(list.modes && { modes }) }] : []);
-    return { ...list, games, onSale: games.filter(game => game.price < game.regularPrice).length };
+    const count = (some: ListedGame[]) => new Set(some.map(({ slug }) => nameOf(catalog, slug))).size;
+    return { ...list, games, total: count(games), onSale: count(games.filter(game => game.price < game.regularPrice)) };
   });
 }
 
@@ -35,7 +39,7 @@ export async function getListCards() {
   const all = [
     ...(await getSeries()).map(({ path, label, games, start }) => ({ path, label, total: games.length,
       covers: [...start.map(({ game }) => game), ...games].map(({ name, smallCover }) => ({ name, cover: smallCover })) })),
-    ...(await getLists()).map(({ path, label, games }) => ({ path, label, total: games.length, covers: games.slice(0, 60).map(({ title, smallCover }) => ({ name: title, cover: smallCover })) })),
+    ...(await getLists()).map(({ path, label, games, total }) => ({ path, label, total, covers: games.slice(0, 60).map(({ title, smallCover }) => ({ name: title, cover: smallCover })) })),
   ];
   const used = new Set<string>();
   const cards = all.map(({ covers, ...card }) => {
