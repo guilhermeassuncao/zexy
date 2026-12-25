@@ -23,6 +23,7 @@ const Content = inline ? 'div' : 'form';
       <button type="button" id="telegram-check" hidden>Verificar conexão</button>
       <button type="button" id="telegram-disconnect" hidden>Desconectar Telegram</button>
     </section>
+    <slot />
     <button type="button" id="logout" hidden>Sair da conta</button>
     <p id="account-status" role="status"></p>
     {!inline && <div class="account-links">
@@ -44,10 +45,23 @@ const Content = inline ? 'div' : 'form';
   .inline-account #telegram{margin-top:0;padding-top:0;border:0}
   .inline-account #telegram-title{display:none}
   .inline-account #account-status:empty{margin:0}
-  .dashboard-account #account-info{margin-bottom:16px}
-  .dashboard-account #telegram{margin-top:18px;padding-top:16px;border-top:1px solid #5a4077;scroll-margin-top:90px}
-  .dashboard-account #telegram-title{display:block;font-size:18px}
-  .dashboard-account #logout{margin-left:0;padding-left:0;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+  /* Em Minha conta, a sessão fica de um lado e os avisos do outro. Sem login, os passos ocupam o lugar dos avisos. */
+  .dashboard-account > div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);grid-template-rows:auto auto auto 1fr;column-gap:clamp(24px,4vw,56px);justify-items:start}
+  .dashboard-account > div > *{grid-column:1}
+  .dashboard-account #account-title{font-size:clamp(26px,2.6vw,34px)}
+  .dashboard-account #account-info{margin-bottom:14px}
+  .dashboard-account #telegram,.dashboard-account > div > :global(ol){grid-area:1/2/5/3;width:100%;margin:0;padding:0 0 0 clamp(24px,4vw,56px);border:0;border-left:1px solid #5a4077;scroll-margin-top:90px}
+  .dashboard-account #telegram:not([hidden]) ~ :global(ol){display:none}
+  .dashboard-account #telegram-title{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:20px}
+  .dashboard-account #telegram[data-state=connected] #telegram-title::after{content:'Ligado';padding:3px 9px 4px;border-radius:5px;background:var(--lime);color:#100b1d;font-size:12px;font-weight:800}
+  .dashboard-account #telegram:is([data-state=unlinked],[data-state=linking]) #telegram-title::after{content:'Desligado';padding:3px 9px 4px;border-radius:5px;background:#ffb52e;color:#2b1600;font-size:12px;font-weight:800}
+  .dashboard-account #telegram-status{max-width:62ch;font-size:15px}
+  .dashboard-account #telegram-disconnect{padding-left:0;font-size:14px}
+  .dashboard-account #logout{margin:0;padding:0;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+  @media(max-width:760px){
+    .dashboard-account > div{display:block}
+    .dashboard-account #telegram,.dashboard-account > div > :global(ol){margin-top:18px;padding:18px 0 0;border-left:0;border-top:1px solid #5a4077}
+  }
   .primary{font-size:15px;min-height:42px;padding:12px 15px}
   #logout{display:block;margin:14px auto 0;color:#dfbeff;padding:8px}
   #telegram{margin-top:18px;padding-top:14px;border-top:1px solid #62447c}

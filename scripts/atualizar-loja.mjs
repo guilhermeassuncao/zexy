@@ -1,6 +1,6 @@
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
-import { conditions, memberOf, offerOf, record, refreshMembers, sheetOf, showcase, stillOnSale, withStart } from './loja.mjs';
+import { conditions, memberOf, offerOf, record, refreshMembers, sheetOf, showcase, stillOnSale, withCategory, withStart } from './loja.mjs';
 import { steam } from './steam.mjs';
 import { xbox } from './xbox.mjs';
 
@@ -62,9 +62,14 @@ const newMembers = slugged.slice(offers.length);
 const deals = withStart(slugged.slice(0, offers.length), previous.games, checkedAt);
 console.log(`${deals.length} promoções ativas, ${kept.length} confirmadas só na página do jogo, ${confirmed.size} de ${absent.length} jogos fora da lista relidos: ${name}.`);
 
+// As imagens de um jogo quase não mudam. Só o que ainda não tem ficha é lido.
+const missing = [...deals, ...newMembers].filter(({ slug }) => !sheets[slug]);
+const found = await store.readSheets(missing.map(({ id }) => id));
+for (const { slug, id, cover } of missing) if (found.has(id)) sheets[slug] = sheetOf(id, found.get(id), cover);
+
 const records = () => JSON.stringify(Object.values(history).map(({ id, prices }) => [id, prices.length]));
 const before = records();
-record(history, [...deals, ...newMembers], confirmed, checkedAt);
+record(history, [...deals, ...newMembers].map(deal => withCategory(deal, sheets[deal.slug])), confirmed, checkedAt);
 
 let members;
 if (foundMembers) {
@@ -75,11 +80,6 @@ if (foundMembers) {
   members = { ...lastMembers, games: refreshMembers(lastMembers.games, current, checkedAt) };
 }
 if (members) console.log(`${members.games.length} jogos com desconto só para assinante: ${name}.`);
-
-// As imagens de um jogo quase não mudam. Só o que ainda não tem ficha é lido.
-const missing = [...deals, ...newMembers].filter(({ slug }) => !sheets[slug]);
-const found = await store.readSheets(missing.map(({ id }) => id));
-for (const { slug, id, cover } of missing) if (found.has(id)) sheets[slug] = sheetOf(id, found.get(id), cover);
 
 if (!found.size && before === records() && isDeepStrictEqual(conditions(previous.games), conditions(deals))
   && isDeepStrictEqual(previous.members, members)) {

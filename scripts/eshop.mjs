@@ -69,6 +69,7 @@ export function readDetails(html, slug) {
   const rating = entities[game.contentRating?.__ref] ?? game.contentRating;
   const players = game.numberOfPlayers;
   const label = entry => entry?.label || null;
+  const base = baseGames(game, entities);
   return {
     id: String(game.nsuid),
     screenshots: storeScreenshots(game.productGallery, game.nsuid, game.productImage?.publicId),
@@ -84,7 +85,14 @@ export function readDetails(html, slug) {
     onlineFeatures: sourceLabels(game.nsoFeatures, entities),
     portugueseBR: game.supportedLanguages?.includes('Brazilian Portuguese') === true,
     switch2Compatibility: game.compatibility?.caption || null,
+    ...(base.length && { base }),
   };
+}
+
+/** O jogo que a pessoa precisa ter para usar um conteúdo extra. Um passe pode servir a mais de um jogo. */
+function baseGames(game, entities) {
+  return (game.baseSoftware ?? []).map(item => entities[item?.__ref] ?? item).filter(base => base?.name
+    && /^[a-z0-9-]+-switch(?:-2)?$/.test(base.urlKey)).map(base => ({ slug: base.urlKey, title: base.name.replace(/[™®]/g, '').trim() }));
 }
 
 async function productPage(slug) {

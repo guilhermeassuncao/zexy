@@ -1,25 +1,29 @@
 ---
 import Icon from './Icon.astro';
 import PlatformBadge from './PlatformBadge.astro';
+import { assetLink, pageLink } from '../lib/enderecos.js';
 import { storeOf } from '../lib/lojas.js';
+import { needsGame } from '../lib/tipos.js';
 
 interface Props {
-  games: { slug: string; title: string; platform: string; price: number; regularPrice: number; discount: number; endsAt: string; smallCover: string }[];
+  games: { slug: string; title: string; platform: string; price: number; regularPrice: number; discount: number; endsAt: string; smallCover: string; category: string }[];
+  /** O caminho até a raiz do site. */ base?: string;
   /** Quantas capas já aparecem na primeira tela. */
   eager?: number;
 }
-const { games, eager = 0 } = Astro.props;
+const { games, base = '../../', eager = 0 } = Astro.props;
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
 ---
 <ul class="sale-list">
   {games.map((game, index) => <li data-end={Date.parse(game.endsAt)}>
     {/* O data-platform escolhe o símbolo e a cor da etiqueta, como no cartão da página inicial (portal.css). */}
-    <a href={`../../jogos/${game.slug}/index.html`} data-platform={game.platform}>
+    <a href={pageLink(base, `jogos/${game.slug}/`)} data-platform={game.platform}>
       <span class="sale-cover">
-        <img src={game.smallCover.replace(/^\.\//, '../../')} alt="" width="384" height="216" loading={index < eager ? 'eager' : 'lazy'} decoding="async" />
+        <img src={assetLink(base, game.smallCover)} alt="" width="384" height="216" loading={index < eager ? 'eager' : 'lazy'} decoding="async" />
         <PlatformBadge />
       </span>
+      {needsGame[game.category] && <span class="needs-game">{needsGame[game.category]}</span>}
       <small><span><Icon name={storeOf(game.slug).icon} size={14} />{game.platform}</span><span><Icon name="clock" size={13} />Até {date.format(new Date(game.endsAt))}</span></small>
       <b>{game.title}</b>
       <span class="sale-price"><strong>{money.format(game.price)}</strong><s>{money.format(game.regularPrice)}</s><em>-{game.discount}%</em></span>

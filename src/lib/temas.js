@@ -95,3 +95,13 @@ export function themeOffers({ store, platform, genre, maxPrice = Infinity, minDi
   return offers.filter(game => platforms.includes(game.platform) && game.price <= maxPrice && game.discount >= minDiscount
     && genres.every(name => game.genres.includes(name)));
 }
+
+/**
+ * A ordem dessas páginas. Na vitrine entram também DLC e pacotes, e aqui os jogos completos vêm primeiro. Em ordem de
+ * desconto, os primeiros seriam jogos de preço cheio inflado: a página dos maiores descontos começa por quem mais
+ * baixou em reais. Nas outras vale o destaque da vitrine. A mesma conta está em public/seguindo.js.
+ * @param {boolean} [bySaving]
+ * @returns {(a: { category: string, price: number, regularPrice: number }, b: { category: string, price: number, regularPrice: number }) => number}
+ */
+export const themeOrder = bySaving => (a, b) => Number(b.category === 'game') - Number(a.category === 'game')
+  || (bySaving ? (b.regularPrice - b.price) - (a.regularPrice - a.price) : 0);

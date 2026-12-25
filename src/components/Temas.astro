@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+import { pageLink } from '../lib/enderecos.js';
+import { editions } from '../lib/edicoes';
+import { stores } from '../lib/lojas.js';
+import { saleThemes, themeLinkGroups } from '../lib/temas.js';
+
+// Os links para as páginas de promoção, em uma caixa por loja. Fechadas, elas não tomam a tela.
+interface Props { base?: string; /** O endereço da página aberta, como "/promocoes/xbox/". */ current?: string }
+const { base = './', current } = Astro.props;
+const themes = saleThemes(editions);
+const groups = Object.values(stores).map(store => ({ store, themes: themes.filter(theme => theme.store === store) })).filter(group => group.themes.length);
+---
+<section class="frame sale-themes" aria-labelledby="themes-title">
+  <h2 id="themes-title">Promoções por preço e gênero</h2>
+  <div class="theme-stores">
+    {groups.map(({ store, themes }) => <details>
+      <summary><Icon name={store.icon} size={17} /><span id={`themes-${store.key}`}>{store === stores.steam ? 'PC (Steam)' : store.console}</span><Icon name="chevron" size={14} /></summary>
+      <nav aria-labelledby={`themes-${store.key}`}>
+        {themeLinkGroups(themes).map(({ title, links }) => <div class="theme-group">
+          <h3>{title}</h3>
+          <div>{links.map(({ path, label }) => <a href={pageLink(base, path.slice(1))} aria-current={path === current ? 'page' : undefined}>{label}</a>)}</div>
+        </div>)}
+      </nav>
+    </details>)}
+  </div>
+</section>

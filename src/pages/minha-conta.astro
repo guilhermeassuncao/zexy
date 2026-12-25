@@ -1,15 +1,22 @@
 ---
-import Rodape from '../components/Rodape.astro';
-import { versioned } from '../lib/versao.js';
-import { getImage } from 'astro:assets';
 import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
 import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
-import brand from '../assets/zexy-games-pixel-v2.png';
-import Icones from '../components/Icones.astro';
 import Conta from '../components/Conta.astro';
 import Icon from '../components/Icon.astro';
+import Icones from '../components/Icones.astro';
+import OfferCard from '../components/OfferCard.astro';
+import Rodape from '../components/Rodape.astro';
+import Topo from '../components/Topo.astro';
+import { pageSize } from '../lib/busca.js';
+import { versioned } from '../lib/versao.js';
+import { getOffers, release } from '../lib/vitrine';
 
-const logo = await getImage({ src: brand, width: 450, format: 'webp' });
+const suggestions = (await getOffers()).filter(game => game.category === 'game').slice(0, 12);
+const steps = [
+  ['Siga um jogo', 'Entre com Google e toque em Seguir no cartão ou na página do jogo.'],
+  ['Conecte o Telegram', 'Um toque em Iniciar no bot do Zexy vale para todos os jogos.'],
+  ['Receba o aviso', 'Chega uma mensagem com o preço quando o jogo entra em promoção.'],
+];
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -21,64 +28,230 @@ const logo = await getImage({ src: brand, width: 450, format: 'webp' });
     <title>Minha conta | Zexy Games</title>
     <Icones />
     <link rel="stylesheet" href={`../${versioned('portal.css')}`} is:inline />
+    <link rel="stylesheet" href={`../${versioned('seguindo.css')}`} is:inline />
     <style is:inline set:html={`
       @font-face{font-family:Arcade;src:url("${arcade}") format("woff2");font-display:swap}
       @font-face{font-family:Space;src:url("${space}") format("woff2");font-weight:300 700;font-display:swap}
     `} />
+    <script src={`../${versioned('seguindo.js')}`} is:inline defer></script>
   </head>
   <body class="account-page">
     <a class="skip" href="#account-dashboard">Ir para o conteúdo</a>
-    <header>
-      <div class="top frame">
-        <a href="/" aria-label="Início do Zexy Games"><img class="logo" src={logo.src} alt="Zexy Games" width="150" height="50" /></a>
-        <a href="/#ofertas" id="account-back">Voltar às ofertas</a>
-      </div>
-    </header>
-    <main class="frame" id="account-dashboard">
+    <Topo><a href="/#ofertas" id="account-back">Voltar às ofertas</a></Topo>
+    <main class="frame" id="account-dashboard" data-release={release} data-page-size={pageSize}>
       <h1>Minha conta</h1>
-      <div class="account-layout">
-        <Conta inline dashboard showTrigger={false} />
-        <aside aria-label="Jogos e ajuda">
-          <section class="account-card" id="account-followed-games" aria-labelledby="account-followed-title" hidden>
-            <h2 id="account-followed-title"><Icon name="pad" size={21} /> Jogos seguidos</h2>
-            <p id="account-followed-summary" role="status"></p>
-            <a href="/#seguindo">Ver minha lista <Icon name="link" size={15} /></a>
-          </section>
-          <section class="account-card" aria-labelledby="account-help-title">
-            <h2 id="account-help-title"><Icon name="bell" size={19} /> Guia dos avisos</h2>
-            <p>Veja como conectar seu Telegram e como a oferta chega na conversa com o bot.</p>
-            <a href="/como-funciona/">Como funcionam os avisos <Icon name="link" size={15} /></a>
-          </section>
-        </aside>
-      </div>
+      <Conta inline dashboard showTrigger={false}>
+        <ol class="account-steps">
+          {steps.map(([title, text]) => <li><strong>{title}</strong><span>{text}</span></li>)}
+        </ol>
+      </Conta>
+      <section id="account-followed-games" aria-labelledby="account-followed-title" hidden>
+        <div class="list-heading">
+          <h2 id="account-followed-title"><Icon name="bell" size={27} />Jogos que você segue</h2>
+          <p id="account-followed-summary" role="status"></p>
+        </div>
+        <div class="grid" id="followed-grid"></div>
+        <button type="button" id="followed-more" hidden>Mostrar mais jogos</button>
+      </section>
+      <section id="account-suggestions" aria-labelledby="account-suggestions-title">
+        <div class="list-heading">
+          <h2 id="account-suggestions-title"><Icon name="fire" size={30} />Em promoção agora</h2>
+          <a href="/#ofertas">Ver todas</a>
+        </div>
+        <div class="grid">{suggestions.map((game, index) => <OfferCard game={game} base="/" eager={index < 4} />)}</div>
+      </section>
+      <template id="offer-card"><OfferCard base="/" /></template>
+      <p class="account-guide"><Icon name="bell" size={18} /><span>Dúvidas sobre os avisos? <a href="/como-funciona/">Veja como funciona</a></span></p>
     </main>
     <Rodape base="/" />
+    <div class="toast" role="status" hidden></div>
   </body>
 </html>
 <style>
-  .account-page { min-height: 100vh; background: radial-gradient(ellipse at 65% 18%, #281744, #100b1d 58%); }
-  .account-page .top { min-height: 68px; gap: 12px; }
-  .account-page .logo { width: min(142px, 38vw); }
-  .account-page main { max-width: 1000px; min-height: min(630px, 72vh); padding-block: clamp(32px, 6vw, 72px); }
-  .account-page h1 { margin: 0 0 24px; font: 400 clamp(46px, 7vw, 76px)/.95 Arcade, sans-serif; text-shadow: 0 3px #422267; text-transform: none; transform: none; -webkit-text-stroke: 0; }
-  .account-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-  .account-layout aside { display: grid; gap: 16px; }
-  .account-card { padding: clamp(18px, 2.7vw, 26px); border: 1px solid #533777; border-radius: 14px; background: #1d1330; }
-  .account-card h2 { display: flex; align-items: center; gap: 9px; margin: 0 0 9px; font: 700 19px/1.25 Space, sans-serif; }
-  .account-card h2 svg { color: #ce9bff; flex: none; }
-  .account-card p { margin: 0 0 8px; color: #dfd0ef; font-size: 14px; line-height: 1.5; }
-  #account-back, .account-card a { display: inline-flex; min-height: 44px; align-items: center; gap: 7px; color: #eddaff; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-  .account-page footer .frame { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-  @media (max-width: 680px) {
-    .account-layout { grid-template-columns: minmax(0, 1fr); }
-  }
+  main { padding-block: 26px 46px; }
+  h1 { margin: 0 0 16px; font: 400 clamp(36px, 3.4vw, 50px)/1 var(--arcade); letter-spacing: 0; text-transform: none; transform: none; text-shadow: none; -webkit-text-stroke: 0; }
+  main > section { margin-top: 34px; scroll-margin-top: 20px; }
+  .list-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; margin-bottom: 18px; }
+  h2 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: clamp(30px, 3vw, 40px); }
+  #account-followed-title :global(.icon) { color: #ffcc37; }
+  .list-heading p { margin: 0; color: #d9cfe8; }
+  .list-heading a, .account-guide a { color: var(--lime); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  #followed-more { display: block; min-height: 46px; margin: 24px auto 0; padding: 0 22px; border: 1px solid var(--line); border-radius: 8px; background: #2b1c43; font-weight: 700; }
+  .account-guide { display: flex; align-items: center; gap: 10px; margin: 34px 0 0; color: #d9cfe8; }
+  .account-guide :global(.icon) { color: #ffcc37; }
+  .account-steps { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; counter-reset: passo; }
+  .account-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 0 12px; counter-increment: passo; }
+  .account-steps li::before { content: counter(passo); grid-row: 1 / 3; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--lime); color: #100b1d; font: 400 24px/1 var(--arcade); }
+  .account-steps span { color: #cbbddf; font-size: 14px; line-height: 1.45; }
 </style>
 <script>
   import { gamePattern } from '../lib/lojas.js';
-  const slug = new URLSearchParams(location.search).get('jogo') ?? '';
-  const back = document.querySelector<HTMLAnchorElement>('#account-back');
-  if (back && gamePattern.test(slug)) {
-    back.href = `/jogos/${slug}/`;
+
+  // public/seguindo.js é um script comum, e as funções dele valem para a página toda.
+  type Game = { slug: string; title: string; platform: string; category?: string; price: number; regularPrice: number; discount: number;
+    endsAt: string | null; position?: number; memberOnly?: boolean; cover?: string; url?: string };
+  declare const expandOffers: (payload: unknown, root: string) => Game[];
+  declare const expandEditions: (entries: unknown, slugs: string[], root: string) => Game[];
+  declare const createCoverLoader: (options: { release: string; size: number; root: string }) => (game: Game) => Promise<Partial<Game>>;
+  declare const fillCard: (card: Element, game: Game, root: string) => void;
+  declare const showCover: (card: Element, game: Game, coverAt: (game: Game) => Promise<Partial<Game>>) => void;
+  declare const markFollowed: (card: Element, game: { title: string; platform: string }, following: boolean) => void;
+  declare const titleFrom: (slug: string) => string;
+  declare const platformOf: (slug: string) => string;
+  declare const onNintendo: (slug: string) => boolean;
+  type Lists = { requestLogin?: (slug?: string, title?: string) => void; notify: (message: string) => void;
+    setAccount: (user: Account | null, entries: { jogo: string }[], checking?: boolean) => void };
+  type Account = { id: string; change: (list: string, slug: string, add: boolean) => Promise<boolean>; afterFollow: () => void };
+
+  const root = '/';
+  const back = document.querySelector<HTMLAnchorElement>('#account-back')!;
+  const from = new URLSearchParams(location.search).get('jogo') ?? '';
+  if (gamePattern.test(from)) {
+    back.href = `/jogos/${from}/`;
     back.textContent = 'Voltar ao jogo';
   }
+
+  const find = <T extends Element = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
+  const page = find('#account-dashboard');
+  const section = find('#account-followed-games');
+  const summary = find('#account-followed-summary');
+  const grid = find('#followed-grid');
+  const more = find('#followed-more');
+  const suggested = [...document.querySelectorAll<HTMLElement>('#account-suggestions .card')];
+  const template = find<HTMLTemplateElement>('#offer-card');
+  const toast = find('.toast');
+  const release = page.dataset.release!;
+  const coverAt = createCoverLoader({ release, size: Number(page.dataset.pageSize), root });
+  const pageOf = 24;
+  let account: Account | null = null;
+  let followed = new Set<string>();
+  let limit = pageOf;
+  let toastTimer = 0;
+  const games = new Map<string, Game>();
+  const requests = new Map<string, Promise<void>>();
+
+  function notify(message: string) {
+    clearTimeout(toastTimer);
+    toast.textContent = message;
+    toast.hidden = false;
+    toastTimer = window.setTimeout(() => { toast.hidden = true; }, 4000);
+  }
+
+  const read = (file: string) => {
+    if (!requests.has(file)) requests.set(file, new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = `${root}${file}?v=${release}`;
+      script.onload = () => resolve();
+      script.onerror = () => { requests.delete(file); reject(new Error('Lista indisponível')); };
+      document.head.append(script);
+    }));
+    return requests.get(file)!;
+  };
+
+  // As ofertas do dia primeiro. O catálogo, maior, só é pedido quando há um jogo seguido fora de promoção.
+  async function loadGames() {
+    const data = window as unknown as { zexyOffers?: unknown; eshopIndex?: string; eshopDetails?: unknown };
+    await read('ofertas.js');
+    if (data.zexyOffers) for (const game of expandOffers(data.zexyOffers, root)) if (!game.memberOnly) games.set(game.slug, game);
+    delete data.zexyOffers;
+    if ([...followed].every(slug => games.has(slug))) return;
+    await read('catalogo.js');
+    if (!data.eshopIndex) return;
+    for (const game of expandEditions(data.eshopDetails ?? [], data.eshopIndex.split('\n'), root)) if (!games.has(game.slug)) games.set(game.slug, game);
+    delete data.eshopIndex;
+  }
+
+  const live = (game?: Game) => Boolean(game && game.price < game.regularPrice && (!game.endsAt || Date.parse(game.endsAt) > Date.now()));
+
+  function cardFor(slug: string) {
+    const card = (template.content.firstElementChild as HTMLElement).cloneNode(true) as HTMLElement;
+    const known = games.get(slug);
+    const store = onNintendo(slug) ? `https://www.nintendo.com/pt-br/store/products/${slug}/` : undefined;
+    const base = { url: store, platform: platformOf(slug), discount: 0, ...known, slug, title: known?.title ?? titleFrom(slug) } as Game;
+    // A promoção pode ter acabado depois da última coleta. O preço que vale é o cheio.
+    const game = live(base) ? base : { ...base, price: base.regularPrice, endsAt: null };
+    fillCard(card, game, root);
+    if (!known) {
+      // Sem ficha no site, o cartão leva para a loja.
+      card.querySelector('.prices strong')!.textContent = 'Preço na eShop';
+      card.querySelector<HTMLAnchorElement>('.card-game')!.href = store ?? `/jogos/${slug}/`;
+    }
+    markFollowed(card, game, true);
+    showCover(card, game, coverAt);
+    return card;
+  }
+
+  function render() {
+    const title = (slug: string) => games.get(slug)?.title ?? titleFrom(slug);
+    const order = [...followed].sort((a, b) => Number(live(games.get(b))) - Number(live(games.get(a))) || title(a).localeCompare(title(b), 'pt-BR'));
+    const onSale = order.filter(slug => live(games.get(slug))).length;
+    summary.textContent = !order.length ? 'Você ainda não segue nenhum jogo. Escolha um abaixo para começar.'
+      : `${order.length === 1 ? '1 jogo' : `${order.length} jogos`} · ${onSale === 0 ? 'nenhum em promoção agora' : `${onSale} em promoção agora`}`;
+    const shown = new Map([...grid.children].map(card => [(card as HTMLElement).dataset.slug, card]));
+    grid.replaceChildren(...order.slice(0, limit).map(slug => shown.get(slug) ?? cardFor(slug)));
+    more.hidden = order.length <= limit;
+    markSuggestions();
+  }
+
+  // Quem já segue muitos jogos não precisa de sugestão. Para os outros, sai da lista o que já é seguido.
+  function markSuggestions() {
+    let visible = 0;
+    for (const card of suggested) card.hidden = followed.has(card.dataset.slug!) || (visible += 1) > 8;
+    find('#account-suggestions').hidden = followed.size >= 12;
+  }
+  markSuggestions();
+
+  async function show() {
+    const owner = account;
+    try { if (followed.size) await loadGames(); }
+    catch { notify('Não foi possível carregar os preços. Recarregue a página.'); }
+    if (owner === account) render();
+  }
+
+  async function toggle(card: HTMLElement) {
+    const slug = card.dataset.slug!;
+    if (!account) {
+      lists.requestLogin?.(slug, card.querySelector('.card-game')!.textContent!);
+      return;
+    }
+    const owner = account;
+    const adding = !followed.has(slug);
+    const button = card.querySelector<HTMLButtonElement>('.watch-card')!;
+    button.disabled = true;
+    const saved = await owner.change('seguindo', slug, adding);
+    button.disabled = false;
+    if (!saved || owner !== account) return;
+    if (adding) followed.add(slug);
+    else followed.delete(slug);
+    await show();
+    if (adding) owner.afterFollow();
+    else notify('Você deixou de seguir este jogo.');
+  }
+
+  page.addEventListener('click', event => {
+    const button = (event.target as Element).closest('.watch-card');
+    if (button) toggle(button.closest<HTMLElement>('.card')!);
+  });
+  more.addEventListener('click', () => { limit += pageOf; render(); });
+
+  const lists: Lists = {
+    notify(message) {
+      if (account && !grid.children.length && summary.dataset.loading) summary.textContent = message;
+      notify(message);
+    },
+    setAccount(user, entries, checking = false) {
+      account = user;
+      section.hidden = !user;
+      followed = new Set(entries.map(entry => entry.jogo));
+      if (checking) {
+        summary.dataset.loading = 'true';
+        summary.textContent = 'Carregando seus jogos…';
+        return;
+      }
+      delete summary.dataset.loading;
+      if (user) show();
+      else { grid.replaceChildren(); markSuggestions(); }
+    },
+  };
+  (window as unknown as { zexyLists: Lists }).zexyLists = lists;
 </script>

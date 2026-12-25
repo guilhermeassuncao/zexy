@@ -29,8 +29,6 @@ export async function startAccount(url, key, botName) {
   const status = find('account-status');
   const guide = find('alerts-guide');
   const dashboard = find('account-dashboard');
-  const followedGames = find('account-followed-games');
-  const followedSummary = find('account-followed-summary');
   const detailButton = find('game-follow');
   const gameSlug = detailButton?.dataset.slug;
   const lists = gameSlug ? detailList(detailButton, find, openAccount, botName)
@@ -90,7 +88,8 @@ export async function startAccount(url, key, botName) {
     if (state === 'connected') {
       lists.notify('Jogo seguido. Os avisos serão enviados no seu Telegram.');
     } else {
-      lists.notify(telegram ? 'Jogo seguido. Ative os avisos do Telegram em Minha conta.' : 'Jogo seguido.');
+      lists.notify(!telegram ? 'Jogo seguido.' : dashboard ? 'Jogo seguido. Conecte o Telegram no topo desta página para receber os avisos.'
+        : 'Jogo seguido. Ative os avisos do Telegram em Minha conta.');
     }
   }
   function task(operation) {
@@ -130,9 +129,6 @@ export async function startAccount(url, key, botName) {
       }
       if (rev === generation) {
         lists?.setAccount({ id, change, afterFollow }, rows);
-        if (followedSummary) followedSummary.textContent = rows.length === 0
-          ? 'Siga um jogo para adicioná-lo à sua lista.'
-          : rows.length === 1 ? 'Você segue 1 jogo.' : `Você segue ${rows.length} jogos.`;
         status.textContent = dashboard ? '' : 'Listas sincronizadas.';
       }
       return {};
@@ -150,8 +146,6 @@ export async function startAccount(url, key, botName) {
       else button.setAttribute('aria-haspopup','dialog');
     }
     signin.hidden = !!next;
-    if (followedGames) followedGames.hidden = !next;
-    if (followedSummary && next) followedSummary.textContent = 'Carregando seus jogos…';
     find('logout').hidden = Boolean(guide) || !next;
     status.textContent = next && !guide ? 'Sincronizando…' : '';
     info.textContent = guide ? (next ? '' : 'Entre com Google para conectar o Telegram à sua conta do Zexy.')
@@ -180,6 +174,7 @@ export async function startAccount(url, key, botName) {
       if (user?.id !== next.id) return;
       if (showGuide) location.replace(saved ? `/como-funciona/?jogo=${intent.slug}` : '/como-funciona/');
       else if (saved && intent.detail === true) location.replace(`/jogos/${intent.slug}/`);
+      else if (showAccount) location.replace('/minha-conta/');
       else {
         sync();
         if (saved) afterFollow();
@@ -197,14 +192,15 @@ export async function startAccount(url, key, botName) {
     info.textContent = slug && game
       ? `${game} · ${platformOf(slug)}. Entre com Google para seguir. Depois, conecte o Telegram para receber um aviso privado por promoção.`
       : 'Entre com Google para seguir jogos. Conecte o Telegram para receber um aviso privado por promoção.';
-    if (!dialog.open) dialog.showModal();
+    // Em Minha conta, o login já está na própria página.
+    if (!dashboard && !dialog.open) dialog.showModal();
     signin.focus();
   }
   if (lists) lists.requestLogin = openAccount;
   if (button) button.onclick = () => openAccount();
   signin.onclick = async () => {
     try {
-      if (requestedSlug) sessionStorage.setItem(followIntentKey, JSON.stringify({slug: requestedSlug, detail: Boolean(gameSlug)}));
+      if (requestedSlug) sessionStorage.setItem(followIntentKey, JSON.stringify({slug: requestedSlug, detail: Boolean(gameSlug), account: Boolean(dashboard)}));
       else if (guide) sessionStorage.setItem(followIntentKey, JSON.stringify({guide: true}));
       else sessionStorage.setItem(followIntentKey, JSON.stringify({account: true}));
     } catch { /* O login continua sem retomar a ação se o armazenamento estiver bloqueado. */ }
@@ -318,7 +314,7 @@ function telegramSettings(client, find, botName, onStateChange) {
   let state = 'guest';
 
   function render(next) {
-    state = next;
+    state = section.dataset.state = next;
     connect.hidden = !['unlinked','linking'].includes(state);
     connect.textContent = state === 'linking' ? 'Gerar novo link' : 'Conectar meu Telegram';
     open.hidden = state !== 'linking';

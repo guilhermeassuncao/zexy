@@ -456,3 +456,37 @@ footer .i-down { transform: rotate(180deg) }
   .top:has(#account:not([hidden])) #choose .i-chevron {display:none}
   .top:has(#account:not([hidden])) .brand {width:calc(100% - 185px)}
 }
+
+/* O título da lista: h2 na página inicial, que já tem o do banner, e h1 nas outras. */
+h1#offers-title { display: flex; align-items: center; gap: 13px; font: 400 clamp(36px,3.1vw,46px)/1 var(--arcade); letter-spacing: 0; text-transform: none; transform: none; text-shadow: none; -webkit-text-stroke: 0; text-wrap: balance }
+h1#offers-title .icon { filter: drop-shadow(0 3px #34133d) }
+h1#offers-title .i-pad { color: #c398ff }
+.list-lead { margin: -4px 0 18px; color: #dbd2eb; font-size: 16px }
+.snapshot a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px }
+.theme-stores a[aria-current] { color: var(--lime); font-weight: 700 }
+
+/* O que não traz o jogo leva uma faixa de ponta a ponta, entre a capa e o nome. */
+.needs-game { padding: 6px 16px 7px; background: #ffb52e; color: #2b1600; font-size: 13px; font-weight: 800; line-height: 1.2 }
+.card:has(.deal[hidden]) .prices strong { color: #fcfaff }
+
+/* A a Z: as letras em uma linha, ou em três no celular. */
+.letters { display: grid; grid-template-columns: repeat(27,minmax(0,1fr)); gap: 5px; margin-bottom: 14px }
+.letters a { display: grid; place-items: center; min-height: 42px; border: 1px solid var(--line); border-radius: 6px; font-size: 15px; white-space: nowrap }
+.letters a:first-child { font-size: 13px }
+.letters a:hover { border-color: #a363f6; background: #2e1d40 }
+.letters a[aria-current] { border-color: var(--lime); background: var(--lime); color: #100b1d }
+@media (max-width: 1120px) {
+  .needs-game { padding-inline: 13px }
+}
+@media (max-width: 1000px) {
+  .letters { grid-template-columns: repeat(9,minmax(0,1fr)) }
+  .letters a { min-height: 44px }
+}
+@media (max-width: 580px) {
+  h1#offers-title { font-size: 33px }
+  .list-lead { margin: -2px 0 12px; font-size: 14px }
+  .needs-game { padding: 5px 11px 6px; font-size: 12px }
+}
+@media (max-width: 375px) {
+  .needs-game { padding-inline: 9px; font-size: 11px }
+}

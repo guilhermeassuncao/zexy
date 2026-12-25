@@ -1,33 +1,41 @@
 ---
 import Icon from './Icon.astro';
 import PlatformBadge from './PlatformBadge.astro';
+import { assetLink, pageLink } from '../lib/enderecos.js';
 import { storeOf } from '../lib/lojas.js';
+import { needsGame } from '../lib/tipos.js';
 
 interface Props {
-  game?: { id: string; slug: string; title: string; platform: string; price: number;
-    regularPrice: number; discount: number; endsAt: string; cover: string; smallCover: string; url: string; plans: string[] };
+  /** Sem o jogo, o cartão é o modelo que o portal.js preenche. */
+  game?: { id: string; slug: string; title: string; platform: string; price: number; regularPrice: number; discount: number;
+    endsAt: string | null; cover: string; smallCover: string; url: string; category: string; plans: string[] };
   eager?: boolean;
+  /** O caminho até a raiz do site. */ base?: string;
 }
-const { game, eager = false } = Astro.props;
+const { game, eager = false, base = './' } = Astro.props;
 const store = game && storeOf(game.slug);
+const sale = !game || game.price < game.regularPrice;
+const label = game && needsGame[game.category];
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
+const [cover, smallCover] = game ? [game.cover, game.smallCover].map(src => assetLink(base, src)) : [];
 ---
 <article class="card" data-id={game?.id} data-slug={game?.slug} data-platform={game?.platform}>
   <div class="cover">
-    <img src={game?.cover} srcset={game && game.smallCover !== game.cover ? `${game.smallCover} 384w, ${game.cover} 768w` : undefined} sizes="(max-width: 349px) 92vw, (max-width: 760px) 48vw, 360px" alt="" width="768" height="432" loading={eager ? 'eager' : 'lazy'} />
+    <img src={cover} srcset={game && smallCover !== cover ? `${smallCover} 384w, ${cover} 768w` : undefined} sizes="(max-width: 349px) 92vw, (max-width: 760px) 48vw, 360px" alt="" width="768" height="432" loading={eager ? 'eager' : 'lazy'} />
     <PlatformBadge />
-    <span class="deal">{game && `-${game.discount}%`}</span>
+    <span class="deal" hidden={!sale}>{game && `-${game.discount}%`}</span>
   </div>
+  <p class="needs-game" hidden={!label}>{label}</p>
   <div class="card-body">
     <div class="meta">
       <span><Icon name="switch" size={15}/><Icon name="xbox" size={15}/><Icon name="steam" size={15}/><span class="console-name">{game?.platform}</span></span>
-      <span><Icon name="clock" size={13}/><time datetime={game?.endsAt}>{game && `Até ${date.format(new Date(game.endsAt))}`}</time></span>
+      <span><Icon name="clock" size={13}/><time datetime={game?.endsAt || undefined}>{game && (game.endsAt ? `Até ${date.format(new Date(game.endsAt))}` : 'Sem promoção')}</time></span>
     </div>
-    <h3><a class="card-game" href={game && `./jogos/${game.slug}/index.html`}>{game?.title}</a></h3>
+    <h3><a class="card-game" href={game && pageLink(base, `jogos/${game.slug}/`)}>{game?.title}</a></h3>
     <div class="buy">
       <div class="prices">
-        <s>{game && money.format(game.regularPrice)}</s>
+        <s hidden={!sale}>{game && money.format(game.regularPrice)}</s>
         <strong>{game && money.format(game.price)}</strong>
       </div>
       <p class="plan" hidden={!game?.plans.length}>{game?.plans.length ? `Incluído no ${game.plans[0].replace(' Ultimate', '')}` : ''}</p>

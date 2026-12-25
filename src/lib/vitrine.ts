@@ -2,10 +2,13 @@ import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import controller from '../assets/zexy-games-icone.png';
 import catalogue from '../data/offers.json';
+import { store as nintendoStore } from '../../scripts/eshop.mjs';
 import { offerCategory } from '../../scripts/promocoes.mjs';
 import { discountOf } from './busca.js';
 import { collections } from './colecoes';
-import { platformOf, storePicture, type StoreKey } from './lojas.js';
+import { editions } from './edicoes';
+import { byInitial } from './indice.js';
+import { platformOf, storeOf, storePicture, type StoreKey } from './lojas.js';
 import { filterGenres } from './temas.js';
 
 const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/capas/*.jpg', { eager: true });
@@ -17,9 +20,14 @@ export interface Offer { id: string; slug: string; title: string; url: string; p
 /** Um jogo mais barato só para quem assina um dos `plans`. Sem data, a loja não informa até quando vale. */
 export type MemberOffer = Omit<Offer, 'endsAt'> & { endsAt: string | null; memberOnly: true }
 
+/** Um jogo de qualquer lista da vitrine. Sem data, ele está fora de promoção ou a loja não informa o prazo. */
+export type ListedGame = Omit<Offer, 'endsAt'> & { endsAt: string | null };
+
 const others = Object.entries(collections);
 /** O dia e a hora da coleta mais nova entre as lojas. */
 export const checkedAt = Math.max(catalogue.checkedAt, ...others.map(([, store]) => store.checkedAt));
+/** A publicação, que vai no endereço dos arquivos da lista para o navegador não juntar dados de duas coletas. */
+export const release = process.env.GITHUB_SHA?.slice(0, 12) ?? checkedAt;
 /** O dia da coleta de cada loja. Onde todas aparecem juntas, vale a mais antiga. */
 export const updatedAt = { nintendo: catalogue.updatedAt, ...Object.fromEntries(others.map(([key, store]) => [key, store.updatedAt])) } as Record<StoreKey, string>;
 export const oldestUpdate = Object.values(updatedAt).sort()[0];
@@ -68,15 +76,20 @@ async function buildMemberOffers(): Promise<MemberOffer[]> {
   }).sort((a, b) => b.discount - a.discount);
 }
 
+async function nintendoArt(id: string, cover: string) {
+  const src = covers[`../assets/capas/${id}.jpg`]?.default;
+  if (!src) return { cover, smallCover: cover.replace(/\bw_768\b/, 'w_384') };
+  return {
+    cover: relative((await getImage({ src, width: 768, format: 'webp', quality: 82 })).src),
+    smallCover: relative((await getImage({ src, width: 384, format: 'webp', quality: 80 })).src),
+  };
+}
+
 function nintendoOffers(now: number, fallback: string): Promise<Offer[]> {
   return Promise.all(catalogue.games.filter(game => Date.parse(game.endsAt) > now).map(async game => {
     const { id, title, url, platform, price, regularPrice, endsAt } = game;
-    const src = covers[`../assets/capas/${id}.jpg`]?.default;
-    const cover = src ? relative((await getImage({ src, width: 768, format: 'webp', quality: 82 })).src) : game.cover || fallback;
-    const smallCover = src ? relative((await getImage({ src, width: 384, format: 'webp', quality: 80 })).src)
-      : cover.replace(/\bw_768\b/, 'w_384');
     return {
-      id, title, url, platform, price, regularPrice, endsAt, cover, smallCover,
+      id, title, url, platform, price, regularPrice, endsAt, ...await nintendoArt(id, game.cover || fallback),
       discount: discountOf(price, regularPrice),
       genres: game.genres || [],
       category: 'category' in game ? game.category : offerCategory(id),
@@ -96,4 +109,34 @@ let members: ReturnType<typeof buildMemberOffers> | undefined;
 export const getMemberOffers = () => {
   if (import.meta.env.DEV) return buildMemberOffers();
   return members ??= buildMemberOffers();
+};
+
+/** Os jogos com ficha que estão fora de promoção, pelo endereço e com o preço cheio. */
+async function fullPriceGames(slugs: string[]): Promise<ListedGame[]> {
+  const fallback = await fallbackCover();
+  return Promise.all(slugs.map(async slug => {
+    const { id, title, cover, prices, genres = [], category } = editions[slug];
+    const [, last, regular] = prices.at(-1)!;
+    const price = (regular || last) / 100;
+    const store = storeOf(slug).key;
+    const art = store === 'nintendo' ? await nintendoArt(id, cover || fallback)
+      : { cover: cover ? storePicture(cover, 768) : fallback, smallCover: cover ? storePicture(cover, 384) : fallback };
+    return { id, slug, title, url: store === 'nintendo' ? `${nintendoStore}${slug}/` : collections[store].url(id), platform: platformOf(slug),
+      price, regularPrice: price, endsAt: null, ...art, discount: 0, genres: filterGenres(genres), category, plans: [] };
+  }));
+}
+
+/** Todos os jogos com ficha, de cada letra, em ordem alfabética. */
+async function buildLetters(): Promise<[string, ListedGame[]][]> {
+  const offers = await getOffers();
+  const onSale = new Set(offers.map(({ slug }) => slug));
+  const others = await fullPriceGames(Object.keys(editions).filter(slug => !onSale.has(slug)));
+  const games = new Map([...offers, ...others].map(game => [game.slug, game]));
+  return byInitial(editions).map(([initial, names]) => [initial, names.map(({ slug }) => games.get(slug)!).filter(Boolean)]);
+}
+
+let letters: ReturnType<typeof buildLetters> | undefined;
+export const getLetters = () => {
+  if (import.meta.env.DEV) return buildLetters();
+  return letters ??= buildLetters();
 };

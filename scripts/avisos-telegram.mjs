@@ -6,6 +6,7 @@ import { getPrice, indexPath } from './eshop.mjs';
 import { readPriceHistory } from './historico.mjs';
 import { collectTrackedPrices, readKnownGames, saveKnownGames } from './precos-nintendo.mjs';
 import { promotionSender, promotionTemplate } from './modelo-aviso-telegram.mjs';
+import { offerCategory } from './promocoes.mjs';
 import { cents } from './loja.mjs';
 import { steam } from './steam.mjs';
 import { xbox } from './xbox.mjs';
@@ -73,6 +74,7 @@ const [index, nintendoHistory, ...others] = await Promise.all([
   readFile(indexPath, 'utf8'), readPriceHistory(),
   ...[xbox, steam].map(async store => ({ store, history: await readData(`historico-${store.key}.json`), sheets: await readData(`fichas-${store.key}.json`) })),
 ]);
+const categories = Object.assign({}, nintendoHistory, ...others.map(({ history }) => history));
 const allowed = new Set([...index.trim().split('\n'), ...others.flatMap(({ history }) => Object.keys(history))]);
 const watches = new Map();
 for (let start = 0; ; start += 500) {
@@ -183,7 +185,8 @@ for (const [slug, game] of watches) {
   if (!(end > Date.now()) || start > Date.now()) continue;
   const promotion = new Date(Number.isFinite(start) ? start : end).toISOString();
   if (promotion < expired) longRunning.push(slug);
-  const sendPromotion = promotionSender(telegram, promotionTemplate(slug, game), game);
+  const { category = offerCategory(game.id) } = categories[slug] ?? {};
+  const sendPromotion = promotionSender(telegram, promotionTemplate(slug, { ...game, category }), game);
 
   for (let offset = 0; end > Date.now(); offset += 500) {
     const { data: subscribers, error } = await db.from('telegram_seguimentos').select('user_id,chat_id')

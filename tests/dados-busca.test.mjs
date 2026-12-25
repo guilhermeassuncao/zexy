@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { catalogBlock, catalogBlockCount, catalogCoverBlocks, compactEditions, compactOffers, coverBlocks, discountOf, pageSize } from '../src/lib/busca.js';
+import { catalogBlock, catalogBlockCount, catalogCoverBlocks, compactEditions, compactLetter, compactOffers, coverBlocks, discountOf, pageSize } from '../src/lib/busca.js';
+import { needsGame } from '../src/lib/tipos.js';
 
 // Carrega a leitura usada pela vitrine estática.
 const source = readFileSync(new URL('../public/seguindo.js', import.meta.url), 'utf8');
@@ -84,18 +85,39 @@ test('só o jogo de graça mostra 100% de desconto', () => {
 test('o jogo fora de promoção com ficha chega com nome, preço cheio e capa', () => {
   const nintendo = 'https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000000001/capa';
   const xbox = 'https://store-images.s-microsoft.com/image/apps.1.2.abc';
-  const edition = (id, cover, prices) => ({ id, title: `Jogo: ${id}`, cover, prices, checkedAt: 5 });
+  const edition = (id, cover, prices, category = 'game') => ({ id, title: `Jogo: ${id}`, cover, prices, checkedAt: 5, category });
   const slugs = ['a-switch', 'b-switch', 'c-xbox', 'd-switch'];
   const games = plain(expandEditions(plain(compactEditions(slugs, {
     'a-switch': edition('1', nintendo, [[1, 1000, 38990], [2, 38990, 38990]]),
     'c-xbox': edition('9NB8Z7TGS7LB', xbox, [[1, 1000, 5000]]),
-    'd-switch': edition('3', null, [[1, 5000, 5000]]),
+    'd-switch': edition('3', null, [[1, 5000, 5000]], 'dlc'),
   })), slugs));
   assert.deepEqual(games, [
-    { slug: 'a-switch', title: 'Jogo: 1', price: 389.9, regularPrice: 389.9, checkedAt: 5, cover: nintendo },
-    { slug: 'c-xbox', title: 'Jogo: 9NB8Z7TGS7LB', price: 50, regularPrice: 50, checkedAt: 5, cover: `${xbox}?w=768&h=432&q=80&mode=crop` },
-    { slug: 'd-switch', title: 'Jogo: 3', price: 50, regularPrice: 50, checkedAt: 5, cover: null },
+    { slug: 'a-switch', title: 'Jogo: 1', price: 389.9, regularPrice: 389.9, checkedAt: 5, category: 'game', cover: nintendo },
+    { slug: 'c-xbox', title: 'Jogo: 9NB8Z7TGS7LB', price: 50, regularPrice: 50, checkedAt: 5, category: 'game', cover: `${xbox}?w=768&h=432&q=80&mode=crop` },
+    { slug: 'd-switch', title: 'Jogo: 3', price: 50, regularPrice: 50, checkedAt: 5, category: 'dlc', cover: null },
   ]);
+});
+
+test('a página de uma letra recebe os jogos fora de promoção e as capas com o caminho dela', () => {
+  const nintendo = width => `https://assets.nintendo.com/image/upload/c_limit,w_${width},q_auto,f_auto/store/software/switch/70010000000001/capa`;
+  const game = { price: 100, regularPrice: 100, endsAt: null, genres: ['RPG'], category: 'game', plans: [] };
+  const games = [
+    { ...game, slug: 'a-switch', title: 'A', cover: './_astro/a.webp', smallCover: './_astro/a-menor.webp' },
+    { ...game, slug: 'b-switch', title: 'B', price: 25, endsAt: '2027-01-05T07:59:59.000Z', cover: nintendo(768), smallCover: nintendo(384) },
+  ];
+  const [first, second] = plain(expandOffers(plain(compactLetter(games, 1)), '../../'));
+  assert.deepEqual([first.price, first.discount, first.endsAt, first.cover, first.smallCover], [100, 0, null, '../../_astro/a.webp', '../../_astro/a-menor.webp']);
+  assert.deepEqual([second.discount, second.cover], [75, nintendo(768)], 'toda capa vem junto, sem outro pedido');
+});
+
+test('a etiqueta de quem precisa do jogo é a mesma no site montado e no navegador', () => {
+  const { needsGame: inBrowser, extraLabel } = runInNewContext(source + '\n({ needsGame, extraLabel })');
+  assert.deepEqual(plain(inBrowser), needsGame);
+  assert.equal(extraLabel('fantasia-70050000012345-switch', undefined), needsGame.dlc, 'sem ficha, o código do endereço já diz');
+  assert.equal(extraLabel('colecao-70070000012345-switch-2', undefined), '');
+  assert.equal(extraLabel('passe-70070000012345-switch', 'dlc'), needsGame.dlc);
+  assert.equal(extraLabel('hades-switch', 'game'), '');
 });
 
 test('a paginação mostra as pontas, as vizinhas e um salto só onde há mais de uma página', () => {

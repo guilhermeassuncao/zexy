@@ -73,10 +73,14 @@ export function stillOnSale(confirmed, known, previous) {
 }
 
 /** As imagens da ficha. Um jogo sem capa nenhuma na loja usa a primeira captura no lugar dela. */
-export function sheetOf(id, { cover, screenshots }, listedCover) {
-  if (cover || listedCover || !screenshots.length) return { id, cover, screenshots };
-  return { id, cover: screenshots[0], screenshots: screenshots.slice(1) };
+export function sheetOf(id, { cover, screenshots, onlyExtras }, listedCover) {
+  const mark = onlyExtras && { onlyExtras };
+  if (cover || listedCover || !screenshots.length) return { id, cover, screenshots, ...mark };
+  return { id, cover: screenshots[0], screenshots: screenshots.slice(1), ...mark };
 }
+
+/** A lista da loja não diz quando um pacote vem sem o jogo. Quem sabe é a ficha. */
+export const withCategory = (deal, sheet) => sheet?.onlyExtras && deal.category !== 'upgrade' ? { ...deal, category: 'dlc' } : deal;
 
 /** O desconto de assinante de cada jogo, com o preço para todos do lado. */
 export const memberOf = ({ id, slug, price, regularPrice, offers }) => ({ id, slug, price, regularPrice, offers });

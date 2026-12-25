@@ -2,13 +2,16 @@
   // Só recupera parâmetros da vitrine. Uma ficha aberta por link externo mantém a volta padrão.
   const back = document.querySelector('.back-offers');
   const from = document.referrer && new URL(document.referrer);
-  if (back && from && from.origin === location.origin && ['/', '/index.html'].includes(from.pathname)) {
+  const isHome = ['/', '/index.html'].includes(from?.pathname);
+  const isList = /^\/(?:promocoes\/|catalogo\/|guias\/jogos-switch-ate-50-reais\/)/.test(from?.pathname);
+  if (back && from?.origin === location.origin && (isHome || isList)) {
     const slug = document.body.dataset.slug;
-    const target = new URL(back.href);
+    const target = isHome ? new URL(back.href) : new URL(from.pathname, from.origin);
+    if (from.pathname.startsWith('/catalogo/')) back.lastChild.textContent = ' Voltar à lista';
     let source = from.searchParams;
     try {
       const saved = JSON.parse(sessionStorage.getItem('zexy-voltar'));
-      if (saved?.card === slug) {
+      if (saved?.card === slug && saved.path === from.pathname) {
         source = new URLSearchParams(saved.search);
         if (saved.watching) {
           target.hash = 'seguindo';
@@ -22,10 +25,6 @@
     if (slug) target.searchParams.set('voltar', slug);
     back.href = target.href;
   }
-  if (back && from && from.origin === location.origin && from.pathname.startsWith('/guias/jogos-switch-ate-50-reais/')) {
-    back.href = '../../index.html?console=Nintendo&preco=50#ofertas';
-  }
-  if (back && from && from.origin === location.origin && from.pathname.startsWith('/promocoes/')) back.href = from.pathname;
   const copy = document.querySelector('.copy-link');
   if (copy && navigator.clipboard?.writeText) {
     copy.hidden = false;

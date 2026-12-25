@@ -1,4 +1,5 @@
 import { storePicture } from './lojas.js';
+import { needsGame } from './tipos.js';
 
 // Formato dos dados que a vitrine baixa para buscar e filtrar. A leitura fica em public/seguindo.js.
 // Os valores repetidos viram posições em uma lista e as capas ficam em blocos separados, porque o
@@ -64,17 +65,20 @@ export function compactOffers(offers, checkedAt, memberOffers = []) {
   };
 }
 
+/** Os jogos de uma letra, com a capa de todos: a lista é pequena e não precisa de blocos. */
+export const compactLetter = (games, checkedAt) => ({ ...compactOffers(games, checkedAt), covers: games.map(compactCover) });
+
 /**
  * Os jogos fora de promoção que têm ficha: posição no índice, nome, preço cheio em centavos, dia da consulta e capa.
- * Quando a oferta acabou depois da última leitura, o preço que vale é o cheio.
+ * Quando a oferta acabou depois da última leitura, o preço que vale é o cheio. O tipo só vai no que pede outro jogo.
  */
 export function compactEditions(slugs, editions) {
   return slugs.flatMap((slug, position) => {
     if (!Object.hasOwn(editions, slug)) return [];
-    const { id, title, cover, prices, checkedAt } = editions[slug];
+    const { id, title, cover, prices, checkedAt, category } = editions[slug];
     const [, price, regularPrice] = prices.at(-1);
     const art = cover && compactCover({ id, slug, cover: storePicture(cover, 768), smallCover: storePicture(cover, 384) });
-    return [[position, title, regularPrice || price, checkedAt, art || 0]];
+    return [[position, title, regularPrice || price, checkedAt, art || 0, ...(needsGame[category] ? [category] : [])]];
   });
 }
 

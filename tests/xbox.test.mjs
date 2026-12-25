@@ -109,3 +109,29 @@ test('a ficha usa a arte com o nome do jogo e só capturas largas', () => {
     picture('Screenshot', 'em-pe', 720), picture('Screenshot', 'a'), { ...picture('Screenshot', 'x'), Uri: '//exemplo.test/x' }] }] });
   assert.deepEqual(sheet, { id: 'A', cover: 'https://store-images.s-microsoft.com/image/apps.1.capa', screenshots: ['https://store-images.s-microsoft.com/image/apps.1.a'] });
 });
+
+test('o que não traz o jogo é reconhecido pelo nome', () => {
+  const category = (title, productKind = 'Game') => readDeal(product({ title, productKind }), now).category;
+  for (const title of ['Jogo: Deluxe Upgrade', 'Atualização para a Edição Premium', 'Pacote de Atualização Deluxe', 'Passe com Atualizacao']) assert.equal(category(title), 'upgrade', title);
+  assert.equal(category('Mapas novos', 'Durable'), 'dlc');
+  assert.equal(category('Pacote de Expansões do Jogo'), 'dlc');
+  assert.equal(category('Pacote do Jogo + DLC'), 'bundle', 'este traz o jogo');
+  assert.equal(category('Upgraded Heroes'), 'game');
+});
+
+test('o pacote só de conteúdos extras é marcado, e uma leitura que falha não acusa ninguém', async () => {
+  const bundle = (id, ...items) => ({ ProductId: id, ProductKind: 'Game', DisplaySkuAvailabilities: [
+    { Sku: { SkuType: 'full', Properties: { BundledSkus: items.map(BigId => ({ BigId })) } } }, { Sku: { SkuType: 'trial', Properties: { BundledSkus: [{ BigId: 'TESTE' }] } } },
+  ] });
+  const store = { SIMPLES: { ProductId: 'SIMPLES', ProductKind: 'Game' }, EXTRAS: bundle('EXTRAS', 'MAPA', 'ROUPA'), COMPLETO: bundle('COMPLETO', 'SIMPLES', 'MAPA'),
+    CORTADO: bundle('CORTADO', 'MAPA', 'SUMIU'), MAPA: { ProductId: 'MAPA', ProductKind: 'Durable' }, ROUPA: { ProductId: 'ROUPA', ProductKind: 'Consumable' } };
+  const asked = [];
+  const read = async (ids, reader) => {
+    asked.push(...ids);
+    return new Map(ids.filter(id => store[id]).map(id => [id, reader(store[id])]));
+  };
+  const sheets = await xbox.readSheets(['SIMPLES', 'EXTRAS', 'COMPLETO', 'CORTADO'], read);
+  assert.deepEqual([...sheets].filter(([, sheet]) => sheet.onlyExtras).map(([id]) => id), ['EXTRAS']);
+  assert.deepEqual(Object.keys(sheets.get('SIMPLES')), ['id', 'cover', 'screenshots']);
+  assert.ok(!asked.includes('TESTE'), 'a versão de teste não conta');
+});

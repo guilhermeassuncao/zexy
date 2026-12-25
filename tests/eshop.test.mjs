@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { productsIn, readDetails, readPrice, priceApi, store } from '../scripts/eshop.mjs';
-import { activeIndexedOffers } from '../scripts/promocoes.mjs';
+import { activeIndexedOffers, offerCategory } from '../scripts/promocoes.mjs';
 
 const slug = 'super-mario-odyssey-switch';
 function page(prices) {
@@ -47,11 +47,12 @@ test('a ficha usa a classificação brasileira e os dados da edição selecionad
     playModes: [{ label: 'Modo TV' }, { label: 'Modo portátil' }],
     tags: { genres: [{ __ref: 'action' }] },
   };
-  const html = (locale = 'pt_BR') => '<script id="__NEXT_DATA__">' + JSON.stringify({ props: { pageProps: {
+  const html = (locale = 'pt_BR', extra = {}) => '<script id="__NEXT_DATA__">' + JSON.stringify({ props: { pageProps: {
     analytics: { product: { nsuid: '71002' } },
     initialApolloState: {
       related: { __typename: 'Product', nsuid: 'other', urlKey: slug, softwarePublisher: 'Outra edição' },
-      selected: { __typename: 'Product', nsuid: '71002', urlKey: slug, ...details, locale },
+      selected: { __typename: 'Product', nsuid: '71002', urlKey: slug, ...details, locale, ...extra },
+      base: { __typename: 'Product', nsuid: '71001', urlKey: 'zelda-switch', name: 'Zelda™: Reino' },
       rating: { system: 'CLASSIND', label: 'Livre' },
       action: { name: 'Ação' },
     },
@@ -65,6 +66,17 @@ test('a ficha usa a classificação brasileira e os dados da edição selecionad
   assert.deepEqual(result.genres, ['Ação']);
   assert.deepEqual(result.modes, ['Modo TV', 'Modo portátil']);
   assert.throws(() => readDetails(html('en_US'), slug), /brasileira/);
+  assert.equal('base' in result, false, 'um jogo não depende de outro');
+  const extra = readDetails(html('pt_BR', { baseSoftware: [{ __ref: 'base' }, { __ref: 'sumiu' }, { urlKey: '../fora', name: 'Fora' }] }), slug);
+  assert.deepEqual(extra.base, [{ slug: 'zelda-switch', title: 'Zelda: Reino' }]);
+});
+
+test('o pacote que só tem conteúdos extras conta como DLC', () => {
+  assert.equal(offerCategory('70070000030558', [], 'BUNDLE', true), 'dlc');
+  assert.equal(offerCategory('70070000030558', [], 'BUNDLE', false), 'bundle', 'uma coletânea traz os jogos');
+  assert.equal(offerCategory('70070000027957', ['Pacote de melhoria'], 'BUNDLE', true), 'upgrade');
+  assert.equal(offerCategory('70050000034820'), 'dlc');
+  assert.equal(offerCategory('70010000033131', [], 'TITLE', false), 'game');
 });
 
 test('a prévia em arquivo pode ler o preço e a capa pela API local', async () => {

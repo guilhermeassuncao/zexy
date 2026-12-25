@@ -23,6 +23,13 @@ test('o aviso inclui a edição, os preços, o prazo e botões com URLs HTTPS', 
   assert.deepEqual({ format, width, height }, { format: 'jpeg', width: 960, height: 808 });
 });
 
+test('o aviso de um conteúdo extra diz que é preciso ter o jogo', () => {
+  const notice = category => promotionTemplate(slug, { ...game, category }).caption;
+  assert.match(notice('dlc'), /DLC · precisa do jogo/);
+  assert.match(notice('upgrade'), /Melhoria · precisa do jogo/);
+  for (const category of ['game', 'bundle', undefined]) assert.doesNotMatch(notice(category), /precisa do jogo/);
+});
+
 test('depois da primeira entrega, o Telegram recebe o identificador da foto em vez de outro upload', async () => {
   const calls = [];
   const send = promotionSender(async (method, body) => {

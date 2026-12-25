@@ -73,8 +73,13 @@ export function titleOf(text) {
 const imageUrl = url => /^https:\/\/store-images\.s-microsoft\.com\/image\/[a-zA-Z0-9.-]+$/.test(url) ? url : null;
 const coverOf = (images = {}) => imageUrl((images.superHeroArt ?? images.boxArt ?? images.poster)?.url);
 
+// Toda edição com um destes nomes pede o jogo, em geral com "requer o jogo base" no texto da loja: conferido nos 3.456
+// títulos do histórico em 24/12/2026. O pacote sem um nome assim é reconhecido pelo que traz dentro, em `readSheets`.
+const upgrade = /\b(?:upgrade|atualiza[cç][aã]o)\b/i;
+
 function categoryOf({ productKind, title }) {
-  if (productKind !== 'Game') return 'dlc';
+  if (upgrade.test(title)) return 'upgrade';
+  if (productKind !== 'Game' || /\bpacote de expans/i.test(title)) return 'dlc';
   return /\b(bundle|pacote|cole[cç][aã]o|collection|trilogy|trilogia)\b/i.test(title) ? 'bundle' : 'game';
 }
 
@@ -207,6 +212,22 @@ export function readSheet(product) {
   return { id: product.ProductId, cover: cover ? address(cover) : null, screenshots: [...new Set(screenshots)].slice(0, 6) };
 }
 
+/** O código de cada item de um pacote. */
+export const bundledItems = product => [...new Set((product.DisplaySkuAvailabilities ?? []).filter(({ Sku: sku }) => sku?.SkuType === 'full')
+  .flatMap(({ Sku: sku }) => sku.Properties?.BundledSkus ?? []).map(({ BigId: id }) => id))];
+
+/**
+ * As fichas, com a marca do pacote que só tem conteúdos extras. A loja o vende como jogo, e quem não tem o jogo só
+ * descobre depois de pagar. Se a leitura de um dos itens falhar, o pacote fica sem a marca.
+ */
+async function readSheets(ids, read = readProducts) {
+  const sheets = await read(ids, product => ({ ...readSheet(product), items: bundledItems(product) }));
+  const kinds = await read([...new Set([...sheets.values()].flatMap(({ items }) => items))], ({ ProductKind: kind }) => ({ kind }));
+  return new Map([...sheets].map(([id, { items, ...sheet }]) => [id, {
+    ...sheet, ...(items.length && items.every(item => kinds.has(item) && kinds.get(item).kind !== 'Game') && { onlyExtras: true }),
+  }]));
+}
+
 /** Lê as páginas dos produtos em lotes. Uma falha no meio não perde o que já foi lido. */
 export async function readProducts(ids, read, { pause = 200 } = {}) {
   const found = new Map();
@@ -265,7 +286,7 @@ export const xbox = {
     return products.map(product => readDeal(product, checkedAt)).filter(Boolean);
   },
   readPrices: ids => readProducts(ids, readProductPrice),
-  readSheets: ids => readProducts(ids, readSheet),
+  readSheets,
   findMemberDeals,
   readMemberDeals: ids => readProducts(ids, readMemberDeal),
 };

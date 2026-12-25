@@ -27,6 +27,7 @@ import { sameGame } from '../../lib/comparar.js';
 import { editions, type Edition } from '../../lib/edicoes';
 import type { GameEditorial, PriceObservation } from '../../lib/editorial';
 import { deviceOf, platformOf, shareImage, storeOf, stores, storePicture } from '../../lib/lojas.js';
+import { needsGame, typeLabels } from '../../lib/tipos.js';
 import { breadcrumbSchema, gameSeo, pickHighlights, priceAnswer, productSchema } from '../../lib/seo.js';
 import { physicalOffers } from '../../lib/shopee.js';
 import { filterGenres, saleThemes } from '../../lib/temas.js';
@@ -39,7 +40,8 @@ type Deal = { id: string; price: number; regularPrice: number; startsAt: string;
 type Sheet = { id: string; publisher?: string; released?: string; ageRating?: string; cover?: string | null; screenshots?: string[] } & StoreDetails;
 /** O que a Nintendo informa além dos dados comuns às lojas. Os códigos sem nome, como "3001", ficam de fora na ficha. */
 type StoreDetails = { modes?: string[]; onlineFeatures?: string[]; portugueseBR?: boolean; switch2Compatibility?: string | null;
-  players?: { system: string | null; local: string | null; online: string | null } };
+  players?: { system: string | null; local: string | null; online: string | null };
+  /** O jogo que a pessoa precisa ter, nos conteúdos extras. */ base?: { slug: string; title: string }[] };
 
 export async function getStaticPaths() {
   const igdbFiles = import.meta.glob<Record<string, GameEditorial>>('../../data/igdb.local.json', { eager: true, import: 'default' });
@@ -107,6 +109,7 @@ export async function getStaticPaths() {
       byGenre: similar.length === 4,
       screenshots: official?.screenshots ?? [],
       offer,
+      base: official?.base ?? [],
       members: memberDeals.get(slug)?.id === edition.id ? memberDeals.get(slug)!.offers : [],
       igdb: igdb[slug]?.id === edition.id ? igdb[slug] : undefined,
       facts: Object.entries(fields).flatMap(([label, value]) => value ? [{ label, value }] : []),
@@ -122,13 +125,12 @@ export async function getStaticPaths() {
   }; });
 }
 
-const { edition, facts, details, cover, largeCover, newestCheck, picture, screenshots, logo, igdb, offer, themes, similar, byGenre, elsewhere, members } = Astro.props;
+const { edition, base, facts, details, cover, largeCover, newestCheck, picture, screenshots, logo, igdb, offer, themes, similar, byGenre, elsewhere, members } = Astro.props;
 const { slug } = Astro.params;
 const physical = physicalOffers((shopee.ofertas as Record<string, unknown>)[slug!], Date.now());
 const shop = storeOf(slug!);
 const platform = platformOf(slug!);
 const consoleName = deviceOf(slug!);
-const typeLabels: Record<string, string> = { game: 'Jogo', dlc: 'Conteúdo extra (DLC)', bundle: 'Pacote', upgrade: 'Pacote de melhoria' };
 const productType = typeLabels[edition.category] ?? 'Produto';
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const shortDate = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeZone: 'America/Sao_Paulo' });
@@ -156,7 +158,9 @@ const discount = offer ? discountOf(offer.price, offer.regularPrice) : 0;
 const product = shop.key === 'nintendo' ? `${store}${slug}/` : collections[shop.key].url(edition.id);
 const art = cover ? relative(cover).replace('c_limit,w_320/', 'c_limit,w_960/') : null;
 const displayName = edition.title.replace(/: ([AaOo]) /, ': $1\u00a0');
-const seoGame = { name: edition.title, platform: shop === stores.nintendo ? platform : shop.console, store: shop, offer };
+// No resultado da busca e no link compartilhado não há etiqueta. O nome é que diz.
+const name = edition.category === 'dlc' && !/\bDLC\b/i.test(edition.title) ? `${edition.title} (DLC)` : edition.title;
+const seoGame = { name, platform: shop === stores.nintendo ? platform : shop.console, store: shop, offer };
 const seo = gameSeo({ ...seoGame, lastPrice: latest[1] / 100, record: comparison?.kind === 'new-low' });
 const answer = priceAnswer({ ...seoGame, checkedAt: edition.checkedAt, points: timeline, latest: { price: latest[1], regular: latest[2] } });
 const theme = byGenre ? themes[0] : undefined;
@@ -211,7 +215,7 @@ const gameScript = `../../${versioned('jogo.js')}`;
           <div class="game-heading">
             <p class="game-console">
               <span class={shop.key}><Icon name={shop.icon} size={16} />{consoleName}</span>
-              {productType}
+              {needsGame[edition.category] ? <span class="needs-game">{needsGame[edition.category]}</span> : productType}
             </p>
             <h1 id="game-title" class:list={{'long-name': edition.title.length > 46}}>{displayName}</h1>
           </div>
@@ -221,6 +225,13 @@ const gameScript = `../../${versioned('jogo.js')}`;
                 <b><Icon name="bag" size={19} /> {shop.name}</b>
                 {offer && <span class="offer-deadline" data-active-deal><Icon name="clock" size={14} />Até <time datetime={offer.endsAt}>{preciseDate.format(new Date(offer.endsAt))}</time></span>}
               </div>
+              {needsGame[edition.category] && <p class="needs-notice">
+                <Icon name="alert" size={18} />
+                <span><strong>{edition.category === 'dlc' ? 'Este DLC não vem com o jogo.' : 'Esta melhoria não vem com o jogo.'}</strong> Para usar, você precisa
+                  ter {base.length ? base.map(({ slug: game, title }, index) => <>{index > 0 && ' ou '}{editions[game]
+                    ? <a href={`../../jogos/${game}/index.html`}>{title}</a>
+                    : <a href={`${store}${game}/`} target="_blank" rel="noopener noreferrer">{title}</a>}</>) : 'o jogo principal'}.</span>
+              </p>}
               <small class="price-label">{{ sale: 'Preço em oferta', members: 'Preço para todos', none: 'Sem promoção agora' }[deal]}</small>
               <div class="offer-value">
                 <div class="offer-amounts">

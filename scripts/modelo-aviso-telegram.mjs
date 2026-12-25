@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
 import { storeIcons } from '../src/lib/icones-lojas.js';
 import { deviceOf, steamImage, storeOf, storePicture, stores, xboxImage } from '../src/lib/lojas.js';
+import { needsGame } from '../src/lib/tipos.js';
 import { store as eshop } from './eshop.mjs';
 import { productUrl as steamUrl } from './steam.mjs';
 import { productUrl as xboxUrl } from './xbox.mjs';
@@ -29,6 +30,7 @@ export function promotionTemplate(slug, game) {
   const caption = [
     `<b>${title}</b>`,
     `${platform} · ${store.name}`,
+    ...(needsGame[game.category] ? [`⚠️ ${needsGame[game.category]}`] : []),
     '',
     `<b>${price}</b>  <s>${regular}</s>  ·  −${percent}%`,
     `Oferta até ${deadline}`,

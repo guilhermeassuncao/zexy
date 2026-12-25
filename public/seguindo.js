@@ -30,10 +30,21 @@ const onPlatform = (platform, choice) => choice === 'all' || platform === choice
 const onNintendo = slug => platformOf(slug).startsWith('Switch');
 // O mesmo limite de src/lib/busca.js: só o que é de graça chega a 100%.
 const discountOf = (price, regularPrice) => Math.min(price > 0 ? 99 : 100, Math.round(100 * (1 - price / regularPrice)));
+// `root` é o caminho da página até a raiz do site: "./" na inicial e "../../" nas listas.
+const gamePage = (slug, root = './') => `./jogos/${slug}/index.html`.replace('./', root);
+// As mesmas etiquetas de src/lib/tipos.js. Sem ficha, o código 7005 no endereço da Nintendo já diz que é conteúdo extra.
+const needsGame = { dlc: 'DLC · precisa do jogo', upgrade: 'Melhoria · precisa do jogo' };
+const extraLabel = (slug, category) => needsGame[category ?? (/-7005\d{10}-switch(?:-2)?$/.test(slug) ? 'dlc' : 'game')] ?? '';
+// A ordem das páginas de promoção, igual à de src/lib/temas.js, que monta os primeiros cartões: os jogos completos
+// antes do resto e, na página dos maiores descontos, quem mais baixou em reais.
+const themeOrder = bySaving => (a, b) => (b.category === 'game') - (a.category === 'game')
+  || (bySaving ? (b.regularPrice - b.price) - (a.regularPrice - a.price) : 0);
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const dayAndMonth = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
 const storePage = (platform, id) => platform === 'Steam' ? `https://store.steampowered.com/app/${id}/` : `https://www.xbox.com/pt-BR/games/store/jogo/${id}`;
 
 // Desfaz o formato compacto criado por src/lib/busca.js.
-function expandOffers(payload) {
+function expandOffers(payload, root) {
   return payload.slugs.map((slug, position) => {
     const price = payload.prices[position] / 100;
     const regularPrice = payload.regularPrices[position] / 100;
@@ -47,16 +58,16 @@ function expandOffers(payload) {
       platform: platformOf(slug),
       ...(position >= payload.members && { memberOnly: true }),
       ...(onNintendo(slug) && { url: `https://www.nintendo.com/pt-br/store/products/${slug}/` }),
-      ...(payload.covers[position] && expandCover(payload.covers[position], slug)),
+      ...(payload.covers[position] && expandCover(payload.covers[position], slug, root)),
     };
   });
 }
 
 // Os jogos fora de promoção que têm ficha chegam com o catálogo, com nome, preço cheio e capa.
-function expandEditions(entries, slugs) {
-  return entries.map(([position, title, cents, checkedAt, cover]) => {
+function expandEditions(entries, slugs, root) {
+  return entries.map(([position, title, cents, checkedAt, cover, category = 'game']) => {
     const slug = slugs[position];
-    return { slug, title, price: cents / 100, regularPrice: cents / 100, checkedAt, cover: cover ? expandCover(cover, slug).cover : null };
+    return { slug, title, price: cents / 100, regularPrice: cents / 100, checkedAt, category, cover: cover ? expandCover(cover, slug, root).cover : null };
   });
 }
 
@@ -72,8 +83,11 @@ function pageNumbers(current, count) {
   return shown;
 }
 
-function expandCover(entry, slug) {
-  if (Array.isArray(entry)) return { cover: entry[0], smallCover: entry[1], ...(entry[2] && { url: storePage(platformOf(slug), entry[2]) }) };
+function expandCover(entry, slug, root = './') {
+  if (Array.isArray(entry)) {
+    const [cover, smallCover] = entry.map(src => src.replace(/^\.\//, root));
+    return { cover, smallCover, ...(entry[2] && { url: storePage(platformOf(slug), entry[2]) }) };
+  }
   const xbox = entry.match(/^x\/([A-Z0-9]+)\/(.+)$/);
   if (xbox) {
     const picture = width => `https://store-images.s-microsoft.com/image/${xbox[2]}?w=${width}&h=${width * 9 / 16}&q=80&mode=crop`;
@@ -95,8 +109,66 @@ function catalogBlock(slug) {
   return (hash >>> 0) % 256;
 }
 
+// O nome de um jogo sem ficha sai do endereço dele.
+function titleFrom(slug) {
+  return slug.replace(/(-7\d{13})?-(switch(-2)?|xbox|steam)$/, '').split('-').filter(Boolean)
+    .map((word, i) => {
+      if (i && ['a','of','the','and','in','to','for','de','da','do'].includes(word)) return word;
+      if (word === 'pokemon') return 'Pokémon';
+      if (/^(ii|iii|iv|vi|vii|viii|ix|dlc|hd|rpg|dx|vr)$/.test(word)) return word.toUpperCase();
+      return word[0].toUpperCase() + word.slice(1);
+    }).join(' ');
+}
+
+// Preenche o modelo de src/components/OfferCard.astro. A capa vem depois, de quem chama.
+function fillCard(card, game, root) {
+  card.dataset.slug = game.slug;
+  card.dataset.platform = game.platform;
+  const onSale = game.price < game.regularPrice;
+  const deal = card.querySelector('.deal');
+  deal.textContent = `-${game.discount}%`;
+  const label = card.querySelector('.needs-game');
+  label.textContent = extraLabel(game.slug, game.category);
+  label.hidden = !label.textContent;
+  card.querySelector('.console-name').textContent = game.platform;
+  const time = card.querySelector('time');
+  time.dateTime = game.endsAt ?? '';
+  time.textContent = game.endsAt ? `Até ${dayAndMonth.format(new Date(game.endsAt))}` : onSale ? 'Sem prazo' : 'Sem promoção';
+  const gameLink = card.querySelector('.card-game');
+  gameLink.textContent = game.title;
+  gameLink.href = gamePage(game.slug, root);
+  const fullPrice = card.querySelector('.prices s');
+  fullPrice.textContent = money.format(game.regularPrice);
+  deal.hidden = fullPrice.hidden = !onSale;
+  card.querySelector('.prices strong').textContent = money.format(game.price);
+  const link = card.querySelector('.buy a');
+  const store = { Xbox: 'loja Xbox', Steam: 'Steam' }[game.platform] ?? 'Nintendo eShop';
+  link.href = game.url ?? gameLink.href;
+  link.title = `Ver na ${store}`;
+  link.setAttribute('aria-label', `Ver ${game.title} na ${store}`);
+  link.querySelector('span').textContent = { Xbox: 'Loja', Steam: 'Steam' }[game.platform] ?? 'eShop';
+}
+
+function markFollowed(card, { title, platform }, following) {
+  const button = card.querySelector('.watch-card');
+  button.setAttribute('aria-pressed', String(following));
+  button.querySelector('span').textContent = following ? 'Seguindo' : 'Seguir';
+  button.title = following ? 'Deixar de seguir' : 'Seguir este jogo';
+  button.setAttribute('aria-label', `${following ? 'Seguindo · Deixar de seguir' : 'Seguir'} ${title} · ${platform}`);
+}
+
+async function showCover(card, game, coverAt) {
+  const image = card.querySelector('.cover img');
+  try {
+    if (!game.cover || !game.url) Object.assign(game, await coverAt(game));
+    if (game.url) card.querySelector('.buy a').href = game.url;
+    if (game.smallCover && game.smallCover !== game.cover) image.srcset = `${game.smallCover} 384w, ${game.cover} 768w`;
+    image.src = game.cover;
+  } catch { /* O cartão continua útil sem a capa. */ }
+}
+
 // As capas chegam em blocos, só quando um jogo daquele trecho da vitrine aparece na tela.
-function createCoverLoader({ release, size }) {
+function createCoverLoader({ release, size, root = './' }) {
   const blocks = new Map();
   const failures = new Map();
   function load(block) {
@@ -110,7 +182,7 @@ function createCoverLoader({ release, size }) {
         failures.set(block, Date.now());
         reject(new Error('Capas indisponíveis'));
       };
-      script.src = `./capas/${block}.js?v=${release}`;
+      script.src = `${root}capas/${block}.js?v=${release}`;
       script.onload = () => {
         script.remove();
         resolve(window.zexyCovers?.[block] || {});
@@ -124,12 +196,12 @@ function createCoverLoader({ release, size }) {
   return async ({ position, slug }) => {
     const covers = await load(position == null ? `c${catalogBlock(slug)}` : Math.floor(position / size));
     if (!Object.hasOwn(covers, slug)) throw new Error('Capa indisponível');
-    return expandCover(covers[slug], slug);
+    return expandCover(covers[slug], slug, root);
   };
 }
 
 // The name index is local. Ask the server for the current results and tracked games.
-function createWatchlist({ find, notify, update, knownGames, requireLogin, coverAt, release }) {
+function createWatchlist({ find, notify, update, knownGames, requireLogin, coverAt, release, root = './' }) {
   const panel = find('.watch-results');
   const items = find('.watch-items');
   const template = find('#watch-template');
@@ -138,12 +210,10 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
   const withDetails = new Set(known.keys());
   const store = 'https://www.nintendo.com/pt-br/store/products/';
   let account = null;
-  const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-  const deadline = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
   const currency = value => money.format(value);
   const onSale = game => game?.price < game?.regularPrice && (!game.endsAt || Date.parse(game.endsAt) > Date.now());
   const local = location.protocol === 'file:' || ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-  const api = location.protocol === 'file:' ? 'http://127.0.0.1:4738/api/preco' : './api/preco';
+  const api = location.protocol === 'file:' ? 'http://127.0.0.1:4738/api/preco' : `${root}api/preco`;
   const waiting = new Set();
   const changing = new Set();
   const failed = new Set();
@@ -194,24 +264,17 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
   }
 
   function titleOf(slug) {
-    return tracked.get(slug)?.title || known.get(slug)?.title ||
-      slug.replace(/(-7\d{13})?-(switch(-2)?|xbox|steam)$/, '').split('-').filter(Boolean)
-        .map((word,i) => {
-          if (i && ['a','of','the','and','in','to','for','de','da','do'].includes(word)) return word;
-          if (word === 'pokemon') return 'Pokémon';
-          if (/^(ii|iii|iv|vi|vii|viii|ix|dlc|hd|rpg|dx|vr)$/.test(word)) return word.toUpperCase();
-          return word[0].toUpperCase() + word.slice(1);
-        }).join(' ');
+    return tracked.get(slug)?.title || known.get(slug)?.title || titleFrom(slug);
   }
 
   function loadIndex() {
     if (loading || index) return;
     loading = true;
     const script = document.createElement('script');
-    script.src = `./catalogo.js?v=${release}`;
+    script.src = `${root}catalogo.js?v=${release}`;
     script.onload = () => {
       index = window.eshopIndex ? window.eshopIndex.split('\n') : [];
-      addGames(expandEditions(window.eshopDetails || [], index));
+      addGames(expandEditions(window.eshopDetails || [], index, root));
       indexError = !index.length;
       update();
     };
@@ -281,11 +344,14 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
     const productLink = node.querySelector('a');
     // Das outras lojas, só dá para seguir um jogo que já tem ficha.
     const hasDetails = !onNintendo(slug) || withDetails.has(slug);
-    productLink.href = hasDetails ? `./jogos/${slug}/index.html` : store + slug + '/';
+    productLink.href = hasDetails ? gamePage(slug, root) : store + slug + '/';
     if (hasDetails) productLink.removeAttribute('target');
     node.querySelector('.row-store').hidden = hasDetails;
     node.querySelector('.row-info small').textContent = platformOf(slug);
     node.querySelector('.row-info strong').textContent = title;
+    const label = node.querySelector('.needs-game');
+    label.textContent = extraLabel(slug, game?.category);
+    label.hidden = !label.textContent;
     const img = node.querySelector('img');
     img.onload = () => { img.hidden = false; };
     img.onerror = () => { img.hidden = true; };
@@ -310,7 +376,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
         if (game.endsAt) {
           const time = node.querySelector('time');
           time.dateTime = game.endsAt;
-          time.querySelector('span').textContent = `Até ${deadline.format(new Date(game.endsAt))}`;
+          time.querySelector('span').textContent = `Até ${dayAndMonth.format(new Date(game.endsAt))}`;
           time.hidden = false;
         }
       } else {
@@ -446,6 +512,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
       }
       const localCover = known.get(slug)?.cover;
       if (localCover && (!price.cover || localCover.startsWith('./'))) price.cover = localCover;
+      price.category ??= known.get(slug)?.category;
       known.set(slug, price);
       failed.delete(slug);
       applyPrice(slug, price);

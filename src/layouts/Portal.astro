@@ -1,0 +1,102 @@
+---
+import { getImage } from 'astro:assets';
+import type { ComponentProps } from 'astro/types';
+import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import brand from '../assets/zexy-games-pixel-v2.png';
+import Conta from '../components/Conta.astro';
+import Icon from '../components/Icon.astro';
+import Icones from '../components/Icones.astro';
+import Rodape from '../components/Rodape.astro';
+import Seo from '../components/Seo.astro';
+import { assetLink, pageLink } from '../lib/enderecos.js';
+import { versioned } from '../lib/versao.js';
+
+// A moldura de toda página que mostra a vitrine (components/Vitrine.astro): cabeçalho, avisos, rodapé e escolha da loja.
+interface Props {
+  /** O caminho até a raiz do site. Só a página inicial usa "./". */ base: './' | '../../';
+  seo: ComponentProps<typeof Seo>;
+}
+const { base, seo } = Astro.props;
+const home = base === './';
+const logo = assetLink(base, (await getImage({ src: brand, width: 600, format: 'webp', quality: 95 })).src);
+const platforms = [
+  { name: 'Nintendo', icon: 'switch', color: '#ff414f' },
+  { name: 'Xbox', icon: 'xbox', color: '#36bc69' },
+  { name: 'Steam', icon: 'steam', color: '#66a9e0' },
+] as const;
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#100b1d" />
+  <Seo {...seo} />
+  <Icones />
+  <style is:inline set:html={`
+    @font-face {font-family:Arcade;src:url("${assetLink(base, arcade)}") format("woff2");font-display:swap}
+    @font-face {font-family:Space;src:url("${assetLink(base, space)}") format("woff2");font-weight:300 700;font-display:swap}
+  `} />
+  <link rel="stylesheet" href={`${base}${versioned('portal.css')}`} is:inline />
+  <link rel="stylesheet" href={`${base}${versioned('seguindo.css')}`} is:inline />
+  <script src={`${base}${versioned('seguindo.js')}`} is:inline defer></script>
+  <script src={`${base}${versioned('portal.js')}`} is:inline defer></script>
+</head>
+<body id="inicio">
+  <a href="#ofertas" class="skip">Ir para {home ? 'as ofertas' : 'a lista'}</a>
+  <header>
+    <div class="frame top">
+      <a class="brand" href={home ? '#inicio' : pageLink(base)} aria-label="Zexy Games, início">
+        <img class="logo" src={logo} alt="Zexy Games" width="186" height="62" />
+      </a>
+      <nav aria-label="Atalhos">
+        <button type="button" id="focus-search" aria-label="Ir para a busca de jogos" title="Buscar jogos"><Icon name="search" /></button>
+        <button id="following" aria-label="Seguindo" aria-pressed="false">
+          <Icon name="bell" size={21}/><span>Seguindo</span><b id="unread" hidden></b>
+        </button>
+        <span class="divider"></span>
+        <button id="choose" data-store="all" aria-haspopup="dialog" aria-controls="platforms" title="Escolher a loja">
+          <span class="store-mark"><Icon name="bag" size={19} /><Icon name="switch" size={21} /><Icon name="xbox" size={21} /><Icon name="steam" size={21} /></span>
+          <span class="store-name">Lojas</span><Icon name="chevron" size={15} />
+        </button>
+        <Conta privacyHref={pageLink(base, 'privacidade/')} />
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="frame login-recovery" id="login-recovery" hidden>
+      <p id="login-recovery-message" role="alert"></p>
+      <button type="button" id="login-retry">Tentar entrar novamente</button>
+    </div>
+    <button class="alert-strip" hidden>
+      <Icon name="bell" size={18}/><span role="status"></span><strong>Ver agora</strong>
+    </button>
+    <slot />
+  </main>
+  {home ? <Rodape base={base} top="#inicio">
+    <img slot="brand" class="logo" src={logo} alt="Zexy Games" width="138" height="46"/>
+    <span slot="brand">Projeto independente</span>
+  </Rodape> : <Rodape base={base} />}
+  <dialog id="platforms" aria-labelledby="dialog-title">
+    <form method="dialog">
+      <button class="close" aria-label="Fechar"><Icon name="close" size={17}/></button>
+      <img src={logo} class="logo" width="168" height="56" alt="Zexy Games"/>
+      <h2 id="dialog-title">Escolha seu lado</h2>
+      <div class="platform-grid">
+        <button class="platform-tile every-store" data-store="all">
+          <span><Icon name="bag" size={24}/></span>
+          <strong>Todas as lojas</strong><small>Ver ofertas</small>
+        </button>
+        {platforms.map(({ name, icon, color }) => (
+          <button class="platform-tile" data-store={name} style={`--console:${color}`}>
+            <span><Icon name={icon} size={32}/></span>
+            <strong>{name}</strong><small>Ver ofertas</small>
+          </button>
+        ))}
+      </div>
+    </form>
+  </dialog>
+  <div class="toast" role="status" hidden></div>
+</body>
+</html>

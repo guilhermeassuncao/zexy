@@ -1,14 +1,16 @@
 ---
-import Rodape from '../components/Rodape.astro';
-import { versioned } from '../lib/versao.js';
-import { getImage } from 'astro:assets';
 import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
 import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
-import brand from '../assets/zexy-games-pixel-v2.png';
+import Icon from '../components/Icon.astro';
 import Icones from '../components/Icones.astro';
+import ListaPromocoes from '../components/ListaPromocoes.astro';
+import Rodape from '../components/Rodape.astro';
+import Topo from '../components/Topo.astro';
+import { versioned } from '../lib/versao.js';
+import { getOffers } from '../lib/vitrine';
 
 // A hospedagem mostra esta página em qualquer endereço. Todos os links partem da raiz.
-const logo = await getImage({ src: brand, width: 450, format: 'webp' });
+const games = (await getOffers()).filter(game => game.category === 'game').slice(0, 8);
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -27,31 +29,43 @@ const logo = await getImage({ src: brand, width: 450, format: 'webp' });
   </head>
   <body>
     <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-    <header><div class="frame top">
-      <a href="/"><img class="logo" src={logo.src} width="155" height="52" alt="Zexy Games" /></a>
-    </div></header>
-    <main id="conteudo" class="frame lost-page">
-      <h1>Página não encontrada</h1>
-      <p>O endereço pode ter mudado. Busque o jogo pelo nome ou volte às ofertas.</p>
-      <form action="/" method="get" role="search">
-        <label for="lost-search">Nome do jogo</label>
-        <div><input id="lost-search" name="busca" type="search" autocomplete="off" required /><button type="submit">Buscar</button></div>
-      </form>
-      <p class="lost-links"><a href="/#ofertas">Ver as ofertas</a><a href="/catalogo/a/">Jogos de A a Z</a></p>
+    <Topo><a href="/#ofertas">Ver as ofertas</a></Topo>
+    <main id="conteudo" class="frame">
+      <section class="lost" aria-labelledby="lost-title">
+        <strong aria-hidden="true">404</strong>
+        <div>
+          <h1 id="lost-title">Página não encontrada</h1>
+          <p>O endereço pode ter mudado. Busque o jogo pelo nome ou escolha um caminho.</p>
+        </div>
+        <nav aria-label="Outros caminhos">
+          <a href="/?console=Nintendo#ofertas"><Icon name="switch" size={17} />Nintendo</a>
+          <a href="/?console=Xbox#ofertas"><Icon name="xbox" size={17} />Xbox</a>
+          <a href="/?console=Steam#ofertas"><Icon name="steam" size={17} />Steam</a>
+          <a href="/catalogo/a/"><Icon name="pad" size={17} />Jogos de A a Z</a>
+        </nav>
+      </section>
+      <section class="found" aria-labelledby="found-title">
+        <h2 id="found-title"><Icon name="fire" size={30} />Em promoção agora</h2>
+        <ListaPromocoes games={games} base="/" eager={4} />
+      </section>
     </main>
     <Rodape base="/" />
   </body>
 </html>
 <style>
-  body { min-height: 100vh; display: flex; flex-direction: column; }
-  .lost-page { flex: 1; padding-block: clamp(40px, 9vw, 96px); }
-  h1 { max-width: 14ch; margin: 0 0 16px; font: 400 clamp(46px, 8vw, 84px)/.92 var(--arcade); letter-spacing: 0; text-transform: none; transform: none; text-shadow: none; -webkit-text-stroke: 0; }
-  p { max-width: 46ch; color: #d9cfe8; font-size: 17px; line-height: 1.6; }
-  form { max-width: 520px; margin: 28px 0; }
-  label { display: block; margin-bottom: 8px; font-weight: 700; }
-  form div { display: flex; gap: 8px; }
-  input { flex: 1; min-width: 0; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 6px; color: white; background: var(--panel); font: inherit; }
-  button { min-height: 48px; padding: 0 20px; border: 0; border-radius: 6px; color: #100b1d; background: var(--lime); font: inherit; font-weight: 700; cursor: pointer; }
-  .lost-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 0; }
-  .lost-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--lime); font-weight: 700; }
+  .lost { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 26px; margin: 26px 0; padding: 22px 26px; border: 1px solid var(--card-line); border-radius: 12px; background: linear-gradient(120deg, #2b1e42, #1a132b); }
+  .lost > strong { color: var(--lime); font: 400 clamp(64px, 8vw, 92px)/.8 var(--arcade); text-shadow: 0 4px #34133d; }
+  .lost > div { flex: 1 1 220px; }
+  h1 { margin: 0 0 6px; font: 400 clamp(34px, 3.6vw, 46px)/1 var(--arcade); letter-spacing: 0; text-transform: none; transform: none; text-shadow: none; -webkit-text-stroke: 0; }
+  p { margin: 0; color: #d9cfe8; font-size: 16px; line-height: 1.5; }
+  nav { display: flex; flex-wrap: wrap; gap: 10px; }
+  nav a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 7px; background: #231736; font-size: 14px; font-weight: 700; }
+  nav a:hover { color: var(--lime); }
+  .found { padding-bottom: 46px; }
+  h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; font-size: clamp(30px, 3vw, 40px); }
+  @media (max-width: 580px) {
+    .lost { margin: 16px 0 22px; padding: 18px 16px; }
+    nav { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+    nav a { justify-content: center; padding: 0 8px; }
+  }
 </style>

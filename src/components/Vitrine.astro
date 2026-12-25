@@ -1,0 +1,164 @@
+---
+import Icon from './Icon.astro';
+import OfferCard from './OfferCard.astro';
+import OfferFilters from './OfferFilters.astro';
+import PlatformBadge from './PlatformBadge.astro';
+import { pageSize } from '../lib/busca.js';
+import { assetLink, pageLink } from '../lib/enderecos.js';
+import { chosenFilters, filterGroups } from '../lib/filtros.js';
+import { categoryOptions } from '../lib/tipos.js';
+import { checkedAt, oldestUpdate, release, type ListedGame } from '../lib/vitrine';
+import { planOrder } from '../../scripts/xbox.mjs';
+
+// A lista de jogos de todo o site: filtros, abas, cartões com capa e páginas. Quem a faz funcionar é public/portal.js.
+interface Props {
+  /** O caminho até a raiz do site. */ base?: './' | '../../';
+  title: string;
+  /** Todos os jogos da página, na ordem em que aparecem. Só os primeiros viram cartão aqui. */ games: ListedGame[];
+  /** De onde saem as opções dos filtros. Sem ela, valem os jogos da página. */ filtersFrom?: ListedGame[];
+  /** Os filtros com que a página abre, no formato do endereço da página inicial. */ search?: string;
+  /** A letra, nas páginas de A a Z: a lista traz também os jogos fora de promoção, em ordem alfabética. */ letter?: string;
+  /** Primeiro quem mais baixou em reais. */ bySaving?: boolean;
+  /** O dia dos preços, em AAAA-MM-DD. */ updatedAt?: string;
+}
+const { base = './', title, games, filtersFrom = games, search = '', letter, bySaving, updatedAt = oldestUpdate } = Astro.props;
+const home = base === './';
+const Title = home ? 'h2' : 'h1';
+const groups = filterGroups({
+  genres: [...new Set(filtersFrom.flatMap(game => game.genres))].sort((a, b) => a.localeCompare(b, 'pt-BR')),
+  plans: planOrder.filter(plan => filtersFrom.some(game => game.plans.includes(plan))),
+  categories: categoryOptions(filtersFrom),
+});
+const chosen = chosenFilters(search, groups);
+const platform = chosen.platform?.value ?? 'all';
+const total = `${games.length.toLocaleString('pt-BR')} ${letter ? 'jogo' : 'oferta'}${games.length === 1 ? '' : 's'}`;
+const first = games.slice(0, pageSize);
+const data = JSON.stringify({
+  offers: first.map(game => ({ ...game, cover: assetLink(base, game.cover), smallCover: assetLink(base, game.smallCover) })),
+  totalOffers: games.length, checkedAt, release, root: base, letter, bySaving,
+  start: Object.fromEntries(Object.entries(chosen).map(([key, { value }]) => [key, value])),
+}).replace(/</g, '\\u003c');
+const tabs = [['all', 'Todos'], ['Switch', 'Switch', 'switch'], ['Switch 2', 'Switch 2', 'switch'], ['Xbox', 'Xbox', 'xbox'], ['Steam', 'Steam', 'steam']] as const;
+---
+<section class="frame offers" id="ofertas" aria-labelledby="offers-title">
+  <script id="offer-data" type="application/json" is:inline set:html={data}></script>
+  <div class="offer-heading">
+    <Title id="offers-title">
+      <Icon name={letter ? 'pad' : 'fire'} size={34} />{home && <Icon name="bell" size={30} />}
+      <span>{title}</span>
+    </Title>
+    {/* Na página inicial, os resultados aparecem enquanto a pessoa digita. Nas outras, a busca abre a página inicial. */}
+    <form role="search" id="search-form" action={home ? undefined : `${pageLink(base)}#ofertas`} aria-label="Catálogo de jogos">
+      <label class="search" for="search">
+        <Icon name="search" size={21} />
+        <input id="search" name="busca" type="search" autocomplete="off" enterkeyhint="search" placeholder={home ? 'Buscar jogos' : 'Buscar em todos os jogos'} aria-label={home ? 'Buscar jogos' : 'Buscar em todos os jogos'} aria-keyshortcuts="/" />
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <button type="button" id="clear" aria-label="Limpar busca" hidden><Icon name="close" size={16} /></button>
+    </form>
+  </div>
+  <slot name="lead" />
+  <div class="offer-toolbar">
+    <button type="button" id="toggle-filters" class="filter-toggle" aria-expanded="true" aria-controls="offer-sidebar">
+      <Icon name="filter" size={15} /><span>Ocultar filtros</span>
+    </button>
+    <button type="button" id="open-filters" class="filter-toggle" aria-haspopup="dialog" aria-controls="offer-filter-drawer">
+      <Icon name="filter" size={15} />Filtros<b id="filter-count" hidden></b>
+    </button>
+    <div class="console-tabs" role="group" aria-label="Plataforma">
+      {tabs.map(([value, label, icon]) => <button type="button" data-console={value}
+        aria-pressed={String(value === platform || (platform === 'Nintendo' && value.startsWith('Switch')))}>{icon && <Icon name={icon} size={15} />}{label}</button>)}
+    </div>
+  </div>
+  <div class="offer-layout">
+    <aside id="offer-sidebar" aria-label="Filtros de ofertas">
+      <OfferFilters groups={groups} chosen={chosen} location="sidebar" />
+    </aside>
+    <div class="offer-results">
+      <div class="offer-results-heading">
+        <p id="summary" role="status">{total}</p>
+        <label class="sort filter-select">
+          <Icon name="sort" size={14} />
+          <span aria-hidden="true">Ordenar:</span>
+          <select id="sort" aria-label="Ordenar">
+            <option value="position">{letter ? 'De A a Z' : 'Destaques'}</option>
+            <option value="discount">Maior desconto</option>
+            <option value="price">Menor preço</option>
+            <option value="end">Termina antes</option>
+          </select>
+          <Icon name="chevron" size={12} />
+        </label>
+      </div>
+      <div class="active-filters" id="active-filters" role="group" aria-label="Filtros ativos" hidden>
+        {groups.map(({ key }) => <button data-clear-filter={key} type="button" hidden><span></span><Icon name="close" size={12} /></button>)}
+        <button id="reset" type="button" hidden>Limpar filtros</button>
+      </div>
+      <div id="watch-intro" hidden>
+        <h3>Avisos no Telegram</h3>
+        <p id="watch-telegram-status" role="status">Entre com Google e conecte o Telegram para receber mensagens privadas quando seus jogos seguidos estiverem em promoção.</p>
+        <button type="button" id="watch-telegram-settings" hidden></button>
+      </div>
+      <div id="empty" hidden>
+        <img src={`${base}favicon.png`} width="64" height="64" alt="" />
+        <h3>Nenhum jogo encontrado</h3>
+        <p>Tente outro nome ou altere os filtros.</p>
+      </div>
+      <button type="button" id="retry-offers" hidden>Tentar carregar a lista novamente</button>
+      <div class="grid" id="grid">
+        {first.map((game, i) => <OfferCard game={game} eager={i < 4} base={base} />)}
+      </div>
+      <nav id="offer-pages" data-size={pageSize} aria-label="Páginas da lista" hidden>
+        <button type="button" id="previous-offers">Anterior</button>
+        <ol id="page-numbers"></ol>
+        <span id="offer-page" class="sr-only" aria-live="polite"></span>
+        <button type="button" id="next-offers">Próxima</button>
+      </nav>
+      <template id="offer-card"><OfferCard /></template>
+      <section class="watch-results" hidden aria-labelledby="watch-title">
+        <h3 id="watch-title"></h3>
+        <p class="watch-hint"></p>
+        <div class="watch-items"></div>
+        <button id="more-games" hidden>Mostrar mais jogos</button>
+      </section>
+      <template id="watch-template">
+        <article class="watch-row">
+          <a target="_blank" rel="noopener noreferrer">
+            <span class="thumb"><Icon name="switch" size={27}/><Icon name="xbox" size={27}/><Icon name="steam" size={27}/><img alt="" hidden /><PlatformBadge /></span>
+            <span class="row-info">
+              <span class="row-meta">
+                <small></small>
+                <time hidden><Icon name="clock" size={13}/><span></span></time>
+              </span>
+              <strong></strong>
+              <span class="needs-game" hidden></span>
+              <span class="row-store" hidden>Abrir na eShop <Icon name="link" size={13}/><span class="sr-only">(abre em nova aba)</span></span>
+            </span>
+          </a>
+          <div class="row-price">
+            <b class="discount-tag" hidden></b>
+            <div class="price-amount">
+              <s hidden></s>
+              <span></span>
+              <small></small>
+            </div>
+          </div>
+          <button class="follow"><Icon name="bell" size={16}/><span>Seguir</span></button>
+        </article>
+      </template>
+    </div>
+  </div>
+  <p class="snapshot">Preços consultados em <time datetime={updatedAt}>{updatedAt.split('-').reverse().join('/')}</time>. Confira o valor final na loja.<slot name="note" /></p>
+  <dialog id="offer-filter-drawer" aria-labelledby="filter-drawer-title">
+    <div class="filter-drawer-heading">
+      <h2 id="filter-drawer-title">Filtrar jogos</h2>
+      <button type="button" id="close-filters" aria-label="Fechar filtros"><Icon name="close" size={17} /></button>
+    </div>
+    <div class="filter-drawer-body">
+      <OfferFilters groups={groups} chosen={chosen} location="drawer" />
+    </div>
+    <div class="filter-drawer-actions">
+      <button type="button" id="clear-draft-filters">Limpar</button>
+      <button type="button" id="apply-filters">Ver {letter ? 'jogos' : 'ofertas'}</button>
+    </div>
+  </dialog>
+</section>

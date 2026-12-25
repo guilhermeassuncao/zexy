@@ -52,7 +52,7 @@ export async function publishedOffers({ includeGallery = false } = {}) {
       page, hitsPerPage: pageSize, facetFilters: ['priceRangeFilter:Ofertas'], filters,
       attributesToRetrieve: ['objectID', 'nsuid', 'title', 'url', 'urlKey', 'platform', 'price',
         'productImage', 'softwarePublisher', 'gameGenreLabels', 'eshopDetails', 'requiresLogin',
-        'requiresSubscription', 'requiresCoupon', 'topLevelFilters', 'releaseDate', 'contentRating', 'playModes', 'nsoFeatures',
+        'requiresSubscription', 'requiresCoupon', 'topLevelFilters', 'isOnlyDlc', 'releaseDate', 'contentRating', 'playModes', 'nsoFeatures',
         ...(includeGallery ? ['productGallery'] : [])],
     });
     if (batch.exhaustiveNbHits !== true) throw new Error('O índice da Nintendo retornou uma contagem incompleta.');
@@ -209,15 +209,16 @@ export function activeIndexedOffers(records, now = Date.now()) {
     }
     offers.set(slug, { id: String(nsuid), title: title.replace(/[™®]/g, ''), platform, price, regularPrice,
       startsAt, endsAt, url: `${store}${slug}/`, cover, publisher: item.softwarePublisher || null,
-      genres: item.gameGenreLabels || [], category: offerCategory(nsuid, item.topLevelFilters, eshopDetails.productType),
+      genres: item.gameGenreLabels || [], category: offerCategory(nsuid, item.topLevelFilters, eshopDetails.productType, item.isOnlyDlc),
       ...(Object.keys(details).length ? { details } : {}) });
   }
   return offers;
 }
 
-export function offerCategory(nsuid, labels = [], productType) {
+/** `onlyExtras` é a marca da loja para o que vem sem o jogo. Um passe de temporada, por exemplo, ela chama de pacote. */
+export function offerCategory(nsuid, labels = [], productType, onlyExtras = false) {
   if (labels?.includes('Pacote de melhoria')) return 'upgrade';
-  if (productType === 'ADD_ON_CONTENT' || String(nsuid).startsWith('7005')) return 'dlc';
+  if (onlyExtras || productType === 'ADD_ON_CONTENT' || String(nsuid).startsWith('7005')) return 'dlc';
   if (productType === 'BUNDLE' || String(nsuid).startsWith('7007')) return 'bundle';
   return 'game';
 }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { conditions, offerOf, record, refreshMembers, sheetOf, showcase, slugFor, stillOnSale, trustworthy, withSlugs, withStart } from '../scripts/loja.mjs';
+import { conditions, offerOf, record, refreshMembers, sheetOf, showcase, slugFor, stillOnSale, trustworthy, withCategory, withSlugs, withStart } from '../scripts/loja.mjs';
 import { gamePattern } from '../src/lib/lojas.js';
 
 const now = Date.parse('2026-12-22T12:00:00Z');
@@ -55,6 +55,15 @@ test('um jogo sem capa na loja usa a primeira captura, sem repetir a imagem na g
   assert.deepEqual(sheetOf('A', { cover: null, screenshots: ['1'] }, 'capa da lista'), { id: 'A', cover: null, screenshots: ['1'] });
   assert.deepEqual(sheetOf('A', { cover: 'arte', screenshots: ['1'] }, null), { id: 'A', cover: 'arte', screenshots: ['1'] });
   assert.deepEqual(sheetOf('A', { cover: null, screenshots: [] }, null), { id: 'A', cover: null, screenshots: [] });
+});
+
+test('o pacote sem o jogo dentro vira DLC, e a melhoria continua melhoria', () => {
+  const sheet = sheetOf('A', { cover: 'arte', screenshots: [], onlyExtras: true }, null);
+  assert.equal(sheet.onlyExtras, true, 'a ficha guarda a marca para as próximas coletas');
+  assert.equal(withCategory({ category: 'bundle' }, sheet).category, 'dlc');
+  assert.equal(withCategory({ category: 'upgrade' }, sheet).category, 'upgrade');
+  assert.equal(withCategory({ category: 'bundle' }, { id: 'A' }).category, 'bundle');
+  assert.equal(withCategory({ category: 'game' }, undefined).category, 'game');
 });
 
 test('uma lista pela metade é recusada, e o fim confirmado das ofertas é aceito', () => {

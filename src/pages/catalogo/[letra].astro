@@ -1,113 +1,46 @@
 ---
-import Rodape from '../../components/Rodape.astro';
-import { versioned } from '../../lib/versao.js';
-import { getImage } from 'astro:assets';
-import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
-import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
-import brand from '../../assets/zexy-games-pixel-v2.png';
-import Icones from '../../components/Icones.astro';
-import BuscaJogos from '../../components/BuscaJogos.astro';
 import Icon from '../../components/Icon.astro';
-import Seo from '../../components/Seo.astro';
-import { editions } from '../../lib/edicoes';
-import { byInitial } from '../../lib/indice.js';
+import Vitrine from '../../components/Vitrine.astro';
+import Portal from '../../layouts/Portal.astro';
+import { siteTitle } from '../../lib/seo.js';
+import { getLetters } from '../../lib/vitrine';
 
-// Sem estas páginas, quase nenhuma ficha recebe um link em HTML e os buscadores só as acham pelo sitemap.
 export async function getStaticPaths() {
-  const groups = byInitial(editions);
-  const initials = groups.map(([initial]) => initial);
-  return groups.map(([initial, games]) => ({ params: { letra: initial }, props: { games, initials } }));
+  const letters = await getLetters();
+  const initials = letters.map(([initial]) => initial);
+  return letters.map(([initial, games]) => ({ params: { letra: initial }, props: { games, initials } }));
 }
 
 const { games, initials } = Astro.props;
-const { letra } = Astro.params;
-const label = (initial: string) => initial.toUpperCase();
-const local = (src: string) => src.replace(/^\//, '../../');
-const logo = await getImage({ src: brand, width: 450, format: 'webp' });
-const title = `Jogos de Switch, Xbox e PC com ${letra === '0-9' ? 'números' : `a letra ${label(letra!)}`}`;
+const letra = Astro.params.letra!;
+const group = letra === '0-9' ? 'números' : `a letra ${letra.toUpperCase()}`;
+const title = `Jogos de Switch, Xbox e PC com ${group}`;
 ---
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#100b1d" />
-    <Seo path={`/catalogo/${letra}/`} title={`${title}: preços | Zexy Games`}
-      description={`${title}. Abra a ficha para ver o preço em reais, o histórico e a data final da promoção.`} />
-    <Icones />
-    <link rel="stylesheet" href={`../../${versioned('portal.css')}`} is:inline />
-    <style is:inline set:html={`
-      @font-face{font-family:Arcade;src:url("${local(arcade)}") format("woff2");font-display:swap}
-      @font-face{font-family:Space;src:url("${local(space)}") format("woff2");font-weight:300 700;font-display:swap}
-    `} />
-  </head>
-  <body>
-    <a class="skip" href="#catalogo">Ir para o conteúdo</a>
-    <header>
-      <div class="frame top">
-        <a href="../../index.html"><img class="logo" src={local(logo.src)} width="155" height="52" alt="Zexy Games" /></a>
-        <a class="back-link" href="../../index.html#ofertas"><Icon name="chevron" size={14} />Voltar às ofertas</a>
-      </div>
-    </header>
-    <main id="catalogo" class="frame index-page">
-      <h1>Jogos de A a Z</h1>
-      <BuscaJogos />
-      <nav aria-label="Letra inicial">
-        {initials.map(initial => <a href={`../${initial}/index.html`} aria-current={initial === letra ? 'page' : undefined}>{label(initial)}</a>)}
-      </nav>
-      <h2>{title}</h2>
-      <div class="letter-filter" id="letter-filter" hidden>
-        <label for="letter-search">Filtrar nesta letra</label>
-        <input id="letter-search" type="search" autocomplete="off" aria-controls="letter-games" />
-        <p id="letter-count" role="status"></p>
-      </div>
-      <ul id="letter-games">
+<Portal base="../../" seo={{ path: `/catalogo/${letra}/`, title: siteTitle(`${title}: preços`),
+  description: `${title}. Veja a foto, o preço em reais e o desconto, e abra a ficha para o histórico e a data final da promoção.` }}>
+  <Vitrine base="../../" title={letra === '0-9' ? 'Jogos que começam com número' : `Jogos com a letra ${letra.toUpperCase()}`} games={games} letter={letra}>
+    <nav slot="lead" class="letters" aria-label="Letra inicial">
+      {initials.map(initial => <a href={`../${initial}/index.html`} aria-current={initial === letra ? 'page' : undefined}>{initial.toUpperCase()}</a>)}
+    </nav>
+  </Vitrine>
+  {/* Sem estes links, quase nenhuma ficha recebe um link em HTML e os buscadores só as acham pelo sitemap. */}
+  <section class="frame names">
+    <details>
+      <summary>Só os nomes: {games.length.toLocaleString('pt-BR')} jogos com {group}<Icon name="chevron" size={14} /></summary>
+      <ul>
         {games.map(({ slug, title: name, platform }) => <li><a href={`../../jogos/${slug}/index.html`}>{name} <small>{platform}</small></a></li>)}
       </ul>
-      <script is:inline>
-        (() => {
-          const find = id => document.getElementById(id);
-          const plain = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-          const games = [...find('letter-games').children].map(item => ({ item, name: plain(item.textContent) }));
-          const search = find('letter-search');
-          function filter() {
-            const words = plain(search.value).split(' ');
-            let total = 0;
-            for (const { item, name } of games) {
-              item.hidden = !words.every(word => name.includes(word));
-              if (!item.hidden) total += 1;
-            }
-            find('letter-count').textContent = !total ? 'Nenhum jogo encontrado nesta letra'
-              : total === 1 ? '1 jogo' : `${total.toLocaleString('pt-BR')} jogos`;
-          }
-          search.addEventListener('input', filter);
-          // Ao voltar de uma ficha, o navegador pode devolver o texto que estava no campo.
-          window.addEventListener('pageshow', filter);
-          find('letter-filter').hidden = false;
-          filter();
-        })();
-      </script>
-    </main>
-    <Rodape base="../../" />
-  </body>
-</html>
+    </details>
+  </section>
+</Portal>
 <style>
-  .index-page { padding-block: 40px 64px; }
-  .back-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--lime); font-size: 14px; font-weight: 700; }
-  .back-link :global(.icon) { transform: rotate(90deg); }
-  h1 { margin: 0 0 20px; font: 400 clamp(42px, 6vw, 68px)/.95 var(--arcade); letter-spacing: 0; text-transform: none; transform: none; text-shadow: none; -webkit-text-stroke: 0; }
-  h2 { margin: 32px 0 12px; font-size: clamp(28px, 4vw, 36px); }
-  .index-page :global(.game-search) { max-width: 460px; margin-bottom: 16px; }
-  nav { display: flex; flex-wrap: wrap; gap: 6px; }
-  nav a { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; font-weight: 700; }
-  nav a:hover { border-color: #a363f6; }
-  nav a[aria-current] { color: #100b1d; background: var(--lime); border-color: var(--lime); }
-  .letter-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 14px; }
-  .letter-filter label { font-size: 15px; font-weight: 700; }
-  .letter-filter input { flex: 0 1 300px; height: 46px; padding: 0 14px; border: 1px solid var(--line); border-radius: 7px; background: #211932; font-size: 16px; }
-  .letter-filter p { color: var(--muted); font-size: 14px; }
-  @media (max-width: 580px) { .letter-filter input { flex-basis: 100%; } }
-  ul { margin: 0; padding: 0; list-style: none; columns: 3 280px; column-gap: 32px; }
+  .names { padding-bottom: 46px; }
+  details { border: 1px solid var(--card-line); border-radius: 8px; background: #1a132b; }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 16px; list-style: none; cursor: pointer; font-size: 15px; font-weight: 700; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--lime); }
+  details[open] summary :global(.icon) { transform: rotate(180deg); }
+  ul { margin: 0; padding: 0 16px 14px; list-style: none; columns: 3 280px; column-gap: 32px; }
   li { break-inside: avoid; border-bottom: 1px solid var(--rule); }
   li a { display: block; padding: 11px 0; line-height: 1.4; overflow-wrap: anywhere; }
   li a:hover { color: var(--lime); }
