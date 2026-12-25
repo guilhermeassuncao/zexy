@@ -3,8 +3,8 @@
   "name": "zexy-games",
   "compatibility_date": "2026-12-22",
   "assets": { "directory": "./dist", "not_found_handling": "404-page" },
-  // Os registros A do domínio ainda apontam para o GitHub Pages, com a nuvem laranja ligada. A rota responde na
-  // frente deles. A cópia que ficou no GitHub Pages está parada desde 23/12/2026.
+  // O registro A do domínio é de fachada (192.0.2.1), com a nuvem laranja ligada. A rota responde na frente dele.
+  // Sem o registro ou sem a nuvem laranja, o site sai do ar.
   "routes": [{ "pattern": "zexy.com.br/*", "zone_name": "zexy.com.br" }],
   // O endereço de teste sai do ar para o site não existir em dois lugares.
   "workers_dev": false,
