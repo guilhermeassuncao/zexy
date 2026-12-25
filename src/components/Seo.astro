@@ -2,15 +2,21 @@
 import { shareSize, type Store } from '../lib/lojas.js';
 // Título, descrição, endereço oficial e cartão de compartilhamento de toda página que o buscador pode ler.
 interface Props { path: string; title: string; description: string; shareTitle?: string; image?: string | null; imageAlt?: string;
+  /** A imagem quadrada, para a miniatura do resultado da busca. Sem ela, vale a arte do site. */ square?: string | null;
   /** A loja da página, quando ela trata de uma só. */ store?: Store;
   /** Dados no formato schema.org. */ schema?: (object | null)[] | object | null }
 
-const { path, title, description, shareTitle = title.replace(/ \| Zexy Games$/, ''), image, imageAlt, store, schema } = Astro.props;
+const { path, title, description, shareTitle = title.replace(/ \| Zexy Games$/, ''), image, imageAlt, square, store, schema } = Astro.props;
 const url = new URL(path, Astro.site);
-const picture = new URL(image ?? `/midia/compartilhar-${store?.key ?? 'lojas'}.jpg`, Astro.site);
-const data = [schema].flat().filter(Boolean);
+// O Google mostra a miniatura em um quadrado, pede imagem sem texto e lê tanto o `primaryImageOfPage` quanto o `og:image`:
+// https://developers.google.com/search/docs/appearance/google-images
+const preferred = new URL(square ?? `/midia/quadrada-${store?.key ?? 'lojas'}.jpg`, Astro.site).href;
+// A ficha compartilha a capa do jogo. As outras páginas compartilham a arte quadrada, e a larga fica para quem lê o `twitter:image`.
+const picture = new URL(image ?? preferred, Astro.site);
+const wide = image ? null : new URL(`/midia/compartilhar-${store?.key ?? 'lojas'}.jpg`, Astro.site);
+const data = [{ '@context': 'https://schema.org', '@type': 'WebPage', url: url.href, name: shareTitle, primaryImageOfPage: preferred }, schema].flat().filter(Boolean);
 const alt = (image && imageAlt) || `Zexy Games: ${store ? store.sales.replace('Jogos', 'jogos') : 'promoções de Nintendo Switch, Xbox e PC no Brasil'}`;
-const [width, height] = shareSize(picture.href);
+const [width, height] = image ? shareSize(picture.href) : [1200, 1200];
 ---
 <title>{title}</title>
 <meta name="description" content={description} />
@@ -28,4 +34,5 @@ const [width, height] = shareSize(picture.href);
 <meta property="og:image:height" content={height} />
 <meta property="og:image:alt" content={alt} />
 <meta name="twitter:card" content="summary_large_image" />
+{wide && <meta name="twitter:image" content={wide} />}
 {data.map(item => <script type="application/ld+json" is:inline set:html={JSON.stringify(item).replace(/</g, '\\u003c')} />)}

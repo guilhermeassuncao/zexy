@@ -41,6 +41,14 @@ export function storePicture(url, width) {
   return width <= 600 ? url.replace(/(\/ss_[a-f0-9]+)\.jpg$/, '$1.600x338.jpg') : url;
 }
 
+/** A arte quadrada do jogo. A Nintendo guarda só o código dela, e o Xbox, o endereço. @param {string | undefined} square */
+export function squareImage(square) {
+  if (!square) return null;
+  if (xboxImage.test(square)) return `${square}?w=1200&h=1200&q=80&mode=crop&format=jpg`;
+  return /^[a-f0-9]{32}_1024$/.test(square)
+    ? `https://assets.nintendo.com/image/fetch/c_fill,w_1200,h_1200,f_jpg,q_auto/https://atum-img-lp1.cdn.nintendo.net/i/c/${square}` : null;
+}
+
 /**
  * O tamanho real da imagem de compartilhamento. O Xbox e a Nintendo cortam no tamanho pedido, e a Steam tem três prontos.
  * @param {string} picture @returns {[number, number]}

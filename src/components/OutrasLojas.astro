@@ -9,11 +9,11 @@ const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL
 // O Switch e o Switch 2 são da mesma loja. Entre eles muda a versão do jogo, e não a loja.
 const sameStore = (slug: string) => storeOf(slug) === storeOf(current);
 const versions = games.filter(game => sameStore(game.slug)).length;
-const heading = versions === games.length ? 'Outra versão deste jogo'
-  : versions ? 'Outra versão e outras lojas' : 'O mesmo jogo em outras lojas';
+// "Digital" separa estes preços dos da caixa na Shopee, que vêm logo acima.
+const heading = `Mídia digital em ${versions === games.length ? 'outra versão' : versions ? 'outra versão e outras lojas' : 'outras lojas'}`;
 ---
 <section class="other-stores" aria-labelledby="other-stores-title">
-  <h2 id="other-stores-title">{heading}</h2>
+  <h2 id="other-stores-title"><Icon name="download" size={19} /> {heading}</h2>
   <ul>
     {games.map(({ slug, platform, price, deal }) => <li data-end={deal && Date.parse(deal.endsAt)}>
       <a href={`../../jogos/${slug}/index.html`}>
@@ -28,7 +28,9 @@ const heading = versions === games.length ? 'Outra versão deste jogo'
 <style>
   /* Fica embaixo da galeria e do preço, na largura toda, para a coluna da galeria não terminar em um vazio. */
   .other-stores { grid-column: 1 / -1; margin-top: 10px; }
-  h2 { margin: 0 0 10px; font: 700 15px/1.3 Space, sans-serif; }
+  h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font: 700 15px/1.3 Space, sans-serif; }
+  /* O ícone é de outro componente: sem o :global, a regra não chega nele. */
+  h2 :global(.i-download) { color: #c7a7ff; }
   /* Os cartões dividem a linha inteira: um cartão sozinho ocupa tudo, em vez de deixar dois terços da linha vazios. */
   ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
   li { flex: 1 1 290px; min-width: 0; }

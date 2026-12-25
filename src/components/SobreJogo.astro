@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import type { Card } from '../lib/detalhes.js';
+
+/** O que o jogo é e o que a pessoa quer saber antes de comprar. Sem resumo e sem respostas, a seção não aparece. */
+interface Props { summary?: string; cards: Card[] }
+const { summary, cards } = Astro.props;
+---
+{(summary || cards.length > 0) && <section class="game-section about-game" id="sobre" aria-labelledby="about-title">
+  <h2 id="about-title"><Icon name="chat" size={26} />Sobre o jogo</h2>
+  {summary && <p class="about-text">{summary}</p>}
+  {cards.length > 0 && <ul class="about-cards">
+    {cards.map(({ icon, question, answer, note }) => <li>
+      <h3><Icon name={icon} size={16} />{question}</h3>
+      <strong>{answer}</strong>
+      {note && <p>{note}</p>}
+    </li>)}
+  </ul>}
+</section>}

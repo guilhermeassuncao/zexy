@@ -20,6 +20,8 @@ export async function requestJson(store, url, options) {
 }
 
 export const cents = value => Math.round(value * 100);
+/** A descrição do jogo fala em mais gente. O campo de jogadores da loja às vezes esquece, e aí a ficha não diz que é para um só. */
+export const groupPlay = /\bco-?op\b|modos? cooperativ|cooperative mode|multi-?jogador|multi-?player|dois jogadores|tela dividida|ecr[ãa] dividido|split.?screen|colaborativa on-?line|modo on-?line|jogo on-?line para|\b(?:[2-9]|\d{2,})-player\b|invite your friends|com um amigo\b/i;
 export const cleanTitle = text => text.replace(/[™®©]/g, '').replace(/\s+/g, ' ').trim();
 
 export function validPrice(price, regularPrice) {

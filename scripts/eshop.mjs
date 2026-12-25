@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { adultProduct } from './adulto.mjs';
+import { groupPlay } from './loja.mjs';
 
 export const store = 'https://www.nintendo.com/pt-br/store/products/';
 export const indexPath = new URL('../src/data/eshop.txt', import.meta.url);
@@ -89,6 +90,43 @@ export function readDetails(html, slug) {
   };
 }
 
+/** O tamanho do arquivo em cada console. A loja usa os nomes de fábrica: HAC é o Switch, e BEE, o Switch 2. */
+const romPlatform = slug => slug.endsWith('-switch-2') ? 'BEE' : 'HAC';
+/** O campo livre da loja às vezes só repete "1 Player" ou "Um jogador". */
+const company = /[2-9]|\d{2}|multi|co-?op|online|jogadores|players/i;
+/** O limite de jogadores. Com "2+" e sem o máximo, a loja diz que dá para jogar em grupo, e não até quantos. */
+const most = players => players?.max ? players.max > 1 && players.max : players?.min > 1 || /^(?:[2-9]|\d{2,})\+$/.test(players?.label ?? '');
+
+/** O que a página da loja diz do jogo e a lista de ofertas não traz: idioma, jogadores, tamanho e estúdio. */
+export function readFacts(html, slug) {
+  const { game } = readProduct(html, slug);
+  if (!game || game.locale !== 'pt_BR') throw new Error('Edição brasileira indisponível');
+  const languages = game.supportedLanguages ?? [];
+  const labels = items => sourceLabels(items, {}).filter(label => !/^\d+$/.test(label));
+  const ways = game.tags?.waysToPlay ?? [];
+  const codes = new Set(ways.map(({ code }) => code));
+  const { system, local, online } = game.numberOfPlayers ?? {};
+  // A competição online (ONLINE_BATTLE) fica de fora: a loja também marca assim o jogo que só tem placar.
+  const [same, near, remote] = [most(system) || codes.has('SHARING'), most(local) || codes.has('LOCAL_CONNECTION'), most(online)];
+  const size = Number(game.softwareDetails?.romSizes?.find(({ platform }) => platform === romPlatform(slug))?.totalRomSize);
+  // Alguns jogos dizem "um jogador" no campo e o contrário no texto. O "só" depende de nada mais falar em companhia.
+  const alone = system?.min === 1 && !system.label?.includes('+') && !same && !near && !remote && !ways.length && !company.test(game.playerCountDescription ?? '')
+    && !groupPlay.test(game.description ?? '') && !(game.nsoFeatures ?? []).some(({ code }) => /PLAY/.test(code ?? ''));
+  const square = game['productImage({"shape":"square"})']?.url?.match(/atum-img-lp1\.cdn\.nintendo\.net\/i\/c\/([a-f0-9]{32}_1024)$/)?.[1];
+  return {
+    id: String(game.nsuid),
+    ...(languages.length && { portuguese: languages.includes('Brazilian Portuguese') }),
+    ...(languages.includes('Portuguese') && !languages.includes('Brazilian Portuguese') && { european: true }),
+    ...(alone && { alone }), ...(same && { same }), ...(near && { near }),
+    ...((remote || codes.has('ONLINE_COOP')) && { online: remote || true }),
+    ...(codes.has('ONLINE_COOP') && { coop: ['online'] }),
+    ...(game.softwareDeveloper?.trim() && { developer: game.softwareDeveloper.trim() }),
+    ...(size > 0 && { size }),
+    ...(labels(game.tags?.features).length && { style: labels(game.tags.features) }),
+    ...(square && { square }),
+  };
+}
+
 /** O jogo que a pessoa precisa ter para usar um conteúdo extra. Um passe pode servir a mais de um jogo. */
 function baseGames(game, entities) {
   return (game.baseSoftware ?? []).map(item => entities[item?.__ref] ?? item).filter(base => base?.name
@@ -107,6 +145,10 @@ export async function getPrice(slug) {
 
 export async function getDetails(slug) {
   return readDetails(await productPage(slug), slug);
+}
+
+export async function getFacts(slug) {
+  return readFacts(await productPage(slug), slug);
 }
 
 export function priceApi(lookup = getPrice) {

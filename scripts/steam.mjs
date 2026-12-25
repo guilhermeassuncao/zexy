@@ -1,5 +1,5 @@
 import { setTimeout } from 'node:timers/promises';
-import { cleanTitle, requestJson, validPrice, withRetry, withSlugs } from './loja.mjs';
+import { cleanTitle, groupPlay, requestJson, validPrice, withRetry, withSlugs } from './loja.mjs';
 
 // A Steam responde pela API pública dela (api.steampowered.com), sem chave, com preço em reais e prazo.
 const api = 'https://api.steampowered.com';
@@ -12,6 +12,8 @@ const perRequest = 100;
 export const wanted = 3000;
 const readLimit = 5000;
 const minimumReviews = 50;
+/** A Steam marca como jogo estes dois extras do SPORE, e a página deles pede o SPORE comprado lá. */
+const extras = new Set(['17440', '24720']);
 
 /** Conteúdo sexual explícito, pela classificação que a própria loja dá ao jogo e pelas marcas de quem joga. */
 const adultDescriptors = [3, 4];
@@ -74,7 +76,7 @@ export function readDeal(item, now = Date.now()) {
   return {
     id: String(item.appid), title: cleanTitle(item.name), ...current,
     cover: imageUrl(item, 'main_capsule') ?? imageUrl(item, 'header'),
-    publisher: item.basic_info?.publishers?.[0]?.name?.trim() || null, category: 'game',
+    publisher: item.basic_info?.publishers?.[0]?.name?.trim() || null, category: extras.has(String(item.appid)) ? 'dlc' : 'game',
     genres: [...new Set(tags.map(id => genreOfTag[id]).filter(Boolean))].slice(0, mostGenres),
     ...(released && { released }), ...(ageRating && { ageRating }),
   };
@@ -86,6 +88,43 @@ export function readSheet(item) {
   const screenshots = (item.screenshots?.all_ages_screenshots ?? []).map(({ filename }) => images + String(filename).replace(/\?.*$/, ''))
     .filter(url => /^https:\/\/shared\.akamai\.steamstatic\.com\/store_item_assets\/steam\/apps\/[a-zA-Z0-9/]+\/ss_[a-f0-9]+\.jpg$/.test(url));
   return { id: String(item.appid), cover: imageUrl(item, 'main_capsule_2x'), screenshots: [...new Set(screenshots)].slice(0, 6) };
+}
+
+/** Os códigos da Steam para o português do Brasil e para o de Portugal. */
+const [brazilian, european] = [22, 11];
+const deckStatus = { 2: 'playable', 3: 'verified' };
+
+/** A Steam manda alguns nomes com os sinais em código: "Rabbit &amp; Bear". */
+const decode = text => text.replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+
+/** O que a página da loja diz do jogo e a lista de ofertas não traz. `tagNames` dá o nome de cada marca em português. */
+export function readFacts(item, tagNames = new Map()) {
+  if (item?.success !== 1) return null;
+  const languages = (item.supported_languages ?? []).filter(({ supported }) => supported);
+  const portuguese = languages.find(({ elanguage }) => elanguage === brazilian);
+  const modes = new Set(item.categories?.supported_player_categoryids ?? []);
+  const has = (...ids) => ids.some(id => modes.has(id));
+  // 39 e 38 são a cooperação na mesma tela e pela internet; 24 e 37, a disputa na mesma tela; 36, a disputa pela internet; 20, o MMO; 27, o grupo entre plataformas.
+  const names = (item.tags ?? []).toSorted((a, b) => b.weight - a.weight).map(({ tagid }) => tagNames.get(tagid)?.trim()).filter(Boolean);
+  // Jogos antigos dizem só "multijogador" (1) e "cooperativo" (9). Se é pela internet, quem conta é a marca do público.
+  const online = has(38, 36, 20, 27) || (has(1, 9) && names.includes('Cooperativo On-line'));
+  const coop = [...(has(39) ? ['same'] : []), ...(has(38) ? ['online'] : []), ...(has(9) && !has(39, 38) ? [online ? 'online' : 'same'] : [])];
+  const { percent_positive: percent, review_count: count } = item.reviews?.summary_filtered ?? {};
+  const style = names.slice(0, 8);
+  const developer = decode(item.basic_info?.developers?.[0]?.name ?? '').trim();
+  const about = (item.full_description_bbcode ?? '').replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ');
+  const deck = deckStatus[item.platforms?.steam_deck_compat_category];
+  return {
+    id: String(item.appid),
+    ...(languages.length && { portuguese: portuguese
+      ? ['menus', ...(portuguese.subtitles ? ['legendas'] : []), ...(portuguese.full_audio ? ['voz'] : [])] : false }),
+    ...(!portuguese && languages.some(({ elanguage }) => elanguage === european) && { european: true }),
+    ...(modes.size === 1 && has(2) && !groupPlay.test(about) && { alone: true }), ...(has(39, 24, 37) && { same: true }), ...(online && { online }),
+    ...(has(1, 9) && !online && !has(39, 24, 37) && { group: true }),
+    ...(coop.length && { coop }), ...(has(27) && { cross: true }),
+    ...(developer && { developer }), ...(style.length && { style }), ...(deck && { deck }),
+    ...(count >= minimumReviews && percent >= 0 && { rating: { percent, count } }),
+  };
 }
 
 /** Uma resposta vazia ou curta conta como falha: tomada como verdade, tiraria do site ofertas que ainda valem. */
@@ -146,5 +185,12 @@ export const steam = {
     return items.map(item => readDeal(item, checkedAt)).filter(Boolean).slice(0, wanted);
   },
   readPrices: (ids, options) => readItems(ids, readPrice, { include_all_purchase_options: true, include_tag_count: 8 }, options),
+  async readFacts(ids) {
+    const { response } = await withRetry(() => requestJson('A Steam', `${api}/IStoreService/GetTagList/v1/?language=brazilian`));
+    const names = new Map((response?.tags ?? []).map(({ tagid, name }) => [tagid, name]));
+    if (names.size < 100) throw new Error('A lista de marcas da Steam veio incompleta.');
+    return readItems(ids, item => readFacts(item, names), { include_basic_info: true, include_supported_languages: true, include_reviews: true,
+      include_platforms: true, include_full_description: true, include_tag_count: 12 });
+  },
   readSheets: ids => readItems(ids, readSheet, { include_assets: true, include_assets_without_overrides: true, include_screenshots: true }),
 };

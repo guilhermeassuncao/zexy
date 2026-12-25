@@ -401,7 +401,7 @@ footer .i-down { transform: rotate(180deg) }
   .deal { bottom: 7px; padding-inline: 6px 8px; font-size: 20px; line-height: 22px }
   .buy svg { width: 15px }
   .snapshot { font-size: 12px; line-height: 1.5 }
-  footer .frame { font-size: 13px }
+  footer .frame { gap: 4px 16px; font-size: 13px }
   footer span { display: none }
   dialog form { padding: 24px 18px }
   dialog h2 { font-size: 35px }
@@ -439,7 +439,8 @@ footer .i-down { transform: rotate(180deg) }
 .hero-copy .hero-alert { max-width: 580px; margin: 12px 0 0; font-size: 15px }
 /* O respiro aumenta a área de toque do link sem afastar as linhas. */
 .hero-alert a { padding-block: 13px; font-weight: 700; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #b577ff }
-.hero-alert a:hover { color: var(--lime) }
+.hero-alert a:hover, .hero-stores a:hover { color: var(--lime) }
+.hero-stores a { padding-block: 10px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #b577ff }
 .guide-link { display: inline-flex; align-items: center; min-height: 44px; text-shadow: 0 2px 4px #160630; font-size: 15px; font-weight: 700; color: white; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #b577ff }
 .guide-link:hover { color: var(--lime) }
 @media(max-width: 900px) {

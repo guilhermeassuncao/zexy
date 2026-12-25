@@ -15,10 +15,10 @@ const firstThatFits = (options, limit) => options.find(text => text.length <= li
  * Textos da ficha para a busca e para o link compartilhado. O preço fica fora do título,
  * porque o buscador pode demorar a ler a página de novo; na descrição ele vai com a data final.
  * @param {{ name: string, platform: string, store?: import('./lojas.js').Store, lastPrice: number,
- *   offer?: { price: number, regularPrice: number, endsAt: string }, record?: boolean }} game preços em reais;
- *   `record` diz que a oferta é o menor preço já registrado
+ *   offer?: { price: number, regularPrice: number, endsAt: string }, record?: boolean, note?: string }} game preços em reais;
+ *   `record` diz que a oferta é o menor preço já registrado; `note` é uma frase sobre o jogo, que entra quando cabe
  */
-export function gameSeo({ name, platform, store = stores.nintendo, lastPrice, offer, record = false }) {
+export function gameSeo({ name, platform, store = stores.nintendo, lastPrice, offer, record = false, note = '' }) {
   const title = name.replace(/\s+/g, ' ').trim();
   const full = new RegExp(`\\b${store.console}\\b`, 'i').test(title) ? title : `${title} para ${platform}`;
   const pageTitle = firstThatFits([
@@ -29,6 +29,7 @@ export function gameSeo({ name, platform, store = stores.nintendo, lastPrice, of
     return {
       title: pageTitle, shareTitle: `${title}: preço e histórico`,
       description: firstThatFits([
+        ...(note ? [`${start} ${note} Veja o histórico e siga o jogo para saber quando baixar.`] : []),
         `${start} Veja o histórico e siga o jogo para saber quando entrar em promoção.`,
         `${start} Veja o histórico de preços.`, start,
       ], descriptionLimit),
@@ -41,7 +42,9 @@ export function gameSeo({ name, platform, store = stores.nintendo, lastPrice, of
   return {
     title: pageTitle, shareTitle: `${title} por ${price}${discount > 0 ? ` (−${discount}%)` : ''}`,
     description: firstThatFits([
+      ...(record && note ? [`${start} É o menor preço já registrado no Zexy. ${note}`] : []),
       ...(record ? [`${start} É o menor preço já registrado no Zexy.`] : []),
+      ...(note ? [`${start} ${note} Veja o histórico de preços.`] : []),
       `${start} Veja o histórico de preços e receba avisos no Telegram.`, `${start} Veja o histórico de preços.`, start,
     ], descriptionLimit),
   };
@@ -104,6 +107,14 @@ export const breadcrumbSchema = steps => ({
   })),
 });
 
+/** A lista de jogos de uma página, na ordem em que aparecem. @param {{ title: string, slug: string }[]} games */
+export const listSchema = games => games.length ? {
+  '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: games.length,
+  itemListElement: games.map(({ title, slug }, index) => ({
+    '@type': 'ListItem', position: index + 1, name: title.replace(/\s+/g, ' ').trim(), url: `${site}/jogos/${slug}/`,
+  })),
+} : null;
+
 /** Quanto tempo sem conferência indica que a loja parou de vender o jogo. */
 const staleAfter = 14 * 86400_000;
 
@@ -129,16 +140,18 @@ export function pickHighlights(games, id, count = 4) {
  * Preço no formato que os buscadores leem. Sem oferta, o preço só vai quando é o cheio:
  * o valor de uma promoção que já acabou enganaria quem busca. O jogo que a loja parou de vender deixa de ser
  * conferido, e também fica de fora: `checkedAt` é a última conferência dele, e `newestCheck`, a mais nova da loja.
- * @param {{ id: string, slug: string, name: string, description: string, image: string | null, publisher?: string | null,
+ * @param {{ id: string, slug: string, name: string, description: string, image: string | null, square?: string | null, publisher?: string | null,
  *   genres?: string[], store: string, seller?: string, lastPrice: number, lastRegular: number, offer?: { price: number, endsAt: string },
  *   checkedAt?: number, newestCheck?: number }} game
  */
-export function productSchema({ id, slug, name, description, image, publisher, genres, store, seller = stores.nintendo.name, lastPrice, lastRegular, offer, checkedAt = 0, newestCheck = checkedAt }) {
+export function productSchema({ id, slug, name, description, image, square, publisher, genres, store, seller = stores.nintendo.name, lastPrice, lastRegular, offer, checkedAt = 0, newestCheck = checkedAt }) {
   if (newestCheck - checkedAt > staleAfter) return null;
   const price = offer ? offer.price : lastPrice === lastRegular ? lastPrice : null;
   if (price === null || !image) return null;
   return {
-    '@context': 'https://schema.org', '@type': 'Product', name: name.replace(/\s+/g, ' ').trim(), description, image, sku: id,
+    '@context': 'https://schema.org', '@type': 'Product', name: name.replace(/\s+/g, ' ').trim(), description,
+    // A quadrada vem primeiro: é o formato da miniatura no resultado da busca.
+    image: square ? [square, image] : image, sku: id,
     url: `${site}/jogos/${slug}/`,
     ...(publisher && { brand: { '@type': 'Brand', name: publisher } }),
     ...(genres?.length && { category: genres.join(', ') }),

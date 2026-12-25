@@ -13,6 +13,7 @@ import BuscaJogos from '../../components/BuscaJogos.astro';
 import Conta from '../../components/Conta.astro';
 import GameGallery from '../../components/GameGallery.astro';
 import GameDetails from '../../components/GameDetails.astro';
+import SobreJogo from '../../components/SobreJogo.astro';
 import ListaPromocoes from '../../components/ListaPromocoes.astro';
 import OutrasLojas from '../../components/OutrasLojas.astro';
 import JogoNecessario from '../../components/JogoNecessario.astro';
@@ -20,14 +21,19 @@ import PriceHistory from '../../components/PriceHistory.astro';
 import PhysicalOffer from '../../components/PhysicalOffer.astro';
 import Seo from '../../components/Seo.astro';
 import storeDetails from '../../data/fichas-nintendo.json';
+import nintendoFacts from '../../data/detalhes-nintendo.json';
+import xboxFacts from '../../data/detalhes-xbox.json';
+import steamFacts from '../../data/detalhes-steam.json';
+import summaries from '../../data/resumos.json';
 import editorialData from '../../data/curadoria-jogos.json';
 import catalogue from '../../data/offers.json';
 import shopee from '../../data/shopee.json';
 import { collections, type MemberDeal } from '../../lib/colecoes';
-import { sameGame } from '../../lib/comparar.js';
+import { gameKey, sameGame } from '../../lib/comparar.js';
+import { agreed, gameCards, plainKey, portugueseNote, styleLabels, summaryKey, type Facts } from '../../lib/detalhes.js';
 import { editions, type Edition } from '../../lib/edicoes';
 import type { GameEditorial, PriceObservation } from '../../lib/editorial';
-import { deviceOf, platformOf, shareImage, storeOf, stores, storePicture } from '../../lib/lojas.js';
+import { deviceOf, platformOf, shareImage, squareImage, storeOf, stores, storePicture } from '../../lib/lojas.js';
 import { needsGame, typeLabels } from '../../lib/tipos.js';
 import { breadcrumbSchema, gameSeo, pickHighlights, priceAnswer, productSchema } from '../../lib/seo.js';
 import { physicalOffers } from '../../lib/shopee.js';
@@ -64,6 +70,8 @@ export async function getStaticPaths() {
   const related = relatedGames(offers);
   const highlights = Object.fromEntries(Object.entries(Object.groupBy(offers.filter(game => game.category === 'game'), game => game.platform))
     .map(([platform, games]) => [platform, games!.slice(0, 80)]));
+  const known = { ...nintendoFacts, ...xboxFacts, ...steamFacts } as Record<string, Facts>;
+  const texts: Record<string, string> = summaries;
   const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' });
   const pages = Object.entries(editions).map(([slug, edition]) => {
     const official = sheets[slug]?.id === edition.id ? sheets[slug] : undefined;
@@ -75,10 +83,22 @@ export async function getStaticPaths() {
       'Classificação indicativa': official?.ageRating || edition.details?.ageRating || edition.ageRating,
     };
     const deal = activeOffers.get(slug);
-    return { slug, edition, fields, official, offer: deal?.id === edition.id ? deal : undefined };
+    const extra = known[slug]?.id === edition.id ? known[slug] : undefined;
+    // O estúdio só ajuda quando não é a própria editora.
+    if (extra?.developer && extra.developer.toLowerCase() !== fields.Editora?.toLowerCase()) Object.assign(fields, { 'Estúdio': extra.developer });
+    const style = styleLabels(extra?.style);
+    if (style.length) Object.assign(fields, { [storeOf(slug) === stores.xbox ? 'Recursos no console' : 'Características']: style.join(', ') });
+    return { slug, edition, extra, fields, official, offer: deal?.id === edition.id ? deal : undefined };
   });
   const offerOf = new Map(pages.map(({ slug, offer }) => [slug, offer]));
   const others = sameGame(editions);
+  // A página da "Edição Deluxe" às vezes esquece os modos em grupo que a do jogo comum, na mesma loja, informa.
+  const gamesByName = Map.groupBy(Object.keys(editions).filter(slug => editions[slug].category === 'game'),
+    slug => `${platformOf(slug)}:${gameKey(editions[slug].title)}`);
+  const plainEditions = (slug: string) => {
+    const plain = plainKey(editions[slug].title);
+    return plain ? gamesByName.get(`${platformOf(slug)}:${plain}`) ?? [] : [];
+  };
   // Um jogo que a loja parou de vender deixa de ser conferido, e o último preço dele não serve de comparação.
   const newest = Math.max(...pages.map(({ edition }) => edition.checkedAt));
   // A coleta de uma loja pode parar sem que as outras parem, e por isso cada jogo é comparado só com a loja dele.
@@ -100,7 +120,7 @@ export async function getStaticPaths() {
     slug, title, platform: platformOf(slug), page: Boolean(editions[slug]),
     ...(editions[slug] && { cover: smallCovers.get(slug) ?? (sheets[slug]?.cover ?? editions[slug].cover)?.replace(/\bw_768\b/, 'w_384'), ...priceNow(slug) }),
   }));
-  return pages.map(({ slug, edition, fields, official, offer }) => {
+  return pages.map(({ slug, edition, extra, fields, official, offer }) => {
     const platform = platformOf(slug);
     const genres = filterGenres(edition.genres ?? []);
     const similar = related(platform, genres, edition.id, edition.title);
@@ -112,7 +132,9 @@ export async function getStaticPaths() {
     return {
     params: { slug },
     props: {
-      edition,
+      edition, extra: agreed(extra, [...others(slug), ...plainEditions(slug)].map(other => known[other])),
+      // O resumo conta o que é o jogo. Um pacote ou um conteúdo extra com o mesmo nome é outra coisa.
+      summary: edition.category === 'game' ? texts[summaryKey(edition.title)] : undefined,
       themes: themes.filter(theme => theme.genre && theme.store === storeOf(slug) && edition.genres?.includes(theme.genre)),
       elsewhere: elsewhere(slug),
       // Boa parte dos conteúdos extras vem sem gênero. Nesse caso entram os destaques do console.
@@ -136,7 +158,7 @@ export async function getStaticPaths() {
   }; });
 }
 
-const { edition, base, facts, details, cover, largeCover, newestCheck, picture, screenshots, logo, igdb, offer, themes, similar, byGenre, elsewhere, members } = Astro.props;
+const { edition, base, extra, summary, facts, details, cover, largeCover, newestCheck, picture, screenshots, logo, igdb, offer, themes, similar, byGenre, elsewhere, members } = Astro.props;
 const { slug } = Astro.params;
 const physical = physicalOffers((shopee.ofertas as Record<string, unknown>)[slug!], Date.now());
 const shop = storeOf(slug!);
@@ -172,11 +194,17 @@ const displayName = edition.title.replace(/: ([AaOo]) /, ': $1\u00a0');
 // No resultado da busca e no link compartilhado não há etiqueta. O nome é que diz.
 const name = edition.category === 'dlc' && !/\bDLC\b/i.test(edition.title) ? `${edition.title} (DLC)` : edition.title;
 const seoGame = { name, platform: shop === stores.nintendo ? platform : shop.console, store: shop, offer };
-const seo = gameSeo({ ...seoGame, lastPrice: latest[1] / 100, record: comparison?.kind === 'new-low' });
+const seo = gameSeo({ ...seoGame, lastPrice: latest[1] / 100, record: comparison?.kind === 'new-low', note: portugueseNote(extra) });
+const about = (entry?.id === edition.id && entry.summary) || summary;
+const cards = gameCards(edition.category, extra, shop, consoleName);
+const answered = (icon: string) => cards.some(card => card.icon === icon);
+// O que já foi respondido no alto não se repete na tabela.
+const rest = { ...details, ...(answered('pad') && { players: undefined }), ...(answered('chat') && { portugueseBR: undefined }) };
+const square = squareImage(extra?.square);
 const answer = priceAnswer({ ...seoGame, checkedAt: edition.checkedAt, points: timeline, latest: { price: latest[1], regular: latest[2] } });
 const theme = byGenre ? themes[0] : undefined;
 const schema = [
-  productSchema({ id: edition.id, slug: slug!, name: edition.title, description: seo.description, image: picture, publisher: edition.publisher,
+  productSchema({ id: edition.id, slug: slug!, name: edition.title, description: about ?? seo.description, image: picture, square, publisher: edition.publisher,
     genres: edition.genres, store: product, seller: shop.name, lastPrice: latest[1] / 100, lastRegular: latest[2] / 100, offer,
     checkedAt: edition.checkedAt, newestCheck }),
   breadcrumbSchema([...(themes[0] ? [[themes[0].title, themes[0].path] as [string, string]] : []), [edition.title, `/jogos/${slug}/`]]),
@@ -192,7 +220,7 @@ const gameScript = `../../${versioned('jogo.js')}`;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#100b1d" />
-    <Seo path={`/jogos/${slug}/`} {...seo} schema={schema} image={picture} imageAlt={`Capa de ${edition.title}`} store={shop} />
+    <Seo path={`/jogos/${slug}/`} {...seo} schema={schema} image={picture} square={square ?? picture} imageAlt={`Capa de ${edition.title}`} store={shop} />
     <Icones />
     <link rel="preload" href={relative(arcade)} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={relative(space)} as="font" type="font/woff2" crossorigin />
@@ -292,8 +320,9 @@ const gameScript = `../../${versioned('jogo.js')}`;
         </div>
       </section>
       <div class="frame game-main">
+        <SobreJogo summary={about} cards={cards} />
         <PriceHistory points={timeline} checkedAt={edition.checkedAt} corrections={corrections} store={shop} answer={answer} />
-        <GameDetails product={product} store={shop} platform={edition.consoles?.join(', ') ?? consoleName} productType={productType} facts={facts} themes={themes} igdb={igdb} details={details} />
+        <GameDetails product={product} store={shop} platform={edition.consoles?.join(', ') ?? consoleName} productType={productType} facts={facts} themes={themes} igdb={igdb} details={rest} />
         {similar.length > 0 && <section class="game-section" id="outros-jogos" aria-labelledby="similar-title">
           <div class="similar-heading">
             <h2 id="similar-title"><Icon name="pad" size={26} />{theme ? 'Parecidos em promoção' : `Mais promoções de ${platform}`}</h2>

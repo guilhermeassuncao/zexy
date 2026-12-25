@@ -8,11 +8,17 @@ interface Props {
 }
 const { base, igdb = false, top } = Astro.props;
 const page = (path: string) => base === '/' ? `/${path}` : `${base}${path}index.html`;
+const sales = [['Promoções de Switch', 'promocoes/switch/'], ['Promoções de Switch 2', 'promocoes/switch-2/'], ['Promoções de Xbox', 'promocoes/xbox/'],
+  ['Promoções da Steam', 'promocoes/steam/']];
 const offers = top ? '#ofertas' : base === '/' ? '/#ofertas' : `${base}index.html#ofertas`;
 ---
 <footer><div class="frame">
   <slot name="brand"><p>Zexy Games · Projeto independente</p></slot>
   {igdb && <a class="igdb-credit" href="https://www.igdb.com/" target="_blank" rel="noopener noreferrer">Dados dos jogos fornecidos por IGDB.com</a>}
+  {/* Os caminhos principais, em toda página: é por eles que o Google entende o que o site tem de mais importante. */}
+  <nav class="footer-links footer-sales" aria-label="Promoções por console">
+    {sales.map(([label, path]) => <a href={page(path)}>{label}</a>)}
+  </nav>
   <nav class="footer-links" aria-label="Sobre o Zexy">
     <a href={offers}>Ofertas</a>
     <a href={page('catalogo/a/')}>Jogos de A a Z</a>

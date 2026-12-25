@@ -2,8 +2,9 @@
 import Temas from '../../components/Temas.astro';
 import Vitrine from '../../components/Vitrine.astro';
 import Portal from '../../layouts/Portal.astro';
+import { pageSize } from '../../lib/busca.js';
 import { editions } from '../../lib/edicoes';
-import { breadcrumbSchema, listDescription, siteTitle } from '../../lib/seo.js';
+import { breadcrumbSchema, listDescription, listSchema, siteTitle } from '../../lib/seo.js';
 import { saleThemes, themeOffers, themeOrder } from '../../lib/temas.js';
 import { getMemberOffers, getOffers, updatedAt } from '../../lib/vitrine';
 
@@ -25,7 +26,7 @@ const summary = games.length > 1 ? `${count} ofertas na ${theme.store.inText}, $
 const description = games.length > 1 ? listDescription(`${theme.title}: ${count} ofertas ${range}`, games.map(game => game.title)) : `${theme.title}. ${summary}`;
 ---
 <Portal base="../../" seo={{ path: theme.path, store: theme.store, title: siteTitle(theme.title), description,
-  schema: breadcrumbSchema([[theme.title, theme.path]]) }}>
+  schema: [breadcrumbSchema([[theme.title, theme.path]]), listSchema(games.slice(0, pageSize))] }}>
   <Vitrine base="../../" title={theme.title} games={games} filtersFrom={all} search={theme.search} bySaving={Boolean(theme.minDiscount)} updatedAt={updatedAt[theme.store.key]}>
     <p slot="lead" class="list-lead">{summary}</p>
     <Fragment slot="note">{' '}<a href="../../guias/proximas-promocoes/index.html">Quando é a próxima promoção?</a></Fragment>

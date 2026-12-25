@@ -14,6 +14,7 @@
     "xbox": "node scripts/atualizar-loja.mjs xbox",
     "steam": "node scripts/atualizar-loja.mjs steam",
     "capas": "node scripts/capas-nintendo.mjs",
+    "detalhes": "node scripts/detalhes.mjs",
     "avisos": "node --env-file-if-exists=.env scripts/avisos-telegram.mjs",
     "curadoria:igdb": "node --env-file-if-exists=.env scripts/curadoria-igdb.mjs"
   },

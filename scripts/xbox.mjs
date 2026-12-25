@@ -1,4 +1,5 @@
 import { setTimeout } from 'node:timers/promises';
+import { gameKey } from '../src/lib/comparar.js';
 import { cleanTitle, requestJson, validPrice, withRetry, withSlugs } from './loja.mjs';
 
 // A loja do Xbox monta a página de ofertas com esta consulta pública, em blocos de 25 jogos.
@@ -210,6 +211,63 @@ export function readSheet(product) {
   const cover = images.find(image => image.ImagePurpose === 'TitledHeroArt' && wide(image));
   const screenshots = images.filter(image => image.ImagePurpose === 'Screenshot' && wide(image)).map(address).filter(Boolean);
   return { id: product.ProductId, cover: cover ? address(cover) : null, screenshots: [...new Set(screenshots)].slice(0, 6) };
+}
+
+/** "Cooperação online (2-8)" vira 8. Sem o número, vale só o "tem". */
+const limitOf = text => text === undefined ? 0 : Number(/\((?:\d+\s*-\s*)?(\d+)\)/.exec(text)?.[1] ?? 1);
+const xboxStyle = { ConsoleGen9Optimized: 'Otimizado para Series X|S', '120fps': '120 quadros por segundo', '60fps': '60 quadros por segundo',
+  Capability4k: '4K', RayTracing: 'Ray tracing' };
+const fewestRatings = 20;
+/** A loja marca "um jogador" em jogos que também têm modo em grupo, e só a descrição conta. */
+const company = /co-?op|cooperativ|multi-?jogador|multi-?player|(?:seus|com) amigos/i;
+
+// A loja cadastra como jogo o livro de arte, a trilha sonora, os extras digitais, o programa que abre o jogo e o ambiente de teste.
+const companion = /\bart ?book\b|soundtrack|sound and art|trilha sonora|livro de arte|historia e arte|content viewer|\blauncher\b|\bart pack\b|digital extras|bonus contents|\bttrpg\b|\btest (?:branch|environment)\b/;
+const versionWords = /\b(?:(?:xbox )?series x s|xbox one|xbox|x s|windows|pc|versao|version|edicao|edition|standard|deluxe|definitive|definitiva|ultimate|enhanced|para|for|game preview)\b/g;
+
+/** Os jogos diferentes de um pacote. A versão de cada console e a edição maior contam como o mesmo jogo. @param {string[]} titles */
+export const gamesIn = titles => new Set(titles.map(gameKey).filter(name => !companion.test(name))
+  .map(name => name.replace(versionWords, ' ').replace(/\s+/g, ' ').trim()));
+
+/** O que só a página do produto diz: idiomas, jogadores, tamanho, estúdio e nota. */
+export function readFacts(html, id) {
+  const state = /window\.__PRELOADED_STATE__\s*=\s*(\{.*?\});?\s*(?:window\.|<\/script>)/s.exec(html)?.[1];
+  const products = state && JSON.parse(state).core2?.products?.productSummaries;
+  const product = products?.[id];
+  if (product?.productId !== id) throw new Error('A página do Xbox veio sem o produto.');
+  const languages = product.languagesSupported ?? {};
+  const speaks = code => { const { isInterfaceSupported: menus, areSubtitlesSupported: subtitles, isAudioSupported: voice } = languages[code] ?? {};
+    return [...(menus ? ['menus'] : []), ...(subtitles ? ['legendas'] : []), ...(voice ? ['voz'] : [])]; };
+  const listed = Object.keys(languages).some(code => speaks(code).length);
+  const portuguese = speaks('pt-BR');
+  const abilities = product.capabilities ?? {};
+  const limit = (...keys) => Math.max(0, ...keys.map(key => limitOf(abilities[key])));
+  const same = limit('XblLocalCoop', 'XblLocalMultiPlayer', 'SharedSplitScreen');
+  const online = limit('XblOnlineCoop', 'XblOnlineMultiPlayer') || ('XboxLiveCrossGenMP' in abilities ? 1 : 0);
+  const coop = [...('XblLocalCoop' in abilities ? ['same'] : []), ...('XblOnlineCoop' in abilities ? ['online'] : [])];
+  const cross = 'XblCrossPlatformMultiPlayer' in abilities || 'XblCrossPlatformCoop' in abilities;
+  const style = Object.keys(xboxStyle).filter(key => key in abilities).map(key => xboxStyle[key]);
+  // Em um pacote com jogos diferentes, o tamanho e o "um jogador" da página são de um deles, e não de todos.
+  const several = gamesIn((product.bundledProductIds ?? []).map(code => products[code]).filter(item => item?.productKind === 'Game')
+    .map(item => item.title ?? '')).size > 1;
+  const { averageRating: score, ratingCount: count, maxInstallSize: size, developerName: developer, images } = product;
+  const square = images?.boxArt?.width === images?.boxArt?.height ? imageUrl(images?.boxArt?.url) : null;
+  return {
+    id,
+    ...(listed && { portuguese: portuguese.length ? portuguese : false }),
+    ...(!portuguese.length && speaks('pt-PT').length && { european: true }),
+    ...('SinglePlayer' in abilities && !several && !same && !online && !cross && !company.test(product.description ?? '') && { alone: true }),
+    ...(same && { same: same > 1 ? same : true }), ...(online && { online: online > 1 ? online : true }),
+    ...(coop.length && { coop }), ...(cross && { cross }),
+    ...(developer?.trim() && { developer: developer.trim() }), ...(size > 0 && !several && { size }), ...(style.length && { style }),
+    ...(count >= fewestRatings && score > 0 && { rating: { score, count } }), ...(square && { square }),
+  };
+}
+
+export async function getFacts(id) {
+  const response = await fetch(productUrl(id), { headers: { 'User-Agent': 'ZexyGames/1.0 (+https://zexy.com.br)' }, signal: AbortSignal.timeout(20000) });
+  if (!response.ok) throw new Error(`A loja do Xbox respondeu HTTP ${response.status}.`);
+  return readFacts(await response.text(), id);
 }
 
 /** O código de cada item de um pacote. */
