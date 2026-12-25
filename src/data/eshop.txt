@@ -993,6 +993,7 @@ ala-mobile-2027-edition-switch
 ala-mobile-formula-racing-switch
 ala-mobile-variante-switch
 alan-wake-remastered-switch
+alaska-trucker-cold-frontier-switch
 alba-a-wildlife-adventure-switch
 albacete-warrior-switch
 alchemic-cutie-switch
@@ -3534,6 +3535,7 @@ bowling-fever-essentials-edtion-switch
 bowling-fever-expansion-pack-6-70050000084976-switch
 bowling-fever-expansion-pack-7-70050000084977-switch
 bowling-fever-switch
+bowling-fever-total-edition-switch
 bowling-in-a-skate-park-switch
 box-align-switch
 box-breathing-70050000047893-switch
@@ -5363,6 +5365,7 @@ club-sports-collection-discovery-edition-switch
 club-sports-collection-elite-edition-switch
 club-sports-collection-extended-edition-switch
 club-sports-collection-goty-edition-switch
+club-sports-collection-grand-edition-switch
 club-sports-collection-legendary-edition-switch
 club-sports-collection-pool-fever-expansion-pack-1-70050000066981-switch
 club-sports-collection-pool-fever-expansion-pack-2-70050000066982-switch
@@ -9794,6 +9797,7 @@ file-bmr-01208-switch
 fillit-switch
 filmechanism-switch
 fin-and-the-ancient-mystery-switch
+final-boarding-call-passengers-switch
 final-exerion-switch
 final-fantasy-crystal-chronicles-remastered-edition-switch
 final-fantasy-i-vi-bundle-switch
@@ -10261,6 +10265,10 @@ football-legends-2025-switch
 football-legends-2025-team-pack-1-70050000068281-switch
 football-legends-2025-team-pack-2-70050000068283-switch
 football-legends-2025-team-pack-3-70050000068285-switch
+football-legends-2026-expansion-pack-1-70050000084521-switch
+football-legends-2026-expansion-pack-2-70050000084522-switch
+football-legends-2026-expansion-pack-3-70050000084523-switch
+football-legends-2026-expansion-pack-4-70050000084524-switch
 football-legends-2026-switch
 football-mini-stars-switch
 football-run-switch
@@ -10413,6 +10421,10 @@ formula-racing-pro-2026-superior-edition-switch
 formula-racing-pro-2026-switch
 formula-racing-pro-2026-upgrade-edition-switch
 formula-racing-pro-2026-value-edition-switch
+formula-racing-pro-2027-expansion-pack-1-70050000084532-switch
+formula-racing-pro-2027-expansion-pack-2-70050000084533-switch
+formula-racing-pro-2027-expansion-pack-3-70050000084534-switch
+formula-racing-pro-2027-expansion-pack-4-70050000084535-switch
 formula-racing-pro-2027-switch
 formula-racing-supercharged-duo-70050000053199-switch
 formula-racing-usa-horizon-70050000053431-switch
@@ -10599,8 +10611,10 @@ front-mission-3-remake-switch
 front-mission-remake-trilogy-switch
 frontier-quest-switch
 frost-station-switch
+frost-survival-winter-cold-survival-70050000085371-switch
 frost-survival-winter-deep-frost-switch
 frost-survival-winter-energy-surge-70050000075206-switch
+frost-survival-winter-into-the-wild-switch
 frost-survival-winter-switch
 frost-vale-switch
 frostholm-isle-switch
@@ -12493,7 +12507,6 @@ hole-io-animals-dlc-70050000043615-switch
 hole-io-apocalypse-dlc-70050000058088-switch
 hole-io-blossom-edition-switch
 hole-io-casino-dlc-70050000081834-switch
-hole-io-complete-edition-70070000040851-switch
 hole-io-construction-dlc-70050000070237-switch
 hole-io-construction-edition-switch
 hole-io-doomsday-edition-switch
@@ -13857,6 +13870,7 @@ kid-ball-adventure-switch
 kiddy-memory-switch
 kids-art-and-puzzle-switch
 kids-art-coloring-book-switch
+kids-corner-jigsaw-puzzle-switch
 kids-farm-coloring-switch
 kids-farm-puzzle-switch
 kids-minesweeper-switch
@@ -15339,6 +15353,10 @@ maggie-the-magnet-switch
 magi-trials-switch
 magibrick-switch
 magic-bubble-shooter-classic-bubbles-arcade-switch
+magic-canvas-coloring-book-expansion-pack-1-70050000084453-switch
+magic-canvas-coloring-book-expansion-pack-2-70050000084454-switch
+magic-canvas-coloring-book-expansion-pack-3-70050000084455-switch
+magic-canvas-coloring-book-expansion-pack-4-70050000084456-switch
 magic-canvas-coloring-book-switch
 magic-card-tricks-switch
 magic-cats-pots-blooming-vases-switch
@@ -19163,6 +19181,10 @@ pesterquest-switch
 pestersim-switch
 pet-and-dog-simulator-switch
 pet-clinic-simulator-switch
+pet-groomer-puppy-spa-expansion-pack-1-70050000084432-switch
+pet-groomer-puppy-spa-expansion-pack-2-70050000084433-switch
+pet-groomer-puppy-spa-expansion-pack-3-70050000084434-switch
+pet-groomer-puppy-spa-expansion-pack-4-70050000084435-switch
 pet-groomer-puppy-spa-switch
 pet-kawaii-shop-switch
 pet-pack-lil-gecko-70050000044790-switch
@@ -21232,6 +21254,7 @@ restaurant-tycoon-my-cooking-empire-creative-desk-70050000065022-switch
 restaurant-tycoon-my-cooking-empire-diamond-edition-switch
 restaurant-tycoon-my-cooking-empire-extended-edition-switch
 restaurant-tycoon-my-cooking-empire-gold-edition-switch
+restaurant-tycoon-my-cooking-empire-goty-edition-switch
 restaurant-tycoon-my-cooking-empire-kebab-bar-tycoon-70050000054456-switch
 restaurant-tycoon-my-cooking-empire-legendary-edition-switch
 restaurant-tycoon-my-cooking-empire-luxe-and-lounge-switch
@@ -22616,7 +22639,9 @@ ship-of-fools-switch
 ship-of-fools-thunder-tide-duo-70050000070295-switch
 ship-of-fools-water-garden-duo-70050000044957-switch
 ship-simulator-ocean-fishing-growth-capital-70050000073161-switch
+ship-simulator-ocean-fishing-into-the-deep-switch
 ship-simulator-ocean-fishing-master-edition-switch
+ship-simulator-ocean-fishing-ocean-fleet-70050000085684-switch
 ship-simulator-ocean-fishing-ocean-hunter-switch
 ship-simulator-ocean-fishing-sea-fortune-70050000083363-switch
 ship-simulator-ocean-fishing-switch
@@ -23074,6 +23099,10 @@ smartopus-iq-quest-switch
 smash-balls-2-switch
 smash-balls-switch
 smash-boats-switch
+smash-buddies-tennis-expansion-pack-1-70050000084440-switch
+smash-buddies-tennis-expansion-pack-2-70050000084441-switch
+smash-buddies-tennis-expansion-pack-3-70050000084442-switch
+smash-buddies-tennis-expansion-pack-4-70050000084443-switch
 smash-buddies-tennis-switch
 smash-cat-switch
 smash-club-streets-of-shmeenis-switch
