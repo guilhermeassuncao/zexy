@@ -14,6 +14,19 @@ test('a oferta aparece na descrição e no link compartilhado, nunca no título 
   assert.match(plain(seo.description), /^Tunic para Switch 2 por R\$ 44,99, 25% de desconto na eShop Brasil até 04\/01\/2027\./);
 });
 
+test('a ficha com os requisitos do PC diz isso no título e na descrição', () => {
+  const game = { name: 'Elden Ring', platform: 'PC', store: stores.steam, lastPrice: 274.5, requirements: true, note: 'Tem português do Brasil.' };
+  const full = gameSeo(game);
+  assert.equal(full.title, 'Elden Ring para PC: preço, histórico e requisitos');
+  assert.match(full.description, /Tem português do Brasil\. Veja o histórico, os requisitos mínimos e jogos parecidos\.$/);
+  assert.match(gameSeo({ ...game, offer }).description, /Veja o histórico e os requisitos mínimos\.$/);
+  assert.equal(gameSeo({ ...game, name: 'Um nome comprido que quase não' }).title, 'Um nome comprido que quase não para PC: preço e requisitos');
+  for (const text of [full, gameSeo({ ...game, offer }), gameSeo({ ...game, note: '' })]) {
+    assert.ok(text.title.length <= titleLimit && text.description.length <= descriptionLimit);
+    assert.doesNotMatch(text.description, / {2}/);
+  }
+});
+
 test('o menor preço já registrado entra na descrição só quando é verdade', () => {
   const game = { name: 'Tunic', platform: 'Switch 2', lastPrice: 44.99, offer };
   assert.match(gameSeo({ ...game, record: true }).description, /É o menor preço já registrado no Zexy\.$/);

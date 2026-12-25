@@ -16,6 +16,8 @@
     "incluir": "node scripts/incluir.mjs",
     "capas": "node scripts/capas-nintendo.mjs",
     "detalhes": "node scripts/detalhes.mjs",
+    "requisitos": "node scripts/requisitos.mjs",
+    "marcas": "node scripts/marcas.mjs",
     "avisos": "node --env-file-if-exists=.env scripts/avisos-telegram.mjs",
     "curadoria:igdb": "node --env-file-if-exists=.env scripts/curadoria-igdb.mjs"
   },

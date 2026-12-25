@@ -2,8 +2,13 @@ import { platformOf } from './lojas.js';
 
 // Jogos diferentes com o mesmo nome.
 const namesakes = new Set(['work from home']);
-/** O mesmo nome em outro jogo: o Resident Evil 4 de 2005, e o Repentance+, que não é o Repentance das outras lojas. */
-const apart = new Set(['resident-evil-4-switch', 'the-binding-of-isaac-repentance-plus-switch-2']);
+/**
+ * O mesmo nome em outro jogo: o Resident Evil 4 de 2005, os Star Wars Battlefront de 2004 e 2005, o Repentance+, que não
+ * é o Repentance das outras lojas, e jogos pequenos de nome comum. A ficha deles não usa nada do jogo das outras lojas.
+ */
+export const apart = new Set(['resident-evil-4-switch', 'star-wars-battlefront-xbox', 'star-wars-battlefront-ii-xbox', 'the-binding-of-isaac-repentance-plus-switch-2',
+  'seven-switch', 'downfall-switch', 'needle-in-a-haystack-switch', 'needle-in-a-haystack-2026-switch', 'space-wars-switch', 'parking-simulator-switch',
+  'forklift-simulator-switch', 'backrooms-switch', 'dollmaker-switch']);
 
 /** O nome sem o que cada loja acrescenta: marca registrada, console e edição comum. @param {string} title */
 export function gameKey(title) {

@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import type { Card } from '../lib/detalhes.js';
+import type { Worth } from '../lib/vale-a-pena.js';
+
+/** Para quem o jogo é e para quem não é. Só nos jogos com texto em src/data/vale-a-pena.json. */
+interface Props { game: Worth; /** O que acha quem jogou. */ rating?: Card; series?: { path: string; label: string } }
+const { game: { nome, vale, sim, nao, antes }, rating, series } = Astro.props;
+---
+<section class="game-section worth" id="vale-a-pena" aria-labelledby="worth-title">
+  <h2 id="worth-title"><Icon name="star" size={26} />Vale a pena jogar {nome}?</h2>
+  <div class="worth-answer">
+    <p class="about-text">{vale}</p>
+    {rating && <p class="worth-rating"><strong>{rating.answer}</strong>{rating.note}</p>}
+  </div>
+  <div class="worth-sides">
+    <div class="worth-yes">
+      <h3><Icon name="check" size={17} />Combina com você se…</h3>
+      <ul>{sim.map(text => <li>{text}</li>)}</ul>
+    </div>
+    <div class="worth-no">
+      <h3><Icon name="close" size={16} />Talvez não agrade se…</h3>
+      <ul>{nao.map(text => <li>{text}</li>)}</ul>
+    </div>
+    {antes && <div class="worth-before">
+      <h3><Icon name="again" size={16} />Precisa jogar os outros antes?</h3>
+      <p>{antes}{series && <Fragment>{' '}<a href={`../..${series.path}index.html`}>Veja todos os {series.label.replace(/^J/, 'j')}</a></Fragment>}</p>
+    </div>}
+  </div>
+</section>

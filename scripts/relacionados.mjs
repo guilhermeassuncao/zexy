@@ -21,7 +21,8 @@ export function relatedGames(games) {
     }
   }
   const cache = new Map();
-  return (platform, genres, id, title) => {
+  /** `allowed` diz se um jogo pode aparecer na ficha do outro. */
+  return (platform, genres, id, title, allowed = () => true) => {
     if (!genres.length) return [];
     const key = JSON.stringify([platform, genres]);
     if (!cache.has(key)) {
@@ -40,7 +41,7 @@ export function relatedGames(games) {
       const least = scores.get(all[Math.min(all.length, enough) - 1]);
       cache.set(key, all.filter(game => scores.get(game) >= least));
     }
-    const ranked = cache.get(key);
+    const ranked = cache.get(key).filter(allowed);
     const chosen = [];
     const add = game => {
       if (game.id !== id && game.title !== title && !chosen.includes(game)) chosen.push(game);

@@ -1,6 +1,7 @@
 import { gameKey } from './comparar.js';
 import { mostOnSofa, summaryKey } from './detalhes.js';
 import { platformOf, storeOf, stores } from './lojas.js';
+import { own } from './parecidos.js';
 
 // As listas de jogos que não dependem de promoção: jogar junto, português, dublados e melhores. Cada uma sai sozinha dos
 // dados da coleta. O que as lojas não dizem, ou dizem errado, foi conferido à mão e fica em src/data/listas.json.
@@ -32,7 +33,7 @@ export const waitingFor = ({ editions, today }, slug) => {
 /** O nome do jogo sem a edição. @param {Catalog} catalog @param {string} slug */
 export const nameOf = ({ editions, sameAs = {} }, slug) => {
   const name = summaryKey(editions[slug].title);
-  return sameAs[name] ?? name;
+  return own(sameAs, name) ?? name;
 };
 
 /**

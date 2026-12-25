@@ -15,13 +15,15 @@ const firstThatFits = (options, limit) => options.find(text => text.length <= li
  * Textos da ficha para a busca e para o link compartilhado. O preço fica fora do título,
  * porque o buscador pode demorar a ler a página de novo; na descrição ele vai com a data final.
  * @param {{ name: string, platform: string, store?: import('./lojas.js').Store, lastPrice: number,
- *   offer?: { price: number, regularPrice: number, endsAt: string }, record?: boolean, note?: string }} game preços em reais;
- *   `record` diz que a oferta é o menor preço já registrado; `note` é uma frase sobre o jogo, que entra quando cabe
+ *   offer?: { price: number, regularPrice: number, endsAt: string }, record?: boolean, note?: string, requirements?: boolean }} game preços em reais;
+ *   `record` diz que a oferta é o menor preço já registrado; `note` é uma frase sobre o jogo, que entra quando cabe;
+ *   `requirements` diz que a ficha mostra o que o PC precisa ter
  */
-export function gameSeo({ name, platform, store = stores.nintendo, lastPrice, offer, record = false, note = '' }) {
+export function gameSeo({ name, platform, store = stores.nintendo, lastPrice, offer, record = false, note = '', requirements = false }) {
   const title = name.replace(/\s+/g, ' ').trim();
   const full = new RegExp(`\\b${store.console}\\b`, 'i').test(title) ? title : `${title} para ${platform}`;
   const pageTitle = firstThatFits([
+    ...(requirements ? [`${full}: preço, histórico e requisitos`, `${full}: preço e requisitos`] : []),
     `${full}: preço e histórico | Zexy Games`, `${full}: preço e histórico`, `${full}: preço`, full,
   ], titleLimit);
   if (!offer) {
@@ -29,6 +31,7 @@ export function gameSeo({ name, platform, store = stores.nintendo, lastPrice, of
     return {
       title: pageTitle, shareTitle: `${title}: preço e histórico`,
       description: firstThatFits([
+        ...(requirements ? [`${start} ${note} Veja o histórico, os requisitos mínimos e jogos parecidos.`.replace(/ {2}/g, ' ')] : []),
         ...(note ? [`${start} ${note} Veja o histórico e siga o jogo para saber quando baixar.`] : []),
         `${start} Veja o histórico e siga o jogo para saber quando entrar em promoção.`,
         `${start} Veja o histórico de preços.`, start,
@@ -44,6 +47,7 @@ export function gameSeo({ name, platform, store = stores.nintendo, lastPrice, of
     description: firstThatFits([
       ...(record && note ? [`${start} É o menor preço já registrado no Zexy. ${note}`] : []),
       ...(record ? [`${start} É o menor preço já registrado no Zexy.`] : []),
+      ...(requirements ? [`${start} ${note} Veja o histórico e os requisitos mínimos.`.replace(/ {2}/g, ' ')] : []),
       ...(note ? [`${start} ${note} Veja o histórico de preços.`] : []),
       `${start} Veja o histórico de preços e receba avisos no Telegram.`, `${start} Veja o histórico de preços.`, start,
     ], descriptionLimit),

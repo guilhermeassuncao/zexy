@@ -9,7 +9,8 @@ import { stores } from './lojas.js';
  * `same`, `near` e `online` são quantos jogam no mesmo aparelho, com outro console por perto e pela internet; `true` é sem o número.
  * @typedef {{ id: string, readAt: string, portuguese?: boolean | string[], european?: boolean, alone?: boolean, corrected?: boolean, same?: number | boolean,
  *   near?: number | boolean, online?: number | boolean, group?: boolean, coop?: string[], coopSame?: number, cross?: boolean, developer?: string, size?: number, style?: string[],
- *   deck?: string, rating?: { score?: number, percent?: number, count: number }, square?: string }} Facts
+ *   deck?: string, rating?: { score?: number, percent?: number, count: number, pc?: boolean }, square?: string }} Facts
+ *   `rating.pc` diz que a nota é a da versão de PC, na Steam: a Nintendo não publica avaliações
  * @typedef {{ icon: 'chat' | 'pad' | 'bag' | 'star' | 'steam', question: string, answer: string, note?: string }} Card
  */
 
@@ -78,6 +79,7 @@ function playersCard({ alone, corrected, same, near, online, group, coop = [], c
 function ratingCard({ rating }, store) {
   if (!rating) return null;
   const card = { icon: /** @type {const} */ ('star'), question: 'O que acha quem jogou?' };
+  if (rating.pc) return { ...card, answer: `${rating.percent}% gostaram`, note: `De ${countLabel(rating.count)} análises da versão de PC, na Steam.` };
   return rating.percent !== undefined
     ? { ...card, answer: `${rating.percent}% gostaram`, note: `De ${countLabel(rating.count)} análises na ${store.link}.` }
     : { ...card, answer: `Nota ${number.format(rating.score ?? 0)} de 5`, note: `De ${countLabel(rating.count)} avaliações na ${store.link}.` };
