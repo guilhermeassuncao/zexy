@@ -190,7 +190,7 @@ const pages: GearPage[] = [
       ['Dá para usar o SSD por fora, no USB?', 'Dá, com uma case USB 3.0. Você não precisa abrir o PS4, e os jogos também abrem mais rápido do que no HD.'],
       ['Preciso formatar o HD no computador antes?', 'Não. O PS4 oferece a formatação na hora em que você liga o HD.'],
       ['Quem entra sem o HD consegue jogar?', 'Só os jogos que estão dentro do console. Os que estão no HD externo pedem que ele esteja ligado.'],
-      ['A base do controle de PS4 serve no PS5?', 'Não. O DualSense tem outro formato e outro encaixe.'],
+      ['O controle do PS5 funciona no PS4?', 'Não. O do PS4 é o DualShock 4. A base que carrega um também não serve no outro, porque o encaixe é diferente.'],
     ],
     links: [['Acessórios para PS5', '/acessorios/ps5/'], ['Vale a pena comprar o PS5?', '/consoles/ps5/'], ['Gift card PlayStation', '/gift-cards/playstation/']],
     sources: [['PlayStation: HD externo no PS4', `${hardware}ps4-external-hdd-support/`], ['PlayStation: trocar o HD do PS4', `${hardware}ps4-upgrade-hdd/`], ['PlayStation: perguntas sobre o PS4', 'https://blog.playstation.com/2013/10/30/ps4-the-ultimate-faq-north-america/'], sources.usb],
