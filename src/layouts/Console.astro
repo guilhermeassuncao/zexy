@@ -206,6 +206,7 @@ const covers = new Map(games.flatMap(({ list }) => list).map(game => [game.title
           </div>
         </form>
         <p class="aviso">Preços dos jogos e acessórios vistos em {checked}. Eles mudam: confira antes de comprar.</p>
+        <p class="aviso mais-caixas"><a href={`/gift-cards/${guide.store?.key ?? 'playstation'}/`}>Pagar os jogos com gift card</a></p>
       </div>
       {digital ? <div class="promocoes">
         <h3>Para gastar menos com jogos</h3>

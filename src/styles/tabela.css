@@ -1,0 +1,14 @@
+/* A tabela que compara consoles ou gift cards. No celular ela rola para o lado, com a primeira coluna parada. */
+.rolagem { overflow-x: auto; border: 1px solid var(--card-line); border-radius: 13px; background: var(--panel); box-shadow: 0 4px #080511 }
+.rolagem table { width: 100%; min-width: 860px; border-collapse: collapse; text-align: left; font-size: 16px; line-height: 1.4 }
+.rolagem :is(th, td) { padding: 15px 18px; vertical-align: top }
+.rolagem thead > tr > * { border-bottom: 2px solid #6d4c98 }
+.rolagem thead th { font: 400 27px/1 var(--arcade); color: var(--lime) }
+.rolagem tbody th { width: 17%; color: #d5b2ff }
+.rolagem tbody tr + tr > * { border-top: 1px solid var(--rule) }
+.rolagem td { color: #e6ddf4 }
+@media (max-width: 760px) {
+  .rolagem :is(th, td) { padding: 12px 14px }
+  .rolagem table { min-width: 780px; font-size: 15px }
+  .rolagem :is(tbody th, thead td) { position: sticky; left: 0; width: 118px; background: #21152f }
+}

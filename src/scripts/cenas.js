@@ -92,7 +92,8 @@ export function animate(scene, target, frames, duration, delay = 0, options = {}
 
 /** @param {Scene} scene @param {string | Element} target @param {number} from @param {number} to @param {number} duration @param {number} delay */
 export const fade = (scene, target, from, to, duration, delay) =>
-  animate(scene, target, [{ opacity: from }, { opacity: to }], duration, delay, { easing: 'steps(5,end)' });
+  // Com "end", o arredondamento do Chrome às vezes deixava o desenho parado no penúltimo degrau, meio apagado.
+  animate(scene, target, [{ opacity: from }, { opacity: to }], duration, delay, { easing: 'steps(5,start)' });
 
 // "Ver de novo" só funciona com movimento.
 function setReplay() {

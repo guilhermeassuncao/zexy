@@ -49,4 +49,4 @@ hideExpired();
 setInterval(hideExpired, 60000);
 
 const bars = scene('.barras', () => all('i', /** @type {ParentNode} */ (bars.root)).forEach((bar, index) =>
-  animate(bars, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 720, index * 70, { easing: 'steps(24)' })));
+  animate(bars, bar, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 720, index * 70, { easing: 'steps(24,start)' })));

@@ -31,7 +31,7 @@ const description = games.length > 1 ? listDescription(`${theme.title}: ${count}
   schema: [breadcrumbSchema([[theme.title, theme.path]]), listSchema(games.slice(0, pageSize))] }}>
   <Vitrine base="../../" title={theme.title} games={games} filtersFrom={all} search={theme.search} bySaving={Boolean(theme.minDiscount)} updatedAt={updatedAt[theme.store.key]}>
     <p slot="lead" class="list-lead">{summary}</p>
-    <Fragment slot="note">{' '}<a href="../../guias/proximas-promocoes/index.html">Quando é a próxima promoção?</a></Fragment>
+    <Fragment slot="note">{' '}<a href="../../guias/proximas-promocoes/index.html">Quando é a próxima promoção?</a>{theme.slug === 'steam' && <>{' '}<a href="../../gift-cards/steam/index.html">Como pôr saldo na Steam com Pix</a></>}</Fragment>
   </Vitrine>
   {theme.slug === 'eshop' && <section class="frame about-store" aria-labelledby="sobre-eshop">
     <div><h2 id="sobre-eshop">Antes de comprar na eShop</h2><a href="../../guias/nintendo-eshop/index.html">O que é a eShop e como funciona</a></div>
