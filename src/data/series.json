@@ -23,14 +23,15 @@
     "titulo": "Grand Theft Auto: The Trilogy",
     "slugs": [
      "grand-theft-auto-the-trilogy-the-definitive-edition-switch",
-     "grand-theft-auto-the-trilogy-the-definitive-edition-xbox"
+     "grand-theft-auto-the-trilogy-the-definitive-edition-xbox",
+     "grand-theft-auto-the-trilogy-the-definitive-edition-steam"
     ],
     "ano": 2001,
     "ano_versao": 2021,
     "tipo": "remaster",
     "historia": 1,
     "quando": "1986 a 2001",
-    "texto": "Reúne GTA III, Vice City e San Andreas refeitos, para quem quer os clássicos ou joga no Switch. Também sai na Steam."
+    "texto": "Reúne GTA III, Vice City e San Andreas refeitos, para quem quer os clássicos ou joga no Switch."
    },
    {
     "titulo": "Grand Theft Auto IV",
@@ -4647,7 +4648,8 @@
    {
     "titulo": "Halo Infinite",
     "slugs": [
-     "halo-infinite-xbox"
+     "halo-infinite-xbox",
+     "halo-infinite-campanha-steam"
     ],
     "ano": 2021,
     "ano_versao": null,
