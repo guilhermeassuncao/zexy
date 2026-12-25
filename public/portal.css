@@ -394,6 +394,8 @@ footer .i-down { transform: rotate(180deg) }
   .prices s { font-size: 12px }
   .meta span { gap: 3px }
   .meta span:nth-child(2) svg { display: none }
+  /* "Sem promoção" não cabe ao lado de "Switch 2". O preço em branco e a falta da etiqueta já dizem isso. */
+  .card:has(.deal[hidden]) time { display: none }
   .system-flag { --symbol: 18px; padding: 3px 4px }
   .deal { bottom: 7px; padding-inline: 6px 8px; font-size: 20px; line-height: 22px }
   .buy svg { width: 15px }

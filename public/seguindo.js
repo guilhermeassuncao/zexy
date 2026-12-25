@@ -162,6 +162,7 @@ async function showCover(card, game, coverAt) {
   try {
     if (!game.cover || !game.url) Object.assign(game, await coverAt(game));
     if (game.url) card.querySelector('.buy a').href = game.url;
+    if (!game.cover) return;
     if (game.smallCover && game.smallCover !== game.cover) image.srcset = `${game.smallCover} 384w, ${game.cover} 768w`;
     image.src = game.cover;
   } catch { /* O cartão continua útil sem a capa. */ }
