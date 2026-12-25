@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { plain, readingQueue, readLevel, readRequirements, refresh, staleAfter, tidy } from '../scripts/requisitos.mjs';
+import { plain, readingQueue, readLevel, readRequirements, refresh, staleAfter, tidy, withoutDisk } from '../scripts/requisitos.mjs';
 import { requirementRows, requirementText } from '../src/lib/requisitos.js';
 
 const read = file => JSON.parse(readFileSync(new URL(`../src/data/${file}`, import.meta.url), 'utf8'));
@@ -206,4 +206,29 @@ test('o que já está guardado se corrige sozinho, e a segunda passada não muda
     const once = JSON.stringify(refresh(saved));
     assert.equal(JSON.stringify(refresh(saved)), once, slug);
   }
+});
+
+test('as frases raras dos estúdios também ficam em português', () => {
+  for (const [from, to] of Object.entries({
+    'Must compatível com OpenGL 2.1 ou superior': 'Placa compatível com OpenGL 2.1 ou superior', 'Fully placa compatível com DX9 com 256MB': 'Placa compatível com DX9 com 256MB',
+    'True dois núcleos CPU (Intel, AMD)': 'Dois núcleos (Intel, AMD)', 'Nvidia since 2006 (GeForce 8)': 'Nvidia de 2006 em diante (GeForce 8)',
+    'Intel Core i3 com release date 2014 ou superior': 'Intel Core i3 de 2014 ou mais novo', 'Windows XP (admin rights)/Windows Vista (admin rights)': 'Windows XP/Windows Vista',
+    'FOR (SP3), Vista (SP1) ou Windows 7': 'Windows XP (SP3), Vista (SP1) ou Windows 7', 'GeForce 1050 ou analogue': 'GeForce 1050 ou equivalente',
+    'Windows 10 64 bits (After atualização de novembro de 2019)': 'Windows 10 64 bits (com a atualização de novembro de 2019)', 'Intel i5 gen 2': 'Intel i5 de 2ª geração',
+    'Qualquer mid-range GPU (e.g., Nvidia GTX 750)': 'Qualquer placa de linha média (como Nvidia GTX 750)', '16(Dual-channel) GB': '16 GB (dual-channel)',
+    'Intel Arc A750 (8GB, ReBAR on)': 'Intel Arc A750 (8GB, com Resizable BAR ligado)', '1 GB (2 GB no Vista) GB': '1 GB (2 GB no Vista)', '3M Cache, up até 3.10 GHz': '3M Cache, até 3.10 GHz',
+    'Nvidia GeForce 8800 GT 512 MB': 'Nvidia GeForce 8800 GT 512 MB', 'Placa de vídeo (128 MB)': 'Placa de vídeo (128 MB)',
+  })) assert.equal(tidy(from), to);
+});
+
+test('16 MB de memória em um jogo de Windows 10 é erro de digitação, e no de Windows 95 não', () => {
+  const memoryOf = (so, ram) => readLevel(`<li>SO: ${so}</li><li>Memória: ${ram}</li><li>Processador: Core i5</li>`).ram;
+  assert.equal(memoryOf('Windows 10', '16 MB'), undefined);
+  assert.equal(memoryOf('Windows 95', '16 MB'), '16 MB');
+  assert.equal(memoryOf('Windows 10', '512 MB'), '512 MB');
+  assert.equal(memoryOf('Windows 10', '16 GB'), '16 GB');
+});
+
+test('o pacote com vários jogos não mostra o espaço em disco de um só', () => {
+  assert.deepEqual(withoutDisk({ id: '1', min: { ram: '8 GB', disco: '19 GB', ssd: 'recomendado' }, rec: { disco: '19 GB' } }), { id: '1', min: { ram: '8 GB' } });
 });

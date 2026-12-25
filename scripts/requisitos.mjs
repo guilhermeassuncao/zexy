@@ -122,14 +122,28 @@ const lastWords = [
   [/\b(shader model [\d./]+) support\b/gi, '$1'], [/, com a placa (?=compatível)/gi, ', '], [/(compatível com DirectX [\d.]+) (?=\d+ ?[MG]B)/gi, '$1 com '], [/\b(de RAM)\(/g, '$1 ('],
   // Processador.
   [/^64 bits Intel compatible (dois|quatro) núcleos CPU$/i, 'Processador de 64 bits de $1 núcleos'], [/^(.+?) high end (dois|quatro) núcleos CPU$/i, '$2 núcleos a $1, de linha alta'], [/^high-performance (dois|quatro) núcleos CPU ou quatro núcleos CPU$/i, '$1 núcleos rápidos ou quatro núcleos'], [/^high-range (.+)$/i, '$1 de linha alta'], [/^Prozessor (quatro núcleos) CPU\b/i, '$1'],
-  [/\b(SSE\d|AVX2?) compatible instruction set\b/gi, 'processador com $1'], [/\bx86-compatible\b/gi, 'x86'], [/ for netbook class devices\b/gi, ' em netbook'], [/^com a clock frequency of /i, ''], [/\s*\(for MP host\)/gi, ''], [/\bup (?=até\b)/gi, ''], [/\bat (?=~?\d)/gi, 'a '],
+  [/\b(SSE\d|AVX2?) compatible instruction set\b/gi, 'processador com $1'], [/\bx86-compatible\b/gi, 'x86'], [/ for netbook class devices\b/gi, ' em netbook'], [/^com a clock frequency of /i, ''], [/\s*\(for MP host\)/gi, ''], [/\bup (?=até )/gi, ''], [/\bat (?=~?\d)/gi, 'a '],
   [/\bfrom (?:around )?(20\d\d) ou superior\b/gi, 'de $1 ou mais novo'], [/^from (?=\d)/i, 'a partir de '],
   // Windows.
   [/^Precisa de 64 bits Operating system: /i, ''], [/(com as atualizações) installed\b/gi, '$1'], [/\((64 bits) supported\)/gi, '(inclusive $1)'], [/(?<=\d) all x64\b/gi, ' 64 bits'], [/\bcom Platform Update for Windows Vista\b/gi, 'com a atualização de plataforma'],
   // Tela, qualidade e recados.
   [/\b(\d+) ?hz monitor\b/gi, 'tela de $1 Hz'], [/\(game in (\d+p)\)/gi, '(em $1)'], [/^(\d+x\d+) High Color ?\+?$/i, 'tela de $1 ou maior'], [/\bpreset (low|high)\b/gi, (_, level) => `qualidade ${/low/i.test(level) ? 'baixa' : 'alta'}`], [/\bhardware ray tracing (on|off)\b/gi, (_, state) => `${/on/i.test(state) ? 'com' : 'sem'} ray tracing`],
   [/\(Non-VR\/Minimum VR\)/gi, ' (sem VR, ou o mínimo para VR)'], [/\(Recommended VR\)/gi, '(recomendado para VR)'], [/\bruns on (?=Intel)/gi, 'Roda em '], [/\((\d{4}) onwards\)/gi, '(de $1 em diante)'], [/\(i\.e\. /gi, '(como '], [/^an? (?=\d)/i, ''], [/\b(ou equivalente) supported\b/gi, '$1'],
-  [/ for really nice \w+$/i, ''], [/^(?:.*\btsp of\b.*|you'll need a screen)$/i, ''],
+  [/ for really nice \w+$/i, ''], [/^(?:.*\btsp of\b.*|you'll need a screen|HyperRomance GPU\b.*)$/i, ''],
+  // O que cada estúdio escreve do seu jeito, visto nos 3.129 jogos lidos até 25/12/2026.
+  [/\bmust (?=compatível)/gi, 'placa '], [/\. placa de vídeo must have (?=\d)/gi, ', com '], [/\bfully (?=placa)/gi, ''], [/\bcom full (?=OpenGL|Vulkan|Direct)/gi, 'com '],
+  [/^true (dois|quatro) núcleos CPU\b/i, '$1 núcleos'], [/\bsince (\d{4})\b/gi, 'de $1 em diante'], [/\bcom release date (\d{4}) ou superior\b/gi, 'de $1 ou mais novo'],
+  [/\bafter (?=atualização)/gi, 'com a '], [/\s*\(admin rights\)/gi, ''], [/^FOR (?=\(SP3\))/, 'Windows XP '], [/\bcom DirectX 11 update(?: \([^)]*\))?/gi, 'com a atualização do DirectX 11'],
+  [/\. Platform Update for Windows 7 SP1 e Windows Server 2008 R2 SP1$/i, ', com a atualização de plataforma'], [/\bcom Platform Update(?: for Windows 7)?\b/gi, 'com a atualização de plataforma'],
+  [/\bou analogue\b/gi, 'ou equivalente'], [/\be equivalents\b/gi, 'ou equivalente'], [/\bnew-gen (i\d)\b/gi, '$1 recente'], [/\bmid-range GPU\b/gi, 'placa de linha média'],
+  [/\b(i\d) Generation\b/gi, '$1'], [/\((\d+)\/(\d+) Generation\)/gi, '($1ª ou $2ª geração)'], [/\b(i\d) gen (\d+)\b/gi, '$1 de $2ª geração'], [/\{(?=\d+ núcleos\))/g, '('],
+  [/\bmin[iu]mum (?=\d)/gi, 'no mínimo '], [/\bde memória allocation\b/gi, 'de memória'], [/\bno ((?:32|64) bits)(?: OS)?\b/gi, 'em $1'], [/(\d ?[GM]B\b[^()]*(?:\([^()]*\)|de vídeo)) [GM]B$/, '$1'], [/^(\d+) ?\(Dual-channel\) GB$/i, '$1 GB (dual-channel)'], [/\)"$/, ')'],
+  [/\(DLSS enabled\)/gi, '(com DLSS)'], [/(?:\bcom )?\b(?:ReBAR|Resizable BAR) (?:on|enabled)\b/gi, 'com Resizable BAR ligado'], [/\bIntel vídeo integrado (HD \d+)/gi, 'vídeo integrado Intel $1'],
+  [/, framebuffer object support\. E\.g\. /gi, ' e framebuffer object, como '], [/\be\.g\.,? ?/gi, 'como '], [/, vertex texture fetch support\b/gi, ' e vertex texture fetch'],
+  [/\bintegrado ou dedicada\b/gi, 'integrada ou dedicada'], [/\bou a (?=vídeo integrado)/gi, 'ou '], [/-series placa de vídeo\b/gi, ''], [/\bcompatível (?=Pixel Shader)/gi, 'compatível com '],
+  [/ ou (\d+x\d+) over display\b/gi, ', tela de $1 ou maior'], [/^(\d+x\d+) pixel ou superior$/i, 'tela de $1 ou maior'], [/, DirectX ?(\d+) GPU$/i, ' e DirectX $1'],
+  [/^(Shader Model [\d.]+ \([^)]*\)) support \+ /i, 'placa compatível com $1 e '], [/^Pixelshader ([\d.]+) enabled placa de vídeo ?\(placa (?=compatível)/i, 'placa de vídeo com pixel shader $1 ('],
+  [/^DX10, DX11, e placa compatível com DX12 GPUs\b/i, 'placa compatível com DX10, DX11 e DX12'],
 ];
 const english = new Set('the is are not that this you we so may should can could will be been have has for from to of below such which than some most an it if when however please note only allows due unsupported supported enhanced specific released requires your our'.split(' '));
 /** Uma frase em que sobraram várias palavras do inglês. Uma só, como em "Creators Update", é nome. */
@@ -159,6 +173,12 @@ const memory = value => {
   const sizes = text.match(/\d[\d.,]*\s*[GM]B\b/gi) ?? [];
   if (sizes.length === 1 && tooSmall(sizes[0])) return '';
   return amount(sizes.length === 1 ? sizes[0] : text.replace(/(B) to (?=\d)/g, '$1 a ').replace(/ (?:for|on) (?=Windows|Vista|XP|32|64)/g, ' no '));
+};
+
+/** "16 MB" num jogo de Windows 10 é GB escrito errado: nenhum Windows desses abre com tão pouco. */
+const sensible = level => {
+  if (/Windows (?:7|8|10|11)\b/.test(level.so ?? '') && /^[\d.]+ MB$/.test(level.ram ?? '') && parseFloat(level.ram) < 32) delete level.ram;
+  return level;
 };
 
 /** O disco só precisa do número: "Pelo menos 10 GB of available space for installation, plus…" vira "10 GB". */
@@ -213,7 +233,7 @@ export function readLevel(html) {
   const ssd = solidState(storage);
   const size = ram && tidy(memory(ram));
   const disk = disco && space(disco);
-  const level = { ...rest, ...(size && { ram: size }), ...(disk && { disco: disk }), ...(ssd && { ssd }) };
+  const level = sensible({ ...rest, ...(size && { ram: size }), ...(disk && { disco: disk }), ...(ssd && { ssd }) });
   return Object.keys(level).length ? level : null;
 }
 
@@ -242,8 +262,20 @@ export function readRequirements(data) {
 export function refresh(game) {
   const again = ([key, value]) => [key, key === 'ssd' ? value : key === 'disco' ? space(value) : tidy(value)];
   for (const name of ['min', 'rec']) if (game[name]) {
-    game[name] = Object.fromEntries(Object.entries(game[name]).map(again).filter(([, value]) => value));
+    game[name] = sensible(Object.fromEntries(Object.entries(game[name]).map(again).filter(([, value]) => value)));
     if (!Object.keys(game[name]).length) delete game[name];
+  }
+  return game;
+}
+
+/**
+ * O pacote com vários jogos, como a trilogia do GTA, é lido na página de um deles. A máquina serve para todos, mas o espaço em disco
+ * é só o daquele jogo: a ficha fica sem a linha.
+ */
+export function withoutDisk(game) {
+  for (const name of ['min', 'rec']) if (game[name]) {
+    const { disco, ssd, ...rest } = game[name];
+    if (Object.keys(rest).length) game[name] = rest; else delete game[name];
   }
   return game;
 }
@@ -288,6 +320,7 @@ async function run() {
     }
     await setTimeout(pause);
   }
+  for (const slug of Object.keys(known)) if (history[slug]?.category === 'bundle') withoutDisk(known[slug]);
   if (!done && streak) throw new Error('A Steam não respondeu. Os requisitos de antes foram mantidos.');
   const rows = Object.entries(known).filter(([slug]) => history[slug]).sort(([a], [b]) => a.localeCompare(b))
     .map(([slug, entry]) => `  ${JSON.stringify(slug)}: ${JSON.stringify(entry)}`);

@@ -64,6 +64,8 @@ async function run() {
     const found = await steam.readFacts(queue.map(slug => history[slug].id));
     for (const slug of queue) {
       const { checkedAt, ...facts } = found.get(history[slug].id) ?? {};
+      // O pacote com vários jogos é lido na página de um deles, e a nota é só a daquele jogo.
+      if (history[slug].category === 'bundle') delete facts.rating;
       if (facts.id) keep(slug, facts); else miss(slug);
     }
   } else {
