@@ -23,7 +23,7 @@ export const card = giftCard({
     text: 'Escolha o valor e a loja. O preço normal é o mesmo nas duas: o valor do cartão.',
     list: [
       shopee({ 60: 'https://s.shopee.com.br/8fUydagRp1', 100: 'https://s.shopee.com.br/6fjuFv0urT', 150: 'https://s.shopee.com.br/7pvre45ge4', 300: 'https://s.shopee.com.br/4fypsepZVA', 360: 'https://s.shopee.com.br/20y4hl8f1F', 450: 'https://s.shopee.com.br/1gLEIjbxlK', 550: 'https://s.shopee.com.br/3g6IgpB2ve', 700: 'https://s.shopee.com.br/2VuLIgSkus', 1000: 'https://s.shopee.com.br/9V45dYAlk8' }),
-      mercadoLivre({ 100: 'https://meli.la/1ZM79ro', 150: 'https://meli.la/2EJzx3c', 300: 'https://meli.la/1HYvMtu', 360: 'https://meli.la/12vC6qa', 450: 'https://meli.la/2fAQbow' }),
+      mercadoLivre({ 60: 'https://meli.la/24y2LkU', 100: 'https://meli.la/1ZM79ro', 150: 'https://meli.la/2EJzx3c', 300: 'https://meli.la/1HYvMtu', 360: 'https://meli.la/12vC6qa', 450: 'https://meli.la/2fAQbow', 550: 'https://meli.la/1Q5L85K', 700: 'https://meli.la/1ezsnSw', 1000: 'https://meli.la/2oLfhp8' }),
     ],
     note: 'A Shopee e o Mercado Livre não estão na lista de lojas que a Sony indica.',
   },

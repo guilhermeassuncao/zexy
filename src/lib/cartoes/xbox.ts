@@ -25,7 +25,7 @@ export const card = giftCard({
       { name: 'Microsoft', url: 'https://www.microsoft.com/pt-br/p/cartao-presente-do-xbox-codigo-digital/cfq7ttc0k63g', trust: 'Loja da própria Microsoft', official: true, values: [30, 50, 100],
         code: 'Por e-mail', refund: 'Só se a lei obrigar' },
       shopee({ 10: 'https://s.shopee.com.br/30qbtbiS3t', 15: 'https://s.shopee.com.br/115XVw37v0', 20: 'https://s.shopee.com.br/4fypsfy6Z6', 25: 'https://s.shopee.com.br/W9Gv1R65W', 40: 'https://s.shopee.com.br/5Av6TAblji', 50: 'https://s.shopee.com.br/6fjuFveVvq', 60: 'https://s.shopee.com.br/2Lav60L59P', 70: 'https://s.shopee.com.br/7pvreV832T', 100: 'https://s.shopee.com.br/907p2G8phD', 200: 'https://s.shopee.com.br/70MkeaPB4E' }),
-      mercadoLivre({ 40: 'https://meli.la/2ovSxTs', 100: 'https://meli.la/1yhQHHS', 200: 'https://meli.la/2KZfttp' }),
+      mercadoLivre({ 10: 'https://meli.la/1XfsXMz', 15: 'https://meli.la/2Wz7P2Y', 20: 'https://meli.la/1DCvfHU', 25: 'https://meli.la/1bD8C8d', 40: 'https://meli.la/2ovSxTs', 50: 'https://meli.la/2XfeMUo', 60: 'https://meli.la/2tJw4o9', 70: 'https://meli.la/2VsgB1K', 100: 'https://meli.la/1yhQHHS', 200: 'https://meli.la/2KZfttp' }),
     ],
     note: 'Confira se o anúncio diz “Brasil” e se não é um código do Game Pass. Esse código é outro produto: vira tempo de assinatura, e não saldo.',
   },

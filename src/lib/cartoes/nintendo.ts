@@ -26,7 +26,7 @@ export const card = giftCard({
           .map(([value, page]) => [value, `https://store.nintendo.com.br/${page}`])),
         pay: 'Pix ou boleto', code: 'No e-mail da Conta Nintendo', refund: 'Só se a lei obrigar' },
       shopee({ 50: 'https://s.shopee.com.br/9KkfQo9716', 100: 'https://s.shopee.com.br/9pgw1jKXnH', 150: 'https://s.shopee.com.br/AAJmQLRar3', 250: 'https://s.shopee.com.br/6q3KSdUC29', 300: 'https://s.shopee.com.br/2qXBg02XMv', 400: 'https://s.shopee.com.br/7Kzb2GuCph', 500: 'https://s.shopee.com.br/3LTSGvMDh2' }),
-      mercadoLivre({ 50: 'https://meli.la/1tH8LgB', 100: 'https://meli.la/2kxrdCu', 250: 'https://meli.la/1ANqcJN', 300: 'https://meli.la/1yTmRv2', 400: 'https://meli.la/1mRHhyB', 500: 'https://meli.la/1yVHoGH' }),
+      mercadoLivre({ 50: 'https://meli.la/1tH8LgB', 100: 'https://meli.la/2kxrdCu', 150: 'https://meli.la/126sfjG', 250: 'https://meli.la/1ANqcJN', 300: 'https://meli.la/1yTmRv2', 400: 'https://meli.la/1mRHhyB', 500: 'https://meli.la/1yVHoGH' }),
     ],
     note: 'O boleto leva de 2 a 3 dias para liberar o código. Se a promoção acaba logo, pague com Pix.',
   },
