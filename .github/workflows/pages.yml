@@ -5,9 +5,12 @@ on:
   push:
     branches: [main]
     paths-ignore:
+      - src/data/capas-nintendo.txt
+      - src/data/consoles.json
       - src/data/detalhes-nintendo.json
       - src/data/detalhes-steam.json
       - src/data/detalhes-xbox.json
+      - src/data/eshop-adultos.txt
       - src/data/eshop.txt
       - src/data/fichas-nintendo.json
       - src/data/fichas-steam.json
