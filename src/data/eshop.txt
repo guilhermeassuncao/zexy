@@ -6627,6 +6627,7 @@ cynthia-hidden-in-the-moonshadow-royal-edition-switch
 cynthia-hidden-in-the-moonshadow-santa-edition-switch
 cynthia-hidden-in-the-moonshadow-switch
 cynthia-hidden-in-the-moonshadow-tropical-blossom-costume-70050000045898-switch
+cynthia-hidden-in-the-moonshadow-winterfest-edition-switch
 cynthia-hidden-in-the-moonshadow-xmas-costume-70050000045899-switch
 cynthia-hitm-accessory-pack-1-70050000050282-switch
 cynthia-hitm-accessory-pack-2-70050000050290-switch
@@ -12507,6 +12508,7 @@ hole-io-animals-dlc-70050000043615-switch
 hole-io-apocalypse-dlc-70050000058088-switch
 hole-io-blossom-edition-switch
 hole-io-casino-dlc-70050000081834-switch
+hole-io-complete-edition-70070000042602-switch
 hole-io-construction-dlc-70050000070237-switch
 hole-io-construction-edition-switch
 hole-io-doomsday-edition-switch
@@ -12525,6 +12527,7 @@ hole-io-red-planet-edition-switch
 hole-io-switch
 hole-io-warzone-dlc-70050000048981-switch
 hole-io-warzone-edition-switch
+hole-io-wasteland-dlc-70050000085663-switch
 hole-switch-switch
 hole-theory-switch
 holidays-dlc-70050000037399-switch
