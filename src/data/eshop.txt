@@ -11674,6 +11674,7 @@ grime-ii-switch
 grime-ii-switch-2
 grimgrimoire-oncemore-switch
 grimoire-groves-switch
+grimzone-switch
 grindstone-switch
 gripper-switch
 gris-plus-neva-bundle-switch
@@ -18576,6 +18577,7 @@ overtop-switch
 overwatch-switch
 overwatch-switch-2
 owlboy-switch
+owlen-and-the-crystal-caves-switch
 owlen-and-the-spirits-of-the-past-switch
 owlen-and-the-starbound-mountain-switch
 owlen-and-whispering-woods-switch
