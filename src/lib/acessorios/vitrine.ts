@@ -17,10 +17,10 @@ export function shownIn(group: Group, now: number): Shown[] {
   return open.length >= 2 ? open : all;
 }
 
-/** Os menores preços de uma página, para o cartão dela. No cartão do SSD só conta SSD: o dissipador custa muito menos e enganaria. */
+/** Os menores preços de uma página e de quem são, para o cartão dela. No do SSD só conta SSD: o dissipador custa muito menos e enganaria. */
 export const cheapestOf = (page: GearPage, now: number) => page.groups
   .flatMap(({ picks }) => picks.flatMap(([keys]) => keysOf(keys)))
   .filter(key => page.slug !== 'ssd-ps5' || key.startsWith('ssd-'))
-  .flatMap(key => gearOffer(offerData, key, now) ?? [])
+  .flatMap(key => { const offer = gearOffer(offerData, key, now); return offer ? [{ ...offer, name: products[key].name }] : []; })
   .filter(({ abroad }) => !abroad)
   .sort((a, b) => a.price - b.price);

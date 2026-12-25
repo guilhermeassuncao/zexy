@@ -4,12 +4,12 @@ import { gearArt, pageArt } from '../../lib/acessorios/artes';
 import type { GearSlug } from '../../lib/acessorios/tipos';
 import { cheapestOf } from '../../lib/acessorios/vitrine';
 
-// Os cartões que levam às páginas de acessórios, com o menor preço de cada uma.
+// Os cartões dos consoles, com o menor preço da página de cada um. SSD não é console: a página dele aparece em Ssd.astro.
 interface Props { except?: GearSlug; base?: string }
 const { except, base = '' } = Astro.props;
 const now = Date.now();
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-const list = gearPages.filter(({ slug }) => slug !== except).map(page => {
+const list = gearPages.filter(({ slug }) => slug !== 'ssd-ps5' && slug !== except).map(page => {
   // Para src/scripts/ofertas.js: vale a primeira que ainda não venceu.
   const prices = [...cheapestOf(page, now).slice(0, 4).map(offer => [offer.expiresAt, 'A partir de', money.format(offer.price)]), [null, 'Veja os preços na página', '']];
   return { page, art: gearArt[pageArt[page.slug][0]], prices };

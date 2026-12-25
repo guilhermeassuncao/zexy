@@ -62,3 +62,8 @@ test('as páginas de acessórios têm a imagem de compartilhamento e o arquivo d
   assert.ok(existsSync('public/midia/acessorios.jpg'));
   assert.equal(typeof JSON.parse(readFileSync('src/data/acessorios.json', 'utf8')).acessorios, 'object');
 });
+
+test('o SSD fica fora da lista de consoles e tem a faixa dele na entrada', () => {
+  assert.match(readFileSync('src/components/acessorios/Paginas.astro', 'utf8'), /slug !== 'ssd-ps5'/);
+  assert.match(readFileSync('src/pages/acessorios/index.astro', 'utf8'), /<Ssd \/>/);
+});

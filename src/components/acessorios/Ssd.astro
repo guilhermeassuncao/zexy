@@ -1,0 +1,18 @@
+---
+import { gearPages } from '../../lib/acessorios';
+import { gearArt, pageArt } from '../../lib/acessorios/artes';
+import { cheapestOf } from '../../lib/acessorios/vitrine';
+
+// A faixa que leva à página de SSD do PS5, separada dos consoles.
+const page = gearPages.find(({ slug }) => slug === 'ssd-ps5')!;
+const art = gearArt[pageArt[page.slug][0]];
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+// Para src/scripts/ofertas.js: vale a primeira que ainda não venceu.
+const prices = [...cheapestOf(page, Date.now()).slice(0, 4).map(offer => [offer.expiresAt, 'A partir de', money.format(offer.price), offer.name]), [null, 'Veja os preços na página', '', '']];
+---
+<a class="faixa-ssd" href={`${page.slug}/`}>
+  <span class="loja-arte"><img src={art.src} alt="" width={art.width} height={art.height} loading="lazy" /></span>
+  <span class="texto-ssd"><small>Seu PS5 encheu?</small><strong>{page.short}</strong><span>{page.summary}</span></span>
+  <span class="preco" data-ofertas={JSON.stringify(prices)}><small data-texto>{prices[0][1]}</small><strong data-texto>{prices[0][2]}</strong><small data-texto>{prices[0][3]}</small></span>
+  <span class="botao">Ver SSDs</span>
+</a>
