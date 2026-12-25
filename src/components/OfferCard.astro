@@ -8,7 +8,7 @@ import { needsGame } from '../lib/tipos.js';
 interface Props {
   /** Sem o jogo, o cartão é o modelo que o portal.js preenche. */
   game?: { id: string; slug: string; title: string; platform: string; price: number; regularPrice: number; discount: number;
-    endsAt: string | null; cover: string; smallCover: string; url: string; category: string; plans: string[] };
+    endsAt: string | null; cover: string; smallCover: string; url: string; category: string; plans: string[]; /** Por que o jogo está na lista. */ note?: string };
   eager?: boolean;
   /** O caminho até a raiz do site. */ base?: string;
 }
@@ -33,6 +33,7 @@ const [cover, smallCover] = game ? [game.cover, game.smallCover].map(src => asse
       <span><Icon name="clock" size={13}/><time datetime={game?.endsAt || undefined}>{game && (game.endsAt ? `Até ${date.format(new Date(game.endsAt))}` : 'Sem promoção')}</time></span>
     </div>
     <h3><a class="card-game" href={game && pageLink(base, `jogos/${game.slug}/`)}>{game?.title}</a></h3>
+    <p class="fact" hidden={!game?.note}>{game?.note}</p>
     <div class="buy">
       <div class="prices">
         <s hidden={!sale}>{game && money.format(game.regularPrice)}</s>

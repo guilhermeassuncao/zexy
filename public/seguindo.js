@@ -57,6 +57,8 @@ function expandOffers(payload, root) {
       discount: discountOf(price, regularPrice),
       platform: platformOf(slug),
       ...(position >= payload.members && { memberOnly: true }),
+      ...(payload.notes && { note: payload.notes[payload.note[position]] }),
+      ...(payload.modes && { modes: payload.modes[payload.mode[position]] }),
       ...(onNintendo(slug) && { url: `https://www.nintendo.com/pt-br/store/products/${slug}/` }),
       ...(payload.covers[position] && expandCover(payload.covers[position], slug, root)),
     };
@@ -137,6 +139,9 @@ function fillCard(card, game, root) {
   const gameLink = card.querySelector('.card-game');
   gameLink.textContent = game.title;
   gameLink.href = gamePage(game.slug, root);
+  const fact = card.querySelector('.fact');
+  fact.textContent = game.note ?? '';
+  fact.hidden = !game.note;
   const fullPrice = card.querySelector('.prices s');
   fullPrice.textContent = money.format(game.regularPrice);
   deal.hidden = fullPrice.hidden = !onSale;

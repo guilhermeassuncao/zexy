@@ -7,8 +7,9 @@
   const nextPage = find('#next-offers');
   const pageLinks = find('#page-numbers');
   const pageSize = Number(pages.dataset.size);
-  const { offers, totalOffers, examples = [], checkedAt, release, root = './', start = {}, bySaving, letter } = JSON.parse(find('#offer-data').textContent);
-  // Fora da página inicial, a lista já abre com um recorte: um console, um gênero, um preço máximo ou uma letra.
+  const { offers, totalOffers, examples = [], checkedAt, release, root = './', start = {}, bySaving, source } = JSON.parse(find('#offer-data').textContent);
+  // Fora da página inicial, a lista já abre com um recorte: um console, um gênero, um preço máximo ou uma lista própria (`source`),
+  // que traz também os jogos fora de promoção.
   const isHome = root === './';
   const retryOffers = find('#retry-offers');
   const search = find('#search');
@@ -19,11 +20,12 @@
   const filterDrawer = find('#offer-filter-drawer');
   const smallScreen = window.matchMedia('(max-width: 580px)');
   const mobileFilters = window.matchMedia('(max-width: 760px)');
-  const noFilters = { platform: 'all', discount: '', genre: '', plan: '', category: '', price: '' };
+  const noFilters = { platform: 'all', mode: '', discount: '', genre: '', plan: '', category: '', price: '' };
   const defaultFilters = { ...noFilters, ...start };
   let filters = { ...defaultFilters };
   let draftFilters = null;
   let sidebarExpanded = true;
+  const quickModes = [...document.querySelectorAll('[data-quick-mode]')];
   const filterChips = [...document.querySelectorAll('[data-clear-filter]')];
   const filterLabels = { platform: { all: 'Todas as plataformas', Nintendo: 'Nintendo', Switch: 'Nintendo Switch', 'Switch 2': 'Nintendo Switch 2', Xbox: 'Xbox', Steam: 'PC (Steam)' } };
   for (const control of sidebar.querySelectorAll('[data-offer-filter]')) {
@@ -58,7 +60,7 @@
   let focusGrid = false;
   let nextExpiry = Infinity;
 
-  const filterParams = { platform: 'console', discount: 'desconto', genre: 'genero', plan: 'assinatura', category: 'tipo', price: 'preco' };
+  const filterParams = { platform: 'console', mode: 'modo', discount: 'desconto', genre: 'genero', plan: 'assinatura', category: 'tipo', price: 'preco' };
   let returnSlug;
 
   // O filtro que dá nome à página só pode ficar mais apertado. Qualquer outra escolha abre a página inicial, que tem
@@ -78,7 +80,7 @@
     location.assign(url);
   }
 
-  // Na lista de uma letra, o jogo continua depois que a promoção acaba, com o preço cheio.
+  // Na lista própria, o jogo continua depois que a promoção acaba, com o preço cheio.
   function endSales(now) {
     for (const game of all) {
       if (game.end > now) continue;
@@ -93,7 +95,7 @@
     search.value = params.get('busca') || '';
     for (const [key, name] of Object.entries(filterParams)) {
       const value = params.get(name);
-      filters[key] = Object.hasOwn(filterLabels[key], value) ? value : defaultFilters[key];
+      filters[key] = Object.hasOwn(filterLabels[key] ?? {}, value) ? value : defaultFilters[key];
     }
     sort.value = params.get('ordem') || 'position';
     if (!sort.value) sort.value = 'position';
@@ -167,7 +169,7 @@
     if (catalogState !== 'idle') return;
     catalogState = 'loading';
     const script = document.createElement('script');
-    script.src = `${root}${letter ? `catalogo/${letter}` : 'ofertas'}.js?v=${release}`;
+    script.src = `${root}${source ?? 'ofertas'}.js?v=${release}`;
     function finish(payload) {
       script.remove();
       // Uma publicação durante a visita traz uma coleta mais nova, que substitui a da página.
@@ -176,8 +178,8 @@
         catalogState = 'ready';
         const games = expandOffers(payload, root).map(game => ({ ...game, ...initialCovers.get(game.slug) }));
         all = prepare(games);
-        // Na lista de uma letra, a posição é outra e não serve para achar a capa entre as ofertas.
-        watch.addGames(games.filter(game => !game.memberOnly).map(game => letter ? { ...game, position: undefined } : game), payload.checkedAt);
+        // Na lista própria, a posição é outra e não serve para achar a capa entre as ofertas.
+        watch.addGames(games.filter(game => !game.memberOnly).map(game => source ? { ...game, position: undefined } : game), payload.checkedAt);
       } else catalogState = 'error';
       update();
     }
@@ -246,6 +248,7 @@
     const score = isHome && term ? gameQuery(term) : null;
     return all.filter(game => game.end > now && !watching
       && onPlatform(game.platform, selection.platform)
+      && (!selection.mode || game.modes?.includes(selection.mode))
       && (!selection.discount || game.discount >= Number(selection.discount))
       && (!selection.genre || game.genres.includes(selection.genre))
       && (selection.plan ? game.plans.includes(selection.plan) : !game.memberOnly)
@@ -276,14 +279,14 @@
     toggleFilters.querySelector('span').textContent = sidebarExpanded ? 'Ocultar filtros' : 'Mostrar filtros';
   }
 
-  const countOf = total => `${number.format(total)} ${letter ? 'jogo' : 'oferta'}${total === 1 ? '' : 's'}`;
+  const countOf = total => `${number.format(total)} ${source ? 'jogo' : 'oferta'}${total === 1 ? '' : 's'}`;
 
   function renderDraftFilters() {
     if (!showsXbox(draftFilters.platform)) draftFilters.plan = '';
     syncFilterControls(filterDrawer, draftFilters);
     const apply = find('#apply-filters');
     if (catalogState !== 'ready') {
-      apply.textContent = letter ? 'Ver jogos' : 'Ver ofertas';
+      apply.textContent = source ? 'Ver jogos' : 'Ver ofertas';
       return;
     }
     apply.textContent = `Ver ${countOf(matchingGames(draftFilters).length)}`;
@@ -303,14 +306,14 @@
     const term = isHome ? search.value.trim() : '';
     const field = sort.value;
     const platform = filters.platform;
-    const categorized = Boolean(filters.discount || filters.genre || filters.plan || filters.category || filters.price);
+    const categorized = Boolean(filters.mode || filters.discount || filters.genre || filters.plan || filters.category || filters.price);
     const changed = Object.keys(filters).some(key => filters[key] !== defaultFilters[key]);
     const direction = field === 'discount' ? -1 : 1;
     const now = Date.now();
-    if (letter) endSales(now);
+    if (source) endSales(now);
     // Quem abriu a ficha por "Só os nomes" volta para a página em que o jogo está, e não para a primeira.
     const plain = !term && !changed && field === 'position' && page === 0;
-    const seeking = letter && returnSlug && catalogState !== 'error' && !(plain && grid.querySelector(`[data-slug="${returnSlug}"]`));
+    const seeking = source && returnSlug && catalogState !== 'error' && !(plain && grid.querySelector(`[data-slug="${returnSlug}"]`));
     const initialView = plain && !seeking;
     const partial = catalogState !== 'ready' && !complete;
     if (partial && (watching ? Boolean(term) : !initialView || all.some(game => game.end <= now))) loadOffers();
@@ -321,7 +324,7 @@
       nextExpiry = Math.min(nextExpiry, game.end);
     }
     // Com uma assinatura escolhida, o que só ela paga mais barato vem antes do que ela já inclui.
-    const themed = isHome || letter ? () => 0 : themeOrder(bySaving);
+    const themed = isHome || source ? () => 0 : themeOrder(bySaving);
     const games = matchingGames(filters, now).sort((a, b) => (field === 'position'
       ? (term ? a.rank - b.rank : 0) || Boolean(b.memberOnly) - Boolean(a.memberOnly) || themed(a, b)
       : direction * (a[field] - b[field])) || a.position - b.position);
@@ -365,6 +368,7 @@
     const chosenTab = tabs.find(chosen);
     const changedTab = chosenTab?.getAttribute('aria-pressed') !== 'true';
     for (const tab of tabs) tab.setAttribute('aria-pressed', String(chosen(tab)));
+    for (const button of quickModes) button.setAttribute('aria-pressed', String(button.dataset.quickMode === filters.mode));
     choose.dataset.store = platform === 'all' ? 'all' : onPlatform(platform, 'Nintendo') ? 'nintendo' : platform.toLowerCase();
     choose.querySelector('.store-name').textContent = { all: 'Lojas', nintendo: 'Nintendo', xbox: 'Xbox', steam: 'Steam' }[choose.dataset.store];
     const filterCount = Object.keys(filters).filter(key => filters[key] !== defaultFilters[key]).length;
@@ -375,7 +379,7 @@
     updateFilterLayout();
     if (filterDrawer.open) renderDraftFilters();
     if (isHome) find('#offers-title span').textContent = watching ? 'Seguindo' : 'Jogos em oferta';
-    const results = total ? countOf(total) : letter ? 'Nenhum jogo' : 'Nenhuma oferta agora';
+    const results = total ? countOf(total) : source ? 'Nenhum jogo' : 'Nenhuma oferta agora';
     reset.textContent = changed ? 'Limpar filtros' : 'Ver todas as ofertas';
     reset.hidden = !changed && !watching;
     find('#active-filters').hidden = reset.hidden;
@@ -458,6 +462,13 @@
   for (const tab of document.querySelectorAll('[data-console]')) {
     tab.addEventListener('click', () => {
       filters.platform = tab.dataset.console;
+      restart();
+    });
+  }
+  // Os botões do alto da lista de jogar junto. No celular, o mesmo filtro fica dentro da gaveta, onde pouca gente procura.
+  for (const button of quickModes) {
+    button.addEventListener('click', () => {
+      filters.mode = button.dataset.quickMode;
       restart();
     });
   }
@@ -601,7 +612,7 @@
     setAccount(user, entries) {
       account = user;
       watch.setAccount(user, entries.map(i => i.jogo));
-      if (entries.length && !letter) loadOffers();
+      if (entries.length && !source) loadOffers();
       update();
     }
   };

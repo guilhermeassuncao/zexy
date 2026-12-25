@@ -1,7 +1,7 @@
 // O que mais se pergunta sobre a eShop no Brasil. As respostas saem das páginas de ajuda da Nintendo, conferidas no dia de
 // `eshopCheckedAt` (agenda.js). Os endereços estão em `eshopSources`.
 
-/** @typedef {{ icon: 'bag' | 'pad' | 'clock' | 'copy' | 'download' | 'star' | 'chat' | 'heart' | 'link' | 'switch', question: string, answer: string, note: string }} Question */
+/** @typedef {{ icon: 'bag' | 'pad' | 'clock' | 'chart' | 'search' | 'copy' | 'download' | 'star' | 'chat' | 'heart' | 'link' | 'switch', question: string, answer: string, note: string }} Question */
 
 /** @type {Record<string, Question>} */
 const questions = {

@@ -1,0 +1,22 @@
+---
+import Icon from '../../components/Icon.astro';
+import Listas from '../../components/Listas.astro';
+import Guia from '../../layouts/Guia.astro';
+import { oldestUpdate } from '../../lib/vitrine';
+---
+<Guia wide base="../" path="/listas/" kicker="Listas de jogos" title="Listas de jogos: coop, dublados, melhores e séries" updatedAt={oldestUpdate} heading="Qual jogo jogar agora?"
+  description="Listas para escolher o próximo jogo de Switch, Xbox ou PC: jogos coop, em português, dublados, os melhores de cada loja, Zelda, Mario, Pokémon e Resident Evil.">
+  <p class="intro">Escolha por onde quer procurar. Toda lista mostra o preço de hoje em reais e o que está em promoção.</p>
+  <Listas base="../" only="listas" />
+  <h2><Icon name="star" size={26} />Séries, jogo a jogo</h2>
+  <p class="about">Todos os jogos de cada série em um lugar só, com a ordem, por onde começar e o preço em cada loja.</p>
+  <Listas base="../" only="series" />
+</Guia>
+<style>
+  .intro { max-width: 60ch; margin: -8px 0 26px; color: #e6dcf3; font-size: 19px; line-height: 1.6; }
+  h2 { display: flex; align-items: center; gap: 11px; margin: 44px 0 8px; font-size: clamp(28px, 3vw, 36px); }
+  h2 :global(.icon) { color: var(--lime); }
+  .about { margin: 0 0 18px; color: #cbbfdd; font-size: 16px; line-height: 1.5; }
+  /* A moldura da página já dá a largura. */
+  :global(.guide article .game-lists) { width: auto; padding: 0; }
+</style>

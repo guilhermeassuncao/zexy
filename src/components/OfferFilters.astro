@@ -12,7 +12,7 @@ const valueOf = (key: string) => chosen[key]?.value ?? groups.find(group => grou
 // A assinatura só existe no Xbox.
 const usesPlans = ['all', 'Xbox'].includes(valueOf('platform'));
 // Estes aparecem com todas as opções à vista. Os outros são caixas de escolha, porque a lista ocuparia a tela.
-const open = ['platform', 'discount', ...(location === 'sidebar' ? ['genre'] : [])];
+const open = ['platform', 'mode', 'discount', ...(location === 'sidebar' ? ['genre'] : [])];
 const Group = location === 'sidebar' ? 'details' : 'section';
 ---
 {groups.filter(group => location === 'drawer' || group.key !== 'platform').map((group, index) => (

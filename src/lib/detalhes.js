@@ -52,7 +52,7 @@ function portugueseCard({ portuguese, european }, store) {
 
 const capital = (/** @type {string} */ text) => text.charAt(0).toUpperCase() + text.slice(1);
 
-const mostOnSofa = 12;
+export const mostOnSofa = 12;
 
 /** @param {Facts} facts @param {import('./lojas.js').Store} store @returns {Card | null} */
 function playersCard({ alone, corrected, same, near, online, group, coop = [], cross }, store) {

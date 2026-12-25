@@ -1,0 +1,70 @@
+---
+import Icon from './Icon.astro';
+import { assetLink, pageLink } from '../lib/enderecos.js';
+import { storeOf } from '../lib/lojas.js';
+import type { SeriesGame } from '../lib/series';
+
+// Um jogo da série, com o preço em cada plataforma e a caixa mais barata da Shopee. Cada linha leva à ficha do jogo.
+interface Props { game: SeriesGame; base?: string; /** Por que começar por este. */ why?: string; /** Troca o texto do jogo pelo motivo. */ text?: string; eager?: boolean;
+  /** Mostra o ano em que o jogo chegou ao console, no lugar do ano em que nasceu. */ arrival?: boolean }
+const { game, base = '../../', why, text = game.text, eager = false, arrival = false } = Astro.props;
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const kinds: Record<string, string> = { remake: 'Refeito em', remaster: 'Remasterizado em' };
+const again = game.remade !== null && game.remade !== game.year;
+const edition = !again ? null : arrival ? `${game.kind === 'remake' ? 'Refeito, o original é de' : 'O original é de'} ${game.year}` : `${kinds[game.kind] ?? 'Relançado em'} ${game.remade}`;
+const tag = game.kind === 'pacote' ? 'Pacote' : arrival ? game.remade ?? game.year : game.year;
+const page = (slug: string) => pageLink(base, `jogos/${slug}/`);
+---
+<div class="serie-card">
+  <a class="serie-cover" href={page(game.slug)} tabindex="-1" aria-hidden="true">
+    <img src={assetLink(base, game.cover)} alt="" width="768" height="432" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    {why ? <span class="serie-why">{why}</span> : <span class="serie-year">{tag}</span>}
+  </a>
+  <div class="serie-body">
+    <h3><a href={page(game.slug)}>{game.name}</a></h3>
+    {!why && (edition || game.when) && <p class="serie-facts">{edition && <span>{edition}</span>}{game.when && <span>A história se passa em {game.when}</span>}</p>}
+    <p>{text}</p>
+    <ul>
+      {game.versions.map(({ slug, platform, price, regularPrice, discount, endsAt }) => {
+        const sale = price < regularPrice;
+        return <li>
+          <a href={page(slug)} data-end={sale && endsAt ? Date.parse(endsAt) : undefined} data-regular={sale ? money.format(regularPrice) : undefined}>
+            <span class:list={['store-mark', storeOf(slug).key]}><Icon name={storeOf(slug).icon} size={14} /></span>
+            <span class="where"><strong>{money.format(price)}</strong><small>{platform}{sale && <em>-{discount}%</em>}</small></span>
+          </a>
+        </li>;
+      })}
+      {game.box && <li>
+        <a href={`${page(game.box.slug)}#physical-title`} data-box={game.box.expiresAt}>
+          <span class="store-mark box"><Icon name="bag" size={14} /></span>
+          <span class="where"><strong>{money.format(game.box.price)}</strong><small>Caixa {game.box.console}</small></span>
+        </a>
+      </li>}
+    </ul>
+  </div>
+</div>
+<style>
+  .serie-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--card-line); border-radius: 10px; background: var(--panel); box-shadow: 0 4px 0 #090510; }
+  .serie-cover { position: relative; display: block; }
+  img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; background: #291943; }
+  .serie-year, .serie-why { position: absolute; left: 0; bottom: 10px; padding: 1px 13px 4px 11px; color: #20112e; background: var(--lime); box-shadow: inset 0 -3px #79b003; font: 400 24px/28px var(--arcade); clip-path: polygon(0 0,calc(100% - 5px) 0,calc(100% - 5px) 4px,100% 4px,100% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 100%,0 100%); }
+  .serie-body { display: flex; flex: 1; flex-direction: column; padding: 14px 16px 16px; }
+  h3 { margin: 0 0 6px; font-size: 18px; line-height: 1.22; letter-spacing: -.02em; }
+  h3 a:hover { color: #e3caff; }
+  p { margin: 0 0 14px; color: #d5c9e9; font-size: 15px; line-height: 1.5; }
+  .serie-facts { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0 0 6px; color: #c7a7ff; font-size: 13px; font-weight: 600; line-height: 1.4; }
+  /* Dois preços por linha. Quando sobra um, ele ocupa a linha inteira, e o cartão não fica com um buraco. */
+  ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: auto 0 0; padding: 0; list-style: none; }
+  li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  li a { display: flex; align-items: center; gap: 7px; min-height: 50px; padding: 5px 5px 5px 7px; border: 1px solid #4b3570; border-radius: 8px; background: #2b1e42; }
+  li a:hover { border-color: var(--lime); }
+  .store-mark { display: grid; flex: none; place-items: center; width: 25px; height: 25px; border-radius: 6px; background: #e60012; color: #fff; }
+  .store-mark.xbox { background: #107c10; }
+  .store-mark.steam { background: #1b5a8c; }
+  .store-mark.box { background: #a8560b; }
+  .where { min-width: 0; line-height: 1.25; }
+  strong { display: block; font-size: 15px; white-space: nowrap; }
+  small { display: flex; flex-wrap: wrap; gap: 0 4px; color: #bcaed2; font-size: 11.5px; letter-spacing: -.01em; font-weight: 600; }
+  em { color: var(--lime); font-style: normal; }
+  @media (max-width: 580px) { .serie-body { padding: 13px 14px 14px; } }
+</style>

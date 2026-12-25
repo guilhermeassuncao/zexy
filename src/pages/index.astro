@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import scene from '../assets/bau-de-ofertas.png';
 import Icon from '../components/Icon.astro';
+import Listas from '../components/Listas.astro';
 import Temas from '../components/Temas.astro';
 import Vitrine from '../components/Vitrine.astro';
 import Portal from '../layouts/Portal.astro';
@@ -40,5 +41,6 @@ const seo = {
     </div>
   </section>
   <Vitrine title="Jogos em oferta" games={offers} filtersFrom={[...offers, ...memberOffers]} />
+  <Listas />
   <Temas />
 </Portal>

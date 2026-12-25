@@ -1,0 +1,1408 @@
+{
+ "zelda": {
+  "resposta": "Dá para jogar dez jogos de Zelda no Switch 2, seis da série principal e quatro derivados, e oito deles também rodam no primeiro Switch. Comece por Breath of the Wild, que conta uma história completa, roda nos dois consoles e está em português do Brasil. Quem tem o Switch 2 também pode estrear pelo novo Ocarina of Time, o primeiro da série dublado em português.",
+  "comecar": [
+   {
+    "slug": "the-legend-of-zelda-breath-of-the-wild-switch",
+    "para": "Para quem nunca jogou",
+    "texto": "A história começa do zero, você vai para onde quiser desde cedo e ainda fica pronto para a continuação, Tears of the Kingdom."
+   },
+   {
+    "slug": "the-legend-of-zelda-ocarina-of-time-switch-2",
+    "para": "Para conhecer o clássico",
+    "texto": "É a aventura de 1998 refeita para o Switch 2, com controles modernos, caminho mais guiado e vozes em português do Brasil."
+   },
+   {
+    "slug": "the-legend-of-zelda-echoes-of-wisdom-switch",
+    "para": "Para quem prefere quebra-cabeças",
+    "texto": "Aqui a heroína é a própria Zelda, a ação é vista de cima e os textos estão em português do Brasil."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "The Legend of Zelda: Skyward Sword",
+    "slugs": [
+     "the-legend-of-zelda-skyward-sword-hd-switch"
+    ],
+    "ano": 2011,
+    "ano_versao": 2021,
+    "tipo": "remaster",
+    "historia": 1,
+    "texto": "Aventura entre ilhas no céu e a superfície, com espada por movimento, para quem gosta de história."
+   },
+   {
+    "titulo": "The Legend of Zelda: Ocarina of Time",
+    "slugs": [
+     "the-legend-of-zelda-ocarina-of-time-switch-2"
+    ],
+    "ano": 1998,
+    "ano_versao": 2026,
+    "tipo": "remake",
+    "historia": 2,
+    "texto": "O clássico do Nintendo 64 refeito do zero, com templos, viagens no tempo e dublagem em português."
+   },
+   {
+    "titulo": "The Legend of Zelda: Link's Awakening",
+    "slugs": [
+     "the-legend-of-zelda-links-awakening-switch"
+    ],
+    "ano": 1993,
+    "ano_versao": 2019,
+    "tipo": "remake",
+    "historia": 3,
+    "texto": "Aventura vista de cima em uma ilha misteriosa, com visual de brinquedo, para quem prefere mapas menores."
+   },
+   {
+    "titulo": "The Legend of Zelda: Echoes of Wisdom",
+    "slugs": [
+     "the-legend-of-zelda-echoes-of-wisdom-switch"
+    ],
+    "ano": 2024,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 4,
+    "texto": "Zelda copia objetos e monstros para resolver quebra-cabeças, ideal para quem gosta de inventar soluções."
+   },
+   {
+    "titulo": "The Legend of Zelda: Breath of the Wild",
+    "slugs": [
+     "the-legend-of-zelda-breath-of-the-wild-switch",
+     "the-legend-of-zelda-breath-of-the-wild-nintendo-switch-2-edition-switch-2"
+    ],
+    "ano": 2017,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 5,
+    "texto": "Mundo aberto enorme em que você escala, plana e cozinha, para quem gosta de explorar sem roteiro."
+   },
+   {
+    "titulo": "The Legend of Zelda: Tears of the Kingdom",
+    "slugs": [
+     "the-legend-of-zelda-tears-of-the-kingdom-switch",
+     "the-legend-of-zelda-tears-of-the-kingdom-nintendo-switch-2-edition-switch-2"
+    ],
+    "ano": 2023,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 6,
+    "texto": "Continuação de Breath of the Wild com céu, subsolo e veículos montados por você, para quem adora criar."
+   },
+   {
+    "titulo": "Hyrule Warriors",
+    "slugs": [
+     "hyrule-warriors-definitive-edition-switch"
+    ],
+    "ano": 2014,
+    "ano_versao": 2018,
+    "tipo": "derivado",
+    "texto": "Ação contra centenas de inimigos com personagens de vários Zelda, boa para jogar em dupla no sofá."
+   },
+   {
+    "titulo": "Cadence of Hyrule",
+    "slugs": [
+     "cadence-of-hyrule-crypt-of-the-necrodancer-featuring-the-legend-of-zelda-switch"
+    ],
+    "ano": 2019,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "texto": "Cada passo e cada golpe seguem a batida da música, para quem gosta de ritmo e desafio."
+   },
+   {
+    "titulo": "Hyrule Warriors: Age of Calamity",
+    "slugs": [
+     "hyrule-warriors-age-of-calamity-switch",
+     "hyrule-warriors-age-of-calamity-definitive-edition-switch-2"
+    ],
+    "ano": 2020,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "texto": "Batalhas enormes com os heróis de Breath of the Wild, para quem quer mais ação e menos exploração."
+   },
+   {
+    "titulo": "Hyrule Warriors: Age of Imprisonment",
+    "slugs": [
+     "hyrule-warriors-age-of-imprisonment-switch-2"
+    ],
+    "ano": 2025,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "texto": "Guerra contra multidões de inimigos no passado de Hyrule, melhor para quem já terminou Tears of the Kingdom."
+   }
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Precisa jogar Zelda na ordem?",
+    "resposta": "Não precisa",
+    "nota": "Quase todo jogo traz uma aventura completa, que se entende sozinha. A exceção é Tears of the Kingdom, que continua Breath of the Wild e funciona melhor depois dele."
+   },
+   {
+    "pergunta": "Qual é o melhor Zelda para começar?",
+    "resposta": "Breath of the Wild",
+    "nota": "Ele não depende de nenhum outro jogo, roda no Switch e no Switch 2 e tem textos em português do Brasil. Se você tem o Switch 2 e prefere uma aventura mais guiada, vá de Ocarina of Time."
+   },
+   {
+    "pergunta": "Quais jogos de Zelda têm português do Brasil?",
+    "resposta": "Quatro, um deles dublado",
+    "nota": "Breath of the Wild, Tears of the Kingdom e Echoes of Wisdom têm textos em português, e o novo Ocarina of Time tem textos e dublagem. A loja da Nintendo não lista o idioma nos outros jogos desta página."
+   },
+   {
+    "pergunta": "Quais jogos de Zelda estão no Nintendo Switch Online?",
+    "resposta": "Onze clássicos da série",
+    "nota": "O plano comum traz os dois primeiros, A Link to the Past, Link's Awakening DX e os dois Oracle. O Pacote adicional soma o Ocarina of Time original, Majora's Mask, The Minish Cap, Four Swords e The Wind Waker, que só roda no Switch 2."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Nintendo, cronologia oficial de Zelda (em japonês)",
+    "url": "https://www.nintendo.com/jp/character/zelda/chronicle/index.html"
+   },
+   {
+    "nome": "Nintendo, história dos lançamentos de Zelda (em japonês)",
+    "url": "https://www.nintendo.com/jp/character/zelda/history/"
+   },
+   {
+    "nome": "Nintendo Brasil, Ocarina of Time para Switch 2",
+    "url": "https://www.nintendo.com/pt-br/store/products/the-legend-of-zelda-ocarina-of-time-switch-2/"
+   },
+   {
+    "nome": "Nintendo Brasil, Breath of the Wild",
+    "url": "https://www.nintendo.com/pt-br/store/products/the-legend-of-zelda-breath-of-the-wild-switch/"
+   },
+   {
+    "nome": "Nintendo Brasil, Echoes of Wisdom",
+    "url": "https://www.nintendo.com/pt-br/store/products/the-legend-of-zelda-echoes-of-wisdom-switch/"
+   },
+   {
+    "nome": "Nintendo Brasil, Age of Calamity Definitive Edition",
+    "url": "https://www.nintendo.com/pt-br/store/products/hyrule-warriors-age-of-calamity-definitive-edition-switch-2/"
+   },
+   {
+    "nome": "Nintendo Brasil, Nintendo Switch Online com Pacote adicional",
+    "url": "https://www.nintendo.com/pt-br/online/nintendo-switch-online/expansion-pack/"
+   },
+   {
+    "nome": "Game Informer, lista de clássicos do Nintendo Switch Online (25/11/2026)",
+    "url": "https://gameinformer.com/feature/2026/11/25/nintendo-switch-online-every-nes-snes-game-boy-n64-sega-genesis-gba-and-gamecube"
+   },
+   {
+    "nome": "Omelete, Ocarina of Time em português do Brasil",
+    "url": "https://www.omelete.com.br/games/ocarina-of-time-produtor-celebra-localizacao-em-pt-br-do-remake"
+   },
+   {
+    "nome": "Wikipedia, Ocarina of Time (2026)",
+    "url": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Ocarina_of_Time_(2026_video_game)"
+   },
+   {
+    "nome": "Wikipedia, Link's Awakening (2019)",
+    "url": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Link%27s_Awakening_(2019_video_game)"
+   },
+   {
+    "nome": "Wikipedia, Skyward Sword",
+    "url": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Skyward_Sword"
+   },
+   {
+    "nome": "Wikipedia, Tears of the Kingdom",
+    "url": "https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_Tears_of_the_Kingdom"
+   },
+   {
+    "nome": "Wikipedia, Hyrule Warriors",
+    "url": "https://en.wikipedia.org/wiki/Hyrule_Warriors"
+   },
+   {
+    "nome": "Wikipedia, Hyrule Warriors: Age of Calamity",
+    "url": "https://en.wikipedia.org/wiki/Hyrule_Warriors:_Age_of_Calamity"
+   },
+   {
+    "nome": "Wikipedia, Hyrule Warriors: Age of Imprisonment",
+    "url": "https://en.wikipedia.org/wiki/Hyrule_Warriors:_Age_of_Imprisonment"
+   },
+   {
+    "nome": "Wikipedia, Cadence of Hyrule",
+    "url": "https://en.wikipedia.org/wiki/Cadence_of_Hyrule"
+   },
+   {
+    "nome": "Zelda Wiki, linha do tempo",
+    "url": "https://zeldawiki.wiki/wiki/Zelda_Timeline"
+   }
+  ]
+ },
+ "mario": {
+  "resposta": "A lista tem 34 jogos do Mario e da turma dele, 30 que rodam no Switch e 4 feitos só para o Switch 2. Comece por Super Mario Bros. Wonder, que está em português, funciona nos dois consoles e deixa até quatro pessoas jogarem juntas. Para disputar corrida com a família, vá de Mario Kart 8 Deluxe.",
+  "comecar": [
+   {
+    "slug": "super-mario-bros-wonder-switch",
+    "para": "Para quem nunca jogou",
+    "texto": "As fases são curtas, cada uma traz uma surpresa, e o Yoshi e o Ledrão não levam dano dos inimigos."
+   },
+   {
+    "slug": "mario-kart-8-deluxe-switch",
+    "para": "Para jogar em família",
+    "texto": "A direção assistida segura o carrinho na pista, então criança e adulto conseguem correr juntos."
+   },
+   {
+    "slug": "super-mario-odyssey-switch",
+    "para": "Para jogar sozinho",
+    "texto": "É a grande aventura 3D do Mario no Switch, com reinos abertos e muita coisa escondida para achar."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Super Mario Bros. Wonder",
+    "slugs": [
+     "super-mario-bros-wonder-switch",
+     "super-mario-bros-wonder-nintendo-switch-2-edition-plus-meetup-in-bellabel-park-switch-2"
+    ],
+    "ano": 2023,
+    "ano_versao": null,
+    "tipo": "principal",
+    "grupo": "Aventura",
+    "texto": "Fases de lado cheias de surpresas, com até quatro pessoas juntas e personagens que não levam dano."
+   },
+   {
+    "titulo": "Super Mario Odyssey",
+    "slugs": [
+     "super-mario-odyssey-switch"
+    ],
+    "ano": 2017,
+    "ano_versao": null,
+    "tipo": "principal",
+    "grupo": "Aventura",
+    "texto": "Grande aventura 3D por vários reinos, ótima para quem joga sozinho e gosta de explorar sem pressa."
+   },
+   {
+    "titulo": "Super Mario Galaxy",
+    "slugs": [
+     "super-mario-galaxy-switch"
+    ],
+    "ano": 2007,
+    "ano_versao": 2025,
+    "tipo": "remaster",
+    "grupo": "Aventura",
+    "texto": "Aventura 3D no espaço, com pulos entre planetas pequenos e uma gravidade que muda o tempo todo."
+   },
+   {
+    "titulo": "Super Mario Galaxy 2",
+    "slugs": [
+     "super-mario-galaxy-2-switch"
+    ],
+    "ano": 2010,
+    "ano_versao": 2025,
+    "tipo": "remaster",
+    "grupo": "Aventura",
+    "texto": "Mais planetas para explorar, agora com a companhia do Yoshi, para quem gostou do primeiro Galaxy."
+   },
+   {
+    "titulo": "Super Mario 3D World + Bowser’s Fury",
+    "slugs": [
+     "super-mario-3d-world-plus-bowsers-fury-switch"
+    ],
+    "ano": 2013,
+    "ano_versao": 2021,
+    "tipo": "remaster",
+    "grupo": "Aventura",
+    "texto": "Fases 3D curtas para até quatro pessoas, mais uma aventura aberta contra um Bowser gigante."
+   },
+   {
+    "titulo": "New Super Mario Bros. U Deluxe",
+    "slugs": [
+     "new-super-mario-bros-u-deluxe-switch"
+    ],
+    "ano": 2012,
+    "ano_versao": 2019,
+    "tipo": "remaster",
+    "grupo": "Aventura",
+    "texto": "O Mario de lado no estilo clássico, com dois jogos em um e até quatro pessoas juntas."
+   },
+   {
+    "titulo": "Super Mario Maker 2",
+    "slugs": [
+     "super-mario-maker-2-switch"
+    ],
+    "ano": 2019,
+    "ano_versao": null,
+    "tipo": "principal",
+    "grupo": "Aventura",
+    "texto": "Você monta as próprias fases e joga as que outras pessoas criaram, ideal para quem gosta de inventar."
+   },
+   {
+    "titulo": "Mario vs. Donkey Kong",
+    "slugs": [
+     "mario-vs-donkey-kong-switch"
+    ],
+    "ano": 2004,
+    "ano_versao": 2024,
+    "tipo": "remake",
+    "grupo": "Aventura",
+    "texto": "Fases curtas de quebra-cabeça e pulo, para quem prefere pensar com calma antes de agir."
+   },
+   {
+    "titulo": "Mario Kart World",
+    "slugs": [
+     "mario-kart-world-switch-2"
+    ],
+    "ano": 2025,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "grupo": "Kart e esportes",
+    "texto": "Corridas em um mundo todo ligado por estradas, com até 24 pessoas online, só no Switch 2."
+   },
+   {
+    "titulo": "Mario Kart 8 Deluxe",
+    "slugs": [
+     "mario-kart-8-deluxe-switch"
+    ],
+    "ano": 2014,
+    "ano_versao": 2017,
+    "tipo": "remaster",
+    "grupo": "Kart e esportes",
+    "texto": "Corridas com muitas pistas e direção assistida, fáceis para criança pequena e boas para reunir a família."
+   },
+   {
+    "titulo": "Mario Tennis Fever",
+    "slugs": [
+     "mario-tennis-fever-switch-2"
+    ],
+    "ano": 2026,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "grupo": "Kart e esportes",
+    "texto": "Tênis com 38 personagens e raquetes de efeitos malucos, para até quatro pessoas, só no Switch 2."
+   },
+   {
+    "titulo": "Mario Tennis Aces",
+    "slugs": [
+     "mario-tennis-aces-switch"
+    ],
+    "ano": 2018,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "grupo": "Kart e esportes",
+    "texto": "Tênis com golpes especiais e modo aventura, bom para partidas rápidas com até quatro pessoas."
+   },
+   {
+    "titulo": "Mario Golf: Super Rush",
+    "slugs": [
+     "mario-golf-super-rush-switch"
+    ],
+    "ano": 2021,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "grupo": "Kart e esportes",
+    "texto": "Golfe simples de aprender, com controle por movimento e um modo em que todos correm atrás da bola."
+   },
+   {
+    "titulo": "Mario Strikers: Battle League",
+    "slugs": [
+     "mario-strikers-battle-league-switch"
+    ],
+    "ano": 2022,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "grupo": "Kart e esportes",
+    "texto": "Futebol de cinco contra cinco sem regras, com muita trombada e até oito pessoas no mesmo console."
+   },
+   {
+    "titulo": "Super Mario Party Jamboree",
+    "slugs": [
+     "super-mario-party-jamboree-switch",
+     "super-mario-party-jamboree-nintendo-switch-2-edition-plus-jamboree-tv-switch-2"
+    ],
+    "ano": 2024,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "grupo": "Festa",
+    "texto": "O Mario Party com mais tabuleiros do Switch, sete ao todo, e mais de 110 minijogos para grupos."
+   },
+   {
+    "titulo": "Mario Party Superstars",
+    "slugs": [
+     "mario-party-superstars-switch"
+    ],
+    "ano": 2021,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "grupo": "Festa",
+    "texto": "Cinco tabuleiros e 100 minijogos tirados dos jogos antigos da série, para quem tem saudade deles."
+   },
+   {
+    "titulo": "Super Mario Party",
+    "slugs": [
+     "super-mario-party-switch"
+    ],
+    "ano": 2018,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "grupo": "Festa",
+    "texto": "Jogo de tabuleiro com 80 minijogos que usam os movimentos do Joy-Con, para jogar com a família."
+   },
+   {
+    "titulo": "Super Mario RPG",
+    "slugs": [
+     "super-mario-rpg-switch"
+    ],
+    "ano": 1996,
+    "ano_versao": 2023,
+    "tipo": "remake",
+    "grupo": "RPG",
+    "texto": "RPG leve com batalhas por turnos, bom para começar no gênero, mas sem textos em português."
+   },
+   {
+    "titulo": "Mario & Luigi: Brothership",
+    "slugs": [
+     "mario-and-luigi-brothership-switch"
+    ],
+    "ano": 2024,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "grupo": "RPG",
+    "texto": "Mario e Luigi viajam de ilha em ilha neste RPG em português, com batalhas que pedem reflexo."
+   },
+   {
+    "titulo": "Paper Mario: The Thousand-Year Door",
+    "slugs": [
+     "paper-mario-the-thousand-year-door-switch"
+    ],
+    "ano": 2004,
+    "ano_versao": 2024,
+    "tipo": "remake",
+    "grupo": "RPG",
+    "texto": "História caprichada em um mundo de papel, para quem gosta de ler em inglês ou espanhol."
+   },
+   {
+    "titulo": "Paper Mario: The Origami King",
+    "slugs": [
+     "paper-mario-the-origami-king-switch"
+    ],
+    "ano": 2020,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "grupo": "RPG",
+    "texto": "Aventura engraçada de papel, com batalhas em anéis que parecem quebra-cabeças e sem textos em português."
+   },
+   {
+    "titulo": "Donkey Kong Bananza",
+    "slugs": [
+     "donkey-kong-bananza-switch-2"
+    ],
+    "ano": 2025,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "grupo": "Turma do Mario",
+    "texto": "Donkey Kong quebra quase todo o cenário nesta aventura 3D livre, só para Switch 2."
+   },
+   {
+    "titulo": "Donkey Kong Country Returns HD",
+    "slugs": [
+     "donkey-kong-country-returns-hd-switch"
+    ],
+    "ano": 2010,
+    "ano_versao": 2025,
+    "tipo": "remaster",
+    "grupo": "Turma do Mario",
+    "texto": "Fases de lado bem difíceis, com vagonetes, foguetes e uma opção mais fácil para quem precisar."
+   },
+   {
+    "titulo": "Donkey Kong Country: Tropical Freeze",
+    "slugs": [
+     "donkey-kong-country-tropical-freeze-switch"
+    ],
+    "ano": 2014,
+    "ano_versao": 2018,
+    "tipo": "remaster",
+    "grupo": "Turma do Mario",
+    "texto": "Fases de lado exigentes em ilhas geladas, com um modo mais leve para quem está começando."
+   },
+   {
+    "titulo": "Luigi’s Mansion 3",
+    "slugs": [
+     "luigis-mansion-3-switch"
+    ],
+    "ano": 2019,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "grupo": "Turma do Mario",
+    "texto": "Luigi aspira fantasmas em um hotel assombrado, com sustos leves e espaço para um segundo jogador ajudar."
+   },
+   {
+    "titulo": "Luigi’s Mansion 2 HD",
+    "slugs": [
+     "luigis-mansion-2-hd-switch"
+    ],
+    "ano": 2013,
+    "ano_versao": 2024,
+    "tipo": "remaster",
+    "grupo": "Turma do Mario",
+    "texto": "Luigi caça fantasmas em várias mansões, em missões separadas que cabem em partidas curtas."
+   },
+   {
+    "titulo": "Yoshi and the Mysterious Book",
+    "slugs": [
+     "yoshi-and-the-mysterious-book-switch-2"
+    ],
+    "ano": 2026,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "grupo": "Turma do Mario",
+    "texto": "Yoshi descobre criaturas dentro de um livro, sem tempo contado, para criança e para quem quer calma."
+   },
+   {
+    "titulo": "Yoshi’s Crafted World",
+    "slugs": [
+     "yoshis-crafted-world-switch"
+    ],
+    "ano": 2019,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "grupo": "Turma do Mario",
+    "texto": "Fases fofas feitas de papelão e copos de papel, tranquilas para criança ou para jogar em dupla."
+   },
+   {
+    "titulo": "Princess Peach: Showtime!",
+    "slugs": [
+     "princess-peach-showtime-switch"
+    ],
+    "ano": 2024,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "grupo": "Turma do Mario",
+    "texto": "Peach vira espadachim, vaqueira e mais em peças de teatro, com ação simples para criança jogar sozinha."
+   },
+   {
+    "titulo": "Captain Toad: Treasure Tracker",
+    "slugs": [
+     "captain-toad-treasure-tracker-switch"
+    ],
+    "ano": 2014,
+    "ano_versao": 2018,
+    "tipo": "remaster",
+    "grupo": "Turma do Mario",
+    "texto": "Fases em miniatura para girar e explorar com calma, boas para quem gosta de quebra-cabeça."
+   },
+   {
+    "titulo": "WarioWare: Move It!",
+    "slugs": [
+     "warioware-move-it-switch"
+    ],
+    "ano": 2023,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "grupo": "Turma do Mario",
+    "texto": "Mais de 200 desafios de poucos segundos com poses e gestos, para rir com até quatro pessoas."
+   },
+   {
+    "titulo": "WarioWare: Get It Together!",
+    "slugs": [
+     "warioware-get-it-together-switch"
+    ],
+    "ano": 2021,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "grupo": "Turma do Mario",
+    "texto": "Mais de 200 desafios malucos e rápidos em que cada personagem age de um jeito diferente."
+   },
+   {
+    "titulo": "Mario + Rabbids Sparks of Hope",
+    "slugs": [
+     "mario-plus-rabbids-sparks-of-hope-gold-edition-switch"
+    ],
+    "ano": 2022,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "grupo": "Turma do Mario",
+    "texto": "Estratégia por turnos em vários planetas, em português, para quem gosta de planejar cada jogada."
+   },
+   {
+    "titulo": "Mario + Rabbids Kingdom Battle",
+    "slugs": [
+     "mario-plus-rabbids-kingdom-battle-switch"
+    ],
+    "ano": 2017,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "grupo": "Turma do Mario",
+    "texto": "Batalhas por turnos com Mario e os coelhos Rabbids, uma boa porta de entrada para jogos de estratégia."
+   }
+  ],
+  "pacotes": [
+   {
+    "titulo": "Super Mario Galaxy + Super Mario Galaxy 2",
+    "slugs": [
+     "super-mario-galaxy-plus-super-mario-galaxy-2-switch"
+    ],
+    "jogos": [
+     "Super Mario Galaxy",
+     "Super Mario Galaxy 2"
+    ]
+   }
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Qual o melhor jogo do Mario para criança?",
+    "resposta": "Mario Kart 8 Deluxe",
+    "nota": "Ele tem direção assistida e aceleração automática, que ajudam até quem nunca segurou um controle. Para um jogo de fases, escolha Super Mario Bros. Wonder e deixe a criança com o Yoshi ou o Ledrão, que não levam dano dos inimigos."
+   },
+   {
+    "pergunta": "Quantas pessoas jogam Mario juntas no Switch?",
+    "resposta": "Até 4 no mesmo console",
+    "nota": "Vale para Mario Kart 8 Deluxe, Super Mario Bros. Wonder, Super Mario 3D World e Super Mario Party Jamboree. Mario Strikers aceita até 8 no mesmo console, e o Mario Kart 8 Deluxe também chega a 8 quando roda no Switch 2."
+   },
+   {
+    "pergunta": "Qual jogo do Mario comprar primeiro?",
+    "resposta": "Super Mario Bros. Wonder",
+    "nota": "Serve para jogar sozinho ou em grupo e está em português. Quem quer uma aventura 3D longa pode ir direto para Super Mario Odyssey, que não tem textos em português."
+   },
+   {
+    "pergunta": "Jogo do Mario de Switch roda no Switch 2?",
+    "resposta": "Sim, em cartucho ou digital",
+    "nota": "A Nintendo marca como compatíveis os jogos de Switch desta lista, mas parte dos desafios de WarioWare Move It! pede o Joy-Con do primeiro Switch. O contrário não vale, porque jogo feito para Switch 2 não roda no Switch."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Nintendo Brasil, Super Mario Bros. Wonder",
+    "url": "https://www.nintendo.com/pt-br/store/products/super-mario-bros-wonder-switch/"
+   },
+   {
+    "nome": "Nintendo Brasil, Mario Kart 8 Deluxe",
+    "url": "https://www.nintendo.com/pt-br/store/products/mario-kart-8-deluxe-switch/"
+   },
+   {
+    "nome": "Nintendo Brasil, Super Mario Odyssey",
+    "url": "https://www.nintendo.com/pt-br/store/products/super-mario-odyssey-switch/"
+   },
+   {
+    "nome": "Nintendo Brasil, Mario Strikers: Battle League",
+    "url": "https://www.nintendo.com/pt-br/store/products/mario-strikers-battle-league-switch/"
+   },
+   {
+    "nome": "Nintendo, atualizações gratuitas para Switch 2",
+    "url": "https://www.nintendo.com/us/gaming-systems/switch-2/transfer-guide/games-with-free-updates/"
+   },
+   {
+    "nome": "Nintendo, compatibilidade dos jogos de Switch com o Switch 2",
+    "url": "https://www.nintendo.com/ph/hardware/switch2/compatibility/index.html"
+   },
+   {
+    "nome": "Super Mario Wiki, série Super Mario",
+    "url": "https://www.mariowiki.com/Super_Mario_(series)"
+   },
+   {
+    "nome": "Super Mario Wiki, Yoshi and the Mysterious Book",
+    "url": "https://www.mariowiki.com/Yoshi_and_the_Mysterious_Book"
+   },
+   {
+    "nome": "Super Mario Wiki, Mario Tennis Fever",
+    "url": "https://www.mariowiki.com/Mario_Tennis_Fever"
+   },
+   {
+    "nome": "Wikipedia, Super Mario",
+    "url": "https://en.wikipedia.org/wiki/Super_Mario"
+   },
+   {
+    "nome": "Wikipedia, Mario Kart 8",
+    "url": "https://en.wikipedia.org/wiki/Mario_Kart_8"
+   },
+   {
+    "nome": "Wikipedia, Super Mario RPG",
+    "url": "https://en.wikipedia.org/wiki/Super_Mario_RPG"
+   },
+   {
+    "nome": "Wikipedia, Paper Mario: The Thousand-Year Door",
+    "url": "https://en.wikipedia.org/wiki/Paper_Mario:_The_Thousand-Year_Door"
+   },
+   {
+    "nome": "Wikipedia, Mario vs. Donkey Kong",
+    "url": "https://en.wikipedia.org/wiki/Mario_vs._Donkey_Kong"
+   },
+   {
+    "nome": "Wikipedia, Luigi’s Mansion: Dark Moon",
+    "url": "https://en.wikipedia.org/wiki/Luigi's_Mansion:_Dark_Moon"
+   },
+   {
+    "nome": "Wikipedia, Donkey Kong Country Returns",
+    "url": "https://en.wikipedia.org/wiki/Donkey_Kong_Country_Returns"
+   }
+  ]
+ },
+ "pokemon": {
+  "resposta": "Esta lista tem 12 jogos de Pokémon para jogar hoje, 11 no Switch e o Pokopia só no Switch 2. Para começar, vá de Let’s Go, Pikachu! ou Let’s Go, Eevee!, que têm captura simples e a aventura clássica de Kanto. Quem prefere mundo aberto pode ir direto para Scarlet ou Violet.",
+  "comecar": [
+   {
+    "slug": "pokemon-lets-go-pikachu-switch",
+    "para": "Para quem nunca jogou",
+    "texto": "As regras são mais simples que nos outros, e uma segunda pessoa pode ajudar no mesmo console."
+   },
+   {
+    "slug": "pokemon-scarlet-switch",
+    "para": "Para quem quer explorar",
+    "texto": "O mundo é aberto, você escolhe a ordem dos desafios e a atualização grátis melhora o jogo no Switch 2."
+   },
+   {
+    "slug": "pokemon-pokopia-switch-2",
+    "para": "Para relaxar no Switch 2",
+    "texto": "Troca as batalhas por construir, plantar e fazer amizade com Pokémon, sem pressa."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Pokémon: Let’s Go, Pikachu! e Let’s Go, Eevee!",
+    "slugs": [
+     "pokemon-lets-go-pikachu-switch",
+     "pokemon-lets-go-eevee-switch"
+    ],
+    "ano": 1998,
+    "ano_versao": 2018,
+    "tipo": "remake",
+    "texto": "Duas versões da aventura clássica em Kanto, com captura simples no arremesso, ideais para crianças e iniciantes."
+   },
+   {
+    "titulo": "Pokémon Sword e Shield",
+    "slugs": [
+     "pokemon-sword-switch",
+     "pokemon-shield-switch"
+    ],
+    "ano": 2019,
+    "ano_versao": null,
+    "tipo": "principal",
+    "texto": "Duas versões do RPG tradicional, com ginásios e batalhas por turnos, para quem gosta da fórmula clássica."
+   },
+   {
+    "titulo": "Pokémon Brilliant Diamond e Shining Pearl",
+    "slugs": [
+     "pokemon-brilliant-diamond-switch",
+     "pokemon-shining-pearl-switch"
+    ],
+    "ano": 2006,
+    "ano_versao": 2021,
+    "tipo": "remake",
+    "texto": "Duas versões que refazem Diamond e Pearl com fidelidade, para quem tem saudade do Nintendo DS."
+   },
+   {
+    "titulo": "Pokémon Legends: Arceus",
+    "slugs": [
+     "pokemon-legends-arceus-switch"
+    ],
+    "ano": 2022,
+    "ano_versao": null,
+    "tipo": "principal",
+    "texto": "Mistura ação e exploração em áreas abertas, para quem gosta mais de capturar do que de batalhar."
+   },
+   {
+    "titulo": "Pokémon Scarlet e Violet",
+    "slugs": [
+     "pokemon-scarlet-switch",
+     "pokemon-violet-switch"
+    ],
+    "ano": 2022,
+    "ano_versao": null,
+    "tipo": "principal",
+    "texto": "Duas versões em mundo aberto, com três histórias na ordem que você quiser, para quem gosta de explorar."
+   },
+   {
+    "titulo": "Pokémon Legends: Z-A",
+    "slugs": [
+     "pokemon-legends-z-a-switch",
+     "pokemon-legends-z-a-nintendo-switch-2-edition-switch-2"
+    ],
+    "ano": 2025,
+    "ano_versao": null,
+    "tipo": "principal",
+    "texto": "As batalhas acontecem em tempo real dentro de uma única cidade, para quem quer mais ação."
+   },
+   {
+    "titulo": "Pokémon FireRed e LeafGreen",
+    "slugs": [
+     "english-pokemon-firered-version-switch",
+     "english-pokemon-leafgreen-version-switch",
+     "spanish-pokemon-firered-version-switch",
+     "spanish-pokemon-leafgreen-version-switch",
+     "french-pokemon-firered-version-switch",
+     "french-pokemon-leafgreen-version-switch"
+    ],
+    "ano": 2004,
+    "ano_versao": 2026,
+    "tipo": "remake",
+    "texto": "Duas versões do clássico de Game Boy Advance, vendidas por idioma, para quem gosta de jogo retrô."
+   },
+   {
+    "titulo": "Pokémon Mystery Dungeon: Rescue Team DX",
+    "slugs": [
+     "pokemon-mystery-dungeon-rescue-team-dx-switch"
+    ],
+    "ano": 2005,
+    "ano_versao": 2020,
+    "tipo": "remake",
+    "texto": "Você vira um Pokémon e explora masmorras que mudam sempre, para quem gosta de estratégia por turnos."
+   },
+   {
+    "titulo": "New Pokémon Snap",
+    "slugs": [
+     "new-pokemon-snap-switch"
+    ],
+    "ano": 2021,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "texto": "Passeio guiado para fotografar Pokémon na natureza, calmo e bom para jogar em família."
+   },
+   {
+    "titulo": "Detective Pikachu Returns",
+    "slugs": [
+     "detective-pikachu-returns-switch"
+    ],
+    "ano": 2023,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "texto": "Aventura de investigação com um Pikachu falante, leve em desafio e boa para quem prefere história."
+   },
+   {
+    "titulo": "Pokémon Friends",
+    "slugs": [
+     "pokemon-friends-switch"
+    ],
+    "ano": 2025,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "texto": "Quebra-cabeças curtos que rendem pelúcias de Pokémon, pensados para crianças pequenas e partidas rápidas."
+   },
+   {
+    "titulo": "Pokémon Pokopia",
+    "slugs": [
+     "pokemon-pokopia-switch-2"
+    ],
+    "ano": 2026,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "texto": "Um Ditto em forma humana reconstrói o mundo e faz amigos, para quem gosta de Animal Crossing."
+   }
+  ],
+  "pacotes": [
+   {
+    "titulo": "Pokémon Sword and Pokémon Shield Double Pack",
+    "slugs": [
+     "pokemon-sword-and-pokemon-shield-double-pack-digital-version-switch"
+    ],
+    "jogos": [
+     "Pokémon Sword e Shield"
+    ]
+   }
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Qual o melhor Pokémon para começar no Switch?",
+    "resposta": "Let’s Go, Pikachu! ou Eevee!",
+    "nota": "A captura é mais simples e a aventura se passa em Kanto, a região dos primeiros jogos. Quem quer liberdade desde o início pode preferir Scarlet ou Violet."
+   },
+   {
+    "pergunta": "Qual a diferença entre as duas versões de Pokémon?",
+    "resposta": "Alguns Pokémon exclusivos",
+    "nota": "A aventura é quase a mesma, e cada versão tem alguns Pokémon que faltam na outra e podem vir por troca. Em Scarlet e Violet também mudam o professor, a academia e o lendário da capa."
+   },
+   {
+    "pergunta": "Tem jogo de Pokémon em português do Brasil?",
+    "resposta": "Nesta lista, ainda não",
+    "nota": "No Switch, o Pokémon UNITE já tem português, mas é um jogo de disputa em equipes. Pokémon Ventos e Pokémon Ondas saem em 2027 para Switch 2, com português do Brasil confirmado na loja da Nintendo."
+   },
+   {
+    "pergunta": "Qual Pokémon roda melhor no Switch 2?",
+    "resposta": "Legends Z-A, Scarlet e Violet",
+    "nota": "Legends Z-A tem uma edição para Switch 2 com imagem mais nítida e meta de 60 quadros por segundo. Scarlet e Violet ganharam uma atualização grátis que deixa o jogo bem mais fluido, embora ainda haja quedas em áreas abertas."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Nintendo Brasil, Pokémon Pokopia",
+    "url": "https://www.nintendo.com/pt-br/store/products/pokemon-pokopia-switch-2/"
+   },
+   {
+    "nome": "Nintendo Brasil, Pokémon Ventos",
+    "url": "https://www.nintendo.com/pt-br/store/products/pokemon-winds-switch-2/"
+   },
+   {
+    "nome": "Nintendo Brasil, Pokémon Ondas",
+    "url": "https://www.nintendo.com/pt-br/store/products/pokemon-waves-switch-2/"
+   },
+   {
+    "nome": "Nintendo Brasil, Pokémon Friends",
+    "url": "https://www.nintendo.com/pt-br/store/products/pokemon-friends-switch/"
+   },
+   {
+    "nome": "Nintendo Brasil, Pokémon FireRed em inglês",
+    "url": "https://www.nintendo.com/pt-br/store/products/english-pokemon-firered-version-switch/"
+   },
+   {
+    "nome": "Nintendo Brasil, Pokémon UNITE",
+    "url": "https://www.nintendo.com/pt-br/store/products/pokemon-unite-switch/"
+   },
+   {
+    "nome": "Nintendo, jogos com atualização grátis no Switch 2",
+    "url": "https://www.nintendo.com/us/gaming-systems/switch-2/transfer-guide/games-with-free-updates/"
+   },
+   {
+    "nome": "RPG Site, Legends Z-A no Switch e no Switch 2",
+    "url": "https://www.rpgsite.net/feature/18710-pokemon-legends-z-a-runs-great-on-nintendo-switch-2-but-what-about-nintendo-switch-1"
+   },
+   {
+    "nome": "Notebookcheck, análise de Scarlet e Violet no Switch 2",
+    "url": "https://www.notebookcheck.net/Analysis-finds-Switch-2-specs-massively-boost-Pokemon-Scarlet-and-Violet-performance-and-confirms-DLSS.1040112.0.html"
+   },
+   {
+    "nome": "Den of Geek, diferenças entre Scarlet e Violet",
+    "url": "https://www.denofgeek.com/games/pokemon-scarlet-and-violet-differences-exclusives-better-version/"
+   },
+   {
+    "nome": "Serebii, exclusivos de Sword e Shield",
+    "url": "https://www.serebii.net/swordshield/exclusives.shtml"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon Pokopia",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Pokopia"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon Friends",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Friends"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon Winds and Waves",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Winds_and_Waves"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon FireRed and LeafGreen",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_FireRed_and_LeafGreen"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon Let’s Go",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon:_Let%27s_Go,_Pikachu!_and_Let%27s_Go,_Eevee!"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon Sword and Shield",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Sword_and_Shield"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon Brilliant Diamond and Shining Pearl",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Brilliant_Diamond_and_Shining_Pearl"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon Legends: Arceus",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Legends:_Arceus"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon Scarlet and Violet",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Scarlet_and_Violet"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon Legends: Z-A",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Legends:_Z-A"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon Mystery Dungeon: Rescue Team DX",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Mystery_Dungeon:_Rescue_Team_DX"
+   },
+   {
+    "nome": "Wikipedia em inglês, New Pokémon Snap",
+    "url": "https://en.wikipedia.org/wiki/New_Pok%C3%A9mon_Snap"
+   },
+   {
+    "nome": "Wikipedia em inglês, Detective Pikachu Returns",
+    "url": "https://en.wikipedia.org/wiki/Detective_Pikachu_Returns"
+   }
+  ]
+ },
+ "resident-evil": {
+  "resposta": "Hoje dá para jogar 15 jogos de Resident Evil no Switch, no Switch 2 e no Xbox, contando os remakes, e a Steam tem mais três clássicos. Comece por Resident Evil 2, o remake de 2019, que tem controles modernos e uma história fácil de acompanhar sem ter jogado os outros.",
+  "comecar": [
+   {
+    "slug": "resident-evil-2-deluxe-edition-switch-2",
+    "para": "Para quem nunca jogou",
+    "texto": "Mostra o que a série tem de melhor, com zumbis, enigmas e pouca munição, e a história se entende sozinha."
+   },
+   {
+    "slug": "resident-evil-4-xbox",
+    "para": "Para quem prefere ação",
+    "texto": "Tem mais tiro do que susto, conta uma missão com começo e fim e não pede que você conheça os anteriores."
+   },
+   {
+    "slug": "resident-evil-7-biohazard-gold-edition-switch-2",
+    "para": "Para quem quer mais medo",
+    "texto": "Troca a câmera para primeira pessoa e apresenta um personagem novo, por isso é uma boa porta de entrada."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Resident Evil 0",
+    "slugs": [
+     "resident-evil-0-xbox",
+     "resident-evil-0-steam",
+     "resident-evil-0-switch"
+    ],
+    "ano": 2002,
+    "ano_versao": 2016,
+    "tipo": "principal",
+    "historia": 1,
+    "quando": "1998",
+    "texto": "Dá para trocar entre dois personagens nos enigmas, ideal para quem gosta de terror lento e clássico."
+   },
+   {
+    "titulo": "Resident Evil",
+    "slugs": [
+     "resident-evil-xbox",
+     "resident-evil-steam",
+     "resident-evil-switch"
+    ],
+    "ano": 1996,
+    "ano_versao": 2002,
+    "tipo": "remake",
+    "historia": 2,
+    "quando": "1998",
+    "texto": "Terror clássico em uma mansão cheia de enigmas, no remake de 2002 com imagem em alta definição."
+   },
+   {
+    "titulo": "Resident Evil (1996)",
+    "slugs": [
+     "resident-evil-1996-steam"
+    ],
+    "ano": 1996,
+    "ano_versao": 2026,
+    "tipo": "principal",
+    "historia": 2,
+    "quando": "1998",
+    "texto": "O jogo que começou a série, com visual de PlayStation, para quem tem curiosidade pela origem."
+   },
+   {
+    "titulo": "Resident Evil 2",
+    "slugs": [
+     "resident-evil-2-deluxe-edition-switch-2",
+     "resident-evil-2-xbox",
+     "resident-evil-2-deluxe-edition-xbox",
+     "resident-evil-2-steam"
+    ],
+    "ano": 1998,
+    "ano_versao": 2019,
+    "tipo": "remake",
+    "historia": 3,
+    "quando": "1998",
+    "texto": "Leon e Claire exploram uma delegacia tomada por zumbis, em um bom equilíbrio entre medo e ação."
+   },
+   {
+    "titulo": "Resident Evil 2 (1998)",
+    "slugs": [
+     "resident-evil-2-1998-steam"
+    ],
+    "ano": 1998,
+    "ano_versao": 2026,
+    "tipo": "principal",
+    "historia": 3,
+    "quando": "1998",
+    "texto": "Versão original com câmera fixa e duas campanhas, boa para quem já conhece o remake."
+   },
+   {
+    "titulo": "Resident Evil 3",
+    "slugs": [
+     "resident-evil-3-switch-2",
+     "resident-evil-3-xbox",
+     "resident-evil-3-steam"
+    ],
+    "ano": 1999,
+    "ano_versao": 2020,
+    "tipo": "remake",
+    "historia": 4,
+    "quando": "1998",
+    "texto": "Fuga curta e agitada de Raccoon City, que se passa nos mesmos dias de Resident Evil 2."
+   },
+   {
+    "titulo": "Resident Evil 3 Nemesis (1999)",
+    "slugs": [
+     "resident-evil-3-nemesis-1999-steam"
+    ],
+    "ano": 1999,
+    "ano_versao": 2026,
+    "tipo": "principal",
+    "historia": 4,
+    "quando": "1998",
+    "texto": "Jill foge de um perseguidor que não desiste, com câmera fixa e escolhas que mudam a partida."
+   },
+   {
+    "titulo": "Resident Evil Code Veronica X",
+    "slugs": [
+     "resident-evil-code-veronica-x-xbox"
+    ],
+    "ano": 2000,
+    "ano_versao": 2011,
+    "tipo": "principal",
+    "historia": 5,
+    "quando": "1998",
+    "texto": "Claire procura o irmão em uma ilha que serve de prisão, em uma aventura longa e difícil."
+   },
+   {
+    "titulo": "Resident Evil 4",
+    "slugs": [
+     "resident-evil-4-xbox",
+     "resident-evil-4-gold-edition-xbox",
+     "resident-evil-4-steam",
+     "resident-evil-4-gold-edition-switch-2"
+    ],
+    "ano": 2005,
+    "ano_versao": 2023,
+    "tipo": "remake",
+    "historia": 6,
+    "quando": "2004",
+    "texto": "Leon enfrenta uma vila hostil em um jogo de ação tenso, com combate moderno e muitas armas."
+   },
+   {
+    "titulo": "Resident Evil 4 (2005)",
+    "slugs": [
+     "resident-evil-4-switch",
+     "resident-evil-4-2005-xbox",
+     "resident-evil-4-2005-steam"
+    ],
+    "ano": 2005,
+    "ano_versao": 2016,
+    "tipo": "principal",
+    "historia": 6,
+    "quando": "2004",
+    "texto": "Ação com câmera atrás do ombro que mudou a série e ainda diverte, mesmo com controles antigos."
+   },
+   {
+    "titulo": "Resident Evil Revelations",
+    "slugs": [
+     "resident-evil-revelations-switch",
+     "resident-evil-revelations-xbox",
+     "resident-evil-revelations-steam"
+    ],
+    "ano": 2012,
+    "ano_versao": 2017,
+    "tipo": "derivado",
+    "historia": 7,
+    "quando": "2005",
+    "texto": "Jill investiga um navio à deriva em capítulos curtos, bons para jogar aos poucos no portátil."
+   },
+   {
+    "titulo": "Resident Evil 5",
+    "slugs": [
+     "resident-evil-5-xbox",
+     "resident-evil-5-steam",
+     "resident-evil-5-switch"
+    ],
+    "ano": 2009,
+    "ano_versao": 2016,
+    "tipo": "principal",
+    "historia": 8,
+    "quando": "2009",
+    "texto": "Tiro em dupla na África, com Chris e Sheva, melhor com um amigo do que sozinho."
+   },
+   {
+    "titulo": "Resident Evil Revelations 2",
+    "slugs": [
+     "resident-evil-revelations-2-switch",
+     "resident-evil-revelations-2-edicao-de-luxo-xbox",
+     "resident-evil-revelations-2-steam"
+    ],
+    "ano": 2015,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": 9,
+    "quando": "2011",
+    "texto": "Claire e Moira tentam escapar de uma ilha, em quatro episódios que dá para jogar em dupla."
+   },
+   {
+    "titulo": "Resident Evil 6",
+    "slugs": [
+     "resident-evil-6-xbox",
+     "resident-evil-6-steam",
+     "resident-evil-6-switch"
+    ],
+    "ano": 2012,
+    "ano_versao": 2016,
+    "tipo": "principal",
+    "historia": 10,
+    "quando": "2012 e 2013",
+    "texto": "O mais voltado à ação, com quatro campanhas que se cruzam e modo para dois jogadores."
+   },
+   {
+    "titulo": "Resident Evil 7 biohazard",
+    "slugs": [
+     "resident-evil-7-biohazard-gold-edition-switch-2",
+     "resident-evil-7-biohazard-xbox",
+     "resident-evil-7-biohazard-gold-edition-xbox",
+     "resident-evil-7-biohazard-steam"
+    ],
+    "ano": 2017,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 11,
+    "quando": "2017",
+    "texto": "Terror em primeira pessoa em uma casa isolada, com história nova que não exige conhecer a série."
+   },
+   {
+    "titulo": "Resident Evil Village",
+    "slugs": [
+     "resident-evil-village-gold-edition-switch-2",
+     "resident-evil-village-xbox",
+     "resident-evil-village-gold-edition-xbox",
+     "resident-evil-village-steam"
+    ],
+    "ano": 2021,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 12,
+    "quando": "2021",
+    "texto": "Continua a história de Resident Evil 7 em uma vila gelada, com mais ação e monstros variados."
+   },
+   {
+    "titulo": "Resident Evil Requiem",
+    "slugs": [
+     "resident-evil-requiem-switch-2",
+     "resident-evil-requiem-xbox",
+     "resident-evil-requiem-steam"
+    ],
+    "ano": 2026,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 13,
+    "quando": "2026",
+    "texto": "Mistura o medo com Grace e a ação com Leon, e rende mais para quem conhece a série."
+   },
+   {
+    "titulo": "Resident Evil Operation Raccoon City",
+    "slugs": [
+     "resident-evil-operation-raccoon-city-xbox"
+    ],
+    "ano": 2012,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "quando": "1998",
+    "texto": "Tiro em equipe do lado da Umbrella, fora da história oficial, para quem quer ação com amigos."
+   }
+  ],
+  "pacotes": [
+   {
+    "titulo": "Resident Evil 7 Gold Edition & Village Gold Edition",
+    "slugs": [
+     "resident-evil-7-gold-edition-and-village-gold-edition-switch-2",
+     "resident-evil-7-gold-edition-village-gold-edition-xbox"
+    ],
+    "jogos": [
+     "Resident Evil 7 biohazard",
+     "Resident Evil Village"
+    ]
+   },
+   {
+    "titulo": "Resident Evil Remake Trilogy",
+    "slugs": [
+     "resident-evil-remake-trilogy-xbox"
+    ],
+    "jogos": [
+     "Resident Evil 2",
+     "Resident Evil 3",
+     "Resident Evil 4"
+    ]
+   },
+   {
+    "titulo": "Pacote Triplo Resident Evil",
+    "slugs": [
+     "pacote-triplo-resident-evil-xbox"
+    ],
+    "jogos": [
+     "Resident Evil 4 (2005)",
+     "Resident Evil 5",
+     "Resident Evil 6"
+    ]
+   },
+   {
+    "titulo": "Resident Evil Deluxe Origins Bundle",
+    "slugs": [
+     "resident-evil-deluxe-origins-bundle-xbox"
+    ],
+    "jogos": [
+     "Resident Evil 0",
+     "Resident Evil"
+    ]
+   },
+   {
+    "titulo": "Resident Evil Revelations 1 & 2 Bundle",
+    "slugs": [
+     "resident-evil-revelations-1-2-bundle-xbox"
+    ],
+    "jogos": [
+     "Resident Evil Revelations",
+     "Resident Evil Revelations 2"
+    ]
+   }
+  ],
+  "faltam": [
+   "Resident Evil Survivor (2000)",
+   "Resident Evil Survivor 2 Code Veronica (2001)",
+   "Resident Evil Gaiden (2001)",
+   "Resident Evil Dead Aim (2003)",
+   "Resident Evil Outbreak (2003)",
+   "Resident Evil Outbreak File 2 (2004)",
+   "Resident Evil The Umbrella Chronicles (2007)",
+   "Resident Evil The Darkside Chronicles (2009)",
+   "Resident Evil The Mercenaries 3D (2011)",
+   "Resident Evil Re:Verse (2022)"
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Qual Resident Evil jogar primeiro?",
+    "resposta": "O remake do 2",
+    "nota": "Resident Evil 2 tem controles atuais e uma história que se entende sem os outros. Se você prefere primeira pessoa, comece por Resident Evil 7."
+   },
+   {
+    "pergunta": "Precisa jogar todos os Resident Evil?",
+    "resposta": "Não precisa",
+    "nota": "Quase todo jogo conta um caso com começo e fim. Só vale respeitar a ordem em Village, que continua o 7, e em Requiem, que retoma personagens e lugares antigos."
+   },
+   {
+    "pergunta": "Jogo primeiro o Resident Evil 0 ou o 1?",
+    "resposta": "O 1 primeiro",
+    "nota": "O 0 se passa um dia antes, só que foi lançado anos depois. Ele funciona melhor para quem já conhece a mansão do primeiro jogo."
+   },
+   {
+    "pergunta": "É melhor jogar o remake ou o original?",
+    "resposta": "O remake, quase sempre",
+    "nota": "Os remakes do 2 e do 4 têm controles e imagem atuais. O do 3 cortou partes do jogo de 1999, então quem gostar pode conhecer também o original na Steam."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Wikipedia, lista de jogos da série",
+    "url": "https://en.wikipedia.org/wiki/List_of_Resident_Evil_media"
+   },
+   {
+    "nome": "Wikipedia, Resident Evil Requiem",
+    "url": "https://en.wikipedia.org/wiki/Resident_Evil_Requiem"
+   },
+   {
+    "nome": "Resident Evil Database, linha do tempo de 1998, parte 1",
+    "url": "https://www.residentevildatabase.com/linha-do-tempo/1998-1/"
+   },
+   {
+    "nome": "Resident Evil Database, linha do tempo de 1998, parte 2",
+    "url": "https://www.residentevildatabase.com/linha-do-tempo/1998-2/"
+   },
+   {
+    "nome": "Resident Evil Database, linha do tempo de 2000 a 2004",
+    "url": "https://www.residentevildatabase.com/linha-do-tempo/2000-2004/"
+   },
+   {
+    "nome": "Resident Evil Database, linha do tempo de 2005 a 2010",
+    "url": "https://www.residentevildatabase.com/linha-do-tempo/2005-2010/"
+   },
+   {
+    "nome": "Resident Evil Database, linha do tempo de 2011 a 2020",
+    "url": "https://www.residentevildatabase.com/linha-do-tempo/2011-2020/"
+   },
+   {
+    "nome": "Resident Evil Database, linha do tempo de 2021 a 2037",
+    "url": "https://www.residentevildatabase.com/linha-do-tempo/2021-2037/"
+   },
+   {
+    "nome": "GamesRadar, ordem dos jogos",
+    "url": "https://www.gamesradar.com/resident-evil-timeline/"
+   },
+   {
+    "nome": "Capcom, lista oficial de jogos",
+    "url": "https://game.capcom.com/residentevil/en/lineup.html"
+   }
+  ]
+ }
+}

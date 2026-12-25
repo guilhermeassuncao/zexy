@@ -4,16 +4,20 @@ import { collections } from '../lib/colecoes';
 import { editions } from '../lib/edicoes';
 import { guides } from '../lib/guias';
 import { byInitial } from '../lib/indice.js';
+import { lists } from '../lib/listas.js';
+import { getSeries } from '../lib/series';
 import { eshopGuide, saleThemes, switchGuide } from '../lib/temas.js';
 import { checkedAt } from '../lib/vitrine';
 
 // O Google só leva a data a sério quando ela acompanha uma mudança de verdade. Por isso a ficha usa
 // a última troca de preço, e não a da coleta, e as páginas de texto ficam sem data.
-export const GET: APIRoute = ({ site }) => {
+export const GET: APIRoute = async ({ site }) => {
   const collected = { nintendo: catalogue.checkedAt, xbox: collections.xbox.checkedAt, steam: collections.steam.checkedAt };
   const pages: [path: string, changedAt?: number][] = [
     ['/', checkedAt], [switchGuide, collected.nintendo], ['/guias/proximas-promocoes/', checkedAt], [eshopGuide], ['/como-funciona/'], ['/privacidade/'],
     ['/consoles/'], ...guides.map((guide): [string] => [`/consoles/${guide.slug}/`]),
+    ['/listas/', checkedAt], ...lists.map(({ path, store }): [string, number] => [path, store ? collected[store.key] : checkedAt]),
+    ...(await getSeries()).map(({ path, store }): [string, number] => [path, store ? collected[store.key] : checkedAt]),
     ...saleThemes(editions).map(({ path, store }): [string, number] => [path, collected[store.key]]),
     ...byInitial(editions).map(([initial, games]): [string, number] => [
       `/catalogo/${initial}/`, Math.max(...games.map(({ slug }) => editions[slug].prices[0][0]))]),
