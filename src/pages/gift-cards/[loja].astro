@@ -15,7 +15,7 @@ import Seo from '../../components/Seo.astro';
 import Topo from '../../components/Topo.astro';
 import { giftCards } from '../../lib/cartoes';
 import { artOf, smallScenery } from '../../lib/cartoes/artes';
-import type { GiftCard } from '../../lib/cartoes/tipos';
+import type { CardShop, GiftCard } from '../../lib/cartoes/tipos';
 import { summaryKey } from '../../lib/detalhes.js';
 import { stores } from '../../lib/lojas.js';
 import { breadcrumbSchema } from '../../lib/seo.js';
@@ -52,6 +52,10 @@ const counted = card.shops.list.filter(shop => !shop.forFriend);
 const answers = bestShops(firstPrice, counted);
 const others = await Promise.all(giftCards.filter(other => other !== card).map(async other => ({ ...other, scenery: await smallScenery(other.slug) })));
 const range = (values: number[]) => [values[0], values.at(-1)!];
+// A loja que dá comissão abre a seção, com um botão por valor. As da própria marca vêm depois.
+const partner = card.shops.list.find(shop => shop.affiliate);
+const direct = card.shops.list.filter(shop => shop !== partner);
+const terms = (shop: CardShop) => [['Pagamento', shop.pay], ['Entrega', shop.code], ['Devolução', shop.refund]].filter(([, text]) => text);
 const list = new Intl.ListFormat('pt-BR');
 ---
 <!doctype html>
@@ -92,6 +96,40 @@ const list = new Intl.ListFormat('pt-BR');
     </section>
     <dl class="frame resumo">{card.facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
 
+    <div class="faixa vitrine-console depois-do-resumo"><section id="lojas" class="frame bloco">
+      <h2><Icon name="star" size={36} /><span>Onde comprar</span></h2>
+      <p class="chamada">{card.shops.text}</p>
+      {partner && <>
+        <ul class="valores" data-quantos={partner.values.length}>{partner.values.map(value => <li>
+          <div class="loja-arte" aria-hidden="true"><Cartao slug={card.slug} name={card.name} value={value} /></div>
+          <h3>Cartão de {money.format(value).replace(',00', '')}</h3>
+          <a class="primary" href={partner.links?.[value] ?? partner.url} target="_blank" rel="sponsored noopener" aria-label={`Comprar na ${partner.name} o cartão de ${money.format(value).replace(',00', '')}`}>Comprar na {partner.name} <Icon name="link" size={17} /></a>
+        </li>)}</ul>
+        <dl class="condicoes">
+          <div><dt>Quem vende</dt><dd>{partner.trust}</dd></div>
+          {terms(partner).map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
+        </dl>
+      </>}
+      {direct.length > 0 && <ul class="lojas" data-quantas={direct.length}>
+        {direct.map(shop => <li class:list={{ oficial: shop.official }}>
+          <div class="loja-arte" aria-hidden="true">{shop.forFriend ? <><img src={bag.src} alt="" width={bag.width} height={bag.height} loading="lazy" /><Cartao slug={card.slug} name={card.name} value={shop.values.at(-1)!} /></>
+            : range(shop.values).reverse().map(value => <Cartao slug={card.slug} name={card.name} value={value} />)}</div>
+          <div class="loja-texto">
+            <h3>{partner && 'Direto na '}{shop.name}</h3>
+            <p class="confianca"><Icon name="star" size={15} />{shop.trust}</p>
+            <dl>
+              <div><dt>Valores</dt><dd>{shop.links ? <span class="escolhas">{shop.values.map(value => <a href={shop.links![value]} target="_blank" rel="noopener noreferrer">{money.format(value).replace(',00', '')}</a>)}</span>
+                : <>R$&nbsp;{list.format(shop.values.map(value => value.toLocaleString('pt-BR')))}</>}</dd></div>
+              {terms(shop).map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
+            </dl>
+            {!shop.links && <a class:list={partner ? 'botao' : 'primary'} href={shop.url} target="_blank" rel="noopener noreferrer">{shop.button ?? `Ver na ${shop.name}`} <Icon name="link" size={17} /></a>}
+          </div>
+        </li>)}
+      </ul>}
+      <p class="dica"><Icon name="search" /><span>{card.shops.note}</span></p>
+      <p class="aviso">Valores e regras vistos em {checked}. O estoque muda: confira na loja. O Zexy não vende cartão. {partner && `Os links da ${partner.name} são de afiliado: o Zexy pode receber uma comissão se você comprar por eles, e você não paga mais por isso.`}</p>
+    </section></div>
+
     {choices.length > 0 && <section id="compras" class="frame bloco">
       <div class="lado-a-lado">
         <div>
@@ -120,30 +158,6 @@ const list = new Intl.ListFormat('pt-BR');
       </div>)}
       <p class="aviso mais-caixas"><a href={card.spend.link[1]}>{card.spend.link[0]}</a><span>{card.spend.note}</span></p>
     </section>}
-
-    <div class="faixa vitrine-console"><section id="lojas" class="frame bloco">
-      <h2><Icon name="star" size={36} /><span>Onde comprar</span></h2>
-      <p class="chamada">{card.shops.text}</p>
-      <ul class="lojas" data-quantas={card.shops.list.length}>
-        {card.shops.list.map(shop => <li class:list={{ oficial: shop.official }}>
-          <div class="loja-arte" aria-hidden="true">{shop.forFriend ? <><img src={bag.src} alt="" width={bag.width} height={bag.height} loading="lazy" /><Cartao slug={card.slug} name={card.name} value={shop.values.at(-1)!} /></>
-            : range(shop.values).reverse().map(value => <Cartao slug={card.slug} name={card.name} value={value} />)}</div>
-          <div class="loja-texto">
-            <h3>{shop.name}</h3>
-            <p class="confianca"><Icon name="star" size={15} />{shop.trust}</p>
-            <dl>
-              <div><dt>Valores</dt><dd>R$&nbsp;{list.format(shop.values.map(value => value.toLocaleString('pt-BR')))}</dd></div>
-              {shop.pay && <div><dt>Pagamento</dt><dd>{shop.pay}</dd></div>}
-              <div><dt>Entrega</dt><dd>{shop.code}</dd></div>
-              <div><dt>Devolução</dt><dd>{shop.refund}</dd></div>
-            </dl>
-            <a class="primary" href={shop.url} target="_blank" rel="noopener noreferrer">{shop.button ?? `Ver na ${shop.name}`} <Icon name="link" size={17} /></a>
-          </div>
-        </li>)}
-      </ul>
-      <p class="dica"><Icon name="search" /><span>{card.shops.note}</span></p>
-      <p class="aviso">Valores e regras vistos em {checked}. O estoque muda: confira na loja. O Zexy não vende cartão e não ganha comissão por estes links.</p>
-    </section></div>
 
     <section id="conta" class="frame bloco lado-a-lado">
       <div>

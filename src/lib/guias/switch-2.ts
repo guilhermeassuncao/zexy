@@ -75,9 +75,9 @@ export const guide = consoleGuide({
   costs: [
     { name: 'Um jogo grande da Nintendo', note: 'Mario Kart World, no digital', price: 439.9, chosen: true },
     { name: 'Um ano de jogo online', note: 'Nintendo Switch Online, plano individual', price: 109.9, chosen: true },
-    { name: 'Cartão microSD Express de 256 GB', note: 'Preço de promoção na KaBuM!, no Pix', price: 379.9 },
-    { name: 'Controle Pro', note: 'Preço na KaBuM!', price: 599.9 },
-    { name: 'Mais um par de Joy-Con 2', note: 'Preço na KaBuM!', price: 629 },
+    { name: 'Cartão microSD Express de 256 GB', note: 'Preço de promoção em loja brasileira, no Pix', price: 379.9 },
+    { name: 'Controle Pro', note: 'Preço em loja brasileira', price: 599.9 },
+    { name: 'Mais um par de Joy-Con 2', note: 'Preço em loja brasileira', price: 629 },
   ],
   compare: {
     title: 'Switch 2 ou Switch OLED?', ours: 'Switch 2', other: 'Switch OLED', otherOffer: { page: 'switch', model: 'Switch OLED' },
@@ -133,7 +133,6 @@ export const guide = consoleGuide({
     ['NintendoSoup: teste de bateria', 'https://nintendosoup.com/nintendo-switch-2-battery-lasts-about-2-hours-for-games-like-mario-kart-world-and-fortnite'],
     ['MobileSyrup: a iFixit e a alavanca do controle', 'https://mobilesyrup.com/2025/06/06/ifixit-report-says-switch-2-joy-cons-can-still-drift/'],
     ['Critical Hits: teste da tela', 'https://criticalhits.com.br/games/nintendo-switch-2-tem-uma-das-piores-telas-lcd-do-mercado/'],
-    ['KaBuM!: preços do console e dos acessórios', 'https://www.kabum.com.br/produto/777177/console-nintendo-switch-2-256gb-preto-azul-e-vermelho'],
   ],
   art: 'Desenhos feitos para o Zexy com ajuda de inteligência artificial, a partir de fotos de PantheraLeo1359531 (CC BY 4.0), no Wikimedia Commons.',
 });

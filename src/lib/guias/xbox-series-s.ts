@@ -30,7 +30,7 @@ export const guide = consoleGuide({
     ['Cabem poucos jogos grandes', 'No modelo de 512 GB, sobram 364 GB. GTA VI sozinho ocupa 210 GB.'],
     ['Não aceita disco', 'Não dá para comprar jogo usado, trocar com amigos nem usar a coleção antiga. Tudo é baixado da loja digital, e isso pede uma boa internet.'],
     ['Sofre nos jogos mais pesados', 'GTA VI roda nele com menos detalhe e mais quedas de fluidez que no Series X e no PS5.'],
-    ['Aumentar o espaço é complicado', 'Jogo feito para ele só roda na memória interna ou numa placa própria do Xbox, vendida à parte. Em 25/12, a busca da KaBuM! não trazia nenhuma.'],
+    ['Aumentar o espaço é complicado', 'Jogo feito para ele só roda na memória interna ou numa placa própria do Xbox, vendida à parte. Em 25/12, não achamos nenhuma à venda em uma grande loja brasileira.'],
   ],
   yes: [
     'Você achou um novo por até R$ 3.500, com nota fiscal.',
@@ -99,10 +99,10 @@ export const guide = consoleGuide({
   },
   costs: [
     { name: 'Um ano de Game Pass Premium', note: '12 meses de R$ 59,90, com jogos e modo online', price: 718.8, chosen: true },
-    { name: 'Bateria para o controle', note: 'Ele vem com pilhas comuns. Preço na KaBuM!, no Pix', price: 58, chosen: true },
+    { name: 'Bateria para o controle', note: 'Ele vem com pilhas comuns. Preço em loja brasileira, no Pix', price: 58, chosen: true },
     { name: 'Um jogo barato para a família', note: 'Minecraft, preço cheio na loja digital', price: 77.9 },
     { name: 'Um lançamento de 2026', note: 'Halo: Campaign Evolved, preço cheio', price: 249 },
-    { name: 'Segundo controle', note: 'Modelo oficial, da Magalu, na KaBuM!, no Pix', price: 349 },
+    { name: 'Segundo controle', note: 'Modelo oficial, em loja brasileira, no Pix', price: 349 },
   ],
   compare: {
     title: 'Series S ou Series X?', ours: 'Series S', other: 'Series X', otherOffer: { page: 'xbox-series-x', model: 'Xbox Series X' },
@@ -138,7 +138,7 @@ export const guide = consoleGuide({
     ['Foto com disco é outro console', 'Nenhum Series S tem leitor. Se o anúncio fala em disco, o produto está errado.'],
   ],
   questions: [
-    ['Ainda dá para comprar um Series S novo?', 'Dá, mas não pela Microsoft. O que circula é estoque antigo ou importado, vendido por outras lojas. Em 25/12/2026, a KaBuM! não tinha nenhum, e um comparador mostrava um na Shopee por R$ 3.299. A Microsoft não disse se volta a vender aqui.'],
+    ['Ainda dá para comprar um Series S novo?', 'Dá, mas não pela Microsoft. O que circula é estoque antigo ou importado, vendido por outras lojas. Em 25/12/2026, um comparador mostrava um na Shopee por R$ 3.299. A Microsoft não disse se volta a vender aqui.'],
     ['Até quanto vale pagar?', 'O Canaltech sugere no máximo R$ 3.500, e a conta faz sentido. O PS5 sem leitor tem preço sugerido de R$ 4.599,90 e é bem mais forte. Quanto mais perto disso o Series S chega, menos ele compensa.'],
     ['O Series S roda GTA VI?', 'Roda, na versão mais simples. A imagem tem menos detalhe, a meta é de 30 quadros por segundo e há quedas nas cenas cheias. O jogo ocupa 210 GB, mais da metade do espaço livre no modelo de 512 GB.'],
     ['Qual plano do Game Pass escolher?', 'Só para jogar online, o Essential, de R$ 43,90 por mês. Para ter o que jogar sem comprar nada, o Premium, de R$ 59,90. O Ultimate, de R$ 76,90, é para quem quer estreias no dia. Todos liberam o online. Jogos gratuitos, como Fortnite, não precisam de plano.'],

@@ -91,9 +91,9 @@ export const guide = consoleGuide({
   costs: [
     { name: 'Um jogo grande da Nintendo', note: 'Mario Kart 8 Deluxe, no digital', price: 329.9, chosen: true },
     { name: 'Um ano de jogo online', note: 'Nintendo Switch Online, plano individual', price: 109.9, chosen: true },
-    { name: 'Cartão microSD comum de 128 GB', note: 'Da Adata, vendido pela Terabyte na KaBuM!', price: 209.99 },
-    { name: 'Controle Pro do primeiro Switch', note: 'Preço na KaBuM!, no Pix', price: 379.9 },
-    { name: 'Mais um par de Joy-Con', note: 'Preço na KaBuM!, no Pix', price: 385.58 },
+    { name: 'Cartão microSD comum de 128 GB', note: 'Da Adata, em loja brasileira', price: 209.99 },
+    { name: 'Controle Pro do primeiro Switch', note: 'Preço em loja brasileira, no Pix', price: 379.9 },
+    { name: 'Mais um par de Joy-Con', note: 'Preço em loja brasileira, no Pix', price: 385.58 },
   ],
   compare: {
     title: 'Switch OLED ou Switch 2?', ours: 'Switch OLED', oursModel: 'Switch OLED', other: 'Switch 2', otherOffer: { page: 'switch-2', model: 'Switch 2' },
@@ -116,7 +116,7 @@ export const guide = consoleGuide({
       { name: 'Switch OLED', text: 'A melhor tela e 64 GB. O último preço sugerido é de R$ 2.699, de setembro de 2022.' },
       { name: 'Switch padrão', text: 'Tela LCD menor e 32 GB. Só compensa se custar bem menos que o OLED. Não achamos um preço sugerido atual.' },
       { name: 'Switch Lite', text: 'O menor, só portátil. Em 23/12/2026, ia de R$ 1.444,92 a R$ 1.995 nas lojas. Perto de R$ 2 mil, o OLED é melhor compra. Para jogar em dupla no Lite, some o preço de outros controles.' },
-      { name: 'OLED com Super Mario Bros. Wonder', text: 'Traz o jogo digital, para baixar, e 3 meses de online. Em 25/12/2026, custava R$ 1.999 na KaBuM!.', cover: 'super-mario-bros-wonder-switch' },
+      { name: 'OLED com Super Mario Bros. Wonder', text: 'Traz o jogo digital, para baixar, e 3 meses de online. Em 25/12/2026, custava R$ 1.999 em uma loja brasileira.', cover: 'super-mario-bros-wonder-switch' },
     ],
     tip: 'A Nintendo não mostra o preço destes consoles no site brasileiro. Em agosto de 2026, ela disse que o preço sugerido do primeiro Switch não mudaria. Nas lojas que vimos em dezembro, o OLED custava menos que o sugerido.',
   },
@@ -152,7 +152,6 @@ export const guide = consoleGuide({
     ['GameRant: jogos de 2027 só no Switch 2', 'https://gamerant.com/nintendo-switch-2-games-exclusive-list-2027/'],
     ['Itatiaia: preço do primeiro Switch não muda', 'https://www.itatiaia.com.br/games/nintendo-switch-2-ficara-mais-caro-no-brasil-a-partir-de-setembro-veja-preco/'],
     ['Canaltech: o primeiro Switch em 2026', 'https://canaltech.com.br/games/nintendo-switch-original-ainda-vale-a-pena-comprar-2026/'],
-    ['KaBuM!: preços do OLED e dos acessórios', 'https://www.kabum.com.br/produto/940533/console-nintendo-switch-oled-super-mario-bros-wonder-3mo-nos-nt000053nsw'],
   ],
   art: 'Desenhos feitos para o Zexy com ajuda de inteligência artificial, a partir de fotos de Evan-Amos (domínio público) e de PantheraLeo1359531 (CC BY 4.0), no Wikimedia Commons.',
 });
