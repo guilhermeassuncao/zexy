@@ -21,7 +21,8 @@ export interface Offer { id: string; slug: string; title: string; url: string; p
 export type MemberOffer = Omit<Offer, 'endsAt'> & { endsAt: string | null; memberOnly: true }
 
 /** Um jogo de qualquer lista da vitrine. Sem data, ele está fora de promoção ou a loja não informa o prazo. */
-export type ListedGame = Omit<Offer, 'endsAt'> & { endsAt: string | null };
+export type ListedGame = Omit<Offer, 'endsAt'> & { endsAt: string | null;
+  /** Nas listas de `listas.js`, por que o jogo está ali e como dá para jogar junto. */ note?: string; modes?: string[] };
 
 const others = Object.entries(collections);
 /** O dia e a hora da coleta mais nova entre as lojas. */
@@ -126,12 +127,23 @@ async function fullPriceGames(slugs: string[]): Promise<ListedGame[]> {
   }));
 }
 
-/** Todos os jogos com ficha, de cada letra, em ordem alfabética. */
-async function buildLetters(): Promise<[string, ListedGame[]][]> {
+/** Todos os jogos com ficha, pelo endereço, em promoção ou não. */
+async function buildGames(): Promise<Map<string, ListedGame>> {
   const offers = await getOffers();
   const onSale = new Set(offers.map(({ slug }) => slug));
   const others = await fullPriceGames(Object.keys(editions).filter(slug => !onSale.has(slug)));
-  const games = new Map([...offers, ...others].map(game => [game.slug, game]));
+  return new Map([...offers, ...others].map(game => [game.slug, game]));
+}
+
+let games: ReturnType<typeof buildGames> | undefined;
+export const getGames = () => {
+  if (import.meta.env.DEV) return buildGames();
+  return games ??= buildGames();
+};
+
+/** Os mesmos jogos, por letra, em ordem alfabética. */
+async function buildLetters(): Promise<[string, ListedGame[]][]> {
+  const games = await getGames();
   return byInitial(editions).map(([initial, names]) => [initial, names.map(({ slug }) => games.get(slug)!).filter(Boolean)]);
 }
 

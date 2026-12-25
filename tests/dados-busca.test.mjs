@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { catalogBlock, catalogBlockCount, catalogCoverBlocks, compactEditions, compactLetter, compactOffers, coverBlocks, discountOf, pageSize } from '../src/lib/busca.js';
+import { catalogBlock, catalogBlockCount, catalogCoverBlocks, compactEditions, compactList, compactOffers, coverBlocks, discountOf, pageSize } from '../src/lib/busca.js';
 import { needsGame } from '../src/lib/tipos.js';
 
 // Carrega a leitura usada pela vitrine estática.
@@ -107,7 +107,7 @@ test('a página de uma letra recebe os jogos fora de promoção e as capas com o
     { ...game, slug: 'a-switch', title: 'A', cover: './_astro/a.webp', smallCover: './_astro/a-menor.webp' },
     { ...game, slug: 'b-switch', title: 'B', price: 25, endsAt: '2027-01-05T07:59:59.000Z', cover: nintendo(768), smallCover: nintendo(384) },
   ];
-  const [first, second] = plain(expandOffers(plain(compactLetter(games, 1)), '../../'));
+  const [first, second] = plain(expandOffers(plain(compactList(games, 1)), '../../'));
   assert.deepEqual([first.price, first.discount, first.endsAt, first.cover, first.smallCover], [100, 0, null, '../../_astro/a.webp', '../../_astro/a-menor.webp']);
   assert.deepEqual([second.discount, second.cover], [75, nintendo(768)], 'toda capa vem junto, sem outro pedido');
 });

@@ -1,0 +1,143 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
+import { compactList } from '../src/lib/busca.js';
+import { summaryKey } from '../src/lib/detalhes.js';
+import { filterGroups } from '../src/lib/filtros.js';
+import { bestGames, byFame, dubbedGames, inPortuguese, lists, mostBest, playModes, playTogether, waitingFor } from '../src/lib/listas.js';
+import { platformOf } from '../src/lib/lojas.js';
+import { descriptionLimit, siteTitle, titleLimit } from '../src/lib/seo.js';
+
+const read = file => JSON.parse(readFileSync(new URL(`../src/data/${file}`, import.meta.url), 'utf8'));
+/** Um catálogo pequeno: cada jogo é [título, dados da loja, resto da ficha]. */
+const catalog = (games, rest = {}) => ({
+  editions: Object.fromEntries(Object.entries(games).map(([slug, [title, , more]]) => [slug, { id: slug, title, category: 'game', ...more }])),
+  facts: Object.fromEntries(Object.entries(games).map(([slug, [, facts]]) => [slug, { id: slug, ...facts }])),
+  scores: {}, dubbed: new Set(), coop: new Set(), today: '2026-12-25', ...rest,
+});
+const slugs = picks => picks.map(({ slug }) => slug);
+const votes = (count, percent = 97) => ({ rating: { percent, count } });
+
+test('o mesmo jogo em três lojas não abre a lista com três cartões iguais', () => {
+  const games = catalog({
+    'grande-steam': ['Grande', votes(900_000)], 'grande-xbox': ['Grande', {}], 'grande-switch': ['Grande', {}],
+    'medio-steam': ['Médio', votes(500_000)], 'medio-switch': ['Médio', {}], 'pequeno-steam': ['Pequeno', votes(300_000)],
+  });
+  const order = slugs(byFame(Object.keys(games.editions).map(slug => ({ slug, note: '' })), games));
+  assert.equal(new Set(order.slice(0, 3).map(slug => games.editions[slug].title)).size, 3, order.join(' '));
+  assert.equal(new Set(order.slice(0, 2).map(platformOf)).size, 2, 'as plataformas se alternam');
+  assert.equal(order.length, 6, 'nenhuma versão some');
+});
+
+test('jogar junto: a loja diz o coop, e na Nintendo vale a outra loja ou a conferência', () => {
+  const games = catalog({
+    'dupla-xbox': ['Dupla', { same: 2, coop: ['same', 'online'] }], 'dupla-switch': ['Dupla', { same: 2 }],
+    'corrida-switch': ['Corrida', { same: 4 }], 'conferido-switch': ['Conferido', { same: 4 }], 'longe-steam': ['Longe', { online: true, coop: ['online'] }],
+    'festa-xbox': ['Festa', { same: 1000 }], 'sozinho-steam': ['Sozinho', { alone: true }],
+  }, { coop: new Set(['conferido-switch']) });
+  const found = Object.fromEntries(playTogether(games).map(({ slug, note, modes }) => [slug, [note, modes.join(' ')]]));
+  assert.deepEqual(found, {
+    'dupla-xbox': ['Coop, 2 no sofá', 'coop-tela coop-online tela'], 'dupla-switch': ['Coop, 2 no sofá', 'coop-tela tela'],
+    'corrida-switch': ['Até 4 no sofá', 'tela tela-4'], 'conferido-switch': ['Coop, até 4 no sofá', 'coop-tela tela tela-4'],
+    'longe-steam': ['Coop pela internet', 'coop-online'], 'festa-xbox': ['Multijogador no sofá', 'tela'],
+  });
+  const known = new Set(playModes.map(([value]) => value));
+  assert.ok(Object.values(found).every(([, modes]) => modes.split(' ').every(mode => known.has(mode))), 'todo modo tem opção no filtro');
+});
+
+test('jogar junto: o número é de quem se ajuda, e não de quem disputa', () => {
+  const games = catalog({
+    'muitos-xbox': ['Muitos', { same: 8, coop: ['same'], coopSame: 4 }], 'muitos-switch': ['Muitos', { same: 8 }], 'historia-switch': ['História', { same: 8 }],
+    'antigo-steam': ['Antigo', { coop: ['same'], group: true }], 'fora-xbox': ['Fora', { same: 4, coop: ['same'] }],
+  }, { coop: new Set(['historia-switch']), coopPeople: { 'historia-switch': 2 }, hidden: new Set(['fora-xbox']) });
+  const found = Object.fromEntries(playTogether(games).map(({ slug, note, modes }) => [slug, [note, modes.join(' ')]]));
+  assert.deepEqual(found, {
+    'muitos-xbox': ['Coop para 4, até 8 no sofá', 'coop-tela tela tela-4'], 'muitos-switch': ['Coop para 4, até 8 no sofá', 'coop-tela tela tela-4'],
+    'historia-switch': ['Coop para 2, até 8 no sofá', 'coop-tela tela tela-4'], 'antigo-steam': ['Tem modo coop', ''],
+  });
+});
+
+test('português: só o do Brasil, e a voz só depois de conferida', () => {
+  const games = catalog({
+    'brasil-switch': ['Brasil', { portuguese: true }], 'portugal-switch': ['Portugal', { european: true }], 'nenhum-steam': ['Nenhum', { portuguese: [] }],
+    'dublado-steam': ['Dublado', { portuguese: ['menus', 'voz'] }], 'mudo-steam': ['Mudo', { portuguese: ['menus', 'legendas', 'voz'] }],
+    'so-voz-xbox': ['Só Voz', { portuguese: ['voz'] }], 'dublado-xbox': ['Dublado', { portuguese: ['menus'] }],
+  }, { dubbed: new Set(['dublado', 'so voz']) });
+  assert.deepEqual(Object.fromEntries(inPortuguese(games).map(({ slug, note }) => [slug, note])), {
+    'brasil-switch': 'Textos em português', 'dublado-steam': 'Voz e textos em português', 'mudo-steam': 'Textos em português', 'dublado-xbox': 'Textos em português',
+  });
+  assert.deepEqual(slugs(dubbedGames(games)).sort(), ['dublado-steam', 'so-voz-xbox'], 'a versão sem voz na loja não entra');
+  assert.ok(slugs(dubbedGames({ ...games, voiced: new Set(['brasil-switch']) })).includes('brasil-switch'), 'no Switch, vale a conferência de cada um');
+});
+
+test('os melhores: pouca avaliação não passa na frente, e cada jogo aparece uma vez', () => {
+  const games = catalog({
+    'classico-steam': ['Clássico', votes(900_000, 97)], 'novo-steam': ['Novo', votes(12_000, 97)], 'raro-steam': ['Raro', votes(900, 100)],
+    'classico-edicao-deluxe-steam': ['Clássico Deluxe Edition', votes(900_000, 97)], 'futuro-steam': ['Futuro', votes(50_000, 99), { released: '2027-01-10' }],
+  });
+  assert.deepEqual(bestGames(games, 'steam'), [{ slug: 'classico-steam', note: '1º · 97% gostaram' }, { slug: 'novo-steam', note: '2º · 97% gostaram' }]);
+  assert.deepEqual([waitingFor(games, 'futuro-steam'), waitingFor(games, 'novo-steam')], ['2027-01-10', undefined]);
+  // O pacote conferido à mão entra; o que ninguém conferiu, não.
+  const nintendo = catalog({ 'a-switch': ['A', {}, { category: 'bundle' }], 'b-switch-2': ['B', {}], 'c-switch': ['C', {}], 'd-steam': ['D', { portuguese: true }, { category: 'bundle' }] },
+    { scores: { 'a-switch': { nota: 90 }, 'b-switch-2': { nota: 97 } } });
+  assert.deepEqual(inPortuguese(nintendo), []);
+  assert.deepEqual(bestGames(nintendo, 'nintendo').map(({ note }) => note), ['1º · nota 97 da crítica', '2º · nota 90 da crítica']);
+  // No Switch, fica a edição de nota maior. Nas outras lojas, a comum, mesmo quando a outra tem nome próprio.
+  const editions = catalog({ 'e-switch-2': ['E', {}], 'e-switch': ['E', {}], 'g-xbox': ['G', { rating: { score: 4.8, count: 3000 } }],
+    'g-expansao-xbox': ['G Expansão', { rating: { score: 4.8, count: 3100 } }], 'pacote-xbox': ['Pacote', { rating: { score: 5, count: 9000 } }] },
+  { scores: { 'e-switch-2': { nota: 86 }, 'e-switch': { nota: 91 } }, sameAs: { 'g expansao': 'g' }, mixed: new Set(['pacote-xbox']) });
+  assert.deepEqual(slugs(bestGames(editions, 'nintendo')), ['e-switch']);
+  assert.deepEqual(slugs(bestGames(editions, 'xbox')), ['g-xbox']);
+});
+
+test('a página e o navegador leem a mesma lista', () => {
+  const source = readFileSync(new URL('../public/seguindo.js', import.meta.url), 'utf8');
+  const { expandOffers } = runInNewContext(source + '\n({ expandOffers })');
+  const game = { price: 10, regularPrice: 20, endsAt: null, genres: [], category: 'game', plans: [], cover: './a.webp', smallCover: './a.webp' };
+  const games = [{ ...game, slug: 'a-switch', title: 'A', note: 'Coop na mesma tela', modes: ['coop-tela', 'tela'] }, { ...game, slug: 'b-switch', title: 'B', note: 'Coop pela internet', modes: ['coop-online'] }];
+  const read = JSON.parse(JSON.stringify(expandOffers(JSON.parse(JSON.stringify(compactList(games, 1))), '../../')));
+  assert.deepEqual(read.map(({ note, modes }) => [note, modes]), games.map(({ note, modes }) => [note, modes]));
+  const plain = compactList([{ ...game, slug: 'a-switch', title: 'A' }], 1);
+  assert.ok(!('notes' in plain) && !('modes' in plain), 'a lista de A a Z continua do mesmo tamanho');
+});
+
+test('o filtro de jogar junto só existe na lista dele', () => {
+  assert.ok(!filterGroups().some(({ key }) => key === 'mode'));
+  assert.deepEqual(filterGroups({ modes: playModes }).find(({ key }) => key === 'mode').options.slice(1), playModes);
+  assert.equal(filterGroups().find(({ key }) => key === 'discount').options[1][0], '25', 'na vitrine, tudo já está em promoção');
+});
+
+test('os textos das listas cabem no resultado da busca', () => {
+  assert.equal(new Set(lists.map(({ path }) => path)).size, lists.length);
+  for (const { title, description, questions } of lists) {
+    assert.ok(siteTitle(title).length <= titleLimit, title);
+    assert.ok(description.length <= descriptionLimit, `${description.length}: ${description}`);
+    assert.equal(questions.length, 4);
+  }
+});
+
+const editions = { ...read('historico.json'), ...read('historico-xbox.json'), ...read('historico-steam.json') };
+
+test('o que foi conferido à mão aponta para jogos que existem', () => {
+  const { coopSwitch, notasSwitch, dublados, dubladosSwitch, pessoasNoCoop, mesmoJogo, pacotes, foraDasListas, foraDosMelhores } = read('listas.json');
+  for (const name of Object.entries(mesmoJogo).flat()) assert.equal(summaryKey(name), name);
+  for (const slug of [...coopSwitch, ...dubladosSwitch, ...Object.keys(pessoasNoCoop), ...pacotes, ...foraDasListas, ...foraDosMelhores, ...Object.keys(notasSwitch)]) assert.ok(['game', 'bundle'].includes(editions[slug]?.category), slug);
+  for (const { nota } of Object.values(notasSwitch)) assert.ok(nota >= 80 && nota <= 100);
+  assert.ok(Object.keys(notasSwitch).length >= mostBest, 'a lista promete os 100 melhores');
+  assert.equal(new Set(dublados).size, dublados.length);
+});
+
+test('cada série tem tudo o que a página mostra, sem jogo repetido', () => {
+  const kinds = ['principal', 'remake', 'remaster', 'derivado'];
+  for (const [name, { resposta, comecar, jogos, pacotes = [], perguntas, fontes }] of Object.entries(read('series.json'))) {
+    const all = [...jogos.flatMap(({ slugs }) => slugs), ...pacotes.flatMap(({ slugs }) => slugs)];
+    assert.equal(new Set(all).size, all.length, `${name}: jogo repetido`);
+    for (const slug of all) assert.ok(editions[slug], `${name}: ${slug}`);
+    for (const { titulo, ano, ano_versao: version, tipo, texto } of jogos) {
+      assert.ok(kinds.includes(tipo) && texto && ano >= 1981 && (version === null || version >= ano), `${name}: ${titulo}`);
+    }
+    assert.ok(resposta && comecar.length === 3 && perguntas.length === 4 && fontes.length, name);
+    for (const { slug } of comecar) assert.ok(jogos.some(({ slugs }) => slugs.includes(slug)), `${name}: ${slug}`);
+  }
+});

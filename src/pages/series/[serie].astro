@@ -1,0 +1,139 @@
+---
+import CartaoSerie from '../../components/CartaoSerie.astro';
+import Icon from '../../components/Icon.astro';
+import Listas from '../../components/Listas.astro';
+import Perguntas from '../../components/Perguntas.astro';
+import Guia from '../../layouts/Guia.astro';
+import { listSchema } from '../../lib/seo.js';
+import { getSeries } from '../../lib/series';
+import checked from '../../data/listas.json';
+import { oldestUpdate, updatedAt } from '../../lib/vitrine';
+
+export async function getStaticPaths() {
+  return (await getSeries()).map(series => ({ params: { serie: series.slug }, props: { series } }));
+}
+
+const { series } = Astro.props;
+const { path, heading, title, description, store, games, packs, start, answer, missing, questions, sources, groups } = series;
+// Os pacotes fecham a lista, e assim não abrem uma linha quase vazia só para eles.
+const all = [...games, ...packs];
+const hasStory = games.some(({ story }) => story !== null);
+const checkedOn = checked.conferidoEm.split('-').reverse().join('/');
+---
+<Guia wide path={path} store={store} title={title} description={description} heading={heading} kicker="Séries de jogos" updatedAt={store ? updatedAt[store.key] : oldestUpdate}
+  parents={[['Listas de jogos', '/listas/']]} schema={listSchema(games.map(({ name, slug }) => ({ title: name, slug })))}>
+  <p class="answer">{answer}</p>
+
+  <section aria-labelledby="comecar">
+    <h2 id="comecar"><Icon name="star" size={26} />Por onde começar</h2>
+    <ul class="cards three">{start.map(({ game, why, text }) => <li><CartaoSerie game={game} why={why} text={text} eager /></li>)}</ul>
+  </section>
+
+  <section aria-labelledby="todos">
+    <div class="title">
+      <h2 id="todos"><Icon name="pad" size={26} />{groups ? 'Todos os jogos, do mais novo ao mais antigo' : 'Todos os jogos, em ordem'}</h2>
+      {hasStory && <div class="list-tabs" role="group" aria-label="Ordem dos jogos" data-order>
+        <button type="button" value="release" aria-pressed="true">Pelo lançamento</button>
+        <button type="button" value="story" aria-pressed="false">Pela história</button>
+      </div>}
+    </div>
+    {groups && <div class="list-tabs groups" role="group" aria-label="Tipo de jogo" data-groups>
+      <button type="button" value="" aria-pressed="true">Todos</button>
+      {groups.map(name => <button type="button" value={name} aria-pressed="false">{name}</button>)}
+    </div>}
+    <ol class="cards" data-games>
+      {all.map((game, position) => <li data-release={position} data-story={game.story ?? undefined} data-group={game.group ?? undefined}><CartaoSerie game={game} arrival={Boolean(groups)} /></li>)}
+    </ol>
+  </section>
+  {hasStory && <section aria-labelledby="historia">
+    <h2 id="historia"><Icon name="clock" size={26} />A ordem da história, em resumo</h2>
+    <ol class="story">{games.filter(({ story }) => story !== null).sort((a, b) => a.story! - b.story! || a.year - b.year)
+      .map(({ name, slug, when, year }) => <li><a href={`../../jogos/${slug}/index.html`}>{name}</a> <small>{when ? `se passa em ${when}` : `lançado em ${year}`}</small></li>)}</ol>
+  </section>}
+  {missing.length > 0 && <p class="missing">Também fazem parte da série, mas não estão à venda nas lojas que o Zexy acompanha: {new Intl.ListFormat('pt-BR').format(missing)}.</p>}
+
+  <section aria-labelledby="perguntas">
+    <h2 id="perguntas"><Icon name="chat" size={26} />O que todo mundo pergunta</h2>
+    <Perguntas questions={questions} />
+  </section>
+  <p class="sources">Datas e ordem conferidas em {checkedOn}: {sources.map(({ name, url }, index) => <>{index > 0 && ', '}<a href={url} target="_blank" rel="noopener noreferrer">{name}</a></>)}. O preço em caixa é o menor visto na Shopee, sem frete, e o link da página do jogo é de afiliado. O Zexy Games não é ligado às empresas dos jogos.</p>
+  <Listas base="../../" current={path} />
+</Guia>
+<script is:inline>
+  {
+    // A promoção pode acabar com a página aberta ou guardada: volta o preço cheio, e a caixa vencida sai.
+    const refresh = () => {
+      const now = Date.now();
+      for (const link of document.querySelectorAll('.serie-card [data-end]')) {
+        if (Number(link.dataset.end) > now) continue;
+        link.querySelector('strong').textContent = link.dataset.regular;
+        link.querySelector('em:last-of-type')?.remove();
+        link.removeAttribute('data-end');
+      }
+      for (const link of document.querySelectorAll('.serie-card [data-box]')) link.parentElement.hidden = Number(link.dataset.box) <= now;
+    };
+    refresh();
+    setInterval(refresh, 60000);
+
+    const list = document.querySelector('[data-games]');
+    const address = new URL(location.href);
+    // A escolha fica no endereço, e a ficha do jogo volta para a lista do jeito que ela estava.
+    const pick = (group, name, choose) => {
+      if (!group) return;
+      const select = button => {
+        for (const other of group.children) other.setAttribute('aria-pressed', String(other === button));
+        choose(button.value);
+      };
+      group.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        select(button);
+        if (button === group.firstElementChild) address.searchParams.delete(name);
+        else address.searchParams.set(name, button.value);
+        history.replaceState(history.state, '', address);
+      });
+      const saved = [...group.children].find(button => button.value === address.searchParams.get(name));
+      if (saved) select(saved);
+    };
+    pick(document.querySelector('[data-order]'), 'ordem', value => {
+      // Quem não tem lugar na história vai para o fim, na ordem de lançamento.
+      const place = item => value === 'story' ? Number(item.dataset.story ?? 1000) * 100 + Number(item.dataset.release) : Number(item.dataset.release);
+      list.append(...[...list.children].sort((a, b) => place(a) - place(b)));
+    });
+    pick(document.querySelector('[data-groups]'), 'tipo', value => {
+      for (const item of list.children) item.hidden = Boolean(value) && item.dataset.group !== value;
+    });
+    // Quem volta da ficha cai no cartão de onde saiu.
+    const back = address.searchParams.get('voltar');
+    if (back) {
+      address.searchParams.delete('voltar');
+      history.replaceState(history.state, '', address);
+      const card = [...list.querySelectorAll('a')].find(link => new URL(link.href).pathname.split('/')[2] === back)?.closest('li');
+      card?.scrollIntoView({ block: 'center' });
+      card?.querySelector('h3 a').focus({ preventScroll: true });
+    }
+  }
+</script>
+<style>
+  .answer { max-width: 72ch; margin: 0; color: #e6dcf3; font-size: 19px; line-height: 1.6; }
+  section { margin-top: 44px; }
+  h2 { display: flex; align-items: center; gap: 11px; margin: 0 0 16px; font-size: clamp(28px, 3vw, 36px); }
+  h2 :global(.icon) { flex: none; color: var(--lime); }
+  .title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; }
+  .groups { margin: -4px 0 18px; }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 16px; margin: 0; padding: 0; list-style: none; }
+  .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .story { columns: 3 280px; column-gap: 32px; margin: 0; padding: 0 0 0 26px; }
+  .story li { break-inside: avoid; border-bottom: 1px solid var(--rule); line-height: 1.4; }
+  .story li::marker { color: var(--lime); font-weight: 700; }
+  .story a { display: inline-block; padding: 10px 0; }
+  .story a:hover { color: var(--lime); }
+  .story small { color: var(--muted); font-size: 13px; }
+  .missing { max-width: 90ch; margin: 26px 0 0; color: #cbbfdd; font-size: 15px; line-height: 1.6; }
+  .sources { max-width: 110ch; margin: 28px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .sources a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 1280px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 920px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .three li:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 600px) { .cards { grid-template-columns: minmax(0, 1fr); gap: 16px; } section { margin-top: 36px; } .answer { font-size: 17px; } .list-tabs { margin-inline: 0; padding-inline: 0; } }
+  :global(.guide article .game-lists) { width: auto; margin-top: 44px; padding: 0; }
+</style>

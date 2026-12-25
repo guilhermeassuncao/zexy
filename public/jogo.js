@@ -3,11 +3,11 @@
   const back = document.querySelector('.back-offers');
   const from = document.referrer && new URL(document.referrer);
   const isHome = ['/', '/index.html'].includes(from?.pathname);
-  const isList = /^\/(?:promocoes\/|catalogo\/|guias\/jogos-switch-ate-50-reais\/)/.test(from?.pathname);
+  const isList = /^\/(?:promocoes\/|catalogo\/|listas\/.|series\/|guias\/jogos-switch-ate-50-reais\/)/.test(from?.pathname);
   if (back && from?.origin === location.origin && (isHome || isList)) {
     const slug = document.body.dataset.slug;
     const target = isHome ? new URL(back.href) : new URL(from.pathname, from.origin);
-    if (from.pathname.startsWith('/catalogo/')) back.lastChild.textContent = ' Voltar à lista';
+    if (/^\/(?:catalogo|listas|series)\//.test(from.pathname)) back.lastChild.textContent = ' Voltar à lista';
     let source = from.searchParams;
     try {
       const saved = JSON.parse(sessionStorage.getItem('zexy-voltar'));
@@ -19,7 +19,7 @@
         }
       }
     } catch { /* O navegador pode bloquear o armazenamento da sessão. */ }
-    for (const name of ['busca', 'console', 'desconto', 'genero', 'assinatura', 'tipo', 'preco', 'ordem', 'pagina']) {
+    for (const name of ['busca', 'console', 'modo', 'desconto', 'genero', 'assinatura', 'tipo', 'preco', 'ordem', 'pagina']) {
       if (source.has(name)) target.searchParams.set(name, source.get(name));
     }
     if (slug) target.searchParams.set('voltar', slug);

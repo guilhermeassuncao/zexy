@@ -415,6 +415,7 @@ footer .i-down { transform: rotate(180deg) }
 }
 @media (max-width: 375px) {
   .frame { width: calc(100% - 24px) }
+  .offers .list-tabs { margin-inline: -12px; padding-inline: 12px }
   nav { gap: 2px }
   .primary { padding-inline: 11px; font-size: 13px }
   .hero-copy p { font-size: 13px }
@@ -479,6 +480,14 @@ h1#offers-title .i-pad { color: #c398ff }
   clip-path: polygon(0 0,100% 0,100% 100%,5px 100%,5px calc(100% - 5px),0 calc(100% - 5px));
 }
 .card:has(.deal[hidden]) .prices strong { color: #fcfaff }
+/* Nas listas próprias, a linha que diz por que o jogo está ali: a nota, a voz em português ou quantos jogam. */
+.fact { margin: -9px 0 14px; color: #ffd34a; font-size: 13px; font-weight: 600; line-height: 1.35 }
+
+/* As escolhas no alto de uma lista: como jogar, a lista irmã ou a ordem da série. */
+.list-tabs { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; margin-bottom: 18px }
+.list-tabs > * { display: flex; align-items: center; min-height: 44px; padding: 0 15px; border: 1px solid var(--line); border-radius: 7px; background: #1a132b; color: #e2d3f1; font-size: 14px; font-weight: 700 }
+.list-tabs > :hover { border-color: #a363f6; background: #2e1d40 }
+.list-tabs > :is([aria-pressed=true],[aria-current]) { border-color: var(--lime); background: var(--lime); color: #100b1d }
 
 /* A a Z: as letras em uma linha, ou em três no celular. */
 .letters { display: grid; grid-template-columns: repeat(27,minmax(0,1fr)); gap: 5px; margin-bottom: 14px }
@@ -493,5 +502,9 @@ h1#offers-title .i-pad { color: #c398ff }
 @media (max-width: 580px) {
   h1#offers-title { font-size: 33px }
   .list-lead { margin: -2px 0 12px; font-size: 14px }
+  .fact { margin: -6px 0 11px; font-size: 12px }
+  /* No celular, as escolhas correm para o lado, como as abas dos consoles. */
+  .list-tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none }
+  .list-tabs > * { flex: none; padding-inline: 13px; font-size: 13px }
   :is(.cover, .sale-cover) .needs-game { padding: 0 8px 3px 10px; font-size: 20px; line-height: 22px }
 }

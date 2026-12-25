@@ -18,7 +18,7 @@ const title = `Jogos de Switch, Xbox e PC com ${group}`;
 ---
 <Portal base="../../" seo={{ path: `/catalogo/${letra}/`, title: siteTitle(`${title}: preços`),
   description: `${title}. Veja a foto, o preço em reais e o desconto, e abra a ficha para o histórico e a data final da promoção.` }}>
-  <Vitrine base="../../" title={letra === '0-9' ? 'Jogos que começam com número' : `Jogos com a letra ${letra.toUpperCase()}`} games={games} letter={letra}>
+  <Vitrine base="../../" title={letra === '0-9' ? 'Jogos que começam com número' : `Jogos com a letra ${letra.toUpperCase()}`} games={games} source={`catalogo/${letra}`} order="De A a Z">
     <nav slot="lead" class="letters" aria-label="Letra inicial">
       {initials.map(initial => <a href={`../${initial}/index.html`} aria-current={initial === letra ? 'page' : undefined}>{initial.toUpperCase()}</a>)}
     </nav>

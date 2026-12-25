@@ -6,6 +6,7 @@ import PlatformBadge from './PlatformBadge.astro';
 import { pageSize } from '../lib/busca.js';
 import { assetLink, pageLink } from '../lib/enderecos.js';
 import { chosenFilters, filterGroups } from '../lib/filtros.js';
+import { playModes } from '../lib/listas.js';
 import { categoryOptions } from '../lib/tipos.js';
 import { checkedAt, oldestUpdate, release, type ListedGame } from '../lib/vitrine';
 import { planOrder } from '../../scripts/xbox.mjs';
@@ -17,34 +18,46 @@ interface Props {
   /** Todos os jogos da página, na ordem em que aparecem. Só os primeiros viram cartão aqui. */ games: ListedGame[];
   /** De onde saem as opções dos filtros. Sem ela, valem os jogos da página. */ filtersFrom?: ListedGame[];
   /** Os filtros com que a página abre, no formato do endereço da página inicial. */ search?: string;
-  /** A letra, nas páginas de A a Z: a lista traz também os jogos fora de promoção, em ordem alfabética. */ letter?: string;
+  /** O arquivo com a lista inteira, como "catalogo/a", quando ela traz também jogos fora de promoção. */ source?: string;
+  /** O nome da ordem em que a lista abre. */ order?: string;
+  /** Mostra o filtro de jogar junto. */ modes?: boolean;
+  /** Quantos cartões por página. */ size?: number;
+  /** O mesmo jogo tem um cartão para cada loja e edição: a conta é de opções, e não de jogos. */ perStore?: boolean;
   /** Primeiro quem mais baixou em reais. */ bySaving?: boolean;
   /** O dia dos preços, em AAAA-MM-DD. */ updatedAt?: string;
 }
-const { base = './', title, games, filtersFrom = games, search = '', letter, bySaving, updatedAt = oldestUpdate } = Astro.props;
+const { base = './', title, games, filtersFrom = games, search = '', source, order = 'Destaques', modes = false, size = pageSize, perStore = false, bySaving, updatedAt = oldestUpdate } = Astro.props;
 const home = base === './';
 const Title = home ? 'h2' : 'h1';
-const groups = filterGroups({
+const everyGroup = filterGroups({
   genres: [...new Set(filtersFrom.flatMap(game => game.genres))].sort((a, b) => a.localeCompare(b, 'pt-BR')),
   plans: planOrder.filter(plan => filtersFrom.some(game => game.plans.includes(plan))),
   categories: categoryOptions(filtersFrom),
+  modes: modes ? playModes : [], fullPrice: Boolean(source),
 });
-const chosen = chosenFilters(search, groups);
+const chosen = chosenFilters(search, everyGroup);
+// A lista própria de uma loja só tem os jogos dela: as outras plataformas sairiam da página, e o tipo tem uma opção só.
+const onlyStore = source ? chosen.platform?.value : undefined;
+const groups = everyGroup.map(group => group.key === 'platform' && onlyStore
+  ? { ...group, options: group.options.filter(([value]) => value === onlyStore || (onlyStore === 'Nintendo' && value.startsWith('Switch'))) } : group)
+  .filter(({ key, options }) => options.length > (key === 'category' ? 2 : 1));
 const platform = chosen.platform?.value ?? 'all';
-const total = `${games.length.toLocaleString('pt-BR')} ${letter ? 'jogo' : 'oferta'}${games.length === 1 ? '' : 's'}`;
-const first = games.slice(0, pageSize);
+const unit = perStore ? ['opção', 'opções'] : source ? ['jogo', 'jogos'] : ['oferta', 'ofertas'];
+const total = `${games.length.toLocaleString('pt-BR')} ${unit[games.length === 1 ? 0 : 1]}`;
+const first = games.slice(0, size);
 const data = JSON.stringify({
   offers: first.map(game => ({ ...game, cover: assetLink(base, game.cover), smallCover: assetLink(base, game.smallCover) })),
-  totalOffers: games.length, checkedAt, release, root: base, letter, bySaving,
+  totalOffers: games.length, checkedAt, release, root: base, source, unit, bySaving,
   start: Object.fromEntries(Object.entries(chosen).map(([key, { value }]) => [key, value])),
 }).replace(/</g, '\\u003c');
-const tabs = [['all', 'Todos'], ['Switch', 'Switch', 'switch'], ['Switch 2', 'Switch 2', 'switch'], ['Xbox', 'Xbox', 'xbox'], ['Steam', 'Steam', 'steam']] as const;
+const everyTab = [['all', 'Todos'], ['Switch', 'Switch', 'switch'], ['Switch 2', 'Switch 2', 'switch'], ['Xbox', 'Xbox', 'xbox'], ['Steam', 'Steam', 'steam']] as const;
+const tabs = !onlyStore ? everyTab : onlyStore === 'Nintendo' ? [['Nintendo', 'Todos'], everyTab[1], everyTab[2]] as const : [];
 ---
 <section class="frame offers" id="ofertas" aria-labelledby="offers-title">
   <script id="offer-data" type="application/json" is:inline set:html={data}></script>
   <div class="offer-heading">
     <Title id="offers-title">
-      <Icon name={letter ? 'pad' : 'fire'} size={34} />{home && <Icon name="bell" size={30} />}
+      <Icon name={source ? 'pad' : 'fire'} size={34} />{home && <Icon name="bell" size={30} />}
       <span>{title}</span>
     </Title>
     {/* Na página inicial, os resultados aparecem enquanto a pessoa digita. Nas outras, a busca abre a página inicial. */}
@@ -65,10 +78,10 @@ const tabs = [['all', 'Todos'], ['Switch', 'Switch', 'switch'], ['Switch 2', 'Sw
     <button type="button" id="open-filters" class="filter-toggle" aria-haspopup="dialog" aria-controls="offer-filter-drawer">
       <Icon name="filter" size={15} />Filtros<b id="filter-count" hidden></b>
     </button>
-    <div class="console-tabs" role="group" aria-label="Plataforma">
+    {tabs.length > 0 && <div class="console-tabs" role="group" aria-label="Plataforma">
       {tabs.map(([value, label, icon]) => <button type="button" data-console={value}
-        aria-pressed={String(value === platform || (platform === 'Nintendo' && value.startsWith('Switch')))}>{icon && <Icon name={icon} size={15} />}{label}</button>)}
-    </div>
+        aria-pressed={String(value === platform || (!onlyStore && platform === 'Nintendo' && value.startsWith('Switch')))}>{icon && <Icon name={icon} size={15} />}{label}</button>)}
+    </div>}
   </div>
   <div class="offer-layout">
     <aside id="offer-sidebar" aria-label="Filtros de ofertas">
@@ -81,7 +94,7 @@ const tabs = [['all', 'Todos'], ['Switch', 'Switch', 'switch'], ['Switch 2', 'Sw
           <Icon name="sort" size={14} />
           <span aria-hidden="true">Ordenar:</span>
           <select id="sort" aria-label="Ordenar">
-            <option value="position">{letter ? 'De A a Z' : 'Destaques'}</option>
+            <option value="position">{order}</option>
             <option value="discount">Maior desconto</option>
             <option value="price">Menor preço</option>
             <option value="end">Termina antes</option>
@@ -107,7 +120,7 @@ const tabs = [['all', 'Todos'], ['Switch', 'Switch', 'switch'], ['Switch 2', 'Sw
       <div class="grid" id="grid">
         {first.map((game, i) => <OfferCard game={game} eager={i < 4} base={base} />)}
       </div>
-      <nav id="offer-pages" data-size={pageSize} aria-label="Páginas da lista" hidden>
+      <nav id="offer-pages" data-size={size} aria-label="Páginas da lista" hidden>
         <button type="button" id="previous-offers">Anterior</button>
         <ol id="page-numbers"></ol>
         <span id="offer-page" class="sr-only" aria-live="polite"></span>
@@ -158,7 +171,7 @@ const tabs = [['all', 'Todos'], ['Switch', 'Switch', 'switch'], ['Switch 2', 'Sw
     </div>
     <div class="filter-drawer-actions">
       <button type="button" id="clear-draft-filters">Limpar</button>
-      <button type="button" id="apply-filters">Ver {letter ? 'jogos' : 'ofertas'}</button>
+      <button type="button" id="apply-filters">Ver {source ? 'jogos' : 'ofertas'}</button>
     </div>
   </dialog>
 </section>

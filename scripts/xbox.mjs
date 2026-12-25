@@ -239,6 +239,8 @@ function productsOf(html, id) {
 
 /** A loja marca o State of Decay: YOSE como jogo em grupo pela internet, e ele é só para uma pessoa. */
 const wrongModes = new Set(['C4HXGZ1X0881']);
+/** E marca como cooperativo na mesma tela o Stick Fight, que é só de luta de um contra o outro. */
+const onlyVersus = new Set(['C135285K8B33']);
 
 /** O que só a página do produto diz: idiomas, jogadores, tamanho, estúdio e nota. */
 export function readFacts(html, id) {
@@ -251,9 +253,11 @@ export function readFacts(html, id) {
   const portuguese = speaks('pt-BR');
   const abilities = wrongModes.has(id) ? { SinglePlayer: '' } : product.capabilities ?? {};
   const limit = (...keys) => Math.max(0, ...keys.map(key => limitOf(abilities[key])));
-  const same = limit('XblLocalCoop', 'XblLocalMultiPlayer', 'SharedSplitScreen');
+  // O cooperativo não pode ter mais gente que o total no console. Quando a loja diz isso, vale o menor: o Terraria aceita 4, e não 8.
+  const [together, total] = [limitOf(abilities.XblLocalCoop), limitOf(abilities.XblLocalMultiPlayer)];
+  const same = total > 1 && together > total ? total : limit('XblLocalCoop', 'XblLocalMultiPlayer', 'SharedSplitScreen');
   const online = limit('XblOnlineCoop', 'XblOnlineMultiPlayer') || ('XboxLiveCrossGenMP' in abilities ? 1 : 0);
-  const coop = [...('XblLocalCoop' in abilities ? ['same'] : []), ...('XblOnlineCoop' in abilities ? ['online'] : [])];
+  const coop = [...('XblLocalCoop' in abilities && !onlyVersus.has(id) ? ['same'] : []), ...('XblOnlineCoop' in abilities ? ['online'] : [])];
   const cross = 'XblCrossPlatformMultiPlayer' in abilities || 'XblCrossPlatformCoop' in abilities;
   const style = Object.keys(xboxStyle).filter(key => key in abilities).map(key => xboxStyle[key]);
   // Em um pacote com jogos diferentes, o tamanho e o "um jogador" da página são de um deles, e não de todos.
@@ -268,7 +272,7 @@ export function readFacts(html, id) {
     ...('SinglePlayer' in abilities && !several && !same && !online && !cross && !company.test(product.description ?? '') && { alone: true }),
     ...(wrongModes.has(id) && { corrected: true }),
     ...(same && { same: same > 1 ? same : true }), ...(online && { online: online > 1 ? online : true }),
-    ...(coop.length && { coop }), ...(cross && { cross }),
+    ...(coop.length && { coop }), ...(coop.includes('same') && together > 1 && together < same && { coopSame: together }), ...(cross && { cross }),
     ...(developer?.trim() && { developer: developer.trim() }), ...(size > 0 && !several && { size }), ...(style.length && { style }),
     ...(count >= fewestRatings && score > 0 && { rating: { score, count } }), ...(square && { square }),
   };

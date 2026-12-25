@@ -58,13 +58,13 @@ test('os grupos do menu trazem todos os links, uma vez cada, na mesma ordem', ()
 test('o link para a vitrine usa os mesmos nomes e valores de filtro que ela lê', () => {
   const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
   const portal = read('../public/portal.js');
-  const groups = filterGroups({ genres: ['Ação'] });
+  const groups = filterGroups({ genres: ['Ação'], modes: [['tela', 'Na mesma tela']] });
   const label = (key, value) => groups.find(group => group.key === key).options.find(([option]) => option === value)?.[1];
   const themes = saleThemes(Object.fromEntries(history('-xbox', ['Ação'])));
   const search = slug => new URLSearchParams(find(themes, slug).search);
   assert.equal(search('xbox').get('console'), 'Xbox');
   assert.equal(search('xbox-acao').get('genero'), 'Ação');
-  assert.match(portal, /platform: 'console', discount: 'desconto', genre: 'genero'.*price: 'preco'/);
+  assert.match(portal, /platform: 'console', mode: 'modo', discount: 'desconto', genre: 'genero'.*price: 'preco'/);
   // A volta da ficha para a vitrine leva os mesmos nomes. Um filtro novo esquecido ali se perderia no caminho.
   const names = [...portal.match(/const filterParams = \{([^}]+)\}/)[1].matchAll(/'(\w+)'/g)].map(match => match[1]);
   const kept = [...read('../public/jogo.js').match(/for \(const name of \[([^\]]+)\]/)[1].matchAll(/'(\w+)'/g)].map(match => match[1]);

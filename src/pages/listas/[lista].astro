@@ -1,0 +1,48 @@
+---
+import Listas from '../../components/Listas.astro';
+import Perguntas from '../../components/Perguntas.astro';
+import Vitrine from '../../components/Vitrine.astro';
+import Portal from '../../layouts/Portal.astro';
+import { pageSize } from '../../lib/busca.js';
+import { pageLink } from '../../lib/enderecos.js';
+import { mostBest, playModes } from '../../lib/listas.js';
+import { getLists } from '../../lib/montar-listas';
+import { breadcrumbSchema, listSchema, siteTitle } from '../../lib/seo.js';
+import { oldestUpdate, updatedAt } from '../../lib/vitrine';
+
+export async function getStaticPaths() {
+  const lists = await getLists();
+  return lists.map(list => ({ params: { lista: list.slug }, props: { list, siblings: lists.filter(({ group }) => group === list.group) } }));
+}
+
+const { list, siblings } = Astro.props;
+const { path, heading, games, store, total, onSale } = list;
+const count = (value: number) => value.toLocaleString('pt-BR');
+// A lista dos cem melhores aparece inteira. As outras têm milhares de cartões e vão por páginas.
+const size = games.length <= mostBest ? mostBest : pageSize;
+---
+<Portal base="../../" seo={{ path, store, title: siteTitle(list.title), description: list.description,
+  schema: [breadcrumbSchema([['Listas de jogos', '/listas/'], [heading, path]]), listSchema(games.slice(0, size))] }}>
+  <Vitrine base="../../" title={heading} games={games} source={`listas/${list.slug}`} order={list.order} modes={list.modes} size={size} perStore={total < games.length} search={list.start} updatedAt={store ? updatedAt[store.key] : oldestUpdate}>
+    <Fragment slot="lead">
+      <p class="list-lead">{list.lead(count(total))}{onSale > 0 && <span data-on-sale>{` ${count(onSale)} ${onSale === 1 ? 'está' : 'estão'} em promoção agora.`}</span>}</p>
+      {list.modes && <div class="list-tabs" role="group" aria-label="Como jogar">
+        <button type="button" data-quick-mode="" aria-pressed="true">Todos</button>
+        {playModes.map(([value, label]) => <button type="button" data-quick-mode={value} aria-pressed="false">{label}</button>)}
+      </div>}
+      {siblings.length > 1 && <nav class="list-tabs" aria-label="Listas parecidas">
+        {siblings.map(({ path: other, short }) => <a href={pageLink('../../', other.slice(1))} aria-current={other === path ? 'page' : undefined}>{short}</a>)}
+      </nav>}
+    </Fragment>
+    {list.source && <Fragment slot="note">{' '}<a href={list.source.url} target="_blank" rel="noopener noreferrer">{list.source.text}</a>.</Fragment>}
+  </Vitrine>
+  <section class="frame about-list" aria-labelledby="sobre-a-lista">
+    <h2 id="sobre-a-lista">Antes de escolher</h2>
+    <Perguntas questions={list.questions} />
+  </section>
+  <Listas base="../../" current={path} />
+</Portal>
+<style>
+  .about-list { padding-bottom: 44px; }
+  .about-list h2 { margin: 0 0 16px; font-size: clamp(28px, 3vw, 36px); }
+</style>

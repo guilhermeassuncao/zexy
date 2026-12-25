@@ -107,6 +107,17 @@ test('o jogo que a loja do Xbox marca como em grupo por engano continua para uma
   assert.deepEqual([alone, online, coop, cross], [true, undefined, undefined, undefined]);
 });
 
+test('no Xbox, o cooperativo no sofá pode ser para menos gente que a disputa', () => {
+  const read = (coop, versus, id = '9NB8Z7TGS7LB') => {
+    const { same, coop: modes, coopSame } = xboxFacts(xboxPage({ capabilities: { XblLocalCoop: `Cooperação local do Xbox (2-${coop})`, XblLocalMultiPlayer: `Multijogador local (2-${versus})` } }).replaceAll('9NB8Z7TGS7LB', id), id);
+    return [same, modes, coopSame];
+  };
+  assert.deepEqual(read(2, 4), [4, ['same'], 2]);
+  assert.deepEqual(read(4, 4), [4, ['same'], undefined]);
+  assert.deepEqual(read(8, 4), [4, ['same'], undefined], 'o cooperativo não passa do total');
+  assert.deepEqual(read(4, 4, 'C135285K8B33'), [4, undefined, undefined], 'Stick Fight é só de luta');
+});
+
 test('"um jogador" cai quando outra loja cita um modo em grupo no mesmo jogo', () => {
   const facts = { id: '1', readAt: '2026-12-24', alone: true, size: 5 };
   assert.equal(agreed(facts, [undefined, { id: '2', readAt: '2026-12-24', online: true }]).alone, undefined);

@@ -65,8 +65,17 @@ export function compactOffers(offers, checkedAt, memberOffers = []) {
   };
 }
 
-/** Os jogos de uma letra, com a capa de todos: a lista é pequena e não precisa de blocos. */
-export const compactLetter = (games, checkedAt) => ({ ...compactOffers(games, checkedAt), covers: games.map(compactCover) });
+/**
+ * Uma lista própria, de uma letra ou de `listas.js`, com a capa de todos os jogos, sem blocos. A linha do cartão e os modos
+ * de jogar junto se repetem muito, e também viram posições.
+ */
+export function compactList(games, checkedAt) {
+  const notes = [...new Set(games.map(({ note }) => note))];
+  const modes = [...new Set(games.map(game => game.modes?.join('|')))];
+  return { ...compactOffers(games, checkedAt), covers: games.map(compactCover),
+    ...(notes.some(Boolean) && { notes, note: games.map(({ note }) => notes.indexOf(note)) }),
+    ...(modes.some(Boolean) && { modes: modes.map(list => list?.split('|') ?? []), mode: games.map(game => modes.indexOf(game.modes?.join('|'))) }) };
+}
 
 /**
  * Os jogos fora de promoção que têm ficha: posição no índice, nome, preço cheio em centavos, dia da consulta e capa.

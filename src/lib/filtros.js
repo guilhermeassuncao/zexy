@@ -1,9 +1,13 @@
 // Os filtros da vitrine, na ordem da tela. `param` é o nome no endereço, o mesmo que public/portal.js lê e grava.
 
-/** @param {{ genres?: string[], categories?: string[][], plans?: string[] }} lists as opções que mudam com as ofertas do dia */
-export const filterGroups = ({ genres = [], categories = [], plans = [] } = {}) => [
+/**
+ * @param {{ genres?: string[], categories?: string[][], plans?: string[], modes?: string[][], fullPrice?: boolean }} lists as opções que mudam
+ *   com as ofertas do dia; `modes` só vai na lista de jogar junto, e `fullPrice` diz que a lista traz jogos fora de promoção
+ */
+export const filterGroups = ({ genres = [], categories = [], plans = [], modes = [], fullPrice = false } = {}) => [
   { key: 'platform', param: 'console', label: 'Plataforma', options: [['all', 'Todas as plataformas'], ['Nintendo', 'Switch e Switch 2'], ['Switch', 'Nintendo Switch'], ['Switch 2', 'Nintendo Switch 2'], ['Xbox', 'Xbox'], ['Steam', 'PC (Steam)']] },
-  { key: 'discount', param: 'desconto', label: 'Desconto', options: [['', 'Qualquer desconto'], ['25', '25% ou mais'], ['50', '50% ou mais'], ['75', '75% ou mais'], ['90', '90% ou mais']] },
+  ...(modes.length ? [{ key: 'mode', param: 'modo', label: 'Como jogar', options: [['', 'De qualquer jeito'], ...modes] }] : []),
+  { key: 'discount', param: 'desconto', label: 'Desconto', options: [...(fullPrice ? [['', 'Com ou sem desconto'], ['1', 'Só em promoção']] : [['', 'Qualquer desconto']]), ['25', '25% ou mais'], ['50', '50% ou mais'], ['75', '75% ou mais'], ['90', '90% ou mais']] },
   { key: 'genre', param: 'genero', label: 'Gênero', options: [['', 'Todos os gêneros'], ...genres.map(genre => [genre, genre])] },
   { key: 'plan', param: 'assinatura', label: 'Assinatura no Xbox', options: [['', 'Todos os jogos'], ...plans.map(plan => [plan, plan])] },
   { key: 'category', param: 'tipo', label: 'Tipo de produto', options: [['', 'Todos os tipos'], ...categories] },
