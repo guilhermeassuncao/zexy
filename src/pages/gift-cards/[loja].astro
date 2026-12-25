@@ -1,0 +1,213 @@
+---
+import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import '../../styles/gift-card.css';
+import back from '../../assets/cartoes/carteira-fundo.webp';
+import front from '../../assets/cartoes/carteira-frente.webp';
+import bag from '../../assets/cartoes/sacola.webp';
+import coin from '../../assets/cartoes/moeda.webp';
+import Cartao from '../../components/cartoes/Cartao.astro';
+import Icon from '../../components/Icon.astro';
+import Icones from '../../components/Icones.astro';
+import ListaPromocoes from '../../components/ListaPromocoes.astro';
+import Rodape from '../../components/Rodape.astro';
+import Seo from '../../components/Seo.astro';
+import Topo from '../../components/Topo.astro';
+import { giftCards } from '../../lib/cartoes';
+import { artOf, smallScenery } from '../../lib/cartoes/artes';
+import type { GiftCard } from '../../lib/cartoes/tipos';
+import { summaryKey } from '../../lib/detalhes.js';
+import { stores } from '../../lib/lojas.js';
+import { breadcrumbSchema } from '../../lib/seo.js';
+import { basket, bestShops, cardsText, money } from '../../lib/troco.js';
+import { versioned } from '../../lib/versao.js';
+import { getOffers } from '../../lib/vitrine';
+
+// A página de um gift card. O texto vem de src/lib/cartoes/, e os jogos que cabem no cartão, das ofertas do dia.
+export const getStaticPaths = () => giftCards.map(card => ({ params: { loja: card.slug }, props: { card } }));
+interface Props { card: GiftCard }
+const { card } = Astro.props;
+const path = `/gift-cards/${card.slug}/`;
+const scenery = artOf('cenario', card.slug);
+const of = card.slug === 'xbox' ? 'do' : 'da';
+const store = Object.values(stores).find(({ platforms }) => platforms.includes(card.platforms[0]));
+const checked = card.checkedOn.split('-').reverse().join('/');
+// Fica de fora o jogo que sai de promoção antes da próxima coleta: a conta da cesta não pode mudar no meio do dia.
+const soon = Date.now() + 30 * 3600_000;
+const pool = [...Map.groupBy((await getOffers()).filter(game => card.platforms.includes(game.platform) && game.category === 'game'
+  && game.price >= 5 && Date.parse(game.endsAt) > soon), game => summaryKey(game.title)).values()].map(([first]) => first);
+const choices = card.spend.plans ? card.spend.plans.map((plan, index) => {
+  const value = card.spend.values[index];
+  return { value, plan, games: null, ends: null, name: `${plan.time} de PS Plus por ${money.format(plan.price)}`, text: `Cartão de ${money.format(value).replace(',00', '')}. Sobram ${money.format(value - plan.price)}` };
+}) : card.spend.values.flatMap(value => {
+  const games = basket(pool, value);
+  if (!games) return [];
+  const spent = games.reduce((sum, game) => sum + game.price, 0);
+  return [{ value, plan: null, games, ends: Math.min(...games.map(game => Date.parse(game.endsAt))), name: `${card.spend.unit ?? 'Cartão'} de ${money.format(value).replace(',00', '')}`,
+    text: `Quatro jogos por ${money.format(spent)}. Sobram ${money.format(value - spent)}` }];
+});
+const picks = card.sum.picks?.map(([name, price]) => ({ name, price, ends: null })) ?? pool.filter(game => game.price >= 20).slice(0, 4).map(game => ({ name: game.title, price: game.price, ends: Date.parse(game.endsAt) }));
+const firstPrice = picks[0]?.price ?? 99.9;
+const counted = card.shops.list.filter(shop => !shop.forFriend);
+const answers = bestShops(firstPrice, counted);
+const others = await Promise.all(giftCards.filter(other => other !== card).map(async other => ({ ...other, scenery: await smallScenery(other.slug) })));
+const range = (values: number[]) => [values[0], values.at(-1)!];
+const list = new Intl.ListFormat('pt-BR');
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#100b1d" />
+  <Seo path={path} store={store} image={`/midia/gift-card-${card.slug}.jpg`} imageAlt={`Desenho em pixel art de um gift card ${of} ${card.name}`} title={card.seo.title} description={card.seo.description} schema={breadcrumbSchema([['Gift cards', '/gift-cards/'], [card.name, path]])} />
+  <Icones />
+  <link rel="preload" as="image" href={scenery} />
+  <link rel="stylesheet" href={`../../${versioned('portal.css')}`} is:inline />
+  <style is:inline set:html={`
+    @font-face{font-family:Arcade;src:url("${arcade}") format("woff2");font-display:swap}
+    @font-face{font-family:Space;src:url("${space}") format("woff2");font-weight:300 700;font-display:swap}
+  `} />
+</head>
+<body class={`pagina-console pagina-cartao cartao-${card.slug}`}>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <Topo><a href="#lojas">Onde comprar</a></Topo>
+  <main id="conteudo" style={`--cenario:url("${scenery}")`}>
+    <section class="capa" aria-labelledby="titulo">
+      <div class="frame">
+        <div class="capa-texto">
+          <h1 id="titulo">Gift card <em>{card.name}</em></h1>
+          <p>{card.answer}</p>
+        </div>
+        <div class="capa-arte" aria-hidden="true"><div class="float leque" data-valores={card.faces.join()}>
+          {[2, 1, 0].map(index => <Cartao slug={card.slug} name={card.name} value={card.faces[index]} class={`leque-${index}`} eager />)}
+          <i></i><i></i><i></i><i></i>
+        </div></div>
+        <div class="capa-preco">
+          <p>{card.price[0]} <strong>{card.price[1]}</strong><small>{card.price[2]}</small></p>
+          <div class="acoes"><a class="primary" href="#lojas">Onde comprar <Icon name="down" size={18} /></a><a class="botao" href="#resgatar">Como usar</a></div>
+        </div>
+      </div>
+      <button id="pausar" class="so-com-roteiro" type="button" aria-label="Pausar animações" title="Pausar animações"><Icon name="pause" size={16} /><Icon name="play" size={16} /></button>
+    </section>
+    <dl class="frame resumo">{card.facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+
+    {choices.length > 0 && <section id="compras" class="frame bloco">
+      <div class="lado-a-lado">
+        <div>
+          <h2><Icon name="bag" size={36} /><span>{card.spend.title}</span></h2>
+          <p class="chamada">{card.spend.text}</p>
+          <div class="modos" role="group" aria-label={card.spend.plans ? 'Tempo de PS Plus' : 'Valor do cartão'}>
+            {choices.map(({ value, name, text, ends }, index) => <button type="button" aria-pressed={index === 0 ? 'true' : 'false'} data-valor={value} data-vence={ends} disabled>
+              <Cartao slug={card.slug} name={card.name} value={value} /><span><strong>{name}</strong>{text}</span>
+            </button>)}
+          </div>
+        </div>
+        <div class="palco" aria-hidden="true">
+          <img class="carteira" src={back.src} alt="" width={back.width} height={back.height} loading="lazy" draggable="false" />
+          <Cartao slug={card.slug} name={card.name} value={choices[0].value} class="entra" />
+          <img class="carteira" src={front.src} alt="" width={front.width} height={front.height} loading="lazy" draggable="false" />
+          {[0, 1, 2].map(() => <img class="moeda" src={coin.src} alt="" width={coin.width} height={coin.height} loading="lazy" draggable="false" />)}
+          {choices.map(({ games, plan }, index) => <div class="saida" hidden={index > 0}>
+            {games?.map(game => <img src={game.smallCover.replace(/^\.\//, '/')} alt="" width="384" height="216" loading="lazy" draggable="false" />)}
+            {plan && <span class="prazo"><b>{plan.time}</b>PS Plus Essential</span>}
+          </div>)}
+        </div>
+      </div>
+      {choices.map(({ games, name }, index) => games && <div class="cesta" hidden={index > 0}>
+        <h3>Quatro jogos para o {name.charAt(0).toLowerCase() + name.slice(1)}</h3>
+        <ListaPromocoes games={games} />
+      </div>)}
+      <p class="aviso mais-caixas"><a href={card.spend.link[1]}>{card.spend.link[0]}</a><span>{card.spend.note}</span></p>
+    </section>}
+
+    <div class="faixa vitrine-console"><section id="lojas" class="frame bloco">
+      <h2><Icon name="star" size={36} /><span>Onde comprar</span></h2>
+      <p class="chamada">{card.shops.text}</p>
+      <ul class="lojas" data-quantas={card.shops.list.length}>
+        {card.shops.list.map(shop => <li class:list={{ oficial: shop.official }}>
+          <div class="loja-arte" aria-hidden="true">{shop.forFriend ? <><img src={bag.src} alt="" width={bag.width} height={bag.height} loading="lazy" /><Cartao slug={card.slug} name={card.name} value={shop.values.at(-1)!} /></>
+            : range(shop.values).reverse().map(value => <Cartao slug={card.slug} name={card.name} value={value} />)}</div>
+          <div class="loja-texto">
+            <h3>{shop.name}</h3>
+            <p class="confianca"><Icon name="star" size={15} />{shop.trust}</p>
+            <dl>
+              <div><dt>Valores</dt><dd>R$&nbsp;{list.format(shop.values.map(value => value.toLocaleString('pt-BR')))}</dd></div>
+              {shop.pay && <div><dt>Pagamento</dt><dd>{shop.pay}</dd></div>}
+              <div><dt>Entrega</dt><dd>{shop.code}</dd></div>
+              <div><dt>Devolução</dt><dd>{shop.refund}</dd></div>
+            </dl>
+            <a class="primary" href={shop.url} target="_blank" rel="noopener noreferrer">{shop.button ?? `Ver na ${shop.name}`} <Icon name="link" size={17} /></a>
+          </div>
+        </li>)}
+      </ul>
+      <p class="dica"><Icon name="search" /><span>{card.shops.note}</span></p>
+      <p class="aviso">Valores e regras vistos em {checked}. O estoque muda: confira na loja. O Zexy não vende cartão e não ganha comissão por estes links.</p>
+    </section></div>
+
+    <section id="conta" class="frame bloco lado-a-lado">
+      <div>
+        <h2><Icon name="copy" size={34} /><span>{card.sum.title ?? 'Qual cartão comprar'}</span></h2>
+        <p class="chamada">{card.sum.text}</p>
+        <div class="atalhos so-com-roteiro" role="group" aria-label="Preços prontos">
+          {picks.map(({ name, price, ends }, index) => <button type="button" aria-pressed={index === 0 ? 'true' : 'false'} data-preco={price} data-vence={ends}><span>{name}</span><b>{money.format(price)}</b></button>)}
+        </div>
+        <p class="aviso">{card.sum.note}</p>
+      </div>
+      <form class="quadro calculadora" data-lojas={JSON.stringify(counted.map(({ name, values }) => ({ name, values })))}>
+        <div>
+          <div class="campos so-com-roteiro">
+            <label>Preço, em reais<input name="preco" type="text" inputmode="decimal" autocomplete="off" value={firstPrice.toFixed(2).replace('.', ',')} /></label>
+            <label>Já tenho de saldo<input name="saldo" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" /></label>
+          </div>
+          <h3 data-titulo>Para pagar {money.format(firstPrice)}{card.sum.picks && <noscript> ({picks[0].name})</noscript>}</h3>
+          <ol data-contas>{answers.map(({ shop, cards, left }) => <li><span>{shop.name}</span><b>{cardsText(cards)}</b><small>{left ? `Sobram ${money.format(left)}` : 'Não sobra nada'}</small></li>)}</ol>
+          <p class="sr-only" role="status" data-aviso></p>
+        </div>
+      </form>
+    </section>
+
+    <div class="faixa"><section id="resgatar" class="frame bloco">
+      <h2><Icon name="download" size={36} /><span>Como usar o código</span></h2>
+      <p class="chamada">{card.redeem.text}</p>
+      <div class="caminhos">{card.redeem.ways.map(({ title, steps }) => <article><h3>{title}</h3><ol>{steps.map(step => <li>{step}</li>)}</ol></article>)}</div>
+      <p class="dica"><Icon name="search" /><span>{card.redeem.tip}</span></p>
+    </section></div>
+
+    <section id="balanco" class="frame bloco">
+      <h2><Icon name="chart" size={36} /><span>Quando vale a pena</span></h2>
+      <div class="duas vale">
+        <article class="pros perfis"><div class="sim"><h3>Compre se…</h3><ul>{card.yes.map(text => <li>{text}</li>)}</ul></div></article>
+        <article class="contras perfis"><div class="nao"><h3>Não precisa se…</h3><ul>{card.no.map(text => <li>{text}</li>)}</ul></div></article>
+      </div>
+    </section>
+
+    <section id="cuidados" class="frame bloco">
+      <h2><Icon name="search" size={36} /><span>Para não perder dinheiro</span></h2>
+      <ol class="cuidados">{card.care.map(([title, text]) => <li><strong>{title}</strong>{text}</li>)}</ol>
+    </section>
+
+    <section id="duvidas" class="frame bloco">
+      <h2><Icon name="chat" size={36} /><span>Perguntas frequentes</span></h2>
+      <div class="perguntas">{card.questions.map(([question, answer]) => <details><summary>{question}<Icon name="chevron" size={16} /></summary><p>{answer}</p></details>)}</div>
+      <details class="fontes">
+        <summary>De onde vieram as informações<Icon name="chevron" size={16} /></summary>
+        <p>Tudo foi conferido em {checked}. O Zexy Games é independente e não é {of} {card.short}. Os desenhos são nossos e não copiam o cartão de verdade.</p>
+        <ul>{card.sources.map(([name, url]) => <li><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></li>)}</ul>
+      </details>
+    </section>
+
+    <div class="faixa"><section id="outros" class="frame bloco">
+      <h2><Icon name="card" size={36} /><span>Outros gift cards</span></h2>
+      <ul class="familia-cartoes tres">{others.map(other => <li><a href={`../${other.slug}/`} style={`--cenario-cartao:url("${other.scenery}")`}>
+        <span class="loja-arte"><Cartao slug={other.slug} name={other.name} value={other.faces[0]} /></span><span class="nome">{other.short}<small>{other.price[1]}</small></span>
+      </a></li>)}</ul>
+      <p class="aviso mais-caixas"><a href="../#tabela">Comparar os quatro gift cards</a>{card.links.map(([label, url]) => <a href={url}>{label}</a>)}</p>
+    </section></div>
+  </main>
+  <Rodape base="../../" />
+  <script>
+    import '../../scripts/gift-card.js';
+  </script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import catalogue from '../data/offers.json';
+import { giftCards } from '../lib/cartoes';
 import { collections } from '../lib/colecoes';
 import { editions } from '../lib/edicoes';
 import { guides } from '../lib/guias';
@@ -18,6 +19,7 @@ export const GET: APIRoute = async ({ site }) => {
     ['/consoles/'], ...guides.map((guide): [string] => [`/consoles/${guide.slug}/`]),
     ['/listas/', checkedAt], ...lists.map(({ path, store }): [string, number] => [path, store ? collected[store.key] : checkedAt]),
     ...(await getSeries()).map(({ path, store }): [string, number] => [path, store ? collected[store.key] : checkedAt]),
+    ['/gift-cards/'], ...giftCards.map((card): [string] => [`/gift-cards/${card.slug}/`]),
     ...saleThemes(editions).map(({ path, store }): [string, number] => [path, collected[store.key]]),
     ...byInitial(editions).map(([initial, games]): [string, number] => [
       `/catalogo/${initial}/`, Math.max(...games.map(({ slug }) => editions[slug].prices[0][0]))]),

@@ -15,15 +15,6 @@
 .escolha-consoles .preco strong { font-size: 25px; letter-spacing: -.04em; color: var(--lime) }
 .escolha-consoles .botao { margin-top: 14px; padding: 0 8px }
 
-.rolagem { overflow-x: auto; border: 1px solid var(--card-line); border-radius: 13px; background: var(--panel); box-shadow: 0 4px #080511 }
-.rolagem table { width: 100%; min-width: 860px; border-collapse: collapse; text-align: left; font-size: 16px; line-height: 1.4 }
-.rolagem :is(th, td) { padding: 15px 18px; vertical-align: top }
-.rolagem thead > tr > * { border-bottom: 2px solid #6d4c98 }
-.rolagem thead th { font: 400 27px/1 var(--arcade); color: var(--lime) }
-.rolagem tbody th { width: 17%; color: #d5b2ff }
-.rolagem tbody tr + tr > * { border-top: 1px solid var(--rule) }
-.rolagem td { color: #e6ddf4 }
-
 @media (max-width: 1100px) { .escolha-consoles { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) } }
 @media (max-width: 760px) {
   .escolha-consoles { grid-template-columns: minmax(0, 1fr); gap: 14px }
@@ -36,7 +27,4 @@
   .escolha-consoles .para { margin: 6px 0 8px; font-size: 14px }
   .escolha-consoles .preco strong { font-size: 22px }
   .escolha-consoles .botao { min-height: 46px; margin-top: 10px }
-  .rolagem :is(th, td) { padding: 12px 14px }
-  .rolagem table { min-width: 780px; font-size: 15px }
-  .rolagem :is(tbody th, thead td) { position: sticky; left: 0; width: 118px; background: #21152f }
 }

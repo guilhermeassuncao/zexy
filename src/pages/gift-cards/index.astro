@@ -1,0 +1,107 @@
+---
+import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import '../../styles/gift-card.css';
+import '../../styles/tabela.css';
+import bag from '../../assets/cartoes/sacola.webp';
+import Cartao from '../../components/cartoes/Cartao.astro';
+import Icon from '../../components/Icon.astro';
+import Icones from '../../components/Icones.astro';
+import Rodape from '../../components/Rodape.astro';
+import Seo from '../../components/Seo.astro';
+import Topo from '../../components/Topo.astro';
+import { giftCards } from '../../lib/cartoes';
+import { artOf, smallScenery } from '../../lib/cartoes/artes';
+import { breadcrumbSchema } from '../../lib/seo.js';
+import { versioned } from '../../lib/versao.js';
+
+// A porta de entrada das páginas de gift card. O texto de cada marca vem de src/lib/cartoes/.
+const scenery = artOf('cenario', 'nintendo');
+const cards = await Promise.all(giftCards.map(async card => ({ ...card, scenery: await smallScenery(card.slug) })));
+const texts: Record<string, string> = {
+  nintendo: 'Para comprar na eShop do Switch e do Switch 2 e assinar o Switch Online.',
+  playstation: 'Para comprar jogos digitais de PS5 e PS4 e assinar o PS Plus.',
+  xbox: 'Para comprar jogos no console e no PC e assinar o Game Pass.',
+  steam: 'Para jogos de PC. A própria Steam vende o saldo e aceita Pix.',
+};
+const table: [string, ...string[]][] = [
+  ['Valores', ...giftCards.map(card => card.price[1])],
+  ['Onde usar', 'Switch e Switch\u00a02', 'PS5 e PS4', 'Xbox e PC', 'PC'],
+  ['Assinatura que ele paga', 'Switch Online', 'PS Plus', 'Game Pass', 'A Steam não tem uma'],
+  ['Código', '16 caracteres', '12 caracteres', '25 caracteres', 'Só no cartão de loja'],
+  ['O saldo vence?', 'Não', 'Não achamos prazo', 'Não', 'Não achamos prazo'],
+  ['Cartão de outro país', 'Não entra', 'Não entra', 'Não entra', 'Pode ser recusado'],
+];
+const checked = giftCards.map(({ checkedOn }) => checkedOn).sort()[0].split('-').reverse().join('/');
+const title = 'Gift card de jogos: valores e onde comprar | Zexy Games';
+const description = 'Gift card da Nintendo, PlayStation, Xbox e Steam: veja os valores, as lojas que vendem pelo preço certo, como usar o código e como fugir dos golpes.';
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#100b1d" />
+  <Seo path="/gift-cards/" image="/midia/gift-cards.jpg" imageAlt="Desenho em pixel art de quatro gift cards: Nintendo, PlayStation, Xbox e Steam" title={title} description={description} schema={breadcrumbSchema([['Gift cards', '/gift-cards/']])} />
+  <Icones />
+  <link rel="preload" as="image" href={scenery} />
+  <link rel="stylesheet" href={`../${versioned('portal.css')}`} is:inline />
+  <style is:inline set:html={`
+    @font-face{font-family:Arcade;src:url("${arcade}") format("woff2");font-display:swap}
+    @font-face{font-family:Space;src:url("${space}") format("woff2");font-weight:300 700;font-display:swap}
+  `} />
+</head>
+<body class="pagina-console pagina-cartao">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <Topo><a href="#cartoes">Ver cartões</a></Topo>
+  <main id="conteudo" style={`--cenario:url("${scenery}")`}>
+    <section class="capa" aria-labelledby="titulo">
+      <div class="frame">
+        <div class="capa-texto">
+          <h1 id="titulo">Gift card <em>de jogos</em></h1>
+          <p>Ele vira saldo na loja do seu videogame. Serve para pagar com Pix, dar de presente ou pôr um limite no gasto.</p>
+        </div>
+        <div class="capa-arte" aria-hidden="true"><div class="float mao">
+          <img src={bag.src} alt="" width={bag.width} height={bag.height} />
+          {giftCards.map(card => <Cartao slug={card.slug} name={card.name} value={card.faces[0]} eager />)}
+          <i></i><i></i><i></i><i></i>
+        </div></div>
+        <div class="capa-preco"><div class="acoes"><a class="primary" href="#cartoes">Ver os quatro <Icon name="down" size={18} /></a><a class="botao" href="#tabela">Comparar</a></div></div>
+      </div>
+      <button id="pausar" class="so-com-roteiro" type="button" aria-label="Pausar animações" title="Pausar animações"><Icon name="pause" size={16} /><Icon name="play" size={16} /></button>
+    </section>
+
+    <section id="cartoes" class="frame bloco" style="--cor: var(--lime)">
+      <h2><Icon name="card" size={36} /><span>Escolha o seu</span></h2>
+      <p class="chamada">Em cada página você vê onde comprar, como usar o código e o que cabe no cartão hoje.</p>
+      <ul class="familia-cartoes">{cards.map(card => <li><a href={`${card.slug}/`} style={`--cenario-cartao:url("${card.scenery}")`}>
+        <span class="loja-arte"><Cartao slug={card.slug} name={card.name} value={card.faces[0]} /></span>
+        <span class="nome">{card.short}<small>{card.price[1]}</small></span><span class="para">{texts[card.slug]}</span>
+      </a></li>)}</ul>
+    </section>
+
+    <div class="faixa"><section id="tabela" class="frame bloco" style="--cor: #ffd34a">
+      <h2><Icon name="chart" size={36} /><span>Os quatro lado a lado</span></h2>
+      <p class="chamada">O cartão de uma marca não serve em outra. Confira antes de comprar, principalmente se for presente.</p>
+      <div class="rolagem" tabindex="0" role="region" aria-label="Tabela que compara os quatro gift cards"><table>
+        <thead><tr><td></td>{giftCards.map(({ short }) => <th scope="col">{short}</th>)}</tr></thead>
+        <tbody>{table.map(([label, ...values]) => <tr><th scope="row">{label}</th>{values.map(value => <td>{value}</td>)}</tr>)}</tbody>
+      </table></div>
+      <p class="aviso">Informações conferidas em {checked}. As fontes estão no fim de cada página.</p>
+    </section></div>
+
+    <section id="cuidados" class="frame bloco">
+      <h2><Icon name="search" size={36} /><span>Antes de comprar</span></h2>
+      <ol class="cuidados">
+        <li><strong>O preço certo é o valor do cartão</strong>Um cartão de R$&nbsp;100 custa R$&nbsp;100. Se a loja cobra mais, procure outra. Preço muito abaixo pede cuidado.</li>
+        <li><strong>Veja se é do Brasil</strong>O anúncio precisa dizer que o cartão é em reais. O de outro país pode não entrar na sua conta.</li>
+        <li><strong>Ninguém cobra com gift card</strong>Dívida, frete, imposto ou prêmio que se paga com cartão-presente é golpe.</li>
+      </ol>
+    </section>
+  </main>
+  <Rodape base="../" />
+  <script>
+    import '../../scripts/cenas.js';
+  </script>
+</body>
+</html>

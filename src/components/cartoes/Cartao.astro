@@ -1,0 +1,12 @@
+---
+import { artOf } from '../../lib/cartoes/artes';
+
+// O desenho do cartão-presente, com o nome e o valor por cima. É só enfeite: quem lê com leitor de tela ouve o texto da página.
+interface Props { slug: string; name: string; value: number; class?: string; /** Já aparece na primeira tela. */ eager?: boolean }
+const { slug, name, value, class: extra, eager = false } = Astro.props;
+---
+<span class:list={['gift', extra]} aria-hidden="true">
+  <img src={artOf('cartao', slug)} alt="" width="720" height="450" loading={eager ? 'eager' : 'lazy'} draggable="false" />
+  <small>{name}</small>
+  <b class:list={{ longo: value >= 1000 }}><span>R$</span><i data-face>{value.toLocaleString('pt-BR')}</i></b>
+</span>

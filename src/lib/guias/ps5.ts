@@ -163,6 +163,7 @@ export const guide = consoleGuide({
   sources: [
     ['PlayStation: modelos de PS5 e fim dos discos novos', 'https://www.playstation.com/pt-br/ps5/buy-now/'],
     ['PlayStation: preço sugerido no Brasil', 'https://blog.br.playstation.com/2026/03/27/mudancas-de-preco-para-o-console-ps5-ps5-pro-e-o-reprodutor-remoto-playstation-portal/'],
+    ['Exame: preços do PS Plus em maio de 2026', 'https://exame.com/pop/playstation-plus-veja-quanto-os-planos-vao-custar-no-brasil-apos-aumentos-da-sony/'],
     ['PlayStation: aplicativo para os pais', 'https://blog.br.playstation.com/2025/09/10/apresentamos-o-aplicativo-playstation-family-para-controles-parentais-e-gerenciamento-da-familia/'],
     ['PlayStation: ficha técnica do PS5', 'https://blog.playstation.com/2023/10/10/new-look-for-ps5-console-this-holiday-season/'],
     ['PlayStation: TV, controles, apps e jogos de PS4', 'https://blog.br.playstation.com/2020/11/09/ps5-o-faq-definitivo/'],

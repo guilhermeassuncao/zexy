@@ -2,6 +2,7 @@
 import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
 import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
 import '../../styles/consoles.css';
+import '../../styles/tabela.css';
 import family from '../../assets/consoles/lista/familia.webp';
 import scenery from '../../assets/consoles/ps5/cenario.webp';
 import Icon from '../../components/Icon.astro';
@@ -67,6 +68,7 @@ const description = 'Compare Switch 2, Switch, PS5, Xbox Series X e Series S: pa
         <div class="capa-arte"><div class="float"><img class="familia" src={family.src} alt="" width={family.width} height={family.height} /></div><p class="familia-nota">Os cinco na mesma escala</p></div>
         <div class="capa-preco"><div class="acoes"><a class="primary" href="#consoles">Ver os cinco <Icon name="down" size={18} /></a><a class="botao" href="#tabela">Comparar na tabela</a></div></div>
       </div>
+      <button id="pausar" class="so-com-roteiro" type="button" aria-label="Pausar animações" title="Pausar animações"><Icon name="pause" size={16} /><Icon name="play" size={16} /></button>
     </section>
 
     <section id="consoles" class="frame bloco" style="--cor: var(--lime)">
@@ -84,6 +86,7 @@ const description = 'Compare Switch 2, Switch, PS5, Xbox Series X e Series S: pa
         </li>)}
       </ul>
       <p class="aviso">Preços sem frete, só de console novo. As ofertas são de lojas de confiança na Shopee e mudam todo dia.</p>
+      <p class="aviso mais-caixas"><a href="../gift-cards/">Gift cards: valores e onde comprar</a></p>
     </section>
 
     <div class="faixa"><section id="tabela" class="frame bloco" style="--cor: #ffd34a">
@@ -98,6 +101,7 @@ const description = 'Compare Switch 2, Switch, PS5, Xbox Series X e Series S: pa
   </main>
   <Rodape base="../" />
   <script>
+    import '../../scripts/cenas.js';
     import { showCurrentOffers } from '../../scripts/ofertas.js';
     showCurrentOffers();
     setInterval(showCurrentOffers, 60000);

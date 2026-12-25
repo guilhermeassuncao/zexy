@@ -182,6 +182,7 @@ label.gasto:hover b { color: var(--lime) }
 @media (max-width: 860px) {
   .lado-a-lado, .lado-a-lado.arte-primeiro, .perguntas { grid-template-columns: minmax(0, 1fr) }
   .fontes ul { columns: 1 }
+  .fontes a { min-height: 44px }
 }
 @media (max-width: 760px) {
   :where(.pagina-console main) p { font-size: 16px }

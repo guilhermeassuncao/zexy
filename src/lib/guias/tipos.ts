@@ -56,7 +56,7 @@ export interface ConsoleGuide {
 }
 
 /** Prende o "R$" ao número, para o preço nunca quebrar no meio da linha. */
-const glue = (value: unknown): unknown => typeof value === 'string' ? value.replaceAll('R$ ', 'R$\u00a0')
+export const glue = (value: unknown): unknown => typeof value === 'string' ? value.replaceAll('R$ ', 'R$\u00a0')
   : Array.isArray(value) ? value.map(glue)
   : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).map(([key, item]) => [key, glue(item)])) : value;
 
