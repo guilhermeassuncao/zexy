@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import { assetLink, pageLink } from '../lib/enderecos.js';
 import { storeOf } from '../lib/lojas.js';
-import type { SeriesGame } from '../lib/series';
+import { storyTime, type SeriesGame } from '../lib/series';
 
 // Um jogo da série, com o preço em cada plataforma e a caixa mais barata da Shopee. Cada linha leva à ficha do jogo.
 interface Props { game: SeriesGame; base?: string; /** Por que começar por este. */ why?: string; /** Troca o texto do jogo pelo motivo. */ text?: string; eager?: boolean;
@@ -22,7 +22,7 @@ const page = (slug: string) => pageLink(base, `jogos/${slug}/`);
   </a>
   <div class="serie-body">
     <h3><a href={page(game.slug)}>{game.name}</a></h3>
-    {!why && (edition || game.when) && <p class="serie-facts">{edition && <span>{edition}</span>}{game.when && <span>A história se passa em {game.when}</span>}</p>}
+    {!why && (edition || game.when) && <p class="serie-facts">{edition && <span>{edition}</span>}{game.when && <span>A história se passa {storyTime(game.when)}</span>}</p>}
     <p>{text}</p>
     <ul>
       {game.versions.map(({ slug, platform, price, regularPrice, discount, endsAt, preorder }) => {

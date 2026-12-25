@@ -5,7 +5,7 @@ import Listas from '../../components/Listas.astro';
 import Perguntas from '../../components/Perguntas.astro';
 import Guia from '../../layouts/Guia.astro';
 import { listSchema } from '../../lib/seo.js';
-import { getSeries } from '../../lib/series';
+import { getSeries, storyTime } from '../../lib/series';
 import checked from '../../data/listas.json';
 import { oldestUpdate, updatedAt } from '../../lib/vitrine';
 
@@ -20,9 +20,8 @@ const all = [...games, ...packs];
 const inStory = games.filter(({ story }) => story !== null).sort((a, b) => a.story! - b.story! || a.year - b.year);
 // Com até três jogos, todos já aparecem na primeira tela: a parte de por onde começar só repetiria os cartões.
 const short = all.length <= 3;
-const hasStory = inStory.length > 0 && !short;
-// A troca de ordem só aparece quando ela muda alguma coisa.
-const reordered = hasStory && inStory.some((game, index) => game !== games.filter(({ story }) => story !== null)[index]);
+// A ordem da história só aparece quando ela é diferente da ordem dos cartões.
+const reordered = !short && inStory.some((game, index) => game !== games.filter(({ story }) => story !== null)[index]);
 const checkedOn = checked.conferidoEm.split('-').reverse().join('/');
 ---
 <Guia wide path={path} store={store} title={title} description={description} heading={heading} kicker="Séries de jogos" updatedAt={store ? updatedAt[store.key] : oldestUpdate}
@@ -50,9 +49,9 @@ const checkedOn = checked.conferidoEm.split('-').reverse().join('/');
       {all.map((game, position) => <li data-release={position} data-story={game.story ?? undefined} data-group={game.group ?? undefined}><CartaoSerie game={game} arrival={Boolean(groups)} eager={short} /></li>)}
     </ol>
   </section>
-  {hasStory && <section aria-labelledby="historia">
+  {reordered && <section aria-labelledby="historia">
     <h2 id="historia"><Icon name="clock" size={26} />A ordem da história, em resumo</h2>
-    <ol class="story">{inStory.map(({ name, slug, when, year }) => <li><a href={`../../jogos/${slug}/index.html`}>{name}</a> <small>{when ? `se passa em ${when}` : `lançado em ${year}`}</small></li>)}</ol>
+    <ol class="story">{inStory.map(({ name, slug, when, year }) => <li><a href={`../../jogos/${slug}/index.html`}>{name}</a> <small>{when ? `se passa ${storyTime(when)}` : `lançado em ${year}`}</small></li>)}</ol>
   </section>}
   {missing.length > 0 && <p class="missing">Também fazem parte da série, mas não estão à venda nas lojas que o Zexy acompanha: {new Intl.ListFormat('pt-BR').format(missing)}.</p>}
 

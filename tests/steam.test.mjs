@@ -34,10 +34,17 @@ test('deixa de fora o que não serve para a vitrine', () => {
     'fora da loja': item({ visible: false }),
     'só em conjunto da loja': item({}, { packageid: undefined, bundleid: 9 }),
     'só em pacote com outros jogos': item({}, { included_game_count: 3 }),
+    'só as moedas do jogo': item({}, { included_game_count: 0, purchase_option_name: '200 CP' }),
     'só por mensalidade': item({}, { recurrence_info: { renewal_price_in_cents: '4894' } }),
     'sem venda': item({ best_purchase_option: undefined }),
   };
   for (const [reason, game] of Object.entries(refused)) assert.equal(readDeal(game, now), null, reason);
+});
+
+test('aceita o jogo em que a loja conta zero jogos no pacote, como os Call of Duty novos', () => {
+  const coins = option({ included_game_count: 0, purchase_option_name: '200 CP', final_price_in_cents: '1120', formatted_final_price: 'R$ 11,20' });
+  const game = option({ included_game_count: 0, purchase_option_name: 'Cuphead™' });
+  assert.equal(readDeal(item({ best_purchase_option: coins, purchase_options: [coins, game] }), now).price, 34.93);
 });
 
 test('a capa é a de sempre, e não a arte da campanha', () => {

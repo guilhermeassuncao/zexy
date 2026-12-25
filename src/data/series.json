@@ -1,4 +1,135 @@
 {
+ "gta": {
+  "resposta": "Hoje você escolhe entre a trilogia, que reúne GTA III, Vice City e San Andreas, GTA IV, GTA V e GTA VI. Comece por GTA V, que tem legendas em português, história que se entende sozinha e o GTA Online incluído. No Switch, só existe a trilogia. GTA VI é o mais novo e, no Xbox, roda só no Series X e no Series S.",
+  "comecar": [
+   {
+    "slug": "grand-theft-auto-v-xbox",
+    "para": "Para quem nunca jogou",
+    "texto": "Tem três personagens principais, um mapa enorme e vem com o GTA Online para jogar com amigos."
+   },
+   {
+    "slug": "grand-theft-auto-vi-xbox",
+    "para": "Para quem tem Xbox Series X ou S",
+    "texto": "É o mais novo, com personagens inéditos em Vice City, e não pede que você conheça os anteriores."
+   },
+   {
+    "slug": "grand-theft-auto-iv-xbox",
+    "para": "Para quem prefere história séria",
+    "texto": "Acompanha um imigrante que tenta recomeçar em uma cidade parecida com Nova York."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Grand Theft Auto: The Trilogy",
+    "slugs": [
+     "grand-theft-auto-the-trilogy-the-definitive-edition-switch",
+     "grand-theft-auto-the-trilogy-the-definitive-edition-xbox"
+    ],
+    "ano": 2001,
+    "ano_versao": 2021,
+    "tipo": "remaster",
+    "historia": 1,
+    "quando": "1986 a 2001",
+    "texto": "Reúne GTA III, Vice City e San Andreas refeitos, para quem quer os clássicos ou joga no Switch. Também sai na Steam."
+   },
+   {
+    "titulo": "Grand Theft Auto IV",
+    "slugs": [
+     "grand-theft-auto-iv-xbox",
+     "grand-theft-auto-iv-the-complete-edition-steam"
+    ],
+    "ano": 2008,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 2,
+    "quando": "2008",
+    "texto": "Niko chega a Liberty City em uma história mais séria, para quem liga mais para a trama do que para o mapa."
+   },
+   {
+    "titulo": "Grand Theft Auto V",
+    "slugs": [
+     "grand-theft-auto-v-xbox",
+     "grand-theft-auto-v-enhanced-steam"
+    ],
+    "ano": 2013,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 3,
+    "quando": "2013",
+    "texto": "Três criminosos planejam grandes assaltos em Los Santos, com o GTA Online incluído para jogar em grupo."
+   },
+   {
+    "titulo": "Grand Theft Auto VI",
+    "slugs": [
+     "grand-theft-auto-vi-xbox",
+     "grand-theft-auto-vi-ultimate-edition-xbox"
+    ],
+    "ano": 2026,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 4,
+    "quando": null,
+    "texto": "Jason e Lucia vivem de crimes na Vice City atual, em um jogo feito só para os consoles mais novos."
+   }
+  ],
+  "faltam": [
+   "Grand Theft Auto (1997)",
+   "Grand Theft Auto: London 1969 (1999)",
+   "Grand Theft Auto 2 (1999)",
+   "Grand Theft Auto Advance (2004)",
+   "Grand Theft Auto: Liberty City Stories (2005)",
+   "Grand Theft Auto: Vice City Stories (2006)",
+   "Grand Theft Auto: Chinatown Wars (2009)"
+  ],
+  "perguntas": [
+   {
+    "pergunta": "GTA VI já saiu?",
+    "resposta": "Sim, em 19 de novembro",
+    "nota": "Saiu em 2026 para Xbox Series X|S e PlayStation 5. Em dezembro de 2026, a versão de PC ainda não tinha data oficial."
+   },
+   {
+    "pergunta": "Qual é a ordem da história de GTA?",
+    "resposta": "Vice City vem primeiro",
+    "nota": "Pelo ano em que se passam: Vice City (1986), San Andreas (1992), III (2001), IV (2008), V (2013) e VI. Cada jogo tem personagens e história próprios, então dá para começar por qualquer um."
+   },
+   {
+    "pergunta": "GTA VI tem modo online?",
+    "resposta": "Ainda não tem",
+    "nota": "O jogo saiu só com a história para um jogador. Até dezembro de 2026, a Rockstar não deu data para um modo online. O GTA Online de hoje vem com GTA V."
+   },
+   {
+    "pergunta": "Os jogos de GTA têm português?",
+    "resposta": "Sim, menus e legendas",
+    "nota": "No Xbox, GTA V, GTA VI e a trilogia têm menus e legendas em português, sem dublagem. Na Steam, GTA IV não tem português."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Rockstar Games, página oficial de GTA VI",
+    "url": "https://www.rockstargames.com/VI"
+   },
+   {
+    "nome": "Wikipedia, Grand Theft Auto VI",
+    "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
+   },
+   {
+    "nome": "Wikipedia, série Grand Theft Auto",
+    "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto"
+   },
+   {
+    "nome": "GTA Wiki, linha do tempo da série",
+    "url": "https://en.wikigta.org/wiki/Timeline_of_the_Grand_Theft_Auto_series"
+   },
+   {
+    "nome": "O Povo, estreia de GTA VI",
+    "url": "https://www.opovo.com.br/vidaearte/2026/11/18/gta-6-estreia-apos-13-anos-com-game-ja-disponivel-em-parte-do-mundo-veja-tudo-o-que-se-sabe.html"
+   },
+   {
+    "nome": "Nintendo eShop Brasil, GTA: The Trilogy",
+    "url": "https://www.nintendo.com/pt-br/store/products/grand-theft-auto-the-trilogy-the-definitive-edition-switch/"
+   }
+  ]
+ },
  "zelda": {
   "resposta": "Há dez jogos de Zelda à venda que rodam no Switch 2, seis da série principal e quatro derivados, e oito deles também rodam no primeiro Switch. Comece por Breath of the Wild, que conta uma história completa, roda nos dois consoles e está em português do Brasil. Quem tem o Switch 2 também pode estrear pelo novo Ocarina of Time, o primeiro da série dublado em português.",
   "comecar": [
@@ -231,6 +362,178 @@
    "Spirit Tracks",
    "A Link Between Worlds",
    "Tri Force Heroes"
+  ]
+ },
+ "god-of-war": {
+  "resposta": "God of War tem dois jogos na Steam: o de 2018 e God of War Ragnarök, de 2022. Comece pelo de 2018, que leva Kratos para o mundo dos deuses nórdicos e abre a história que Ragnarök continua. Os dois têm menus, legendas e dublagem em português. Os jogos antigos, que se passam na Grécia, saíram para PlayStation e não têm versão para PC.",
+  "comecar": [
+   {
+    "slug": "god-of-war-steam",
+    "para": "Para quem nunca jogou",
+    "texto": "Abre a fase nórdica com Kratos e o filho Atreus, e não exige conhecer os jogos da Grécia."
+   },
+   {
+    "slug": "god-of-war-ragnarok-steam",
+    "para": "Para quem já jogou o de 2018",
+    "texto": "Continua a história de Kratos e Atreus e já vem com Valhalla, o capítulo que se passa depois do final."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "God of War",
+    "slugs": [
+     "god-of-war-steam"
+    ],
+    "ano": 2018,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 1,
+    "quando": null,
+    "texto": "Kratos viaja com o filho Atreus por terras nórdicas, em um jogo de ação para quem está chegando agora."
+   },
+   {
+    "titulo": "God of War Ragnarök",
+    "slugs": [
+     "god-of-war-ragnarok-steam"
+    ],
+    "ano": 2022,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 2,
+    "quando": null,
+    "texto": "Continua o jogo de 2018 com Atreus mais velho, para quem quer saber o que acontece com pai e filho."
+   }
+  ],
+  "faltam": [
+   "God of War (2005)",
+   "God of War II (2007)",
+   "God of War Chains of Olympus (2008)",
+   "God of War III (2010)",
+   "God of War Ghost of Sparta (2010)",
+   "God of War Ascension (2013)",
+   "God of War Sons of Sparta (2026)"
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Qual God of War jogar primeiro?",
+    "resposta": "O de 2018",
+    "nota": "Ele muda Kratos de lugar e de mitologia, por isso serve de começo. Depois vá para Ragnarök, que continua a mesma história."
+   },
+   {
+    "pergunta": "Qual a ordem da história de God of War?",
+    "resposta": "Primeiro a Grécia, depois os nórdicos",
+    "nota": "A fase grega segue esta ordem: Sons of Sparta, Ascension, Chains of Olympus, God of War de 2005, Ghost of Sparta, II e III. Depois vêm o jogo de 2018 e Ragnarök."
+   },
+   {
+    "pergunta": "Tem God of War para Xbox ou Switch?",
+    "resposta": "Não tem",
+    "nota": "A página oficial da série lista só consoles PlayStation e, para PC, os jogos de 2018 e 2022."
+   },
+   {
+    "pergunta": "Quando sai o próximo God of War?",
+    "resposta": "Em 20 de maio de 2027",
+    "nota": "É God of War Laufey, anunciado para PlayStation 5. A protagonista é Faye, esposa de Kratos, e a página oficial não cita versão para PC."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "PlayStation Brasil, página da série",
+    "url": "https://www.playstation.com/pt-br/god-of-war/"
+   },
+   {
+    "nome": "Wikipedia, série God of War",
+    "url": "https://en.wikipedia.org/wiki/God_of_War_(franchise)"
+   },
+   {
+    "nome": "Omelete, jogos em ordem cronológica",
+    "url": "https://www.omelete.com.br/games/god-of-war-todos-os-jogos-em-ordem-cronologica"
+   }
+  ]
+ },
+ "the-last-of-us": {
+  "resposta": "A série tem dois jogos na Steam: The Last of Us Part I e The Last of Us Parte II Remastered. Comece pela Part I, porque a Parte II continua a mesma história cerca de cinco anos depois e conta com o que você já viu. Os dois têm menus, legendas e dublagem em português. A série saiu só para PlayStation e PC.",
+  "comecar": [
+   {
+    "slug": "the-last-of-us-part-i-steam",
+    "para": "Para quem nunca jogou",
+    "texto": "Apresenta Joel e Ellie desde o começo e já traz o capítulo extra Left Behind."
+   },
+   {
+    "slug": "the-last-of-us-parte-ii-remastered-steam",
+    "para": "Para quem já conhece a história",
+    "texto": "Continua a vida de Ellie e Joel e acrescenta um modo de sobrevivência com partidas que mudam a cada tentativa."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "The Last of Us Part I",
+    "slugs": [
+     "the-last-of-us-part-i-steam"
+    ],
+    "ano": 2013,
+    "ano_versao": 2022,
+    "tipo": "remake",
+    "historia": 1,
+    "quando": "2033 e 2034",
+    "texto": "Joel atravessa os Estados Unidos com Ellie, em uma aventura tensa para quem gosta de história forte."
+   },
+   {
+    "titulo": "The Last of Us Parte II Remastered",
+    "slugs": [
+     "the-last-of-us-parte-ii-remastered-steam"
+    ],
+    "ano": 2020,
+    "ano_versao": 2024,
+    "tipo": "remaster",
+    "historia": 2,
+    "quando": "2038 e 2039",
+    "texto": "Ellie já adulta parte de Jackson em uma história pesada, para quem terminou a Part I."
+   }
+  ],
+  "faltam": [],
+  "perguntas": [
+   {
+    "pergunta": "Qual a ordem para jogar The Last of Us?",
+    "resposta": "Part I e depois Parte II",
+    "nota": "A Part I já inclui o capítulo Left Behind. A Parte II funciona sozinha, mas personagens e acontecimentos pesam mais para quem jogou a primeira."
+   },
+   {
+    "pergunta": "Em que ano se passa The Last of Us?",
+    "resposta": "Entre 2033 e 2039",
+    "nota": "O surto começa em 2013. A Part I vai de 2033 a 2034, e a Parte II acontece cerca de cinco anos depois. Na série de TV as datas são outras."
+   },
+   {
+    "pergunta": "Dá para jogar The Last of Us com amigos?",
+    "resposta": "Não, é para uma pessoa",
+    "nota": "Nem a Part I nem a Parte II têm modo para mais de um jogador."
+   },
+   {
+    "pergunta": "Vai ter The Last of Us Parte III?",
+    "resposta": "Ainda não foi anunciada",
+    "nota": "Em setembro de 2026, o estúdio Naughty Dog disse que prepara dois projetos novos da série, sem contar o que são nem quando saem."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "PlayStation Brasil, página da série",
+    "url": "https://www.playstation.com/pt-br/the-last-of-us/"
+   },
+   {
+    "nome": "Wikipedia, The Last of Us",
+    "url": "https://en.wikipedia.org/wiki/The_Last_of_Us"
+   },
+   {
+    "nome": "Inverse, em que ano se passa a Parte II",
+    "url": "https://www.inverse.com/gaming/last-of-us-2-timeline-when-does-it-take-place"
+   },
+   {
+    "nome": "SVG, linha do tempo da série",
+    "url": "https://www.svg.com/342658/the-entire-last-of-us-timeline-explained"
+   },
+   {
+    "nome": "GosuGamers, novos projetos da série",
+    "url": "https://www.gosugamers.net/entertainment/news/79267-naughty-dog-is-making-two-new-the-last-of-us-projects-will-fully-reveal-intergalactic-in-2027"
+   }
   ]
  },
  "mario": {
@@ -735,299 +1038,6 @@
    }
   ]
  },
- "pokemon": {
-  "resposta": "Esta lista tem 13 jogos pagos de Pokémon, 12 no Switch e o Pokopia só no Switch 2. Para começar, vá de Let’s Go, Pikachu! ou Let’s Go, Eevee!, que têm captura simples e a aventura clássica de Kanto. Quem prefere mundo aberto pode ir direto para Scarlet ou Violet.",
-  "comecar": [
-   {
-    "slug": "pokemon-lets-go-pikachu-switch",
-    "para": "Para quem nunca jogou",
-    "texto": "As regras são mais simples que nos outros, e uma segunda pessoa pode ajudar no mesmo console."
-   },
-   {
-    "slug": "pokemon-scarlet-switch",
-    "para": "Para quem quer explorar",
-    "texto": "O mundo é aberto, você escolhe a ordem dos desafios e a atualização grátis melhora o jogo no Switch 2."
-   },
-   {
-    "slug": "pokemon-pokopia-switch-2",
-    "para": "Para relaxar no Switch 2",
-    "texto": "Troca as batalhas por construir, plantar e fazer amizade com Pokémon, sem pressa."
-   }
-  ],
-  "jogos": [
-   {
-    "titulo": "Pokémon: Let’s Go, Pikachu! e Let’s Go, Eevee!",
-    "slugs": [
-     "pokemon-lets-go-pikachu-switch",
-     "pokemon-lets-go-eevee-switch"
-    ],
-    "ano": 1998,
-    "ano_versao": 2018,
-    "tipo": "remake",
-    "texto": "Duas versões da aventura clássica em Kanto, com captura simples no arremesso, ideais para crianças e iniciantes."
-   },
-   {
-    "titulo": "Pokémon Sword e Shield",
-    "slugs": [
-     "pokemon-sword-switch",
-     "pokemon-shield-switch"
-    ],
-    "ano": 2019,
-    "ano_versao": null,
-    "tipo": "principal",
-    "texto": "Duas versões do RPG tradicional, com ginásios e batalhas por turnos, para quem gosta da fórmula clássica."
-   },
-   {
-    "titulo": "Pokémon Brilliant Diamond e Shining Pearl",
-    "slugs": [
-     "pokemon-brilliant-diamond-switch",
-     "pokemon-shining-pearl-switch"
-    ],
-    "ano": 2006,
-    "ano_versao": 2021,
-    "tipo": "remake",
-    "texto": "Duas versões que refazem Diamond e Pearl com fidelidade, para quem tem saudade do Nintendo DS."
-   },
-   {
-    "titulo": "Pokémon Legends: Arceus",
-    "slugs": [
-     "pokemon-legends-arceus-switch"
-    ],
-    "ano": 2022,
-    "ano_versao": null,
-    "tipo": "principal",
-    "texto": "Mistura ação e exploração em áreas abertas, para quem gosta mais de capturar do que de batalhar."
-   },
-   {
-    "titulo": "Pokémon Scarlet e Violet",
-    "slugs": [
-     "pokemon-scarlet-switch",
-     "pokemon-violet-switch"
-    ],
-    "ano": 2022,
-    "ano_versao": null,
-    "tipo": "principal",
-    "texto": "Duas versões em mundo aberto, com três histórias na ordem que você quiser, para quem gosta de explorar."
-   },
-   {
-    "titulo": "Pokémon Legends: Z-A",
-    "slugs": [
-     "pokemon-legends-z-a-switch",
-     "pokemon-legends-z-a-nintendo-switch-2-edition-switch-2"
-    ],
-    "ano": 2025,
-    "ano_versao": null,
-    "tipo": "principal",
-    "texto": "As batalhas acontecem em tempo real dentro de uma única cidade, para quem quer mais ação."
-   },
-   {
-    "titulo": "Pokémon FireRed e LeafGreen",
-    "slugs": [
-     "english-pokemon-firered-version-switch",
-     "english-pokemon-leafgreen-version-switch",
-     "spanish-pokemon-firered-version-switch",
-     "spanish-pokemon-leafgreen-version-switch",
-     "french-pokemon-firered-version-switch",
-     "french-pokemon-leafgreen-version-switch"
-    ],
-    "ano": 2004,
-    "ano_versao": 2026,
-    "tipo": "principal",
-    "texto": "Duas versões do clássico de Game Boy Advance, vendidas por idioma, para quem gosta de jogo retrô."
-   },
-   {
-    "titulo": "Pokémon Mystery Dungeon: Rescue Team DX",
-    "slugs": [
-     "pokemon-mystery-dungeon-rescue-team-dx-switch"
-    ],
-    "ano": 2005,
-    "ano_versao": 2020,
-    "tipo": "remake",
-    "texto": "Você vira um Pokémon e explora masmorras que mudam sempre, para quem gosta de estratégia por turnos."
-   },
-   {
-    "titulo": "New Pokémon Snap",
-    "slugs": [
-     "new-pokemon-snap-switch"
-    ],
-    "ano": 2021,
-    "ano_versao": null,
-    "tipo": "derivado",
-    "texto": "Passeio guiado para fotografar Pokémon na natureza, calmo, para uma pessoa por vez e para qualquer idade."
-   },
-   {
-    "titulo": "Detective Pikachu Returns",
-    "slugs": [
-     "detective-pikachu-returns-switch"
-    ],
-    "ano": 2023,
-    "ano_versao": null,
-    "tipo": "derivado",
-    "texto": "Aventura de investigação com um Pikachu falante, leve em desafio e boa para quem prefere história."
-   },
-   {
-    "titulo": "Pokémon Friends",
-    "slugs": [
-     "pokemon-friends-switch"
-    ],
-    "ano": 2025,
-    "ano_versao": null,
-    "tipo": "derivado",
-    "texto": "Quebra-cabeças curtos que rendem pelúcias de Pokémon, bons para criança e para partidas rápidas."
-   },
-   {
-    "titulo": "Pokémon Pokopia",
-    "slugs": [
-     "pokemon-pokopia-switch-2"
-    ],
-    "ano": 2026,
-    "ano_versao": null,
-    "tipo": "derivado",
-    "texto": "Um Ditto em forma humana reconstrói o mundo e faz amigos, para quem gosta de Animal Crossing."
-   },
-   {
-    "titulo": "Pokkén Tournament DX",
-    "slugs": [
-     "pokken-tournament-dx-switch"
-    ],
-    "ano": 2015,
-    "ano_versao": 2017,
-    "tipo": "derivado",
-    "texto": "Luta em arena entre dois Pokémon, para quem gosta de jogo de luta e de jogar contra alguém."
-   }
-  ],
-  "pacotes": [
-   {
-    "titulo": "Pokémon Sword and Pokémon Shield Double Pack",
-    "slugs": [
-     "pokemon-sword-and-pokemon-shield-double-pack-digital-version-switch"
-    ],
-    "jogos": [
-     "Pokémon Sword e Shield"
-    ]
-   }
-  ],
-  "perguntas": [
-   {
-    "pergunta": "Qual o melhor Pokémon para começar no Switch?",
-    "resposta": "Let’s Go, Pikachu! ou Eevee!",
-    "nota": "A captura é mais simples e a aventura se passa em Kanto, a região dos primeiros jogos. Quem quer liberdade desde o início pode preferir Scarlet ou Violet."
-   },
-   {
-    "pergunta": "Qual a diferença entre as duas versões de Pokémon?",
-    "resposta": "Alguns Pokémon exclusivos",
-    "nota": "A aventura é quase a mesma, e cada versão tem alguns Pokémon que faltam na outra e podem vir por troca. Em Scarlet e Violet também mudam o professor, a academia e o lendário da capa."
-   },
-   {
-    "pergunta": "Tem jogo de Pokémon em português do Brasil?",
-    "resposta": "Nesta lista, ainda não",
-    "nota": "No Switch, o Pokémon UNITE já tem português, mas é um jogo de disputa em equipes. Pokémon Ventos e Pokémon Ondas saem em 2027 para Switch 2, com português do Brasil confirmado na loja da Nintendo."
-   },
-   {
-    "pergunta": "Qual Pokémon roda melhor no Switch 2?",
-    "resposta": "Legends Z-A, Scarlet e Violet",
-    "nota": "Legends Z-A tem uma edição para Switch 2 com imagem mais nítida e meta de 60 quadros por segundo. Scarlet e Violet ganharam uma atualização grátis que deixa o jogo bem mais fluido, embora ainda haja quedas em áreas abertas."
-   }
-  ],
-  "fontes": [
-   {
-    "nome": "Nintendo Brasil, Pokémon Pokopia",
-    "url": "https://www.nintendo.com/pt-br/store/products/pokemon-pokopia-switch-2/"
-   },
-   {
-    "nome": "Nintendo Brasil, Pokémon Ventos",
-    "url": "https://www.nintendo.com/pt-br/store/products/pokemon-winds-switch-2/"
-   },
-   {
-    "nome": "Nintendo Brasil, Pokémon Ondas",
-    "url": "https://www.nintendo.com/pt-br/store/products/pokemon-waves-switch-2/"
-   },
-   {
-    "nome": "Nintendo Brasil, Pokémon Friends",
-    "url": "https://www.nintendo.com/pt-br/store/products/pokemon-friends-switch/"
-   },
-   {
-    "nome": "Nintendo Brasil, Pokémon FireRed em inglês",
-    "url": "https://www.nintendo.com/pt-br/store/products/english-pokemon-firered-version-switch/"
-   },
-   {
-    "nome": "Nintendo Brasil, Pokémon UNITE",
-    "url": "https://www.nintendo.com/pt-br/store/products/pokemon-unite-switch/"
-   },
-   {
-    "nome": "Nintendo, jogos com atualização grátis no Switch 2",
-    "url": "https://www.nintendo.com/us/gaming-systems/switch-2/transfer-guide/games-with-free-updates/"
-   },
-   {
-    "nome": "RPG Site, Legends Z-A no Switch e no Switch 2",
-    "url": "https://www.rpgsite.net/feature/18710-pokemon-legends-z-a-runs-great-on-nintendo-switch-2-but-what-about-nintendo-switch-1"
-   },
-   {
-    "nome": "Notebookcheck, análise de Scarlet e Violet no Switch 2",
-    "url": "https://www.notebookcheck.net/Analysis-finds-Switch-2-specs-massively-boost-Pokemon-Scarlet-and-Violet-performance-and-confirms-DLSS.1040112.0.html"
-   },
-   {
-    "nome": "Den of Geek, diferenças entre Scarlet e Violet",
-    "url": "https://www.denofgeek.com/games/pokemon-scarlet-and-violet-differences-exclusives-better-version/"
-   },
-   {
-    "nome": "Serebii, exclusivos de Sword e Shield",
-    "url": "https://www.serebii.net/swordshield/exclusives.shtml"
-   },
-   {
-    "nome": "Wikipedia em inglês, Pokémon Pokopia",
-    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Pokopia"
-   },
-   {
-    "nome": "Wikipedia em inglês, Pokémon Friends",
-    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Friends"
-   },
-   {
-    "nome": "Wikipedia em inglês, Pokémon Winds and Waves",
-    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Winds_and_Waves"
-   },
-   {
-    "nome": "Wikipedia em inglês, Pokémon FireRed and LeafGreen",
-    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_FireRed_and_LeafGreen"
-   },
-   {
-    "nome": "Wikipedia em inglês, Pokémon Let’s Go",
-    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon:_Let%27s_Go,_Pikachu!_and_Let%27s_Go,_Eevee!"
-   },
-   {
-    "nome": "Wikipedia em inglês, Pokémon Sword and Shield",
-    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Sword_and_Shield"
-   },
-   {
-    "nome": "Wikipedia em inglês, Pokémon Brilliant Diamond and Shining Pearl",
-    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Brilliant_Diamond_and_Shining_Pearl"
-   },
-   {
-    "nome": "Wikipedia em inglês, Pokémon Legends: Arceus",
-    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Legends:_Arceus"
-   },
-   {
-    "nome": "Wikipedia em inglês, Pokémon Scarlet and Violet",
-    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Scarlet_and_Violet"
-   },
-   {
-    "nome": "Wikipedia em inglês, Pokémon Legends: Z-A",
-    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Legends:_Z-A"
-   },
-   {
-    "nome": "Wikipedia em inglês, Pokémon Mystery Dungeon: Rescue Team DX",
-    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Mystery_Dungeon:_Rescue_Team_DX"
-   },
-   {
-    "nome": "Wikipedia em inglês, New Pokémon Snap",
-    "url": "https://en.wikipedia.org/wiki/New_Pok%C3%A9mon_Snap"
-   },
-   {
-    "nome": "Wikipedia em inglês, Detective Pikachu Returns",
-    "url": "https://en.wikipedia.org/wiki/Detective_Pikachu_Returns"
-   }
-  ]
- },
  "resident-evil": {
   "resposta": "Somando Switch, Switch 2 e Xbox, há 15 jogos de Resident Evil para jogar hoje, contando os remakes, e a Steam tem mais três clássicos. Comece por Resident Evil 2, o remake de 2019, que tem controles modernos e uma história fácil de acompanhar sem ter jogado os outros.",
   "comecar": [
@@ -1423,6 +1433,3935 @@
    {
     "nome": "Capcom, lista oficial de jogos",
     "url": "https://game.capcom.com/residentevil/en/lineup.html"
+   }
+  ]
+ },
+ "pokemon": {
+  "resposta": "Esta lista tem 13 jogos pagos de Pokémon, 12 no Switch e o Pokopia só no Switch 2. Para começar, vá de Let’s Go, Pikachu! ou Let’s Go, Eevee!, que têm captura simples e a aventura clássica de Kanto. Quem prefere mundo aberto pode ir direto para Scarlet ou Violet.",
+  "comecar": [
+   {
+    "slug": "pokemon-lets-go-pikachu-switch",
+    "para": "Para quem nunca jogou",
+    "texto": "As regras são mais simples que nos outros, e uma segunda pessoa pode ajudar no mesmo console."
+   },
+   {
+    "slug": "pokemon-scarlet-switch",
+    "para": "Para quem quer explorar",
+    "texto": "O mundo é aberto, você escolhe a ordem dos desafios e a atualização grátis melhora o jogo no Switch 2."
+   },
+   {
+    "slug": "pokemon-pokopia-switch-2",
+    "para": "Para relaxar no Switch 2",
+    "texto": "Troca as batalhas por construir, plantar e fazer amizade com Pokémon, sem pressa."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Pokémon: Let’s Go, Pikachu! e Let’s Go, Eevee!",
+    "slugs": [
+     "pokemon-lets-go-pikachu-switch",
+     "pokemon-lets-go-eevee-switch"
+    ],
+    "ano": 1998,
+    "ano_versao": 2018,
+    "tipo": "remake",
+    "texto": "Duas versões da aventura clássica em Kanto, com captura simples no arremesso, ideais para crianças e iniciantes."
+   },
+   {
+    "titulo": "Pokémon Sword e Shield",
+    "slugs": [
+     "pokemon-sword-switch",
+     "pokemon-shield-switch"
+    ],
+    "ano": 2019,
+    "ano_versao": null,
+    "tipo": "principal",
+    "texto": "Duas versões do RPG tradicional, com ginásios e batalhas por turnos, para quem gosta da fórmula clássica."
+   },
+   {
+    "titulo": "Pokémon Brilliant Diamond e Shining Pearl",
+    "slugs": [
+     "pokemon-brilliant-diamond-switch",
+     "pokemon-shining-pearl-switch"
+    ],
+    "ano": 2006,
+    "ano_versao": 2021,
+    "tipo": "remake",
+    "texto": "Duas versões que refazem Diamond e Pearl com fidelidade, para quem tem saudade do Nintendo DS."
+   },
+   {
+    "titulo": "Pokémon Legends: Arceus",
+    "slugs": [
+     "pokemon-legends-arceus-switch"
+    ],
+    "ano": 2022,
+    "ano_versao": null,
+    "tipo": "principal",
+    "texto": "Mistura ação e exploração em áreas abertas, para quem gosta mais de capturar do que de batalhar."
+   },
+   {
+    "titulo": "Pokémon Scarlet e Violet",
+    "slugs": [
+     "pokemon-scarlet-switch",
+     "pokemon-violet-switch"
+    ],
+    "ano": 2022,
+    "ano_versao": null,
+    "tipo": "principal",
+    "texto": "Duas versões em mundo aberto, com três histórias na ordem que você quiser, para quem gosta de explorar."
+   },
+   {
+    "titulo": "Pokémon Legends: Z-A",
+    "slugs": [
+     "pokemon-legends-z-a-switch",
+     "pokemon-legends-z-a-nintendo-switch-2-edition-switch-2"
+    ],
+    "ano": 2025,
+    "ano_versao": null,
+    "tipo": "principal",
+    "texto": "As batalhas acontecem em tempo real dentro de uma única cidade, para quem quer mais ação."
+   },
+   {
+    "titulo": "Pokémon FireRed e LeafGreen",
+    "slugs": [
+     "english-pokemon-firered-version-switch",
+     "english-pokemon-leafgreen-version-switch",
+     "spanish-pokemon-firered-version-switch",
+     "spanish-pokemon-leafgreen-version-switch",
+     "french-pokemon-firered-version-switch",
+     "french-pokemon-leafgreen-version-switch"
+    ],
+    "ano": 2004,
+    "ano_versao": 2026,
+    "tipo": "principal",
+    "texto": "Duas versões do clássico de Game Boy Advance, vendidas por idioma, para quem gosta de jogo retrô."
+   },
+   {
+    "titulo": "Pokémon Mystery Dungeon: Rescue Team DX",
+    "slugs": [
+     "pokemon-mystery-dungeon-rescue-team-dx-switch"
+    ],
+    "ano": 2005,
+    "ano_versao": 2020,
+    "tipo": "remake",
+    "texto": "Você vira um Pokémon e explora masmorras que mudam sempre, para quem gosta de estratégia por turnos."
+   },
+   {
+    "titulo": "New Pokémon Snap",
+    "slugs": [
+     "new-pokemon-snap-switch"
+    ],
+    "ano": 2021,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "texto": "Passeio guiado para fotografar Pokémon na natureza, calmo, para uma pessoa por vez e para qualquer idade."
+   },
+   {
+    "titulo": "Detective Pikachu Returns",
+    "slugs": [
+     "detective-pikachu-returns-switch"
+    ],
+    "ano": 2023,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "texto": "Aventura de investigação com um Pikachu falante, leve em desafio e boa para quem prefere história."
+   },
+   {
+    "titulo": "Pokémon Friends",
+    "slugs": [
+     "pokemon-friends-switch"
+    ],
+    "ano": 2025,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "texto": "Quebra-cabeças curtos que rendem pelúcias de Pokémon, bons para criança e para partidas rápidas."
+   },
+   {
+    "titulo": "Pokémon Pokopia",
+    "slugs": [
+     "pokemon-pokopia-switch-2"
+    ],
+    "ano": 2026,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "texto": "Um Ditto em forma humana reconstrói o mundo e faz amigos, para quem gosta de Animal Crossing."
+   },
+   {
+    "titulo": "Pokkén Tournament DX",
+    "slugs": [
+     "pokken-tournament-dx-switch"
+    ],
+    "ano": 2015,
+    "ano_versao": 2017,
+    "tipo": "derivado",
+    "texto": "Luta em arena entre dois Pokémon, para quem gosta de jogo de luta e de jogar contra alguém."
+   }
+  ],
+  "pacotes": [
+   {
+    "titulo": "Pokémon Sword and Pokémon Shield Double Pack",
+    "slugs": [
+     "pokemon-sword-and-pokemon-shield-double-pack-digital-version-switch"
+    ],
+    "jogos": [
+     "Pokémon Sword e Shield"
+    ]
+   }
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Qual o melhor Pokémon para começar no Switch?",
+    "resposta": "Let’s Go, Pikachu! ou Eevee!",
+    "nota": "A captura é mais simples e a aventura se passa em Kanto, a região dos primeiros jogos. Quem quer liberdade desde o início pode preferir Scarlet ou Violet."
+   },
+   {
+    "pergunta": "Qual a diferença entre as duas versões de Pokémon?",
+    "resposta": "Alguns Pokémon exclusivos",
+    "nota": "A aventura é quase a mesma, e cada versão tem alguns Pokémon que faltam na outra e podem vir por troca. Em Scarlet e Violet também mudam o professor, a academia e o lendário da capa."
+   },
+   {
+    "pergunta": "Tem jogo de Pokémon em português do Brasil?",
+    "resposta": "Nesta lista, ainda não",
+    "nota": "No Switch, o Pokémon UNITE já tem português, mas é um jogo de disputa em equipes. Pokémon Ventos e Pokémon Ondas saem em 2027 para Switch 2, com português do Brasil confirmado na loja da Nintendo."
+   },
+   {
+    "pergunta": "Qual Pokémon roda melhor no Switch 2?",
+    "resposta": "Legends Z-A, Scarlet e Violet",
+    "nota": "Legends Z-A tem uma edição para Switch 2 com imagem mais nítida e meta de 60 quadros por segundo. Scarlet e Violet ganharam uma atualização grátis que deixa o jogo bem mais fluido, embora ainda haja quedas em áreas abertas."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Nintendo Brasil, Pokémon Pokopia",
+    "url": "https://www.nintendo.com/pt-br/store/products/pokemon-pokopia-switch-2/"
+   },
+   {
+    "nome": "Nintendo Brasil, Pokémon Ventos",
+    "url": "https://www.nintendo.com/pt-br/store/products/pokemon-winds-switch-2/"
+   },
+   {
+    "nome": "Nintendo Brasil, Pokémon Ondas",
+    "url": "https://www.nintendo.com/pt-br/store/products/pokemon-waves-switch-2/"
+   },
+   {
+    "nome": "Nintendo Brasil, Pokémon Friends",
+    "url": "https://www.nintendo.com/pt-br/store/products/pokemon-friends-switch/"
+   },
+   {
+    "nome": "Nintendo Brasil, Pokémon FireRed em inglês",
+    "url": "https://www.nintendo.com/pt-br/store/products/english-pokemon-firered-version-switch/"
+   },
+   {
+    "nome": "Nintendo Brasil, Pokémon UNITE",
+    "url": "https://www.nintendo.com/pt-br/store/products/pokemon-unite-switch/"
+   },
+   {
+    "nome": "Nintendo, jogos com atualização grátis no Switch 2",
+    "url": "https://www.nintendo.com/us/gaming-systems/switch-2/transfer-guide/games-with-free-updates/"
+   },
+   {
+    "nome": "RPG Site, Legends Z-A no Switch e no Switch 2",
+    "url": "https://www.rpgsite.net/feature/18710-pokemon-legends-z-a-runs-great-on-nintendo-switch-2-but-what-about-nintendo-switch-1"
+   },
+   {
+    "nome": "Notebookcheck, análise de Scarlet e Violet no Switch 2",
+    "url": "https://www.notebookcheck.net/Analysis-finds-Switch-2-specs-massively-boost-Pokemon-Scarlet-and-Violet-performance-and-confirms-DLSS.1040112.0.html"
+   },
+   {
+    "nome": "Den of Geek, diferenças entre Scarlet e Violet",
+    "url": "https://www.denofgeek.com/games/pokemon-scarlet-and-violet-differences-exclusives-better-version/"
+   },
+   {
+    "nome": "Serebii, exclusivos de Sword e Shield",
+    "url": "https://www.serebii.net/swordshield/exclusives.shtml"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon Pokopia",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Pokopia"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon Friends",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Friends"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon Winds and Waves",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Winds_and_Waves"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon FireRed and LeafGreen",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_FireRed_and_LeafGreen"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon Let’s Go",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon:_Let%27s_Go,_Pikachu!_and_Let%27s_Go,_Eevee!"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon Sword and Shield",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Sword_and_Shield"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon Brilliant Diamond and Shining Pearl",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Brilliant_Diamond_and_Shining_Pearl"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon Legends: Arceus",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Legends:_Arceus"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon Scarlet and Violet",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Scarlet_and_Violet"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon Legends: Z-A",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Legends:_Z-A"
+   },
+   {
+    "nome": "Wikipedia em inglês, Pokémon Mystery Dungeon: Rescue Team DX",
+    "url": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Mystery_Dungeon:_Rescue_Team_DX"
+   },
+   {
+    "nome": "Wikipedia em inglês, New Pokémon Snap",
+    "url": "https://en.wikipedia.org/wiki/New_Pok%C3%A9mon_Snap"
+   },
+   {
+    "nome": "Wikipedia em inglês, Detective Pikachu Returns",
+    "url": "https://en.wikipedia.org/wiki/Detective_Pikachu_Returns"
+   }
+  ]
+ },
+ "homem-aranha": {
+  "resposta": "Há três jogos do Homem-Aranha na Steam, todos do estúdio Insomniac, e eles contam uma história seguida. Comece por Marvel's Spider-Man Remastered, com Peter Parker. Depois vêm Miles Morales, que se passa um ano mais tarde, e Marvel's Spider-Man 2, com os dois heróis. Todos têm menus, legendas e dublagem em português.",
+  "comecar": [
+   {
+    "slug": "marvel-s-spider-man-remastered-steam",
+    "para": "Para quem nunca jogou",
+    "texto": "É o começo da história, com Peter Parker, e já inclui os três episódios extras."
+   },
+   {
+    "slug": "marvel-s-spider-man-miles-morales-steam",
+    "para": "Para quem quer jogar com Miles",
+    "texto": "Mostra Miles aprendendo a ser herói com a ajuda de Peter, um ano depois do primeiro jogo."
+   },
+   {
+    "slug": "marvel-s-spider-man-2-steam",
+    "para": "Para quem quer os dois heróis",
+    "texto": "Alterna entre Peter e Miles, e dá para entender mesmo sem ter jogado os anteriores."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Marvel's Spider-Man Remastered",
+    "slugs": [
+     "marvel-s-spider-man-remastered-steam"
+    ],
+    "ano": 2018,
+    "ano_versao": 2020,
+    "tipo": "remaster",
+    "historia": 1,
+    "quando": null,
+    "texto": "Peter Parker já é um herói experiente e protege uma Nova York aberta para explorar entre os prédios."
+   },
+   {
+    "titulo": "Marvel's Spider-Man: Miles Morales",
+    "slugs": [
+     "marvel-s-spider-man-miles-morales-steam"
+    ],
+    "ano": 2020,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 2,
+    "quando": null,
+    "texto": "Miles assume a proteção da cidade com poderes próprios, para quem terminou o primeiro e quer seguir."
+   },
+   {
+    "titulo": "Marvel's Spider-Man 2",
+    "slugs": [
+     "marvel-s-spider-man-2-steam"
+    ],
+    "ano": 2023,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 3,
+    "quando": null,
+    "texto": "Troca entre Peter e Miles durante a aventura, melhor para quem já conhece os dois jogos anteriores."
+   }
+  ],
+  "faltam": [
+   "Spider-Man (2000)",
+   "Spider-Man (2002)",
+   "Spider-Man 2 (2004)",
+   "Ultimate Spider-Man (2005)",
+   "Spider-Man 3 (2007)",
+   "Spider-Man Web of Shadows (2008)",
+   "Spider-Man Shattered Dimensions (2010)",
+   "Spider-Man Edge of Time (2011)",
+   "The Amazing Spider-Man (2012)",
+   "The Amazing Spider-Man 2 (2014)"
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Qual a ordem dos jogos do Homem-Aranha?",
+    "resposta": "Remastered, Miles Morales e 2",
+    "nota": "É a ordem de lançamento e também a da história. Miles Morales se passa um ano depois do primeiro, e o 2 vem cerca de nove meses depois."
+   },
+   {
+    "pergunta": "Tem esses jogos para Xbox ou Switch?",
+    "resposta": "Não, só PlayStation e PC",
+    "nota": "Os três jogos da Insomniac saíram para PlayStation e depois para PC. Nenhum tem versão para Xbox ou Switch."
+   },
+   {
+    "pergunta": "Dá para jogar Homem-Aranha 2 com um amigo?",
+    "resposta": "Não, é para uma pessoa",
+    "nota": "Você troca entre Peter e Miles durante a aventura, mas não há modo em que cada pessoa controla um herói."
+   },
+   {
+    "pergunta": "Quando sai Marvel's Spider-Man 3?",
+    "resposta": "Ainda não há data oficial",
+    "nota": "As datas que circulam vêm de documentos vazados, que falavam em 2028. A Insomniac não confirmou nenhuma delas."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "PlayStation Brasil, Marvel's Spider-Man 2",
+    "url": "https://www.playstation.com/pt-br/games/marvels-spider-man-2/"
+   },
+   {
+    "nome": "PlayStation Brasil, Miles Morales",
+    "url": "https://www.playstation.com/pt-br/games/marvels-spider-man-miles-morales/"
+   },
+   {
+    "nome": "Wikipedia, série Marvel's Spider-Man",
+    "url": "https://en.wikipedia.org/wiki/Marvel%27s_Spider-Man"
+   },
+   {
+    "nome": "Wikipedia, lista de jogos do Homem-Aranha",
+    "url": "https://en.wikipedia.org/wiki/List_of_video_games_featuring_Spider-Man"
+   }
+  ]
+ },
+ "call-of-duty": {
+  "resposta": "São 25 jogos de Call of Duty à venda hoje, contando duas remasterizações, e eles se dividem em séries com ordem própria. Comece por Modern Warfare, de 2019: ele abre a história atual, tem controles modernos e, na Steam, vozes em português. Quem prefere a Segunda Guerra pode ir direto a WWII, que tem história separada.",
+  "comecar": [
+   {
+    "slug": "call-of-duty-modern-warfare-steam",
+    "para": "Para quem nunca jogou",
+    "texto": "Começa a história atual do zero e leva direto a Modern Warfare II, III e 4."
+   },
+   {
+    "slug": "call-of-duty-wwii-steam",
+    "para": "Para quem gosta de Segunda Guerra",
+    "texto": "Conta uma história com começo e fim e, na Steam, tem vozes em português."
+   },
+   {
+    "slug": "call-of-duty-black-ops-7-pacote-multigeracao-xbox",
+    "para": "Para quem quer jogar em grupo",
+    "texto": "A campanha aceita até quatro jogadores, e há também modo online e zumbis."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Call of Duty: Modern Warfare (2019)",
+    "slugs": [
+     "call-of-duty-modern-warfare-steam",
+     "call-of-duty-modern-warfare-edicao-digital-padrao-xbox"
+    ],
+    "ano": 2019,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": "2019",
+    "grupo": "Modern Warfare atual",
+    "texto": "Recomeça a história do zero com o Capitão Price, a melhor porta de entrada para quem nunca jogou."
+   },
+   {
+    "titulo": "Call of Duty: Modern Warfare II (2022)",
+    "slugs": [
+     "call-of-duty-modern-warfare-ii-steam",
+     "call-of-duty-modern-warfare-ii-pacote-multigeracao-xbox"
+    ],
+    "ano": 2022,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": "2022",
+    "grupo": "Modern Warfare atual",
+    "texto": "Continua o jogo de 2019 com missões variadas em vários países, para quem gostou do anterior."
+   },
+   {
+    "titulo": "Call of Duty: Modern Warfare III (2023)",
+    "slugs": [
+     "call-of-duty-modern-warfare-iii-steam",
+     "call-of-duty-modern-warfare-iii-pacote-multigeracao-xbox"
+    ],
+    "ano": 2023,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": "2023",
+    "grupo": "Modern Warfare atual",
+    "texto": "Traz o vilão Makarov, mapas antigos no modo online e um modo de zumbis em mundo aberto."
+   },
+   {
+    "titulo": "Call of Duty: Modern Warfare 4",
+    "slugs": [
+     "call-of-duty-modern-warfare-4-xbox",
+     "call-of-duty-modern-warfare-4-edicao-cofre-xbox",
+     "call-of-duty-modern-warfare-4-standard-edition-70070000038823-switch-2",
+     "call-of-duty-modern-warfare-4-vault-edition-switch-2",
+     "call-of-duty-modern-warfare-4-steam"
+    ],
+    "ano": 2026,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": "2026",
+    "grupo": "Modern Warfare atual",
+    "texto": "O mais novo da série, com uma guerra na Coreia, e o único destes jogos que existe no Switch 2."
+   },
+   {
+    "titulo": "Call of Duty 4: Modern Warfare",
+    "slugs": [
+     "call-of-duty-4-modern-warfare-xbox",
+     "call-of-duty-4-modern-warfare-2007-steam"
+    ],
+    "ano": 2007,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": "2011",
+    "grupo": "Modern Warfare clássico",
+    "texto": "O jogo que levou a série para a guerra moderna, na versão original, para quem tem curiosidade."
+   },
+   {
+    "titulo": "Call of Duty: Modern Warfare Remastered",
+    "slugs": [
+     "call-of-duty-modern-warfare-remastered-xbox",
+     "call-of-duty-modern-warfare-remastered-2017-steam"
+    ],
+    "ano": 2007,
+    "ano_versao": 2016,
+    "tipo": "remaster",
+    "historia": null,
+    "quando": "2011",
+    "grupo": "Modern Warfare clássico",
+    "texto": "O Call of Duty 4 com imagem refeita e legendas em português, o melhor começo da trilogia clássica."
+   },
+   {
+    "titulo": "Call of Duty: Modern Warfare 2 (2009)",
+    "slugs": [
+     "call-of-duty-modern-warfare-2-xbox",
+     "call-of-duty-modern-warfare-2-2009-steam"
+    ],
+    "ano": 2009,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": "2016",
+    "grupo": "Modern Warfare clássico",
+    "texto": "Continua o Call of Duty 4 com campanha, modo online e missões para dois, na versão original."
+   },
+   {
+    "titulo": "Call of Duty: Modern Warfare 2 Campaign Remastered",
+    "slugs": [
+     "call-of-duty-modern-warfare-2-campaign-remastered-xbox"
+    ],
+    "ano": 2009,
+    "ano_versao": 2020,
+    "tipo": "remaster",
+    "historia": null,
+    "quando": "2016",
+    "grupo": "Modern Warfare clássico",
+    "texto": "Só a campanha do jogo de 2009 com imagem refeita, para quem quer a história e não liga para o online."
+   },
+   {
+    "titulo": "Call of Duty: Modern Warfare 3 (2011)",
+    "slugs": [
+     "call-of-duty-modern-warfare-3-xbox",
+     "call-of-duty-modern-warfare-3-2011-steam"
+    ],
+    "ano": 2011,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": "2016 e 2017",
+    "grupo": "Modern Warfare clássico",
+    "texto": "Fecha a trilogia clássica com uma guerra em várias cidades, melhor para quem jogou os dois primeiros."
+   },
+   {
+    "titulo": "Call of Duty: Black Ops",
+    "slugs": [
+     "call-of-duty-black-ops-xbox",
+     "call-of-duty-black-ops-steam"
+    ],
+    "ano": 2010,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": "1961 a 1968",
+    "grupo": "Black Ops",
+    "texto": "Espionagem e memórias confusas na Guerra Fria, o começo da história de Black Ops."
+   },
+   {
+    "titulo": "Call of Duty: Black Ops Cold War",
+    "slugs": [
+     "call-of-duty-black-ops-cold-war-xbox",
+     "call-of-duty-black-ops-cold-war-steam",
+     "call-of-duty-black-ops-cold-war-pacote-multigeracao-xbox"
+    ],
+    "ano": 2020,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": "1981",
+    "grupo": "Black Ops",
+    "texto": "Caça a um espião soviético com escolhas que mudam o final, para quem gosta de investigar."
+   },
+   {
+    "titulo": "Call of Duty: Black Ops 6",
+    "slugs": [
+     "call-of-duty-black-ops-6-steam",
+     "call-of-duty-black-ops-6-pacote-multigeracao-xbox"
+    ],
+    "ano": 2024,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": "1991",
+    "grupo": "Black Ops",
+    "texto": "Agentes caçados pela própria CIA em missões variadas, com modo online e zumbis por rodadas."
+   },
+   {
+    "titulo": "Call of Duty: Black Ops II",
+    "slugs": [
+     "call-of-duty-black-ops-ii-xbox",
+     "call-of-duty-black-ops-ii-steam"
+    ],
+    "ano": 2012,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": "1986 a 1989 e 2025",
+    "grupo": "Black Ops",
+    "texto": "Alterna passado e futuro, e suas escolhas mudam o final, para quem já jogou o primeiro Black Ops."
+   },
+   {
+    "titulo": "Call of Duty: Black Ops 7",
+    "slugs": [
+     "call-of-duty-black-ops-7-pacote-multigeracao-xbox",
+     "call-of-duty-black-ops-7-steam"
+    ],
+    "ano": 2025,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": "2035",
+    "grupo": "Black Ops",
+    "texto": "Continua Black Ops II com campanha para até quatro jogadores, boa para quem tem com quem jogar."
+   },
+   {
+    "titulo": "Call of Duty: Black Ops 4",
+    "slugs": [
+     "call-of-duty-black-ops-4-xbox",
+     "call-of-duty-black-ops-4-digital-deluxe-xbox"
+    ],
+    "ano": 2018,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": "2043",
+    "grupo": "Black Ops",
+    "texto": "Não tem campanha: são só modos online e zumbis, para quem joga com outras pessoas."
+   },
+   {
+    "titulo": "Call of Duty: Black Ops III",
+    "slugs": [
+     "call-of-duty-black-ops-iii-steam",
+     "call-of-duty-black-ops-iii-edicao-zombies-chronicles-xbox",
+     "call-of-duty-black-ops-iii-zombies-deluxe-xbox"
+    ],
+    "ano": 2015,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": "2065",
+    "grupo": "Black Ops",
+    "texto": "Soldados com partes robóticas em um futuro distante, mais lembrado pelo modo de zumbis."
+   },
+   {
+    "titulo": "Call of Duty (2003)",
+    "slugs": [
+     "call-of-duty-2003-steam"
+    ],
+    "ano": 2003,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "grupo": "Segunda Guerra",
+    "texto": "O primeiro da série, com soldados de três países, simples e curto, para quem gosta de clássicos."
+   },
+   {
+    "titulo": "Call of Duty 2",
+    "slugs": [
+     "call-of-duty-2-xbox",
+     "call-of-duty-2-steam"
+    ],
+    "ano": 2005,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "grupo": "Segunda Guerra",
+    "texto": "Batalhas da Segunda Guerra vistas por soviéticos, britânicos e americanos, com ação direta."
+   },
+   {
+    "titulo": "Call of Duty 3",
+    "slugs": [
+     "call-of-duty-3-xbox"
+    ],
+    "ano": 2006,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "grupo": "Segunda Guerra",
+    "texto": "A luta para libertar a França em 1944, disponível no Xbox, para quem já jogou os dois primeiros."
+   },
+   {
+    "titulo": "Call of Duty: World at War",
+    "slugs": [
+     "call-of-duty-world-at-war-xbox",
+     "call-of-duty-world-at-war-steam"
+    ],
+    "ano": 2008,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "grupo": "Segunda Guerra",
+    "texto": "O lado mais duro da guerra, no Pacífico e em Berlim, e o jogo em que nasceu o modo de zumbis."
+   },
+   {
+    "titulo": "Call of Duty: WWII",
+    "slugs": [
+     "call-of-duty-wwii-steam",
+     "call-of-duty-wwii-edicao-ouro-xbox",
+     "call-of-duty-wwii-edicao-digital-deluxe-xbox"
+    ],
+    "ano": 2017,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "grupo": "Segunda Guerra",
+    "texto": "Um grupo de soldados americanos do Dia D em diante, a melhor opção atual sobre a Segunda Guerra."
+   },
+   {
+    "titulo": "Call of Duty: Vanguard",
+    "slugs": [
+     "call-of-duty-vanguard-steam",
+     "call-of-duty-vanguard-edicao-padrao-xbox",
+     "call-of-duty-vanguard-pacote-multi-geracao-xbox"
+    ],
+    "ano": 2021,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "grupo": "Segunda Guerra",
+    "texto": "Uma equipe de vários países em frentes diferentes da guerra, com campanha curta e modo online."
+   },
+   {
+    "titulo": "Call of Duty: Ghosts",
+    "slugs": [
+     "call-of-duty-ghosts-xbox",
+     "call-of-duty-ghosts-steam",
+     "call-of-duty-ghosts-digital-hardened-edition-xbox"
+    ],
+    "ano": 2013,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "grupo": "Outros",
+    "texto": "Dois irmãos lutam em um país destruído, com história própria que não pede outros jogos."
+   },
+   {
+    "titulo": "Call of Duty: Advanced Warfare",
+    "slugs": [
+     "call-of-duty-advanced-warfare-gold-edition-steam",
+     "gold-edition-de-call-of-duty-advanced-warfare-xbox",
+     "edicao-digital-pro-de-call-of-duty-advanced-warfare-xbox"
+    ],
+    "ano": 2014,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "grupo": "Outros",
+    "texto": "Guerra do futuro com trajes que dão saltos longos, para quem gosta de partidas rápidas."
+   },
+   {
+    "titulo": "Call of Duty: Infinite Warfare",
+    "slugs": [
+     "call-of-duty-infinite-warfare-steam",
+     "call-of-duty-infinite-warfare-ed-lancamento-xbox",
+     "call-of-duty-infinite-warfare-digital-legacy-xbox",
+     "call-of-duty-infinite-warfare-digital-deluxe-xbox"
+    ],
+    "ano": 2016,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "grupo": "Outros",
+    "texto": "Combates em naves e em outros planetas, com história própria, para quem gosta de ficção científica."
+   }
+  ],
+  "faltam": [
+   "Call of Duty: Finest Hour (2004)",
+   "Call of Duty 2: Big Red One (2005)",
+   "Call of Duty: Roads to Victory (2007)",
+   "Call of Duty: Modern Warfare: Mobilized (2009)",
+   "Call of Duty: Black Ops: Declassified (2012)"
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Qual é a ordem para jogar Call of Duty?",
+    "resposta": "Cada série tem a sua",
+    "nota": "No Modern Warfare atual, siga o de 2019, II, III e 4. Em Black Ops, a ordem da história é Black Ops, Cold War, 6, II, 7, 4 e III. Os da Segunda Guerra podem ser jogados em qualquer ordem."
+   },
+   {
+    "pergunta": "Qual é o Call of Duty mais novo?",
+    "resposta": "Modern Warfare 4, de 2026",
+    "nota": "Saiu em 23 de outubro de 2026 para Xbox Series X|S, PlayStation 5, PC e Switch 2. A história se passa três anos depois de Modern Warfare III."
+   },
+   {
+    "pergunta": "Quais Call of Duty têm português?",
+    "resposta": "Quase todos desde 2015",
+    "nota": "Na Steam, os jogos de Black Ops III em diante têm português, a maioria com vozes. Vanguard tem só menus e legendas. Os lançados até Advanced Warfare, de 2014, não têm português lá."
+   },
+   {
+    "pergunta": "Tem Call of Duty grátis?",
+    "resposta": "Sim, o Warzone",
+    "nota": "É um jogo online à parte, com muitos jogadores na mesma partida, no Xbox Series X|S, na Steam e no Switch 2. Ele não tem cartão aqui porque é gratuito."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Wikipedia, série Call of Duty",
+    "url": "https://en.wikipedia.org/wiki/Call_of_Duty"
+   },
+   {
+    "nome": "ComicBook, ordem da história de Call of Duty",
+    "url": "https://comicbook.com/gaming/news/call-of-duty-cod-games-timeline-chronological-order"
+   },
+   {
+    "nome": "Wikipedia, Modern Warfare 4",
+    "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Modern_Warfare_4"
+   },
+   {
+    "nome": "Wikipedia, Modern Warfare III",
+    "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Modern_Warfare_III_(2023_video_game)"
+   },
+   {
+    "nome": "Wikipedia, Modern Warfare II",
+    "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Modern_Warfare_II_(2022_video_game)"
+   },
+   {
+    "nome": "Wikipedia, Black Ops 7",
+    "url": "https://en.wikipedia.org/wiki/Call_of_Duty:_Black_Ops_7"
+   },
+   {
+    "nome": "Steam, Modern Warfare 4",
+    "url": "https://store.steampowered.com/app/4435490/"
+   },
+   {
+    "nome": "Nintendo eShop Brasil, Modern Warfare 4",
+    "url": "https://www.nintendo.com/pt-br/store/products/call-of-duty-modern-warfare-4-standard-edition-70070000038823-switch-2/"
+   }
+  ]
+ },
+ "minecraft": {
+  "resposta": "Há quatro jogos de Minecraft à venda nas lojas de Switch, Xbox e Steam: Minecraft, Dungeons, Dungeons II e Legends. Comece pelo Minecraft, o jogo de construir e explorar que deu origem aos outros. Os dois Dungeons são de ação em equipe, e Legends mistura ação com estratégia. Na Steam, o Minecraft principal não aparece.",
+  "comecar": [
+   {
+    "slug": "minecraft-switch-2",
+    "para": "Para quem nunca jogou",
+    "texto": "É o jogo original, sem fases nem ordem certa: você constrói, explora e joga no seu ritmo."
+   },
+   {
+    "slug": "minecraft-dungeons-switch",
+    "para": "Para quem quer jogar em família",
+    "texto": "São fases de ação simples de entender, com até quatro pessoas na mesma aventura."
+   },
+   {
+    "slug": "minecraft-legends-xbox",
+    "para": "Para quem gosta de estratégia",
+    "texto": "Você comanda um grupo de criaturas em batalhas, em vez de construir livremente."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Minecraft",
+    "slugs": [
+     "minecraft-switch-2",
+     "minecraft-switch",
+     "minecraft-xbox",
+     "minecraft-deluxe-collection-switch-2",
+     "minecraft-ultimate-collection-switch-2",
+     "minecraft-deluxe-collection-xbox",
+     "minecraft-ultimate-collection-xbox"
+    ],
+    "ano": 2011,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Mundo de blocos para construir, explorar e sobreviver, sozinho ou com amigos, sem história a seguir."
+   },
+   {
+    "titulo": "Minecraft Dungeons",
+    "slugs": [
+     "minecraft-dungeons-switch",
+     "minecraft-dungeons-xbox",
+     "minecraft-dungeons-steam",
+     "minecraft-dungeons-edicao-ultimate-xbox",
+     "minecraft-dungeons-ultimate-edition-switch"
+    ],
+    "ano": 2020,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": null,
+    "quando": null,
+    "texto": "Ação em fases, com monstros e equipamentos para juntar, boa para até quatro pessoas em família."
+   },
+   {
+    "titulo": "Minecraft Legends",
+    "slugs": [
+     "minecraft-legends-switch",
+     "minecraft-legends-xbox",
+     "minecraft-legends-steam",
+     "minecraft-legends-edicao-deluxe-xbox",
+     "minecraft-legends-deluxe-edition-switch"
+    ],
+    "ano": 2023,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": null,
+    "quando": null,
+    "texto": "Ação com estratégia, em que você reúne criaturas e defende aldeias de uma invasão de piglins."
+   },
+   {
+    "titulo": "Minecraft Dungeons II",
+    "slugs": [
+     "minecraft-dungeons-ii-switch-2",
+     "minecraft-dungeons-ii-switch",
+     "minecraft-dungeons-ii-xbox",
+     "minecraft-dungeons-ii-steam",
+     "minecraft-dungeons-ii-edicao-deluxe-xbox",
+     "minecraft-dungeons-ii-deluxe-edition-switch-2",
+     "minecraft-dungeons-ii-deluxe-edition-switch"
+    ],
+    "ano": 2026,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": null,
+    "quando": null,
+    "texto": "Continuação de Dungeons para até quatro pessoas, na mesma tela ou pela internet. No Xbox, só roda no Series X|S."
+   }
+  ],
+  "faltam": [
+   "Minecraft: Story Mode (2015)",
+   "Minecraft: Story Mode Season Two (2017)",
+   "Minecraft Earth (2019)"
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Qual a diferença entre Minecraft Java e Bedrock?",
+    "resposta": "Os aparelhos em que rodam",
+    "nota": "Bedrock é a versão de Switch, Xbox, PlayStation, celular e Windows. Java é só para computador, com Windows, Mac ou Linux. No Windows, as duas são vendidas juntas, inclusive na loja do Xbox."
+   },
+   {
+    "pergunta": "Dá para jogar Minecraft com amigos em outro aparelho?",
+    "resposta": "Sim, na versão Bedrock",
+    "nota": "Quem está no Switch, no Xbox, no PlayStation, no celular ou no Windows pode entrar no mesmo mundo. Quem usa a versão Java só joga com quem também tem Java."
+   },
+   {
+    "pergunta": "Precisa jogar Minecraft Dungeons antes do II?",
+    "resposta": "Não precisa",
+    "nota": "A história do segundo começa depois da do primeiro, mas traz lugares e vilão novos. Os dois aceitam até quatro pessoas."
+   },
+   {
+    "pergunta": "Os jogos de Minecraft têm português?",
+    "resposta": "Sim, e alguns têm vozes",
+    "nota": "No Xbox, o Minecraft tem menus em português. Dungeons e Dungeons II têm menus, legendas e vozes. Em Legends, a Steam informa menus, legendas e vozes em português do Brasil, e a loja do Xbox lista só o de Portugal."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Microsoft Learn, diferenças entre Bedrock e Java",
+    "url": "https://learn.microsoft.com/en-us/minecraft/creator/documents/differencesbetweenbedrockandjava"
+   },
+   {
+    "nome": "Digital Trends, Bedrock e Java",
+    "url": "https://www.digitaltrends.com/gaming/minecraft-bedrock-vs-java/"
+   },
+   {
+    "nome": "Minecraft Wiki, Bedrock Edition",
+    "url": "https://minecraft.wiki/w/Bedrock_Edition"
+   },
+   {
+    "nome": "Minecraft Wiki, Java Edition",
+    "url": "https://minecraft.wiki/w/Java_Edition"
+   },
+   {
+    "nome": "Xbox, Minecraft Dungeons II",
+    "url": "https://www.xbox.com/en-US/games/minecraft-dungeons-ii"
+   },
+   {
+    "nome": "Xbox, Minecraft",
+    "url": "https://www.xbox.com/en-US/games/minecraft"
+   },
+   {
+    "nome": "Wikipedia, franquia Minecraft",
+    "url": "https://en.wikipedia.org/wiki/Minecraft_(franchise)"
+   },
+   {
+    "nome": "Wikipedia, Minecraft Dungeons II",
+    "url": "https://en.wikipedia.org/wiki/Minecraft_Dungeons_II"
+   }
+  ]
+ },
+ "red-dead": {
+  "resposta": "São três jogos de Red Dead à venda hoje: Red Dead Revolver e os dois Red Dead Redemption, que são os principais. Comece por Red Dead Redemption 2, porque ele se passa antes do primeiro e apresenta os personagens. Quem tem Switch ou Switch 2 pode começar pelo primeiro Redemption, o único da série nesses consoles.",
+  "comecar": [
+   {
+    "slug": "red-dead-redemption-2-xbox",
+    "para": "Para quem nunca jogou",
+    "texto": "Começa a história em 1899, tem legendas em português e ensina os controles com calma."
+   },
+   {
+    "slug": "red-dead-redemption-nintendo-switch-2-edition-switch-2",
+    "para": "Para quem joga no Switch",
+    "texto": "É o primeiro Redemption, com história completa, e o único da série nos consoles da Nintendo."
+   },
+   {
+    "slug": "red-dead-redemption-2-steam",
+    "para": "Para quem quer jogar com amigos",
+    "texto": "Vem com o Red Dead Online, em que você cria um personagem e joga em grupo pela internet."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Red Dead Redemption 2",
+    "slugs": [
+     "red-dead-redemption-2-xbox",
+     "red-dead-redemption-2-steam",
+     "red-dead-redemption-2-edicao-definitiva-xbox"
+    ],
+    "ano": 2018,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 1,
+    "quando": "1899",
+    "texto": "Arthur Morgan vive o fim de um bando de foras da lei, para quem gosta de história longa e sem pressa."
+   },
+   {
+    "titulo": "Red Dead Redemption",
+    "slugs": [
+     "red-dead-redemption-switch",
+     "red-dead-redemption-xbox",
+     "red-dead-redemption-steam",
+     "red-dead-redemption-nintendo-switch-2-edition-switch-2"
+    ],
+    "ano": 2010,
+    "ano_versao": 2023,
+    "tipo": "principal",
+    "historia": 2,
+    "quando": "1911",
+    "texto": "John Marston caça antigos parceiros no Velho Oeste, em um jogo mais curto e direto que o segundo."
+   },
+   {
+    "titulo": "Red Dead Revolver",
+    "slugs": [
+     "red-dead-revolver-xbox"
+    ],
+    "ano": 2004,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Tiroteio em fases com um caçador de recompensas e história à parte, para quem tem curiosidade pela origem."
+   }
+  ],
+  "faltam": [],
+  "perguntas": [
+   {
+    "pergunta": "Qual Red Dead jogar primeiro?",
+    "resposta": "O Red Dead Redemption 2",
+    "nota": "Ele se passa em 1899 e o primeiro Redemption, em 1911. Jogar nessa ordem mostra a história na sequência. Red Dead Revolver é separado e pode ficar para depois."
+   },
+   {
+    "pergunta": "Tem Red Dead Redemption 2 para Switch?",
+    "resposta": "Não tem",
+    "nota": "No Switch e no Switch 2 existe só o primeiro Red Dead Redemption. O segundo é vendido para Xbox, PlayStation 4 e PC."
+   },
+   {
+    "pergunta": "Dá para jogar Red Dead com amigos?",
+    "resposta": "Sim, no Red Dead Online",
+    "nota": "Ele vem com Red Dead Redemption 2 e é jogado pela internet. O primeiro Redemption, nas versões vendidas hoje, é só para um jogador."
+   },
+   {
+    "pergunta": "Red Dead Redemption 3 já foi anunciado?",
+    "resposta": "Ainda não",
+    "nota": "Até dezembro de 2026, a Rockstar não anunciou um terceiro Redemption. O que circula sobre data é palpite."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Wikipedia, série Red Dead",
+    "url": "https://en.wikipedia.org/wiki/Red_Dead"
+   },
+   {
+    "nome": "Olhar Digital, situação de Red Dead Redemption 3",
+    "url": "https://olhardigital.com.br/2026/05/23/games-e-consoles/estamos-perto-de-um-red-dead-redemption-3/"
+   },
+   {
+    "nome": "Yelzkizi, Red Dead Redemption 3 em dezembro de 2026",
+    "url": "https://yelzkizi.org/red-dead-redemption-3-2026-rockstar-next-after-gta-6/"
+   },
+   {
+    "nome": "Loja Xbox, Red Dead Revolver",
+    "url": "https://www.xbox.com/pt-BR/games/store/x/9NP7Q2SSS81W"
+   },
+   {
+    "nome": "Steam, Red Dead Redemption 2",
+    "url": "https://store.steampowered.com/app/1174180/"
+   },
+   {
+    "nome": "Steam, Red Dead Redemption",
+    "url": "https://store.steampowered.com/app/2668510/"
+   }
+  ]
+ },
+ "assassins-creed": {
+  "resposta": "Há 20 jogos de Assassin's Creed à venda para Switch, Xbox ou Steam, contando o remake de Black Flag e cinco aventuras menores. Quase todos têm herói e época próprios, então você não precisa jogar tudo. Comece por Origins, que mostra como nasceu a ordem dos Assassinos e não exige conhecer os outros.",
+  "comecar": [
+   {
+    "slug": "assassin-s-creed-origins-xbox",
+    "para": "Para quem nunca jogou",
+    "texto": "Conta o começo da ordem dos Assassinos no Egito antigo, com um herói novo e uma história que se entende sozinha."
+   },
+   {
+    "slug": "assassin-s-creed-mirage-xbox",
+    "para": "Para quem prefere agir escondido",
+    "texto": "Deixa a luta em segundo plano e volta às origens da série, em uma Bagdá cheia de telhados para escalar."
+   },
+   {
+    "slug": "assassin-s-creed-black-flag-resynced-xbox",
+    "para": "Para quem gosta de piratas",
+    "texto": "Você comanda um navio no Caribe e conhece os Assassinos junto com Edward, que também não sabia deles."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Assassin's Creed Odyssey",
+    "slugs": [
+     "assassin-s-creed-odyssey-xbox",
+     "assassin-s-creed-odyssey-steam",
+     "assassin-s-creed-odyssey-edicao-deluxe-xbox",
+     "assassin-s-creed-odyssey-edicao-gold-xbox",
+     "assassin-s-creed-odyssey-edicao-ultimate-xbox"
+    ],
+    "ano": 2018,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 1,
+    "quando": "431 a.C.",
+    "grupo": "RPG de mundo aberto",
+    "texto": "Aventura enorme na Grécia antiga, com escolhas nas conversas e batalhas no mar, para quem tem tempo."
+   },
+   {
+    "titulo": "Assassin's Creed Origins",
+    "slugs": [
+     "assassin-s-creed-origins-xbox",
+     "assassin-s-creed-origins-steam",
+     "assassin-s-creed-origins-edicao-deluxe-xbox",
+     "assassin-s-creed-origins-edicao-gold-xbox"
+    ],
+    "ano": 2017,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 2,
+    "quando": "49 a.C.",
+    "grupo": "RPG de mundo aberto",
+    "texto": "Mostra como nasceu a ordem dos Assassinos, no Egito de Cleópatra, e serve bem de primeiro jogo."
+   },
+   {
+    "titulo": "Assassin's Creed Mirage",
+    "slugs": [
+     "assassin-s-creed-mirage-xbox",
+     "assassin-s-creed-mirage-steam",
+     "assassin-s-creed-mirage-edicao-deluxe-xbox",
+     "assassin-s-creed-mirage-edicao-mestre-assassino-xbox"
+    ],
+    "ano": 2023,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 3,
+    "quando": "861",
+    "grupo": "Ação e furtividade",
+    "texto": "Volta ao jeito dos primeiros jogos em Bagdá, com mais furtividade do que luta aberta."
+   },
+   {
+    "titulo": "Assassin's Creed Valhalla",
+    "slugs": [
+     "assassin-s-creed-valhalla-xbox",
+     "assassin-s-creed-valhalla-steam",
+     "assassin-s-creed-valhalla-edicao-completa-xbox",
+     "assassin-s-creed-valhalla-edicao-deluxe-xbox",
+     "assassin-s-creed-valhalla-edicao-ragnarok-xbox"
+    ],
+    "ano": 2020,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 4,
+    "quando": "872 a 878",
+    "grupo": "RPG de mundo aberto",
+    "texto": "Vikings tentam se firmar na Inglaterra, com muita luta e um mapa grande para explorar sem pressa."
+   },
+   {
+    "titulo": "Assassin's Creed",
+    "slugs": [
+     "assassin-s-creed-xbox",
+     "assassin-s-creed-director-s-cut-edition-steam"
+    ],
+    "ano": 2007,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 5,
+    "quando": "1191",
+    "grupo": "Ação e furtividade",
+    "texto": "O jogo que começou a série, com Altaïr nas Cruzadas, para quem tem curiosidade pela origem."
+   },
+   {
+    "titulo": "Assassin's Creed II",
+    "slugs": [
+     "assassin-s-creed-ii-xbox",
+     "assassin-s-creed-2-steam"
+    ],
+    "ano": 2009,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 6,
+    "quando": "1476 a 1499",
+    "grupo": "Ação e furtividade",
+    "texto": "Apresenta Ezio, um jovem da Itália do Renascimento, e abre uma história contada em três jogos."
+   },
+   {
+    "titulo": "Assassin's Creed Brotherhood",
+    "slugs": [
+     "assassin-s-creed-brotherhood-steam"
+    ],
+    "ano": 2010,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 7,
+    "quando": "1499 a 1507",
+    "grupo": "Ação e furtividade",
+    "texto": "Ezio enfrenta os Bórgia em Roma e treina outros assassinos, logo depois do fim de Assassin's Creed II."
+   },
+   {
+    "titulo": "Assassin's Creed Revelations",
+    "slugs": [
+     "assassin-s-creed-revelations-steam"
+    ],
+    "ano": 2011,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 8,
+    "quando": "1511 e 1512",
+    "grupo": "Ação e furtividade",
+    "texto": "Fecha a história de Ezio em Constantinopla e retoma Altaïr, para quem já jogou os anteriores."
+   },
+   {
+    "titulo": "Assassin's Creed Chronicles: China",
+    "slugs": [
+     "assassin-s-creed-chronicles-china-steam",
+     "assassin-s-creed-chronicles-china-xbox"
+    ],
+    "ano": 2015,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": 9,
+    "quando": "1526",
+    "grupo": "Aventuras menores",
+    "texto": "Aventura vista de lado, com fases de esconder e fugir, para quem quer algo simples e diferente."
+   },
+   {
+    "titulo": "Assassin's Creed Shadows",
+    "slugs": [
+     "assassins-creed-shadows-switch-2",
+     "assassin-s-creed-shadows-xbox",
+     "assassin-s-creed-shadows-steam",
+     "assassin-s-creed-shadows-edicao-deluxe-digital-xbox",
+     "edicao-premium-de-assassin-s-creed-shadows-xbox",
+     "assassins-creed-shadows-premium-edition-switch-2"
+    ],
+    "ano": 2025,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 10,
+    "quando": "1579 a 1581",
+    "grupo": "RPG de mundo aberto",
+    "texto": "No Japão feudal, você alterna entre Naoe, que age escondida, e Yasuke, um samurai de luta direta."
+   },
+   {
+    "titulo": "Assassin's Creed IV Black Flag",
+    "slugs": [
+     "assassin-s-creed-iv-black-flag-steam",
+     "assassin-s-creed-iv-black-flag-xbox"
+    ],
+    "ano": 2013,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 11,
+    "quando": "1715 a 1722",
+    "grupo": "Ação e furtividade",
+    "texto": "O jogo original do pirata Edward Kenway, com navio, saque e ilhas do Caribe para explorar."
+   },
+   {
+    "titulo": "Assassin's Creed Black Flag Resynced",
+    "slugs": [
+     "assassin-s-creed-black-flag-resynced-xbox",
+     "assassin-s-creed-black-flag-resynced-steam",
+     "assassin-s-creed-black-flag-resynced-edicao-deluxe-xbox"
+    ],
+    "ano": 2013,
+    "ano_versao": 2026,
+    "tipo": "remake",
+    "historia": 11,
+    "quando": "1715 a 1722",
+    "grupo": "Ação e furtividade",
+    "texto": "Remake de Black Flag com imagem atual, missões novas e regras menos rígidas nas partes de espionagem."
+   },
+   {
+    "titulo": "Assassin's Creed Freedom Cry",
+    "slugs": [
+     "assassin-s-creed-freedom-cry-steam"
+    ],
+    "ano": 2013,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": 12,
+    "quando": "1735 a 1737",
+    "grupo": "Aventuras menores",
+    "texto": "Adéwalé, parceiro de Edward em Black Flag, liberta pessoas escravizadas em uma aventura à parte."
+   },
+   {
+    "titulo": "Assassin's Creed Rogue",
+    "slugs": [
+     "assassin-s-creed-rogue-steam",
+     "assassin-s-creed-rogue-remastered-xbox"
+    ],
+    "ano": 2014,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 13,
+    "quando": "1752 a 1760",
+    "grupo": "Ação e furtividade",
+    "texto": "Aqui você joga do lado dos Templários, com navio e mares gelados, em clima parecido com Black Flag."
+   },
+   {
+    "titulo": "Assassin's Creed III Remastered",
+    "slugs": [
+     "assassins-creed-iii-remastered-switch",
+     "assassin-s-creed-iii-remastered-xbox",
+     "assassin-s-creed-iii-remastered-steam"
+    ],
+    "ano": 2012,
+    "ano_versao": 2019,
+    "tipo": "remaster",
+    "historia": 14,
+    "quando": "1754 a 1783",
+    "grupo": "Ação e furtividade",
+    "texto": "Connor vive a independência dos Estados Unidos, e o pacote traz também a aventura Liberation."
+   },
+   {
+    "titulo": "Assassin's Creed Liberation HD",
+    "slugs": [
+     "assassin-s-creed-liberation-hd-steam"
+    ],
+    "ano": 2012,
+    "ano_versao": 2014,
+    "tipo": "derivado",
+    "historia": 15,
+    "quando": "1765 a 1777",
+    "grupo": "Aventuras menores",
+    "texto": "Aveline age em Nova Orleans e troca de disfarce conforme a missão, em um jogo que nasceu no portátil."
+   },
+   {
+    "titulo": "Assassin's Creed Unity",
+    "slugs": [
+     "assassin-s-creed-unity-steam",
+     "assassin-s-creed-unity-xbox"
+    ],
+    "ano": 2014,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 16,
+    "quando": "1789 a 1794",
+    "grupo": "Ação e furtividade",
+    "texto": "Paris da Revolução Francesa em tamanho real, para quem gosta de escalar prédios e planejar cada ataque."
+   },
+   {
+    "titulo": "Assassin's Creed Chronicles: India",
+    "slugs": [
+     "assassin-s-creed-chronicles-india-xbox",
+     "assassin-s-creed-chronicles-india-steam"
+    ],
+    "ano": 2016,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": 17,
+    "quando": "1841",
+    "grupo": "Aventuras menores",
+    "texto": "Segunda aventura vista de lado da trilogia Chronicles, com cenário colorido e fases de furtividade."
+   },
+   {
+    "titulo": "Assassin's Creed Syndicate",
+    "slugs": [
+     "assassin-s-creed-syndicate-steam",
+     "assassin-s-creed-syndicate-edicao-gold-xbox"
+    ],
+    "ano": 2015,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 18,
+    "quando": "1868",
+    "grupo": "Ação e furtividade",
+    "texto": "Os gêmeos Jacob e Evie disputam Londres na Revolução Industrial, cada um com um jeito de jogar."
+   },
+   {
+    "titulo": "Assassin's Creed Chronicles: Russia",
+    "slugs": [
+     "assassin-s-creed-chronicles-russia-xbox",
+     "assassin-s-creed-chronicles-russia-steam"
+    ],
+    "ano": 2016,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": 19,
+    "quando": "1918",
+    "grupo": "Aventuras menores",
+    "texto": "Fecha a trilogia Chronicles logo após a Revolução Russa, com fases vistas de lado e pouca margem de erro."
+   }
+  ],
+  "pacotes": [
+   {
+    "titulo": "Assassin's Creed The Ezio Collection",
+    "slugs": [
+     "assassins-creed-the-ezio-collection-switch",
+     "assassin-s-creed-the-ezio-collection-xbox"
+    ],
+    "jogos": [
+     "Assassin's Creed II",
+     "Assassin's Creed Brotherhood",
+     "Assassin's Creed Revelations"
+    ]
+   },
+   {
+    "titulo": "Assassin's Creed The Rebel Collection",
+    "slugs": [
+     "assassins-creed-the-rebel-collection-switch"
+    ],
+    "jogos": [
+     "Assassin's Creed IV Black Flag",
+     "Assassin's Creed Rogue",
+     "Assassin's Creed Freedom Cry"
+    ]
+   },
+   {
+    "titulo": "Megapacote Assassin's Creed Anniversary Edition",
+    "slugs": [
+     "assassins-creed-anniversary-edition-mega-bundle-switch"
+    ],
+    "jogos": [
+     "Assassin's Creed II",
+     "Assassin's Creed Brotherhood",
+     "Assassin's Creed Revelations",
+     "Assassin's Creed III Remastered",
+     "Assassin's Creed IV Black Flag",
+     "Assassin's Creed Rogue",
+     "Assassin's Creed Freedom Cry"
+    ]
+   },
+   {
+    "titulo": "Assassin's Creed Legendary Collection",
+    "slugs": [
+     "assassin-s-creed-legendary-collection-xbox"
+    ],
+    "jogos": [
+     "Assassin's Creed IV Black Flag",
+     "Assassin's Creed Rogue",
+     "Assassin's Creed Unity",
+     "Assassin's Creed Syndicate",
+     "Assassin's Creed Origins",
+     "Assassin's Creed Odyssey"
+    ]
+   },
+   {
+    "titulo": "Pack triplo Black Flag, Unity e Syndicate",
+    "slugs": [
+     "pack-triplo-assassin-s-creed-black-flag-unity-syndicate-xbox"
+    ],
+    "jogos": [
+     "Assassin's Creed IV Black Flag",
+     "Assassin's Creed Unity",
+     "Assassin's Creed Syndicate"
+    ]
+   },
+   {
+    "titulo": "Pacote Antiguidade de Assassin's Creed",
+    "slugs": [
+     "pacote-antiguidade-de-assassin-s-creed-xbox"
+    ],
+    "jogos": [
+     "Assassin's Creed Origins",
+     "Assassin's Creed Odyssey"
+    ]
+   },
+   {
+    "titulo": "Pacote Valhalla, Odyssey e Origins",
+    "slugs": [
+     "pacote-assassin-s-creed-assassin-s-creed-valhalla-assassin-s-creed-odyssey-e-assassin-s-cr-xbox"
+    ],
+    "jogos": [
+     "Assassin's Creed Valhalla",
+     "Assassin's Creed Odyssey",
+     "Assassin's Creed Origins"
+    ]
+   },
+   {
+    "titulo": "Pacote Mirage e Valhalla",
+    "slugs": [
+     "pacote-assassin-s-creed-mirage-e-assassin-s-creed-valhalla-xbox"
+    ],
+    "jogos": [
+     "Assassin's Creed Mirage",
+     "Assassin's Creed Valhalla"
+    ]
+   }
+  ],
+  "faltam": [
+   "Assassin's Creed Altaïr's Chronicles (2008)",
+   "Assassin's Creed Bloodlines (2009)",
+   "Assassin's Creed II: Discovery (2009)",
+   "Assassin's Creed Pirates (2013)",
+   "Assassin's Creed Identity (2016)",
+   "Assassin's Creed Rebellion (2018)",
+   "Assassin's Creed Nexus VR (2023)"
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Qual é a ordem da história de Assassin's Creed?",
+    "resposta": "Começa em Odyssey",
+    "nota": "Depois vêm Origins, Mirage, Valhalla e o jogo de 2007. A parte que se passa nos dias de hoje segue a ordem de lançamento, por isso quem quer entender tudo pode começar pelo primeiro."
+   },
+   {
+    "pergunta": "Precisa jogar todos os Assassin's Creed?",
+    "resposta": "Não precisa",
+    "nota": "Quase todo jogo tem herói e época próprios. A exceção é a história de Ezio, que pede a ordem: Assassin's Creed II, Brotherhood e Revelations."
+   },
+   {
+    "pergunta": "Assassin's Creed tem dublagem em português?",
+    "resposta": "Sim, em boa parte deles",
+    "nota": "A Steam informa voz em português em Origins, Odyssey, Valhalla, Mirage, Shadows e Black Flag Resynced. Unity tem só menus e legendas, e o jogo de 2007 não tem português na Steam."
+   },
+   {
+    "pergunta": "Quando sai o próximo Assassin's Creed?",
+    "resposta": "Ainda não há data",
+    "nota": "A Ubisoft trabalha em um jogo mais sombrio, de codinome Hexe. Em 29 de outubro de 2026, ela disse que as próximas novidades dele ficam para 2027."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Ubisoft, os jogos da franquia em ordem",
+    "url": "https://news.ubisoft.com/pt-br/article/6ceMaQ0MpYMPeN1mJxXlLF/como-jogar-a-franquia-assassins-creed-em-ordem"
+   },
+   {
+    "nome": "Wikipedia, Assassin's Creed",
+    "url": "https://en.wikipedia.org/wiki/Assassin%27s_Creed"
+   },
+   {
+    "nome": "Ubisoft, o que muda em Black Flag Resynced",
+    "url": "https://news.ubisoft.com/pt-br/article/gz5OxDe3cnPasLRvCLLup/assassins-creed-black-flag-resynced-deep-dive-expanding-on-the-original"
+   },
+   {
+    "nome": "Wccftech, planos da Ubisoft para a série",
+    "url": "https://wccftech.com/ubisoft-assassins-creed-no-more-remakes-active-development-hexe-2027-valhalla-new-game-plus/"
+   },
+   {
+    "nome": "Nintendo, Assassin's Creed The Rebel Collection",
+    "url": "https://www.nintendo.com/pt-br/store/products/assassins-creed-the-rebel-collection-switch/"
+   },
+   {
+    "nome": "Nintendo, Assassin's Creed III Remastered",
+    "url": "https://www.nintendo.com/pt-br/store/products/assassins-creed-iii-remastered-switch/"
+   },
+   {
+    "nome": "Nintendo, Megapacote Anniversary Edition",
+    "url": "https://www.nintendo.com/pt-br/store/products/assassins-creed-anniversary-edition-mega-bundle-switch/"
+   },
+   {
+    "nome": "Xbox Wire, Antiquity Pack e Legendary Collection",
+    "url": "https://news.xbox.com/en-us/2019/04/30/assassins-creed-antiquity-pack-and-legendary-collection-are-now-available-for-xbox-one/"
+   }
+  ]
+ },
+ "dragon-ball": {
+  "resposta": "Há 6 jogos de Dragon Ball à venda em Switch, Xbox ou Steam. Comece por Dragon Ball Z: Kakarot, que reconta o anime da chegada dos Saiyajins até Majin Boo e não pede que você conheça outro jogo. Se você quer só lutar, prefira Sparking Zero, com mais de 180 personagens.",
+  "comecar": [
+   {
+    "slug": "dragon-ball-z-kakarot-xbox",
+    "para": "Para quem quer a história",
+    "texto": "Você vive as sagas do anime Dragon Ball Z em ordem, com exploração entre uma luta e outra."
+   },
+   {
+    "slug": "dragon-ball-sparking-zero-xbox",
+    "para": "Para quem quer lutar",
+    "texto": "Tem mais de 180 personagens e lutas em 3D parecidas com as do anime, sozinho ou contra um amigo."
+   },
+   {
+    "slug": "dragon-ball-xenoverse-2-steam",
+    "para": "Para quem quer criar um herói",
+    "texto": "Você monta o próprio lutador, treina com personagens do anime e joga pela internet."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Dragon Ball: Sparking! Zero",
+    "slugs": [
+     "dragon-ball-sparking-zero-xbox",
+     "dragon-ball-sparking-zero-switch",
+     "dragon-ball-sparking-zero-switch-2",
+     "dragon-ball-sparking-zero-steam",
+     "dragon-ball-sparking-zero-edicao-legendary-xbox"
+    ],
+    "ano": 2024,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Lutas em 3D com mais de 180 personagens e história com escolhas, para quem quer se sentir dentro do anime."
+   },
+   {
+    "titulo": "Dragon Ball Z: Kakarot",
+    "slugs": [
+     "dragon-ball-z-kakarot-xbox",
+     "dragon-ball-z-kakarot-steam",
+     "dragon-ball-z-kakarot-plus-a-new-power-awakens-set-switch"
+    ],
+    "ano": 2020,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Aventura para uma pessoa que reconta Dragon Ball Z, com lutas e exploração, para quem gosta da história."
+   },
+   {
+    "titulo": "Dragon Ball FighterZ",
+    "slugs": [
+     "dragon-ball-fighterz-switch",
+     "dragon-ball-fighterz-xbox",
+     "dragon-ball-fighterz-steam",
+     "dragon-ball-fighterz-legendary-edition-xbox"
+    ],
+    "ano": 2018,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Luta em 2D com equipes de três e visual de desenho animado, para quem gosta de treinar golpes."
+   },
+   {
+    "titulo": "Dragon Ball Xenoverse 2",
+    "slugs": [
+     "dragon-ball-xenoverse-2-xbox",
+     "dragon-ball-xenoverse-2-steam",
+     "dragon-ball-xenoverse-2-for-nintendo-switch-switch"
+    ],
+    "ano": 2016,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Você cria seu lutador e protege a história de Dragon Ball, sozinho ou em missões pela internet."
+   },
+   {
+    "titulo": "Dragon Ball Xenoverse",
+    "slugs": [
+     "dragon-ball-xenoverse-steam",
+     "dragon-ball-xenoverse-xbox"
+    ],
+    "ano": 2015,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "O primeiro em que você cria o próprio herói, para quem quer ver o começo da história de Xenoverse 2."
+   },
+   {
+    "titulo": "Super Dragon Ball Heroes: World Mission",
+    "slugs": [
+     "super-dragon-ball-heroes-world-mission-steam"
+    ],
+    "ano": 2019,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": null,
+    "quando": null,
+    "texto": "Jogo de cartas e estratégia com mais de 350 personagens, para quem prefere montar equipes a lutar."
+   }
+  ],
+  "pacotes": [
+   {
+    "titulo": "Dragon Ball Xenoverse Super Bundle",
+    "slugs": [
+     "dragon-ball-xenoverse-super-bundle-xbox"
+    ],
+    "jogos": [
+     "Dragon Ball Xenoverse",
+     "Dragon Ball Xenoverse 2"
+    ]
+   }
+  ],
+  "faltam": [
+   "Dragon Ball Z: Budokai (2002)",
+   "Dragon Ball Z: Budokai Tenkaichi 3 (2007)",
+   "Dragon Ball: Raging Blast (2009)",
+   "Dragon Ball: The Breakers (2022)"
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Precisa jogar Dragon Ball em ordem?",
+    "resposta": "Não precisa",
+    "nota": "Cada jogo conta a história do anime do seu jeito. A única continuação direta é Xenoverse 2, que se passa dois anos depois do primeiro Xenoverse."
+   },
+   {
+    "pergunta": "Os jogos de Dragon Ball têm português?",
+    "resposta": "Sim, menus e legendas",
+    "nota": "Na Steam, os 6 jogos têm menus e legendas em português. Nenhum informa dublagem no idioma."
+   },
+   {
+    "pergunta": "Qual Dragon Ball dá para jogar com amigos?",
+    "resposta": "Quase todos, menos Kakarot",
+    "nota": "Sparking Zero, FighterZ e Xenoverse 2 têm luta na mesma tela e pela internet. Xenoverse 2 também tem missões em equipe on-line. Kakarot é para uma pessoa só."
+   },
+   {
+    "pergunta": "Quando sai Dragon Ball Xenoverse 3?",
+    "resposta": "Em 2027, sem dia marcado",
+    "nota": "O anúncio cita PlayStation 5, Xbox Series X|S e Steam. Não foi anunciada versão para Switch ou Switch 2."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Steam, Dragon Ball: Sparking! Zero",
+    "url": "https://store.steampowered.com/app/1790600/DRAGON_BALL_Sparking_ZERO/"
+   },
+   {
+    "nome": "RPG Site, anúncio de Xenoverse 3",
+    "url": "https://www.rpgsite.net/news/20168-dragon-ball-xenoverse-3-announced-for-2027-release-on-ps5-xbox-series-and-pc-steam"
+   },
+   {
+    "nome": "Wikipedia, lista de jogos de Dragon Ball",
+    "url": "https://en.wikipedia.org/wiki/List_of_Dragon_Ball_video_games"
+   },
+   {
+    "nome": "Wikipedia, Dragon Ball Z: Kakarot",
+    "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Z:_Kakarot"
+   },
+   {
+    "nome": "Wikipedia, Dragon Ball: Sparking! Zero",
+    "url": "https://en.wikipedia.org/wiki/Dragon_Ball:_Sparking!_Zero"
+   },
+   {
+    "nome": "Wikipedia, Dragon Ball FighterZ",
+    "url": "https://en.wikipedia.org/wiki/Dragon_Ball_FighterZ"
+   },
+   {
+    "nome": "Wikipedia, Dragon Ball Xenoverse 2",
+    "url": "https://en.wikipedia.org/wiki/Dragon_Ball_Xenoverse_2"
+   }
+  ]
+ },
+ "naruto": {
+  "resposta": "Há seis jogos do Naruto à venda, todos de luta e da série Ultimate Ninja Storm. Os quatro numerados contam o anime em ordem, Revolution traz histórias extras e Connections resume a saga. Comece por Ultimate Ninja Storm, que mostra a infância de Naruto. Se quiser um só jogo, escolha Connections, o mais recente.",
+  "comecar": [
+   {
+    "slug": "naruto-ultimate-ninja-storm-steam",
+    "para": "Para quem quer a história do início",
+    "texto": "Conta a infância de Naruto, e os jogos 2, 3 e 4 seguem dali em ordem."
+   },
+   {
+    "slug": "naruto-x-boruto-ultimate-ninja-storm-connections-steam",
+    "para": "Para quem quer um só jogo",
+    "texto": "Resume a rivalidade entre Naruto e Sasuke e tem mais de 130 personagens para escolher."
+   },
+   {
+    "slug": "naruto-shippuden-ultimate-ninja-storm-4-steam",
+    "para": "Para quem já viu o anime",
+    "texto": "Vai direto ao fim da guerra ninja e tem dublagem em português na Steam."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Naruto: Ultimate Ninja Storm",
+    "slugs": [
+     "naruto-ultimate-ninja-storm-steam",
+     "naruto-ultimate-ninja-storm-xbox"
+    ],
+    "ano": 2008,
+    "ano_versao": 2017,
+    "tipo": "remaster",
+    "historia": 1,
+    "quando": null,
+    "texto": "Conta a infância de Naruto, do episódio 1 ao 135 do anime, para quem quer começar do início."
+   },
+   {
+    "titulo": "Naruto Shippuden: Ultimate Ninja Storm 2",
+    "slugs": [
+     "naruto-shippuden-ultimate-ninja-storm-2-steam",
+     "naruto-shippuden-ultimate-ninja-storm-2-xbox"
+    ],
+    "ano": 2010,
+    "ano_versao": 2017,
+    "tipo": "remaster",
+    "historia": 2,
+    "quando": null,
+    "texto": "Vai da volta de Naruto à vila, já adolescente, até a luta contra Pain, para quem gosta de Shippuden."
+   },
+   {
+    "titulo": "Naruto Shippuden: Ultimate Ninja Storm 3 Full Burst",
+    "slugs": [
+     "naruto-shippuden-ultimate-ninja-storm-3-full-burst-hd-steam",
+     "naruto-shippuden-ultimate-ninja-storm-3-full-burst-xbox",
+     "naruto-shippuden-ultimate-ninja-storm-3-full-burst-switch"
+    ],
+    "ano": 2013,
+    "ano_versao": 2017,
+    "tipo": "remaster",
+    "historia": 3,
+    "quando": null,
+    "texto": "Começa depois da luta contra Pain e entra na Quarta Guerra Ninja, com lutas contra chefes gigantes."
+   },
+   {
+    "titulo": "Naruto Shippuden: Ultimate Ninja Storm Revolution",
+    "slugs": [
+     "naruto-shippuden-ultimate-ninja-storm-revolution-steam"
+    ],
+    "ano": 2014,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": null,
+    "quando": null,
+    "texto": "Traz histórias extras da Akatsuki, de Shisui e de Kushina, para quem já conhece bem o anime."
+   },
+   {
+    "titulo": "Naruto Shippuden: Ultimate Ninja Storm 4",
+    "slugs": [
+     "naruto-shippuden-ultimate-ninja-storm-4-steam",
+     "naruto-shippuden-ultimate-ninja-storm-4-xbox",
+     "naruto-shippuden-ultimate-ninja-storm-4-road-to-boruto-switch",
+     "naruto-shippuden-ultimate-ninja-storm-4-road-to-boruto-xbox"
+    ],
+    "ano": 2016,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 4,
+    "quando": null,
+    "texto": "Mostra o fim da guerra ninja. A edição Road to Boruto, no Switch e no Xbox, traz a história do filho de Naruto."
+   },
+   {
+    "titulo": "Naruto x Boruto: Ultimate Ninja Storm Connections",
+    "slugs": [
+     "naruto-x-boruto-ultimate-ninja-storm-connections-steam",
+     "naruto-x-boruto-ultimate-ninja-storm-connections-switch",
+     "naruto-x-boruto-ultimate-ninja-storm-connections-xbox",
+     "naruto-x-boruto-ultimate-ninja-storm-connections-ultimate-edition-xbox"
+    ],
+    "ano": 2023,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Resume a saga de Naruto e Sasuke e traz uma história nova com Boruto, boa para quem quer um só jogo."
+   }
+  ],
+  "pacotes": [
+   {
+    "titulo": "Naruto Shippuden: Ultimate Ninja Storm Trilogy",
+    "slugs": [
+     "naruto-shippuden-ultimate-ninja-storm-trilogy-switch",
+     "naruto-shippuden-ultimate-ninja-storm-trilogy-xbox"
+    ],
+    "jogos": [
+     "Naruto: Ultimate Ninja Storm",
+     "Naruto Shippuden: Ultimate Ninja Storm 2",
+     "Naruto Shippuden: Ultimate Ninja Storm 3 Full Burst"
+    ]
+   }
+  ],
+  "faltam": [
+   "Naruto Ultimate Ninja (2003)",
+   "Naruto Ultimate Ninja 2 (2004)",
+   "Naruto Ultimate Ninja 3 (2005)",
+   "Naruto Shippuden Ultimate Ninja 4 (2007)",
+   "Naruto Shippuden Ultimate Ninja 5 (2007)",
+   "Naruto Shippuden Ultimate Ninja Impact (2011)",
+   "Naruto Shippuden Ultimate Ninja Storm Generations (2012)",
+   "Naruto to Boruto Shinobi Striker (2018)"
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Qual a ordem dos jogos do Naruto Storm?",
+    "resposta": "Storm 1, 2, 3 e 4",
+    "nota": "Essa é a ordem de lançamento e a do anime. Revolution e Connections ficam por fora e podem ser jogados quando você quiser."
+   },
+   {
+    "pergunta": "Qual parte do anime cada Naruto Storm conta?",
+    "resposta": "Cada número conta uma fase",
+    "nota": "O primeiro mostra a infância, do episódio 1 ao 135. O 2 vai da volta de Naruto até Pain, o 3 entra na Quarta Guerra Ninja e o 4 mostra o fim dela."
+   },
+   {
+    "pergunta": "Naruto Storm tem em português?",
+    "resposta": "Sim, do 3 em diante",
+    "nota": "Isso vale para a Steam: Storm 3 e Revolution têm menus e legendas, e Storm 4 e Connections têm também dublagem. No Switch, a loja informa que Connections tem português, sem dizer se é o do Brasil."
+   },
+   {
+    "pergunta": "Dá para jogar Naruto Storm de dois?",
+    "resposta": "Sim, na mesma tela",
+    "nota": "Na Steam, os quatro jogos numerados têm luta entre duas pessoas com a tela dividida ou compartilhada. Storm 3, Revolution e Connections também têm luta pela internet, e Storm 4 tem no Switch."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Wikipedia, série Ultimate Ninja",
+    "url": "https://en.wikipedia.org/wiki/Naruto:_Ultimate_Ninja"
+   },
+   {
+    "nome": "Wikipedia, Ultimate Ninja Storm",
+    "url": "https://en.wikipedia.org/wiki/Naruto:_Ultimate_Ninja_Storm"
+   },
+   {
+    "nome": "Wikipedia, Ultimate Ninja Storm 2",
+    "url": "https://en.wikipedia.org/wiki/Naruto_Shippuden:_Ultimate_Ninja_Storm_2"
+   },
+   {
+    "nome": "Wikipedia, Ultimate Ninja Storm 3",
+    "url": "https://en.wikipedia.org/wiki/Naruto_Shippuden:_Ultimate_Ninja_Storm_3"
+   },
+   {
+    "nome": "Wikipedia, Ultimate Ninja Storm 4",
+    "url": "https://en.wikipedia.org/wiki/Naruto_Shippuden:_Ultimate_Ninja_Storm_4"
+   },
+   {
+    "nome": "Wikipedia, Ultimate Ninja Storm Revolution",
+    "url": "https://en.wikipedia.org/wiki/Naruto_Shippuden:_Ultimate_Ninja_Storm_Revolution"
+   },
+   {
+    "nome": "Bandai Namco Brasil, lançamento de Connections",
+    "url": "https://www.bandainamcoent.com/pt_br/news/legendary-ninjas-reunite-from-the-naruto-franchise-available-now-on-consoles-and-pc"
+   },
+   {
+    "nome": "Steam Brasil, Connections",
+    "url": "https://store.steampowered.com/app/1020790/"
+   }
+  ]
+ },
+ "mortal-kombat": {
+  "resposta": "Há 4 títulos de Mortal Kombat à venda, e um deles, Legacy Kollection, reúne os primeiros jogos da série. Comece por Mortal Kombat 1, que apesar do número é de 2023: a história recomeça em um universo refeito, então você entende sem ter jogado os outros. Ele tem voz, menus e legendas em português.",
+  "comecar": [
+   {
+    "slug": "mortal-kombat-1-steam",
+    "para": "Para quem nunca jogou",
+    "texto": "É o mais recente, tem dublagem em português e conta uma história que recomeça do zero."
+   },
+   {
+    "slug": "mortal-kombat-11-ultimate-xbox",
+    "para": "Para quem quer mais lutadores",
+    "texto": "A edição Ultimate reúne 37 personagens e as duas partes da história em um só jogo."
+   },
+   {
+    "slug": "mortal-kombat-legacy-kollection-switch",
+    "para": "Para quem tem saudade do fliperama",
+    "texto": "Traz os jogos antigos como eram, com partidas pela internet e um documentário sobre a série."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Mortal Kombat: Legacy Kollection",
+    "slugs": [
+     "mortal-kombat-legacy-kollection-switch-2",
+     "mortal-kombat-legacy-kollection-switch",
+     "mortal-kombat-legacy-kollection-xbox",
+     "mortal-kombat-legacy-kollection-steam"
+    ],
+    "ano": 1992,
+    "ano_versao": 2025,
+    "tipo": "remaster",
+    "historia": 1,
+    "quando": null,
+    "texto": "Coletânea com os jogos de 1992 a 2003, entre eles os quatro primeiros da série, para quem quer ver a origem."
+   },
+   {
+    "titulo": "Mortal Kombat X",
+    "slugs": [
+     "mortal-kombat-x-steam",
+     "mortal-kombat-xl-xbox"
+    ],
+    "ano": 2015,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 2,
+    "quando": null,
+    "texto": "Continua o jogo de 2011 e apresenta os filhos dos heróis. No Xbox, a edição XL já traz os lutadores extras."
+   },
+   {
+    "titulo": "Mortal Kombat 11",
+    "slugs": [
+     "mortal-kombat-11-steam",
+     "mortal-kombat-11-ultimate-xbox",
+     "mortal-kombat-11-ultimate-switch"
+    ],
+    "ano": 2019,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 3,
+    "quando": null,
+    "texto": "Continua Mortal Kombat X com viagem no tempo. A edição Ultimate já vem com a expansão Aftermath."
+   },
+   {
+    "titulo": "Mortal Kombat 1",
+    "slugs": [
+     "mortal-kombat-1-xbox",
+     "mortal-kombat-1-steam",
+     "mortal-kombat-1-edicao-definitiva-xbox",
+     "mortal-kombat-1-switch"
+    ],
+    "ano": 2023,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 4,
+    "quando": null,
+    "texto": "Recomeça a história em um universo novo. A Edição Definitiva já vem com a expansão Reina o Kaos."
+   }
+  ],
+  "pacotes": [
+   {
+    "titulo": "Mortal Kombat: Conjunto Deus Ancestral",
+    "slugs": [
+     "mortal-kombat-conjunto-deus-ancestral-xbox"
+    ],
+    "jogos": [
+     "Mortal Kombat X",
+     "Mortal Kombat 11",
+     "Mortal Kombat 1"
+    ]
+   }
+  ],
+  "faltam": [
+   "Mortal Kombat: Deception (2004)",
+   "Mortal Kombat: Armageddon (2006)",
+   "Mortal Kombat vs. DC Universe (2008)",
+   "Mortal Kombat (2011)"
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Qual é a ordem da história de Mortal Kombat?",
+    "resposta": "Legacy Kollection, X, 11 e 1",
+    "nota": "A série recomeçou duas vezes, em 2011 e em 2023. X e 11 continuam o jogo de 2011, que saiu de venda na Steam. Mortal Kombat 1 vem por último, em um universo criado depois do fim do 11."
+   },
+   {
+    "pergunta": "Aftermath e Reina o Kaos são jogos separados?",
+    "resposta": "Não, são expansões",
+    "nota": "Aftermath continua a história de Mortal Kombat 11 e vem na edição Ultimate. Reina o Kaos faz o mesmo em Mortal Kombat 1 e vem na Edição Definitiva."
+   },
+   {
+    "pergunta": "Mortal Kombat é dublado em português?",
+    "resposta": "Sim, no X, 11 e 1",
+    "nota": "Esses três têm voz, menus e legendas em português. A Legacy Kollection tem português só nos textos, segundo a Steam."
+   },
+   {
+    "pergunta": "Quando sai o próximo Mortal Kombat?",
+    "resposta": "Ainda não há data",
+    "nota": "Em maio de 2026, Ed Boon, um dos criadores da série, confirmou que um novo jogo está em produção, sem dizer o nome nem o ano."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Loja Xbox, Conjunto Deus Ancestral",
+    "url": "https://www.xbox.com/pt-BR/games/store/mortal-kombat-conjunto-deus-ancestral/9P02L9ZWCJ2V/0010"
+   },
+   {
+    "nome": "Den of Geek, linha do tempo da série",
+    "url": "https://www.denofgeek.com/games/mortal-kombat-timeline-story-explained/"
+   },
+   {
+    "nome": "Olhar Digital, cronologia de Mortal Kombat",
+    "url": "https://olhardigital.com.br/2024/07/12/games-e-consoles/qual-a-cronologia-de-mortal-kombat-veja-a-ordem-dos-jogos/"
+   },
+   {
+    "nome": "Wikipedia, Mortal Kombat 1",
+    "url": "https://en.wikipedia.org/wiki/Mortal_Kombat_1"
+   },
+   {
+    "nome": "Wikipedia, Mortal Kombat 11",
+    "url": "https://en.wikipedia.org/wiki/Mortal_Kombat_11"
+   },
+   {
+    "nome": "Wikipedia, Mortal Kombat X",
+    "url": "https://en.wikipedia.org/wiki/Mortal_Kombat_X"
+   },
+   {
+    "nome": "Wikipedia, Legacy Kollection",
+    "url": "https://en.wikipedia.org/wiki/Mortal_Kombat:_Legacy_Kollection"
+   },
+   {
+    "nome": "Infobae, entrevista de Ed Boon",
+    "url": "https://www.infobae.com/malditos-nerds/2026/05/06/ed-boon-afirma-que-netherrealm-studios-se-encuentra-trabajando-en-un-nuevo-mortal-kombat/"
+   }
+  ]
+ },
+ "sonic": {
+  "resposta": "Há 18 jogos do Sonic à venda em Switch, Xbox ou Steam, entre aventura 3D, plataforma clássica, corrida e festa. Comece por Sonic Mania, que tem o jeito dos clássicos em 2D e dispensa conhecer os outros. Se você prefere 3D, vá de Sonic X Shadow Generations, que traz dois jogos em um.",
+  "comecar": [
+   {
+    "slug": "sonic-mania-switch",
+    "para": "Para quem nunca jogou",
+    "texto": "Mistura fases antigas refeitas com fases novas, em 2D, e mostra o que fez o Sonic ficar famoso."
+   },
+   {
+    "slug": "sonic-x-shadow-generations-steam",
+    "para": "Para quem prefere 3D",
+    "texto": "Passeia por fases famosas da série e ainda traz uma campanha nova com o Shadow."
+   },
+   {
+    "slug": "sonic-racing-crossworlds-xbox",
+    "para": "Para jogar com a família",
+    "texto": "É corrida de kart, fácil de aprender, com partidas em casa ou pela internet."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Sonic Frontiers",
+    "slugs": [
+     "sonic-frontiers-switch",
+     "sonic-frontiers-xbox",
+     "sonic-frontiers-steam",
+     "sonic-frontiers-edicao-digital-deluxe-xbox",
+     "sonic-frontiers-definitive-edition-switch-2"
+    ],
+    "ano": 2022,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "grupo": "Aventura 3D",
+    "texto": "Cinco ilhas abertas para explorar no seu ritmo, com lutas e desafios, para quem quer uma aventura longa."
+   },
+   {
+    "titulo": "Sonic X Shadow Generations",
+    "slugs": [
+     "sonic-x-shadow-generations-xbox",
+     "sonic-x-shadow-generations-steam",
+     "sonic-x-shadow-generations-edicao-digital-deluxe-xbox",
+     "sonic-x-shadow-generations-digital-deluxe-edition-switch-2",
+     "sonic-x-shadow-generations-digital-deluxe-edition-switch"
+    ],
+    "ano": 2011,
+    "ano_versao": 2024,
+    "tipo": "remaster",
+    "historia": null,
+    "quando": null,
+    "grupo": "Aventura 3D",
+    "texto": "Traz Sonic Generations melhorado, com fases famosas da série, e uma campanha nova com o Shadow."
+   },
+   {
+    "titulo": "Sonic Forces",
+    "slugs": [
+     "sonic-forces-switch",
+     "sonic-forces-steam",
+     "sonic-forces-edicao-digital-standard-xbox"
+    ],
+    "ano": 2017,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "grupo": "Aventura 3D",
+    "texto": "Você cria um herói e ajuda o Sonic a retomar o mundo do Dr. Eggman, em fases curtas e simples."
+   },
+   {
+    "titulo": "Sonic Lost World",
+    "slugs": [
+     "sonic-lost-world-steam"
+    ],
+    "ano": 2013,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "grupo": "Aventura 3D",
+    "texto": "Fases em forma de tubo, com corrida pelas paredes e de cabeça para baixo, para quem quer algo diferente."
+   },
+   {
+    "titulo": "Sonic Colors: Ultimate",
+    "slugs": [
+     "sonic-colors-ultimate-steam",
+     "sonic-colors-ultimate-digital-deluxe-switch",
+     "sonic-colors-ultimate-xbox"
+    ],
+    "ano": 2010,
+    "ano_versao": 2021,
+    "tipo": "remaster",
+    "historia": null,
+    "quando": null,
+    "grupo": "Aventura 3D",
+    "texto": "Aventura em um parque de diversões no espaço, com poderes que abrem caminhos, boa para quem quer algo leve."
+   },
+   {
+    "titulo": "Sonic Unleashed",
+    "slugs": [
+     "sonic-unleashed-xbox"
+    ],
+    "ano": 2008,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "grupo": "Aventura 3D",
+    "texto": "De dia o Sonic corre em alta velocidade, e à noite vira uma fera que luta, para quem gosta de variar."
+   },
+   {
+    "titulo": "Sonic Adventure 2",
+    "slugs": [
+     "sonic-adventure-2-steam",
+     "sonic-adventure-2-xbox"
+    ],
+    "ano": 2001,
+    "ano_versao": 2012,
+    "tipo": "remaster",
+    "historia": null,
+    "quando": null,
+    "grupo": "Aventura 3D",
+    "texto": "Continua Sonic Adventure com duas campanhas, a dos heróis e a dos vilões, para quem gosta de história."
+   },
+   {
+    "titulo": "Sonic Adventure DX",
+    "slugs": [
+     "sonic-adventure-dx-steam"
+    ],
+    "ano": 1998,
+    "ano_versao": 2003,
+    "tipo": "remaster",
+    "historia": null,
+    "quando": null,
+    "grupo": "Aventura 3D",
+    "texto": "Aventura antiga com seis personagens, cada um com sua história, para quem aceita controles datados."
+   },
+   {
+    "titulo": "Sonic Superstars",
+    "slugs": [
+     "sonic-superstars-switch",
+     "sonic-superstars-steam",
+     "sonic-superstars-xbox"
+    ],
+    "ano": 2023,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "grupo": "Plataforma clássica",
+    "texto": "O estilo clássico em 2D com visual atual e poderes novos, para jogar sozinho ou em até quatro pessoas."
+   },
+   {
+    "titulo": "Sonic Mania",
+    "slugs": [
+     "sonic-mania-switch",
+     "sonic-mania-steam",
+     "sonic-mania-xbox"
+    ],
+    "ano": 2017,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "grupo": "Plataforma clássica",
+    "texto": "Fases antigas refeitas e fases novas, com visual retrô, para quem quer o Sonic clássico sozinho ou em dupla."
+   },
+   {
+    "titulo": "Sonic Origins",
+    "slugs": [
+     "sonic-origins-steam",
+     "sonic-origins-switch",
+     "sonic-origins-xbox"
+    ],
+    "ano": 1991,
+    "ano_versao": 2022,
+    "tipo": "remaster",
+    "historia": null,
+    "quando": null,
+    "grupo": "Plataforma clássica",
+    "texto": "Reúne Sonic 1, Sonic 2, Sonic CD e Sonic 3 & Knuckles, com opção de vidas ilimitadas, para conhecer a origem."
+   },
+   {
+    "titulo": "Sonic the Hedgehog 4: Episode I",
+    "slugs": [
+     "sonic-the-hedgehog-4-episode-i-steam",
+     "sonic-4-episode-i-xbox"
+    ],
+    "ano": 2010,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "grupo": "Plataforma clássica",
+    "texto": "Continuação curta dos clássicos em 2D, para quem já terminou os jogos antigos e quer mais fases."
+   },
+   {
+    "titulo": "Sonic the Hedgehog 4: Episode II",
+    "slugs": [
+     "sonic-the-hedgehog-4-episode-ii-steam",
+     "sonic-the-hedgehog-4-episode-ii-xbox"
+    ],
+    "ano": 2012,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "grupo": "Plataforma clássica",
+    "texto": "Segue o Episode I com Sonic e Tails juntos e a volta do Metal Sonic, para jogar sozinho ou em dupla."
+   },
+   {
+    "titulo": "Sonic Racing: CrossWorlds",
+    "slugs": [
+     "sonic-racing-crossworlds-switch",
+     "sonic-racing-crossworlds-xbox",
+     "sonic-racing-crossworlds-steam",
+     "sonic-racing-crossworlds-nintendo-switch-2-edition-switch-2",
+     "sonic-racing-crossworlds-ano-2-edicao-digital-deluxe-xbox",
+     "sonic-racing-crossworlds-edicao-digital-deluxe-xbox"
+    ],
+    "ano": 2025,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": null,
+    "quando": null,
+    "grupo": "Corrida",
+    "texto": "A corrida mais nova, com troca de pista no meio da prova e partidas pela internet para até 12 pessoas."
+   },
+   {
+    "titulo": "Team Sonic Racing",
+    "slugs": [
+     "team-sonic-racing-steam",
+     "team-sonic-racing-xbox"
+    ],
+    "ano": 2019,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": null,
+    "quando": null,
+    "grupo": "Corrida",
+    "texto": "Corrida em equipe, em que você divide poderes e impulsos com os parceiros, boa para jogar em família."
+   },
+   {
+    "titulo": "Sonic & All-Stars Racing Transformed",
+    "slugs": [
+     "sonic-all-stars-racing-transformed-collection-steam"
+    ],
+    "ano": 2012,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": null,
+    "quando": null,
+    "grupo": "Corrida",
+    "texto": "O carro vira barco e avião no meio da prova, com até quatro pessoas dividindo a mesma tela."
+   },
+   {
+    "titulo": "Sonic & SEGA All-Stars Racing",
+    "slugs": [
+     "sonic-sega-all-stars-racing-steam"
+    ],
+    "ano": 2010,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": null,
+    "quando": null,
+    "grupo": "Corrida",
+    "texto": "Corrida simples com o Sonic e personagens de outros jogos da SEGA, para quem tem um computador modesto."
+   },
+   {
+    "titulo": "Sonic Pico Park",
+    "slugs": [
+     "sonic-pico-park-switch-2",
+     "sonic-pico-park-switch",
+     "sonic-pico-park-steam",
+     "sonic-pico-park-xbox"
+    ],
+    "ano": 2026,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": null,
+    "quando": null,
+    "grupo": "Festa",
+    "texto": "Enigmas que só se resolvem em equipe, para até oito pessoas no mesmo lugar ou pela internet."
+   }
+  ],
+  "faltam": [
+   "Sonic Advance (2001)",
+   "Sonic Heroes (2003)",
+   "Shadow the Hedgehog (2005)",
+   "Sonic Rush (2005)",
+   "Sonic the Hedgehog (2006)",
+   "Sonic Riders (2006)",
+   "Sonic and the Secret Rings (2007)"
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Precisa jogar Sonic em ordem?",
+    "resposta": "Não precisa",
+    "nota": "Quase todo jogo conta uma aventura com começo e fim. Só vale seguir a ordem em Sonic Adventure 2, que continua o primeiro Adventure, e em Sonic 4, dividido em dois episódios."
+   },
+   {
+    "pergunta": "Onde jogar o Sonic clássico do Mega Drive?",
+    "resposta": "Em Sonic Origins",
+    "nota": "Ele reúne Sonic 1, Sonic 2, Sonic 3 & Knuckles e Sonic CD. A expansão Plus acrescenta 12 jogos do Game Gear e a Amy como personagem."
+   },
+   {
+    "pergunta": "Tem jogo do Sonic em português?",
+    "resposta": "Sim, em seis jogos",
+    "nota": "Na Steam, Sonic Frontiers, Sonic X Shadow Generations e Sonic Racing: CrossWorlds têm menus e legendas em português. Sonic Superstars, Sonic Origins e Sonic Pico Park têm só os menus. Os outros não têm o idioma."
+   },
+   {
+    "pergunta": "Qual Sonic dá para jogar com amigos?",
+    "resposta": "Superstars, CrossWorlds e Pico Park",
+    "nota": "Superstars aceita até quatro pessoas, e Pico Park, até oito. CrossWorlds tem corrida em casa e pela internet. Sonic Mania também tem modo para duas pessoas."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Steam, Sonic Pico Park",
+    "url": "https://store.steampowered.com/app/4304060/SONIC_PICO_PARK/"
+   },
+   {
+    "nome": "Wikipedia, lista de jogos do Sonic",
+    "url": "https://en.wikipedia.org/wiki/List_of_Sonic_the_Hedgehog_video_games"
+   },
+   {
+    "nome": "Wikipedia, Sonic Origins",
+    "url": "https://en.wikipedia.org/wiki/Sonic_Origins"
+   },
+   {
+    "nome": "Wikipedia, Sonic Unleashed",
+    "url": "https://en.wikipedia.org/wiki/Sonic_Unleashed"
+   },
+   {
+    "nome": "Wikipedia, Sonic Adventure",
+    "url": "https://en.wikipedia.org/wiki/Sonic_Adventure"
+   },
+   {
+    "nome": "Wikipedia, Sonic Racing: CrossWorlds",
+    "url": "https://en.wikipedia.org/wiki/Sonic_Racing:_CrossWorlds"
+   },
+   {
+    "nome": "TheGamer, jogos do Sonic para iniciantes",
+    "url": "https://www.thegamer.com/sonic-best-beginner-games/"
+   }
+  ]
+ },
+ "dark-souls": {
+  "resposta": "Há 6 jogos à venda, da trilogia Dark Souls a Elden Ring, e The Duskbloods está em pré-venda para 18 de março de 2027. Comece por Elden Ring, apontado como o mais fácil para quem chega agora: quando um inimigo trava você, dá para explorar outro lugar e voltar mais forte. Deixe Sekiro, o mais difícil, para depois.",
+  "comecar": [
+   {
+    "slug": "elden-ring-steam",
+    "para": "Para quem nunca jogou",
+    "texto": "O mapa é aberto, então você escolhe o caminho e pode chamar ajuda nas lutas mais difíceis."
+   },
+   {
+    "slug": "dark-souls-remastered-steam",
+    "para": "Para quem quer seguir a ordem",
+    "texto": "É o primeiro da trilogia e apresenta o mundo que os outros dois Dark Souls retomam."
+   },
+   {
+    "slug": "elden-ring-nightreign-steam",
+    "para": "Para quem joga em grupo",
+    "texto": "Foi feito para três pessoas pela internet, mas é melhor conhecer Elden Ring antes."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Dark Souls Remastered",
+    "slugs": [
+     "dark-souls-remastered-switch",
+     "dark-souls-remastered-xbox",
+     "dark-souls-remastered-steam"
+    ],
+    "ano": 2011,
+    "ano_versao": 2018,
+    "tipo": "remaster",
+    "historia": null,
+    "quando": null,
+    "texto": "O primeiro da trilogia, com um mundo todo interligado, para quem tem paciência de aprender com os erros."
+   },
+   {
+    "titulo": "Dark Souls II: Scholar of the First Sin",
+    "slugs": [
+     "dark-souls-ii-scholar-of-the-first-sin-xbox",
+     "dark-souls-ii-scholar-of-the-first-sin-steam"
+    ],
+    "ano": 2014,
+    "ano_versao": 2015,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Versão ampliada do segundo jogo, em outro reino e com pouca ligação com o primeiro, para quem gostou da série."
+   },
+   {
+    "titulo": "Dark Souls III",
+    "slugs": [
+     "dark-souls-iii-xbox",
+     "dark-souls-iii-steam"
+    ],
+    "ano": 2016,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "O mais ágil dos três Dark Souls, com combate rápido e lembranças do primeiro jogo, para fechar a trilogia."
+   },
+   {
+    "titulo": "Sekiro: Shadows Die Twice",
+    "slugs": [
+     "sekiro-shadows-die-twice-edicao-jogo-do-ano-xbox",
+     "sekiro-shadows-die-twice-goty-edition-steam"
+    ],
+    "ano": 2019,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Duelo de espadas em um Japão antigo, só para uma pessoa e sem chamar ajuda, para quem busca o maior desafio."
+   },
+   {
+    "titulo": "Elden Ring",
+    "slugs": [
+     "elden-ring-xbox",
+     "elden-ring-steam",
+     "elden-ring-shadow-of-the-erdtree-edition-xbox",
+     "elden-ring-tarnished-edition-switch-2"
+    ],
+    "ano": 2022,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Aventura longa em um mundo aberto, a melhor entrada para o estilo, porque você decide quando enfrentar cada chefe."
+   },
+   {
+    "titulo": "Elden Ring Nightreign",
+    "slugs": [
+     "elden-ring-nightreign-xbox",
+     "elden-ring-nightreign-steam",
+     "elden-ring-nightreign-deluxe-edition-xbox"
+    ],
+    "ano": 2025,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": null,
+    "quando": null,
+    "texto": "Partidas em equipe de três que terminam em um grande chefe, para quem já conhece Elden Ring e tem com quem jogar."
+   },
+   {
+    "titulo": "The Duskbloods",
+    "slugs": [
+     "the-duskbloods-switch-2"
+    ],
+    "ano": 2027,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": null,
+    "quando": null,
+    "texto": "Em pré-venda para 18 de março de 2027. Ação pela internet para até oito pessoas, que se aliam e se enfrentam."
+   }
+  ],
+  "faltam": [
+   "Demon's Souls (2009)",
+   "Bloodborne (2015)"
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Qual é o mais fácil, Dark Souls, Elden Ring ou Sekiro?",
+    "resposta": "Elden Ring",
+    "nota": "Ele continua difícil, só que deixa você sair, ficar mais forte e voltar. Sekiro costuma ser visto como o mais difícil, porque não permite chamar ajuda."
+   },
+   {
+    "pergunta": "Precisa jogar Dark Souls em ordem?",
+    "resposta": "Não é obrigatório",
+    "nota": "Cada Dark Souls se passa em um reino diferente. A ordem de lançamento ajuda a notar o que o terceiro retoma do primeiro. Elden Ring e Sekiro têm mundos próprios, sem ligação com a trilogia."
+   },
+   {
+    "pergunta": "Dark Souls e Elden Ring têm português?",
+    "resposta": "Sim, menus e legendas",
+    "nota": "Na Steam, os 6 jogos à venda têm menus e legendas em português. A exceção é Dark Souls Remastered no Switch, que a loja informa não ter o idioma."
+   },
+   {
+    "pergunta": "Dá para jogar com amigos?",
+    "resposta": "Sim, menos em Sekiro",
+    "nota": "Nos três Dark Souls e em Elden Ring, você chama outra pessoa pela internet para ajudar em um trecho. Nightreign foi pensado para equipes de três e também aceita jogar em dupla ou sozinho."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Nintendo Brasil, The Duskbloods",
+    "url": "https://www.nintendo.com/pt-br/store/products/the-duskbloods-switch-2/"
+   },
+   {
+    "nome": "VGTimes, ordem dos jogos e por onde começar",
+    "url": "https://vgtimes.com/articles/169269-dark-souls-games-in-order.html"
+   },
+   {
+    "nome": "GameGrin, por qual jogo da FromSoftware começar",
+    "url": "https://www.gamegrin.com/articles/which-fromsoftware-title-should-you-start-with"
+   },
+   {
+    "nome": "Wikipedia, série Souls",
+    "url": "https://en.wikipedia.org/wiki/Souls_(series)"
+   },
+   {
+    "nome": "Wikipedia, Elden Ring",
+    "url": "https://en.wikipedia.org/wiki/Elden_Ring"
+   },
+   {
+    "nome": "Wikipedia, Elden Ring Nightreign",
+    "url": "https://en.wikipedia.org/wiki/Elden_Ring_Nightreign"
+   },
+   {
+    "nome": "Wikipedia, Sekiro: Shadows Die Twice",
+    "url": "https://en.wikipedia.org/wiki/Sekiro:_Shadows_Die_Twice"
+   }
+  ]
+ },
+ "the-witcher": {
+  "resposta": "Há quatro jogos de The Witcher à venda: os três da história do caçador de monstros Geralt e Thronebreaker, um derivado com batalhas de cartas. Comece por The Witcher 3, que se entende sem os anteriores, tem dublagem em português na Steam e no Xbox e também está no Switch e no Switch 2.",
+  "comecar": [
+   {
+    "slug": "the-witcher-3-wild-hunt-remastered-steam",
+    "para": "Para quem nunca jogou",
+    "texto": "Tem os controles mais atuais, dublagem em português e uma história que se entende sozinha."
+   },
+   {
+    "slug": "the-witcher-2-assassins-of-kings-enhanced-edition-steam",
+    "para": "Para quem quer conhecer o passado",
+    "texto": "Mostra o que Geralt viveu pouco antes do 3, com escolhas que levam a finais diferentes."
+   },
+   {
+    "slug": "thronebreaker-the-witcher-tales-steam",
+    "para": "Para quem gosta de cartas",
+    "texto": "Conta a história da rainha Meve, separada da de Geralt, e troca a luta de espada por batalhas de cartas."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Thronebreaker: The Witcher Tales",
+    "slugs": [
+     "thronebreaker-the-witcher-tales-steam",
+     "thronebreaker-the-witcher-tales-xbox"
+    ],
+    "ano": 2018,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": 1,
+    "quando": null,
+    "texto": "A rainha Meve defende seu reino em batalhas de cartas, para quem gosta de pensar antes de agir."
+   },
+   {
+    "titulo": "The Witcher: Enhanced Edition",
+    "slugs": [
+     "the-witcher-enhanced-edition-director-s-cut-steam"
+    ],
+    "ano": 2007,
+    "ano_versao": 2008,
+    "tipo": "principal",
+    "historia": 2,
+    "quando": "1270",
+    "texto": "O começo da história de Geralt, com jeito de jogo antigo e sem português, para quem tem paciência."
+   },
+   {
+    "titulo": "The Witcher 2: Assassins of Kings",
+    "slugs": [
+     "the-witcher-2-assassins-of-kings-enhanced-edition-steam",
+     "the-witcher-2-xbox"
+    ],
+    "ano": 2011,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 3,
+    "quando": "1271",
+    "texto": "Geralt investiga mortes de reis em uma trama política, com escolhas que mudam o rumo da história."
+   },
+   {
+    "titulo": "The Witcher 3: Wild Hunt",
+    "slugs": [
+     "the-witcher-3-wild-hunt-remastered-steam",
+     "the-witcher-3-wild-hunt-remastered-xbox",
+     "the-witcher-3-wild-hunt-remastered-switch-2",
+     "the-witcher-3-wild-hunt-complete-edition-switch"
+    ],
+    "ano": 2015,
+    "ano_versao": 2026,
+    "tipo": "remaster",
+    "historia": 4,
+    "quando": "1272",
+    "texto": "Geralt procura Ciri em um mundo aberto enorme. O primeiro Switch tem a edição Complete, sem a melhoria de 2026."
+   }
+  ],
+  "faltam": [
+   "The Witcher Crimson Trail (2007)",
+   "The Witcher Battle Arena (2015)",
+   "The Witcher Monster Slayer (2021)"
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Precisa jogar The Witcher 1 e 2 antes do 3?",
+    "resposta": "Não precisa",
+    "nota": "O 3 explica o que importa e funciona como porta de entrada. Quem joga o 2 antes entende melhor alguns personagens que voltam."
+   },
+   {
+    "pergunta": "O que é The Witcher 3 Remastered?",
+    "resposta": "O mesmo jogo, melhorado em 2026",
+    "nota": "Saiu em 29 de setembro de 2026 para PC, Xbox Series, PlayStation 5 e Switch 2, com imagem, combate e habilidades refeitos. Vem com as expansões Hearts of Stone e Blood and Wine."
+   },
+   {
+    "pergunta": "The Witcher tem em português?",
+    "resposta": "Sim, menos o primeiro",
+    "nota": "The Witcher 3 e Thronebreaker têm dublagem em português na Steam e no Xbox. O 2 tem menus e legendas na Steam, e o primeiro não tem português."
+   },
+   {
+    "pergunta": "Quando sai The Witcher 4?",
+    "resposta": "Previsto para 2028",
+    "nota": "A protagonista será Ciri, em versões para PC, PlayStation 5 e Xbox Series. Antes disso, em 2027, The Witcher 3 recebe a expansão Songs of the Past."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "The Witcher, página oficial do 3 no Brasil",
+    "url": "https://www.thewitcher.com/br/pt/witcher3"
+   },
+   {
+    "nome": "CD Projekt, anúncio do Remastered",
+    "url": "https://www.cdprojekt.com/en/media/news/the-witcher-3-wild-hunt-remastered-announced-songs-of-the-past-gets-first-look/"
+   },
+   {
+    "nome": "Wikipedia, jogos da série The Witcher",
+    "url": "https://en.wikipedia.org/wiki/The_Witcher_(video_game_series)"
+   },
+   {
+    "nome": "Wikipedia, Thronebreaker",
+    "url": "https://en.wikipedia.org/wiki/Thronebreaker:_The_Witcher_Tales"
+   },
+   {
+    "nome": "Wikipedia, The Witcher IV",
+    "url": "https://en.wikipedia.org/wiki/The_Witcher_IV"
+   },
+   {
+    "nome": "TheGamer, ordem para jogar The Witcher",
+    "url": "https://www.thegamer.com/the-witcher-games-play-order-explained/"
+   },
+   {
+    "nome": "Fextralife, linha do tempo de The Witcher",
+    "url": "https://thewitcher3.wiki.fextralife.com/Lore"
+   }
+  ]
+ },
+ "forza": {
+  "resposta": "Há três jogos de Forza à venda para Xbox e Steam: Forza Horizon 5, Forza Horizon 6 e Forza Motorsport. Horizon é corrida em mundo aberto, com direção fácil de pegar. Motorsport é corrida em pista, com direção mais realista. Comece por Forza Horizon 6, o mais novo, porque a série não tem história para acompanhar em ordem.",
+  "comecar": [
+   {
+    "slug": "forza-horizon-6-standard-edition-xbox",
+    "para": "Para quem nunca jogou",
+    "texto": "É o mais novo, se passa no Japão e deixa você passear, correr e colecionar carros no seu ritmo."
+   },
+   {
+    "slug": "forza-horizon-5-edicao-padrao-xbox",
+    "para": "Para quem tem Xbox One",
+    "texto": "Também é de mundo aberto e funciona no console antigo, onde Forza Horizon 6 não roda."
+   },
+   {
+    "slug": "forza-motorsport-standard-edition-xbox",
+    "para": "Para quem gosta de autódromo",
+    "texto": "Troca o passeio por provas em circuito, em que o que conta é acertar a curva e melhorar o tempo."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Forza Horizon 6",
+    "slugs": [
+     "forza-horizon-6-steam",
+     "forza-horizon-6-standard-edition-xbox",
+     "forza-horizon-6-deluxe-edition-xbox",
+     "forza-horizon-6-premium-edition-xbox"
+    ],
+    "ano": 2026,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Mundo aberto no Japão, com Tóquio, estradas de montanha e mais de 550 carros, para jogar sem pressa."
+   },
+   {
+    "titulo": "Forza Horizon 5",
+    "slugs": [
+     "forza-horizon-5-steam",
+     "forza-horizon-5-edicao-padrao-xbox",
+     "forza-horizon-5-edicao-de-luxo-xbox",
+     "forza-horizon-5-edicao-suprema-xbox"
+    ],
+    "ano": 2021,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Festival de corridas em um México de mundo aberto, bom para quem quer dirigir livre e sem muita regra."
+   },
+   {
+    "titulo": "Forza Motorsport",
+    "slugs": [
+     "forza-motorsport-steam",
+     "forza-motorsport-standard-edition-xbox",
+     "forza-motorsport-deluxe-edition-xbox",
+     "forza-motorsport-premium-edition-xbox"
+    ],
+    "ano": 2023,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Corrida em circuitos fechados, com direção mais realista, para quem gosta de treinar e ajustar o carro."
+   }
+  ],
+  "pacotes": [
+   {
+    "titulo": "Forza Motorsport e Forza Horizon 5 Premium Editions",
+    "slugs": [
+     "forza-motorsport-and-forza-horizon-5-premium-editions-bundle-xbox"
+    ],
+    "jogos": [
+     "Forza Motorsport",
+     "Forza Horizon 5"
+    ]
+   }
+  ],
+  "faltam": [
+   "Forza Motorsport (2005)",
+   "Forza Motorsport 2 (2007)",
+   "Forza Motorsport 3 (2009)",
+   "Forza Motorsport 4 (2011)",
+   "Forza Horizon (2012)",
+   "Forza Motorsport 5 (2013)",
+   "Forza Horizon 2 (2014)",
+   "Forza Motorsport 6 (2015)",
+   "Forza Horizon 3 (2016)",
+   "Forza Motorsport 7 (2017)",
+   "Forza Horizon 4 (2018)"
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Qual a diferença entre Forza Horizon e Forza Motorsport?",
+    "resposta": "Mundo aberto ou pista",
+    "nota": "Em Horizon você dirige livre por um mapa grande e escolhe as provas. Em Motorsport as corridas são em circuitos e exigem mais precisão. Motorsport não recebe conteúdo novo desde dezembro de 2025, mas os servidores continuam ligados."
+   },
+   {
+    "pergunta": "Dá para jogar Forza Horizon 6 com amigos?",
+    "resposta": "Sim, pela internet",
+    "nota": "Quem joga no Xbox e quem joga no PC podem correr juntos. A versão de PlayStation 5 chega em 26 de janeiro de 2027 e também terá jogo entre plataformas."
+   },
+   {
+    "pergunta": "Forza tem dublagem em português?",
+    "resposta": "Sim, nos três jogos",
+    "nota": "A Steam informa menus, legendas e voz em português em Forza Horizon 5, Forza Horizon 6 e Forza Motorsport."
+   },
+   {
+    "pergunta": "Por que Forza Horizon 4 não está mais à venda?",
+    "resposta": "Os contratos de licença venceram",
+    "nota": "O jogo saiu das lojas digitais em 15 de dezembro de 2024. Quem já tinha comprado continua podendo jogar."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Forza, Forza Horizon 6 no PS5",
+    "url": "https://forza.net/pt-BR/news/forza-horizon-6-pre-order-ps5"
+   },
+   {
+    "nome": "Xbox Wire Brasil, de Forza Horizon a Forza Motorsport",
+    "url": "https://news.xbox.com/pt-br/2023/09/28/boas-vindas-ao-forza-motorsport-de-forza-horizon-a-se-apaixonar-por-carros/"
+   },
+   {
+    "nome": "Wikipedia, série Forza",
+    "url": "https://en.wikipedia.org/wiki/Forza_(series)"
+   },
+   {
+    "nome": "Wikipedia, Forza Horizon 6",
+    "url": "https://en.wikipedia.org/wiki/Forza_Horizon_6"
+   },
+   {
+    "nome": "PC Gamer, saída de Forza Horizon 4 das lojas",
+    "url": "https://www.pcgamer.com/games/racing/forza-horizon-4-is-being-removed-from-sale-because-of-expiring-licenses-but-at-least-itll-keep-running-after-its-gone"
+   },
+   {
+    "nome": "Beebom, jogo entre plataformas em Forza Horizon 6",
+    "url": "https://beebom.com/is-forza-horizon-6-crossplay/"
+   }
+  ]
+ },
+ "need-for-speed": {
+  "resposta": "Há sete jogos de Need for Speed à venda para Switch, Xbox ou Steam, lançados entre 2010 e 2022. Nenhum deles continua a história do outro, então dá para começar por qualquer um. Para a maioria das pessoas, o melhor começo é Need for Speed Heat, que tem história, polícia, muita personalização e menus em português.",
+  "comecar": [
+   {
+    "slug": "need-for-speed-heat-xbox",
+    "para": "Para quem nunca jogou",
+    "texto": "Junta o que a série tem de mais conhecido: corrida de rua, fuga da polícia e carro montado do seu jeito."
+   },
+   {
+    "slug": "need-for-speed-unbound-xbox",
+    "para": "Para quem quer o mais novo",
+    "texto": "É o último lançado, de 2022, com cidade aberta e efeitos de desenho em volta dos carros."
+   },
+   {
+    "slug": "need-for-speed-hot-pursuit-remastered-xbox",
+    "para": "Para quem quer corrida rápida",
+    "texto": "As provas são curtas e diretas, como piloto ou como polícia, e é o único da série no Switch."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Need for Speed Unbound",
+    "slugs": [
+     "need-for-speed-unbound-xbox",
+     "need-for-speed-unbound-steam",
+     "need-for-speed-unbound-edicao-palace-xbox",
+     "colecao-definitiva-do-need-for-speed-unbound-xbox"
+    ],
+    "ano": 2022,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "O mais recente, com carros realistas, efeitos de desenho e corridas valendo dinheiro em uma cidade aberta."
+   },
+   {
+    "titulo": "Need for Speed Heat",
+    "slugs": [
+     "need-for-speed-heat-xbox",
+     "need-for-speed-heat-steam",
+     "need-for-speed-heat-edicao-deluxe-xbox"
+    ],
+    "ano": 2019,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "De dia há provas oficiais e, à noite, corridas ilegais com polícia atrás, para quem gosta de montar o carro."
+   },
+   {
+    "titulo": "Need for Speed Payback",
+    "slugs": [
+     "need-for-speed-payback-xbox",
+     "need-for-speed-payback-steam",
+     "need-for-speed-payback-deluxe-edition-xbox"
+    ],
+    "ano": 2017,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "História de vingança com três pilotos e cenas de filme de ação, para quem quer uma campanha guiada."
+   },
+   {
+    "titulo": "Need for Speed (2015)",
+    "slugs": [
+     "need-for-speed-xbox",
+     "need-for-speed-steam",
+     "need-for-speed-edicao-deluxe-xbox"
+    ],
+    "ano": 2015,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Corridas de rua sempre à noite, com muita personalização, mas só funciona com internet ligada."
+   },
+   {
+    "titulo": "Need for Speed Rivals",
+    "slugs": [
+     "need-for-speed-rivals-xbox",
+     "need-for-speed-rivals-steam",
+     "nfs-rivals-complete-edition-xbox"
+    ],
+    "ano": 2013,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Você alterna entre piloto e polícia, agora só para jogar sozinho, pois o modo pela internet acabou em 2025."
+   },
+   {
+    "titulo": "Need for Speed Most Wanted (2012)",
+    "slugs": [
+     "need-for-speed-most-wanted-steam"
+    ],
+    "ano": 2012,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Cidade aberta com carros espalhados pelas ruas para você usar, diferente do clássico de 2005 de mesmo nome."
+   },
+   {
+    "titulo": "Need for Speed Hot Pursuit Remastered",
+    "slugs": [
+     "need-for-speed-hot-pursuit-remastered-xbox",
+     "need-for-speed-hot-pursuit-remastered-steam",
+     "need-for-speed-hot-pursuit-remastered-switch"
+    ],
+    "ano": 2010,
+    "ano_versao": 2020,
+    "tipo": "remaster",
+    "historia": null,
+    "quando": null,
+    "texto": "Perseguições em alta velocidade, como piloto ou polícia, em provas curtas, boas para partidas rápidas."
+   }
+  ],
+  "pacotes": [
+   {
+    "titulo": "Need for Speed Conjunto Ultimate",
+    "slugs": [
+     "need-for-speed-conjunto-ultimate-xbox"
+    ],
+    "jogos": [
+     "Need for Speed Payback",
+     "Need for Speed (2015)",
+     "Need for Speed Rivals"
+    ]
+   },
+   {
+    "titulo": "Need for Speed Conjunto Deluxe",
+    "slugs": [
+     "need-for-speed-conjunto-deluxe-xbox"
+    ],
+    "jogos": [
+     "Need for Speed (2015)",
+     "Need for Speed Rivals"
+    ]
+   }
+  ],
+  "faltam": [
+   "Need for Speed Porsche Unleashed (2000)",
+   "Need for Speed Hot Pursuit 2 (2002)",
+   "Need for Speed Underground (2003)",
+   "Need for Speed Underground 2 (2004)",
+   "Need for Speed Most Wanted (2005)",
+   "Need for Speed Carbon (2006)",
+   "Need for Speed ProStreet (2007)",
+   "Need for Speed Undercover (2008)",
+   "Need for Speed Shift (2009)",
+   "Shift 2 Unleashed (2011)",
+   "Need for Speed The Run (2011)"
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Precisa jogar Need for Speed em ordem?",
+    "resposta": "Não, cada um é separado",
+    "nota": "Os sete jogos à venda têm pilotos e cidades próprios. Escolha pelo estilo: Heat e Unbound para montar o carro, Hot Pursuit Remastered para perseguição."
+   },
+   {
+    "pergunta": "Need for Speed tem em português?",
+    "resposta": "Sim, nos menus de alguns",
+    "nota": "Unbound, Heat, Payback e Rivals têm menus em português na Steam. Hot Pursuit Remastered, Most Wanted e o jogo de 2015 não têm português na Steam."
+   },
+   {
+    "pergunta": "Dá para jogar Need for Speed com amigos?",
+    "resposta": "Sim, pela internet",
+    "nota": "Hot Pursuit Remastered aceita de 2 a 8 pessoas pela internet, e Unbound também tem modo para várias pessoas. Em Rivals esse modo foi desligado em 7 de outubro de 2025."
+   },
+   {
+    "pergunta": "Quando sai o próximo Need for Speed?",
+    "resposta": "Nenhum foi anunciado",
+    "nota": "Em julho de 2026, a Criterion, estúdio que fez Unbound, disse que trabalha apenas em Battlefield."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Wikipedia, série Need for Speed",
+    "url": "https://en.wikipedia.org/wiki/Need_for_Speed"
+   },
+   {
+    "nome": "Omelete, futuro de Need for Speed",
+    "url": "https://www.omelete.com.br/games/need-for-speed-novos-jogos-battlefield"
+   },
+   {
+    "nome": "EA, serviços online encerrados",
+    "url": "https://www.ea.com/legal/service-updates/i-q"
+   },
+   {
+    "nome": "Nintendo, Need for Speed Hot Pursuit Remastered",
+    "url": "https://www.nintendo.com/pt-br/store/products/need-for-speed-hot-pursuit-remastered-switch/"
+   },
+   {
+    "nome": "Steam, Need for Speed",
+    "url": "https://store.steampowered.com/app/1262540/Need_for_Speed/"
+   },
+   {
+    "nome": "Xbox, Need for Speed Ultimate Bundle",
+    "url": "https://www.xbox.com/en-us/games/store/need-for-speed-ultimate-bundle/bscm85r533j3"
+   },
+   {
+    "nome": "Wikipedia, Need for Speed Unbound",
+    "url": "https://en.wikipedia.org/wiki/Need_for_Speed_Unbound"
+   }
+  ]
+ },
+ "halo": {
+  "resposta": "Há oito jogos de Halo à venda: sete no Xbox e um que só está na Steam, Spartan Strike. Comece por Halo: Campaign Evolved, a versão refeita em 2026 do primeiro jogo, que apresenta o herói Master Chief do zero. Depois siga com The Master Chief Collection, que reúne seis jogos, de Reach a Halo 4.",
+  "comecar": [
+   {
+    "slug": "halo-campaign-evolved-standard-edition-xbox",
+    "para": "Para quem nunca jogou",
+    "texto": "É o começo da história de Master Chief, com imagem e controles atuais."
+   },
+   {
+    "slug": "halo-the-master-chief-collection-xbox",
+    "para": "Para quem quer a história completa",
+    "texto": "Traz seis jogos em um só, com as campanhas e as partidas online."
+   },
+   {
+    "slug": "halo-wars-definitive-edition-xbox",
+    "para": "Para quem prefere estratégia",
+    "texto": "Você comanda tropas em vez de atirar, e a história vem antes de todas as outras."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Halo Wars: Definitive Edition",
+    "slugs": [
+     "halo-wars-definitive-edition-xbox",
+     "halo-wars-definitive-edition-steam"
+    ],
+    "ano": 2009,
+    "ano_versao": 2016,
+    "tipo": "remaster",
+    "historia": 1,
+    "quando": "2531",
+    "texto": "Estratégia em tempo real que se passa 21 anos antes do primeiro Halo, para quem prefere comandar tropas."
+   },
+   {
+    "titulo": "Halo: Campaign Evolved",
+    "slugs": [
+     "halo-campaign-evolved-standard-edition-xbox",
+     "halo-campaign-evolved-premium-edition-xbox",
+     "halo-campaign-evolved-steam"
+    ],
+    "ano": 2001,
+    "ano_versao": 2026,
+    "tipo": "remake",
+    "historia": 2,
+    "quando": "2552",
+    "texto": "A campanha do primeiro Halo refeita, com três missões novas e sem o modo de disputa entre jogadores."
+   },
+   {
+    "titulo": "Halo: The Master Chief Collection",
+    "slugs": [
+     "halo-the-master-chief-collection-xbox",
+     "halo-the-master-chief-collection-steam"
+    ],
+    "ano": 2001,
+    "ano_versao": 2014,
+    "tipo": "remaster",
+    "historia": 3,
+    "quando": "2552 a 2557",
+    "texto": "Reúne Reach, o primeiro Halo, Halo 2, Halo 3, ODST e Halo 4, com as campanhas e as partidas online."
+   },
+   {
+    "titulo": "Halo: Spartan Assault",
+    "slugs": [
+     "halo-spartan-assault-xbox",
+     "halo-spartan-assault-steam"
+    ],
+    "ano": 2013,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": 4,
+    "quando": "2554",
+    "texto": "Tiro visto de cima, em fases curtas, com história que se passa entre Halo 3 e Halo 4."
+   },
+   {
+    "titulo": "Halo: Spartan Strike",
+    "slugs": [
+     "halo-spartan-strike-steam"
+    ],
+    "ano": 2015,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": 5,
+    "quando": "2552 e 2557",
+    "texto": "Tiro visto de cima, em fases curtas, com missões na época de Halo 2 e depois de Halo 4."
+   },
+   {
+    "titulo": "Halo 5: Guardians",
+    "slugs": [
+     "halo-5-guardians-xbox"
+    ],
+    "ano": 2015,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 6,
+    "quando": "2558",
+    "texto": "Continua a história de Halo 4 com duas equipes e campanha para até quatro pessoas pela internet."
+   },
+   {
+    "titulo": "Halo Wars 2",
+    "slugs": [
+     "halo-wars-2-standard-edition-xbox"
+    ],
+    "ano": 2017,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": 7,
+    "quando": "2559",
+    "texto": "Estratégia em tempo real que se passa depois de Halo 5, para quem gostou do primeiro Halo Wars."
+   },
+   {
+    "titulo": "Halo Infinite",
+    "slugs": [
+     "halo-infinite-xbox"
+    ],
+    "ano": 2021,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 8,
+    "quando": "2560",
+    "texto": "Master Chief explora um mapa aberto em um novo anel, e a parte de partidas online é gratuita."
+   }
+  ],
+  "faltam": [],
+  "perguntas": [
+   {
+    "pergunta": "Qual Halo jogar primeiro?",
+    "resposta": "Halo: Campaign Evolved",
+    "nota": "Ele refaz a campanha do primeiro jogo, de 2001. Quem preferir a versão clássica encontra o mesmo jogo dentro da Master Chief Collection."
+   },
+   {
+    "pergunta": "O que vem na Halo Master Chief Collection?",
+    "resposta": "Seis jogos de Halo",
+    "nota": "São Halo: Reach, Halo: Combat Evolved Anniversary, Halo 2: Anniversary, Halo 3, Halo 3: ODST e Halo 4. Halo 5 e Halo Infinite ficam de fora."
+   },
+   {
+    "pergunta": "Halo tem português?",
+    "resposta": "Sim, mas não em todos",
+    "nota": "Campaign Evolved, Halo 5 e a Master Chief Collection no Xbox têm menus e legendas. Halo Infinite tem vozes em português, segundo a página da Steam. Halo Wars: Definitive Edition não tem português."
+   },
+   {
+    "pergunta": "Dá para jogar Halo com amigos?",
+    "resposta": "Sim, até quatro pessoas online",
+    "nota": "Campaign Evolved aceita quatro pessoas pela internet e duas em tela dividida no videogame. Halo 5 também aceita quatro, só pela internet."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Xbox, Halo: Campaign Evolved",
+    "url": "https://www.xbox.com/en-US/games/halo-campaign-evolved"
+   },
+   {
+    "nome": "Wikipedia, The Master Chief Collection",
+    "url": "https://en.wikipedia.org/wiki/Halo:_The_Master_Chief_Collection"
+   },
+   {
+    "nome": "Wikipedia, Halo Wars",
+    "url": "https://en.wikipedia.org/wiki/Halo_Wars"
+   },
+   {
+    "nome": "Wikipedia, Halo Wars 2",
+    "url": "https://en.wikipedia.org/wiki/Halo_Wars_2"
+   },
+   {
+    "nome": "Wikipedia, Halo 5: Guardians",
+    "url": "https://en.wikipedia.org/wiki/Halo_5:_Guardians"
+   },
+   {
+    "nome": "Wikipedia, Halo Infinite",
+    "url": "https://en.wikipedia.org/wiki/Halo_Infinite"
+   },
+   {
+    "nome": "Halopedia, Halo: Spartan Assault",
+    "url": "https://www.halopedia.org/Halo:_Spartan_Assault"
+   },
+   {
+    "nome": "Halopedia, Halo: Spartan Strike",
+    "url": "https://www.halopedia.org/Halo:_Spartan_Strike"
+   }
+  ]
+ },
+ "gears-of-war": {
+  "resposta": "Há dez jogos de Gears of War à venda no Xbox, contando três versões do primeiro, e quatro deles também estão na Steam. Comece por Gears of War: Reloaded, a versão de 2025 do primeiro jogo, porque é ali que a história principal começa. E-Day, de 2026, se passa 14 anos antes e também serve de entrada.",
+  "comecar": [
+   {
+    "slug": "gears-of-war-reloaded-xbox",
+    "para": "Para quem nunca jogou",
+    "texto": "É o primeiro jogo da série com imagem atual, vozes em português e os extras já incluídos."
+   },
+   {
+    "slug": "gears-of-war-e-day-xbox",
+    "para": "Para quem quer o mais novo",
+    "texto": "Conta como a guerra começou, então não pede que você conheça os outros jogos."
+   },
+   {
+    "slug": "gears-tactics-xbox",
+    "para": "Para quem prefere estratégia",
+    "texto": "As batalhas são por turnos, com tempo para pensar em cada movimento."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Gears of War: E-Day",
+    "slugs": [
+     "gears-of-war-e-day-xbox",
+     "gears-of-war-e-day-premium-edition-xbox",
+     "gears-of-war-e-day-steam"
+    ],
+    "ano": 2026,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 1,
+    "quando": null,
+    "texto": "Mostra o primeiro ataque dos Locust, 14 anos antes do primeiro jogo, com campanha para até quatro pessoas."
+   },
+   {
+    "titulo": "Gears of War: Judgment",
+    "slugs": [
+     "gears-of-war-judgment-xbox"
+    ],
+    "ano": 2013,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": 2,
+    "quando": null,
+    "texto": "Acompanha Baird e Cole nos primeiros meses da guerra, para quem já conhece a dupla dos outros jogos."
+   },
+   {
+    "titulo": "Gears Tactics",
+    "slugs": [
+     "gears-tactics-xbox",
+     "gears-tactics-steam"
+    ],
+    "ano": 2020,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": 3,
+    "quando": null,
+    "texto": "Estratégia por turnos que se passa 12 anos antes do primeiro jogo, feita para uma pessoa só."
+   },
+   {
+    "titulo": "Gears of War: Reloaded",
+    "slugs": [
+     "gears-of-war-reloaded-xbox",
+     "gears-of-war-reloaded-steam"
+    ],
+    "ano": 2006,
+    "ano_versao": 2025,
+    "tipo": "remaster",
+    "historia": 4,
+    "quando": null,
+    "texto": "O primeiro jogo com imagem em 4K e todos os extras, para jogar só ou com um amigo pela internet."
+   },
+   {
+    "titulo": "Gears of War: Ultimate Edition",
+    "slugs": [
+     "gears-of-war-ultimate-edition-deluxe-version-xbox"
+    ],
+    "ano": 2006,
+    "ano_versao": 2015,
+    "tipo": "remaster",
+    "historia": 4,
+    "quando": null,
+    "texto": "Versão de 2015 do primeiro jogo, feita para o Xbox One, que serviu de base para a Reloaded."
+   },
+   {
+    "titulo": "Gears of War (2006)",
+    "slugs": [
+     "gears-of-war-xbox"
+    ],
+    "ano": 2006,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 4,
+    "quando": null,
+    "texto": "O original do Xbox 360, para quem quer ver a origem da série. A loja informa que não tem português."
+   },
+   {
+    "titulo": "Gears of War 2",
+    "slugs": [
+     "gears-of-war-2-xbox"
+    ],
+    "ano": 2008,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 5,
+    "quando": null,
+    "texto": "Continua a guerra seis meses depois do primeiro jogo. A loja informa que não tem português."
+   },
+   {
+    "titulo": "Gears of War 3",
+    "slugs": [
+     "gears-of-war-3-xbox"
+    ],
+    "ano": 2011,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 6,
+    "quando": null,
+    "texto": "Encerra a guerra contada nos dois primeiros jogos e já traz menus e legendas em português."
+   },
+   {
+    "titulo": "Gears of War 4",
+    "slugs": [
+     "gears-of-war-4-xbox"
+    ],
+    "ano": 2016,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 7,
+    "quando": null,
+    "texto": "Passa 25 anos depois do terceiro, com heróis novos, e serve para quem quer pular os antigos."
+   },
+   {
+    "titulo": "Gears 5",
+    "slugs": [
+     "gears-5-xbox",
+     "gears-5-steam"
+    ],
+    "ano": 2019,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 8,
+    "quando": null,
+    "texto": "Continua direto a história de Gears of War 4, por isso rende mais para quem já jogou o anterior."
+   }
+  ],
+  "pacotes": [
+   {
+    "titulo": "Gears Coleção Tripla",
+    "slugs": [
+     "gears-colecao-tripla-xbox"
+    ],
+    "jogos": [
+     "Gears 5",
+     "Gears Tactics"
+    ]
+   }
+  ],
+  "faltam": [
+   "Gears Pop! (2019)"
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Qual a ordem da história de Gears of War?",
+    "resposta": "Do E-Day ao Gears 5",
+    "nota": "E-Day, Judgment e Tactics se passam antes do primeiro jogo. Depois vêm Reloaded, que é o primeiro, e os jogos 2, 3, 4 e 5."
+   },
+   {
+    "pergunta": "Gears of War tem dublagem em português?",
+    "resposta": "Sim, em seis jogos",
+    "nota": "As lojas informam vozes em português em Judgment, Gears of War 4, Gears 5, Tactics, Reloaded e E-Day. Gears of War 3 tem só menus e legendas."
+   },
+   {
+    "pergunta": "Dá para jogar Gears of War com amigos?",
+    "resposta": "Sim, menos em Gears Tactics",
+    "nota": "E-Day aceita até quatro pessoas pela internet e duas em tela dividida no Xbox. Reloaded permite jogar a campanha com um amigo pela internet."
+   },
+   {
+    "pergunta": "Tem Gears of War para PlayStation 5?",
+    "resposta": "Só o Reloaded",
+    "nota": "A versão de 2025 do primeiro jogo também saiu para PlayStation 5. E-Day foi lançado em outubro de 2026 só para Xbox Series X, Series S e computador."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Wikipedia, série Gears of War",
+    "url": "https://en.wikipedia.org/wiki/Gears_of_War"
+   },
+   {
+    "nome": "Wikipedia, Gears of War: E-Day",
+    "url": "https://en.wikipedia.org/wiki/Gears_of_War:_E-Day"
+   },
+   {
+    "nome": "Wikipedia, Ultimate Edition e Reloaded",
+    "url": "https://en.wikipedia.org/wiki/Gears_of_War:_Reloaded"
+   },
+   {
+    "nome": "Wikipedia, Gears Tactics",
+    "url": "https://en.wikipedia.org/wiki/Gears_Tactics"
+   },
+   {
+    "nome": "Xbox, Gears of War: E-Day",
+    "url": "https://www.xbox.com/en-US/games/gears-of-war-eday"
+   },
+   {
+    "nome": "Xbox, Gears Triple Bundle",
+    "url": "https://www.xbox.com/en-US/games/store/gears-triple-bundle/9PCVN6LRVV13"
+   },
+   {
+    "nome": "Steam, Gears of War: Reloaded",
+    "url": "https://store.steampowered.com/app/2523720/"
+   }
+  ]
+ },
+ "far-cry": {
+  "resposta": "São nove jogos de Far Cry à venda hoje no Xbox e na Steam. No Switch ainda não há nenhum, mas Far Cry 3 e Blood Dragon chegam ao Switch 2 no primeiro semestre de 2027. Comece por Far Cry 5: ele tem vozes em português, uma história que se entende sozinha e campanha que dá para jogar em dupla. Só New Dawn continua outro jogo, o próprio Far Cry 5.",
+  "comecar": [
+   {
+    "slug": "far-cry-5-xbox",
+    "para": "Para quem nunca jogou",
+    "texto": "Tem vozes em português, mapa aberto desde cedo e a opção de jogar com um amigo."
+   },
+   {
+    "slug": "far-cry-3-xbox",
+    "para": "Para quem gosta de um bom vilão",
+    "texto": "Vaas é o vilão mais lembrado da série, e o jogo definiu o jeito dos seguintes."
+   },
+   {
+    "slug": "far-cry-primal-xbox",
+    "para": "Para quem quer algo diferente",
+    "texto": "Troca as armas de fogo por arco, lança e animais domados na Idade da Pedra."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Far Cry",
+    "slugs": [
+     "far-cry-steam",
+     "far-cry-classic-xbox"
+    ],
+    "ano": 2004,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "O primeiro da série, com mercenários em uma ilha tropical, difícil e antigo, para os curiosos."
+   },
+   {
+    "titulo": "Far Cry 2",
+    "slugs": [
+     "far-cry-2-steam",
+     "far-cry-2-xbox"
+    ],
+    "ano": 2008,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Guerra civil na África com armas que falham e malária, para quem gosta de jogo mais realista."
+   },
+   {
+    "titulo": "Far Cry 3",
+    "slugs": [
+     "far-cry-3-xbox",
+     "far-cry-3-steam",
+     "farcry-3-classic-edition-xbox"
+    ],
+    "ano": 2012,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Um turista tenta salvar os amigos em uma ilha de piratas, com o vilão mais famoso da série."
+   },
+   {
+    "titulo": "Far Cry 3: Blood Dragon",
+    "slugs": [
+     "far-cry-3-blood-dragon-steam",
+     "far-cry-3-blood-dragon-classic-edition-xbox",
+     "far-cry-3-blood-dragon-xbox"
+    ],
+    "ano": 2013,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": null,
+    "quando": null,
+    "texto": "Aventura curta que brinca com filmes de ação dos anos 80 e não precisa de Far Cry 3."
+   },
+   {
+    "titulo": "Far Cry 4",
+    "slugs": [
+     "far-cry-4-xbox",
+     "far-cry-4-steam",
+     "farcry-4-edicao-gold-xbox"
+    ],
+    "ano": 2014,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Uma guerra civil nas montanhas do Himalaia, com elefantes, e um amigo pode entrar para explorar."
+   },
+   {
+    "titulo": "Far Cry Primal",
+    "slugs": [
+     "far-cry-primal-xbox",
+     "far-cry-primal-steam",
+     "far-cry-primal-apex-edition-xbox"
+    ],
+    "ano": 2016,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": null,
+    "quando": null,
+    "texto": "Sobrevivência na Idade da Pedra, com arco e animais domados, só para um jogador."
+   },
+   {
+    "titulo": "Far Cry 5",
+    "slugs": [
+     "far-cry-5-xbox",
+     "far-cry-5-steam",
+     "far-cry-5-gold-edition-xbox"
+    ],
+    "ano": 2018,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Uma seita domina uma região rural dos Estados Unidos, e a campanha dá para jogar em dupla."
+   },
+   {
+    "titulo": "Far Cry New Dawn",
+    "slugs": [
+     "far-cry-new-dawn-xbox",
+     "far-cry-new-dawn-c2f33pqf5mz9-xbox",
+     "far-cry-new-dawn-steam"
+    ],
+    "ano": 2019,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": null,
+    "quando": null,
+    "texto": "Continua Far Cry 5 dezessete anos depois de um desastre nuclear, melhor para quem terminou o 5."
+   },
+   {
+    "titulo": "Far Cry 6",
+    "slugs": [
+     "far-cry-6-steam",
+     "farcry-6-xbox",
+     "farcry-6-deluxe-edition-xbox",
+     "farcry-6-gold-edition-xbox",
+     "farcry-6-game-of-the-year-edition-xbox"
+    ],
+    "ano": 2021,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Guerrilha contra um ditador em uma ilha do Caribe, o maior mapa da série, sozinho ou em dupla."
+   }
+  ],
+  "pacotes": [
+   {
+    "titulo": "Far Cry 5 + Far Cry New Dawn",
+    "slugs": [
+     "conjunto-far-cry-5-far-cry-new-dawn-deluxe-edition-xbox",
+     "conjunto-far-cry-5-gold-edition-far-cry-new-dawn-deluxe-edition-xbox"
+    ],
+    "jogos": [
+     "Far Cry 5",
+     "Far Cry New Dawn"
+    ]
+   },
+   {
+    "titulo": "Far Cry 4 + Far Cry Primal",
+    "slugs": [
+     "bundle-far-cry-4-far-cry-primal-xbox"
+    ],
+    "jogos": [
+     "Far Cry 4",
+     "Far Cry Primal"
+    ]
+   },
+   {
+    "titulo": "Far Cry - Pacote Insanidade",
+    "slugs": [
+     "far-cry-pacote-insanidade-xbox"
+    ],
+    "jogos": [
+     "Far Cry 3",
+     "Far Cry 4",
+     "Far Cry 5"
+    ]
+   },
+   {
+    "titulo": "Far Cry - Pacote Antologia",
+    "slugs": [
+     "far-cry-pacote-antologia-xbox"
+    ],
+    "jogos": [
+     "Far Cry 3",
+     "Far Cry 4",
+     "Far Cry 5",
+     "Far Cry 6"
+    ]
+   }
+  ],
+  "faltam": [
+   "Far Cry Instincts (2005)",
+   "Far Cry Instincts: Evolution (2006)",
+   "Far Cry Instincts: Predator (2006)",
+   "Far Cry Vengeance (2006)",
+   "Far Cry VR: Dive Into Insanity (2021)"
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Precisa jogar Far Cry em ordem?",
+    "resposta": "Não precisa",
+    "nota": "Cada jogo tem lugar, personagens e vilão próprios. A exceção é New Dawn, que se passa dezessete anos depois de um dos finais de Far Cry 5."
+   },
+   {
+    "pergunta": "Far Cry tem dublagem em português?",
+    "resposta": "Sim, em quatro jogos",
+    "nota": "Far Cry 4, 5, New Dawn e 6 têm vozes em português. Em Primal, os personagens falam uma língua inventada, com legendas em português. Os anteriores não têm português na Steam."
+   },
+   {
+    "pergunta": "Dá para jogar Far Cry com amigos?",
+    "resposta": "Sim, em dupla",
+    "nota": "Em Far Cry 5, New Dawn e 6, dá para jogar a história com um amigo. No 4, ele entra para explorar o mapa. Primal e Blood Dragon são só para um jogador."
+   },
+   {
+    "pergunta": "Quando sai o próximo Far Cry?",
+    "resposta": "Ainda sem data",
+    "nota": "A Ubisoft informou que terá novos jogos da série até março de 2029, sem dizer o nome nem o dia de lançamento. Antes, em 2027, Far Cry 3 e Blood Dragon saem para o Switch 2."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Wikipedia, série Far Cry",
+    "url": "https://en.wikipedia.org/wiki/Far_Cry"
+   },
+   {
+    "nome": "Wikipedia, Far Cry 6",
+    "url": "https://en.wikipedia.org/wiki/Far_Cry_6"
+   },
+   {
+    "nome": "Wikipedia, Far Cry Primal",
+    "url": "https://en.wikipedia.org/wiki/Far_Cry_Primal"
+   },
+   {
+    "nome": "Steam, Far Cry 5",
+    "url": "https://store.steampowered.com/app/552520/"
+   },
+   {
+    "nome": "Steam, Far Cry 6",
+    "url": "https://store.steampowered.com/app/2369390/"
+   },
+   {
+    "nome": "GosuGamers, planos da Ubisoft até 2029",
+    "url": "https://www.gosugamers.net/entertainment/news/78464-ubisoft-targets-new-assassin-s-creed-far-cry-and-ghost-recon-games-before-march-2029"
+   },
+   {
+    "nome": "Loja Xbox, Far Cry Classic",
+    "url": "https://www.xbox.com/pt-BR/games/store/x/C41N44F9BZHT"
+   },
+   {
+    "nome": "Ubisoft, Far Cry 3 no Switch 2",
+    "url": "https://news.ubisoft.com/en-us/article/5jnrf8lEJ87w8pVyog8Dyi/farcry-3-and-farcry-3-blood-dragon-coming-to-nintendo-switch-2-in-2027"
+   }
+  ]
+ },
+ "fallout": {
+  "resposta": "Há oito jogos de Fallout à venda, contando Fallout 4 em realidade virtual: todos na Steam, quatro no Xbox e um no Switch 2. Comece por Fallout 4, que tem menus e legendas em português e uma história que se entende sem os outros. A ordem dos anos ajuda a situar cada jogo, mas não é preciso segui-la.",
+  "comecar": [
+   {
+    "slug": "fallout-4-xbox",
+    "para": "Para quem nunca jogou",
+    "texto": "Tem legendas em português, controles atuais e uma história separada das anteriores."
+   },
+   {
+    "slug": "fallout-new-vegas-xbox",
+    "para": "Para quem gosta de decidir",
+    "texto": "Suas escolhas mudam o rumo e o final da história, mas o jogo não tem português."
+   },
+   {
+    "slug": "fallout-76-xbox",
+    "para": "Para quem quer jogar com amigos",
+    "texto": "É feito para jogar online com outras pessoas, e também dá para jogar só."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Fallout 76",
+    "slugs": [
+     "fallout-76-xbox",
+     "fallout-76-pet-trainer-deluxe-edition-xbox",
+     "fallout-76-steam"
+    ],
+    "ano": 2018,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 1,
+    "quando": "2102",
+    "texto": "Exploração online com outras pessoas em um mapa grande, para quem tem internet o tempo todo."
+   },
+   {
+    "titulo": "Fallout",
+    "slugs": [
+     "fallout-a-post-nuclear-role-playing-game-steam"
+    ],
+    "ano": 1997,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 2,
+    "quando": "2161",
+    "texto": "O primeiro da série, visto de cima e com combate por turnos, para quem gosta de RPG antigo."
+   },
+   {
+    "titulo": "Fallout Tactics: Brotherhood of Steel",
+    "slugs": [
+     "fallout-tactics-brotherhood-of-steel-steam"
+    ],
+    "ano": 2001,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": 3,
+    "quando": "2197",
+    "texto": "Comando de esquadrão com foco em batalhas, para quem prefere estratégia a conversa e exploração."
+   },
+   {
+    "titulo": "Fallout 2",
+    "slugs": [
+     "fallout-2-a-post-nuclear-role-playing-game-steam"
+    ],
+    "ano": 1998,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 4,
+    "quando": "2241",
+    "texto": "Continua o primeiro jogo 80 anos depois, no mesmo estilo clássico, visto de cima e por turnos."
+   },
+   {
+    "titulo": "Fallout 3",
+    "slugs": [
+     "fallout-3-xbox",
+     "fallout-3-steam",
+     "fallout-3-game-of-the-year-edition-steam"
+    ],
+    "ano": 2008,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 5,
+    "quando": "2277",
+    "texto": "O primeiro em 3D, com exploração livre nas ruínas de Washington. A loja informa que não tem português."
+   },
+   {
+    "titulo": "Fallout: New Vegas",
+    "slugs": [
+     "fallout-new-vegas-xbox",
+     "fallout-new-vegas-steam"
+    ],
+    "ano": 2010,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 6,
+    "quando": "2281",
+    "texto": "Aventura no deserto de Mojave, para quem gosta de escolhas que mudam o final. Não tem português."
+   },
+   {
+    "titulo": "Fallout 4",
+    "slugs": [
+     "fallout-4-anniversary-edition-switch-2",
+     "fallout-4-xbox",
+     "fallout-4-anniversary-edition-xbox",
+     "fallout-4-game-of-the-year-edition-xbox",
+     "fallout-4-steam"
+    ],
+    "ano": 2015,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 7,
+    "quando": "2287",
+    "texto": "Exploração livre em Boston, com legendas em português. A Anniversary Edition já traz as expansões."
+   },
+   {
+    "titulo": "Fallout 4 VR",
+    "slugs": [
+     "fallout-4-vr-steam"
+    ],
+    "ano": 2017,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": 7,
+    "quando": "2287",
+    "texto": "Fallout 4 adaptado para óculos de realidade virtual no computador, só para quem já tem os óculos."
+   }
+  ],
+  "faltam": [
+   "Fallout: Brotherhood of Steel (2004)"
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Em que ano se passa cada Fallout?",
+    "resposta": "De 2102 a 2287",
+    "nota": "Fallout 76 se passa em 2102, Fallout em 2161, Tactics em 2197 e Fallout 2 em 2241. Depois vêm Fallout 3 em 2277, New Vegas em 2281 e Fallout 4 em 2287."
+   },
+   {
+    "pergunta": "Qual Fallout jogar primeiro?",
+    "resposta": "Fallout 4",
+    "nota": "Ele tem português e controles atuais, e cada jogo conta uma história própria. Quem gostar pode seguir para New Vegas ou Fallout 3."
+   },
+   {
+    "pergunta": "Fallout tem português?",
+    "resposta": "Só Fallout 4 e Fallout 76",
+    "nota": "Os dois têm menus e legendas em português, sem vozes, e isso vale também para Fallout 4 VR. Nos outros jogos da lista, a loja não oferece português."
+   },
+   {
+    "pergunta": "Quando sai o Fallout 5?",
+    "resposta": "Ainda não tem data",
+    "nota": "Em julho de 2026, a Bethesda disse que o jogo está em pré-produção. Ela também confirmou novas versões de Fallout 3 e New Vegas, sem data de lançamento."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Shacknews, linha do tempo de Fallout",
+    "url": "https://www.shacknews.com/article/139474/fallout-games-show-complete-timeline"
+   },
+   {
+    "nome": "Game Informer, Fallout 5 e novas versões",
+    "url": "https://gameinformer.com/2026/07/17/bethesda-confirms-fallout-5-in-preproduction-obsidians-fallout-game-fallout-3-and-new"
+   },
+   {
+    "nome": "Wikipedia, franquia Fallout",
+    "url": "https://en.wikipedia.org/wiki/Fallout_(franchise)"
+   },
+   {
+    "nome": "Wikipedia, Fallout 4",
+    "url": "https://en.wikipedia.org/wiki/Fallout_4"
+   },
+   {
+    "nome": "Wikipedia, Fallout 76",
+    "url": "https://en.wikipedia.org/wiki/Fallout_76"
+   },
+   {
+    "nome": "Wikipedia, Fallout: New Vegas",
+    "url": "https://en.wikipedia.org/wiki/Fallout:_New_Vegas"
+   },
+   {
+    "nome": "Wikipedia, Fallout Tactics",
+    "url": "https://en.wikipedia.org/wiki/Fallout_Tactics:_Brotherhood_of_Steel"
    }
   ]
  }

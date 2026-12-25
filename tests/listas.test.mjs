@@ -133,7 +133,8 @@ test('cada série tem tudo o que a página mostra, sem jogo repetido', () => {
   for (const [name, { resposta, comecar, jogos, pacotes = [], perguntas, fontes }] of Object.entries(read('series.json'))) {
     const all = [...jogos.flatMap(({ slugs }) => slugs), ...pacotes.flatMap(({ slugs }) => slugs)];
     assert.equal(new Set(all).size, all.length, `${name}: jogo repetido`);
-    for (const slug of all) assert.ok(editions[slug], `${name}: ${slug}`);
+    // O complemento não entra: quem compra só ele não consegue jogar.
+    for (const slug of all) assert.ok(['game', 'bundle'].includes(editions[slug]?.category), `${name}: ${slug}`);
     for (const { titulo, ano, ano_versao: version, tipo, texto } of jogos) {
       assert.ok(kinds.includes(tipo) && texto && ano >= 1981 && (version === null || version >= ano), `${name}: ${titulo}`);
     }

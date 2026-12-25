@@ -39,7 +39,7 @@ export const getLists = () => {
   return lists ??= buildLists();
 };
 
-/** Os cartões que levam às listas e às séries. Cada um mostra três capas, e nenhuma se repete entre os cartões. */
+/** Os cartões que levam às listas e às séries. Cada um mostra três capas, ou duas na série de dois jogos, e nenhuma se repete. */
 export async function getListCards() {
   const all = [
     ...(await getSeries()).map(({ path, label, games, start }) => ({ path, label, total: games.length,
@@ -48,7 +48,7 @@ export async function getListCards() {
   ];
   const used = new Set<string>();
   const cards = all.map(({ covers, ...card }) => {
-    const chosen = covers.filter(({ name }) => !used.has(name)).slice(0, 3);
+    const chosen = covers.filter(({ name }, index) => !used.has(name) && covers.findIndex(other => other.name === name) === index).slice(0, 3);
     for (const { name } of chosen) used.add(name);
     return { ...card, covers: chosen.map(({ cover }) => cover) };
   });

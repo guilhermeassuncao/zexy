@@ -47,14 +47,16 @@ function imageUrl(item, name) {
   return /^https:\/\/shared\.akamai\.steamstatic\.com\/store_item_assets\/steam\/apps\/\d+\/[a-zA-Z0-9._/-]+$/.test(url) ? url : null;
 }
 
-/** Só o jogo inteiro, comprado uma vez. Um pacote com outros jogos ou uma mensalidade tem outro preço, com o mesmo nome. */
-const alone = option => option?.packageid && !option.bundleid && option.included_game_count === 1 && !option.recurrence_info
+/** Só o jogo inteiro, comprado uma vez. Um pacote com outros jogos ou uma mensalidade tem outro preço, com o mesmo nome.
+ * Nos Call of Duty novos, a loja conta zero jogos no pacote: ali vale a opção que leva o nome do jogo, e não a das moedas dele. */
+const alone = (option, name) => option?.packageid && !option.bundleid && !option.recurrence_info
+  && (option.included_game_count === 1 || (option.included_game_count === 0 && Boolean(name) && option.purchase_option_name === name))
   && (Number(option.final_price_in_cents) > 0 || option.original_price_in_cents);
 
 /** Preço de agora do jogo. O fim só vem quando é uma promoção. */
 export function readPrice(item, now = Date.now()) {
   if (item?.success !== 1 || !item.visible || item.is_free || adult(item)) return null;
-  const option = [item.best_purchase_option, ...(item.purchase_options ?? [])].find(alone);
+  const option = [item.best_purchase_option, ...(item.purchase_options ?? [])].find(option => alone(option, item.name));
   const price = Number(option?.final_price_in_cents) / 100;
   const regularPrice = Number(option?.original_price_in_cents ?? option?.final_price_in_cents) / 100;
   // A loja da região errada responderia em outra moeda, com o mesmo formato de número.
