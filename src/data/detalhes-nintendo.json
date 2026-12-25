@@ -5914,6 +5914,7 @@
   "pocket-archery-master-switch": {"id":"70010000117179","portuguese":false,"alone":true,"size":54525952,"square":"82958093bc4a48e980f0c7b4b3d3b74a_1024","readAt":"2026-12-24"},
   "pocket-bravery-season-pass-1-70050000070629-switch": {"id":"70050000070629","size":5242880,"readAt":"2026-12-24"},
   "pocket-bravery-switch": {"id":"70010000064014","portuguese":true,"same":2,"online":14,"size":6076497920,"style":["Placares online"],"square":"842ba0974fca4c409b4eb925912689c2_1024","readAt":"2026-12-24"},
+  "pocket-card-jockey-ride-on-switch": {"id":"70010000069582","portuguese":true,"near":4,"online":4,"developer":"GAME FREAK inc.","size":1335885824,"style":["Escolha a dificuldade","Jogue pelo tempo mais rápido"],"square":"09d6856da65047718723119c281c00e0_1024","readAt":"2026-12-25"},
   "pocket-fishing-switch": {"id":"70010000077408","portuguese":false,"alone":true,"size":2157969408,"square":"d74acfa0fce24d3285ea22368ff2c39d_1024","readAt":"2026-12-24"},
   "pocket-ludo-switch": {"id":"70010000124834","portuguese":false,"same":4,"size":70254592,"square":"a07dc5023a4a4e379ba0fd55a8a02f83_1024","readAt":"2026-12-24"},
   "pocket-mini-golf-hole-in-one-switch": {"id":"70070000011687","portuguese":false,"same":4,"readAt":"2026-12-24"},

@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-24",
-  "checkedAt": 1798159229153,
+  "updatedAt": "2026-12-25",
+  "checkedAt": 1798173009409,
   "games": [
     {
       "id": "70010000105851",
@@ -8559,6 +8559,20 @@
       "url": "https://www.nintendo.com/pt-br/store/products/ticket-to-ride-1910-and-1912-ticket-pack-bundle-70050000050251-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000050251/212b69de85eafffcd358a459a4758bcb826d6a61591b1841af81ccff2c8f895d",
       "publisher": "Marmalade Game Studio",
+      "genres": [],
+      "category": "dlc"
+    },
+    {
+      "id": "70050000050854",
+      "title": "City Takeover: Fierce Animals",
+      "platform": "Switch",
+      "price": 7.99,
+      "regularPrice": 9.99,
+      "startsAt": "2026-12-18T08:00:00Z",
+      "endsAt": "2027-01-09T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/city-takeover-fierce-animals-70050000050854-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000050854/8df51210535f255df52dfe2dddda922793a9d351756d3870518b35b4cccd94bb",
+      "publisher": "QubicGames",
       "genres": [],
       "category": "dlc"
     },
@@ -25319,23 +25333,6 @@
       "publisher": "Halva Studio",
       "genres": [
         "Simulação"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000086637",
-      "title": "Fragrant Story and Papaya's Path",
-      "platform": "Switch",
-      "price": 11.99,
-      "regularPrice": 40,
-      "startsAt": "2026-12-07T17:00:00Z",
-      "endsAt": "2026-12-28T07:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/fragrant-story-and-papayas-path-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000086637/6fb29a94514531dcd995776909ab1f8a6a2d063142a158112743066d88421a03",
-      "publisher": "Penguin Pop Games",
-      "genres": [
-        "Estratégia",
-        "RPG"
       ],
       "category": "game"
     },
@@ -95927,6 +95924,23 @@
       "category": "game"
     },
     {
+      "id": "70010000093553",
+      "title": "NetherWorld",
+      "platform": "Switch",
+      "price": 33.74,
+      "regularPrice": 74.99,
+      "startsAt": "2026-12-21T17:00:00Z",
+      "endsAt": "2027-01-04T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/netherworld-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000093553/e304db077bc8cea27c3cf049d36c193f6f87d6889219811637db5a877d2dc0d3",
+      "publisher": "Selecta Play",
+      "genres": [
+        "Ação",
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70070000024393",
       "title": "Daedalic Multiplayer Bundle",
       "platform": "Switch",
@@ -118030,23 +118044,6 @@
       "genres": [
         "Ação",
         "Aventura"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000091310",
-      "title": "Towa and the Guardians of the Sacred Tree",
-      "platform": "Switch",
-      "price": 74.75,
-      "regularPrice": 149.5,
-      "startsAt": "2026-12-21T17:00:00Z",
-      "endsAt": "2027-01-04T07:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/towa-and-the-guardians-of-the-sacred-tree-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000091310/dd295de1c2473998d655ebd9aecd3f6a5cd4f6001318f9b637c150f2d6c8785c",
-      "publisher": "Bandai Namco Entertainment",
-      "genres": [
-        "Ação",
-        "RPG"
       ],
       "category": "game"
     },
