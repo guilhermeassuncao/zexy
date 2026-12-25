@@ -24,7 +24,7 @@ const picks = [
   description: 'Jogos de Nintendo Switch e Switch 2 em oferta na eShop Brasil por até R$ 50, com foto, desconto, histórico de preço e a data final da promoção.',
   schema: breadcrumbSchema([[`${heading} na Nintendo eShop Brasil`, switchGuide]]) }}>
   <Vitrine base="../../" title={heading} games={games} filtersFrom={[...offers, ...await getMemberOffers()]} search={`console=${store.filter}&preco=50`} updatedAt={updatedAt.nintendo}>
-    <p slot="lead" class="list-lead">{games.length ? `${games.length.toLocaleString('pt-BR')} ofertas na Nintendo eShop Brasil que cabem em R$ 50.` : 'Nenhuma promoção até R$ 50 confirmada na última coleta.'}</p>
+    <p slot="lead" class="list-lead" data-on-sale={games.length ? '' : undefined}>{games.length ? `${games.length.toLocaleString('pt-BR')} ofertas na Nintendo eShop Brasil que cabem em R$ 50.` : 'Nenhuma promoção até R$ 50 confirmada na última coleta.'}</p>
   </Vitrine>
   <article class="frame guide-notes">
     <h2>Como aproveitar R$ 50</h2>

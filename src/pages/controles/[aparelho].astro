@@ -14,7 +14,7 @@ import offerData from '../../data/controles.json';
 import { checkedOn, devices, pads } from '../../lib/controles';
 import { deviceArt } from '../../lib/controles/artes';
 import type { Device } from '../../lib/controles/tipos';
-import { padOffer, pickPad } from '../../lib/controle.js';
+import { cheapestPad, padOffer, pickPad } from '../../lib/controle.js';
 import { breadcrumbSchema } from '../../lib/seo.js';
 import { versioned } from '../../lib/versao.js';
 
@@ -29,13 +29,16 @@ const levels = ['Mais barato', 'Intermediário', 'Mais completo'];
 // Um controle aparece em um nível só: a reserva de um nível pode ser o principal de outro.
 const brands = device.brands.map(brand => {
   const used = new Set<string>();
-  return { ...brand, picks: brand.levels.map(level => {
+  return { ...brand, picks: brand.levels.map((level, step) => {
     const free = level.pads.filter(id => !used.has(id));
-    const id = pickPad(free.length ? free : level.pads, offerOf);
+    const id = (step ? pickPad : cheapestPad)(free.length ? free : level.pads, offerOf);
     used.add(id);
-    return { ...level, id };
+    return { id, text: typeof level.text === 'string' ? level.text : level.text[id] };
   }) };
 });
+// "Ver os mais baratos" desce até a marca com o controle mais em conta de hoje.
+const home = (key: string) => { const offer = offerOf(key); return offer?.abroad === false ? offer.price : Infinity; };
+const cheapest = brands.reduce((best, { picks }, index) => home(picks[0].id) < home(brands[best].picks[0].id) ? index : best, 0);
 // O controle que já apareceu nos níveis não se repete em "Outras opções", e o que está sem oferta só ocuparia espaço.
 const shown = new Set([...brands.flatMap(({ picks }) => picks.map(({ id }) => id))]);
 const others = device.others.pads.filter(([id]) => !shown.has(id) && offerOf(id));
@@ -70,7 +73,7 @@ const sources = [...new Map([...device.sources, ...[...device.originals.pads.map
           <p>{device.answer}</p>
         </div>
         <div class="capa-arte" aria-hidden="true"><div class={`float um-controle um-${device.slug}`}><img src={art.src} alt="" width={art.width} height={art.height} /><i></i><i></i><i></i><i></i></div></div>
-        <div class="capa-preco"><div class="acoes"><a class="primary" href="#originais">Ver os originais <Icon name="down" size={18} /></a>{brands.length > 0 ? <a class="botao" href="#marca-0">Ver os mais baratos</a> : <a class="botao" href="#outras">E os de outra marca?</a>}</div></div>
+        <div class="capa-preco"><div class="acoes"><a class="primary" href="#originais">Ver os originais <Icon name="down" size={18} /></a>{brands.length > 0 ? <a class="botao" href={`#marca-${cheapest}`}>Ver os mais baratos</a> : <a class="botao" href="#outras">E os de outra marca?</a>}</div></div>
       </div>
       <button id="pausar" class="so-com-roteiro" type="button" aria-label="Pausar animações" title="Pausar animações"><Icon name="pause" size={16} /><Icon name="play" size={16} /></button>
     </section>

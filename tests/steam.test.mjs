@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readDeal, readGame, readPrice, readSheet } from '../scripts/steam.mjs';
+import { checkPacks, readDeal, readGame, readPrice, readSheet } from '../scripts/steam.mjs';
 
 const now = Date.parse('2026-12-22T12:00:00Z');
 const end = Date.parse('2027-01-04T18:00:00Z') / 1000;
@@ -82,4 +82,81 @@ test('o jogo escolhido entra sem promoção, mas continua fora se não for um jo
   assert.equal(readDeal(item({}, full), now), null, 'sem desconto, ele não vai para a vitrine');
   assert.equal(readGame(item({ type: 4 }, full), now), null);
   assert.equal(readGame(item({ content_descriptorids: [3] }, full), now), null);
+});
+
+test('o gênero sai das primeiras marcas, e das outras só quando elas não dizem nenhum', () => {
+  // As oito primeiras de um jogo, sem nenhuma que diga o gênero, e a de Quebra-cabeça depois delas.
+  const vague = [4182, 4166, 3859, 7368, 1742, 5716, 4305, 4726];
+  assert.deepEqual(readDeal(item({ tagids: [...vague, 1664] }), now).genres, ['Quebra-cabeça']);
+  assert.deepEqual(readDeal(item({ tagids: [19, ...vague.slice(1), 5350] }), now).genres, ['Ação'], 'a marca do fim da lista costuma ser brincadeira de quem joga');
+});
+
+test('a marca adulta só conta entre as oito primeiras', () => {
+  const eight = [19, 4182, 4166, 3859, 7368, 1742, 5716, 4305];
+  assert.equal(readDeal(item({ tagids: [...eight, 24904] }), now)?.title, 'Cuphead');
+  assert.equal(readDeal(item({ tagids: [...eight.slice(1), 24904] }), now), null);
+});
+
+test('o pacote com o nome do jogo é o jogo, mesmo com a versão antiga junto', () => {
+  const sold = (name, purchase_option_name, extra) => readDeal(item({ name, best_purchase_option: option({ included_game_count: 2, purchase_option_name, ...extra }) }), now);
+  assert.equal(sold('Mafia II: Definitive Edition', 'Mafia II: Definitive Edition').price, 34.93);
+  assert.equal(sold('Borderlands Game of the Year Enhanced', 'Borderlands GOTY Enhanced').title, 'Borderlands Game of the Year Enhanced');
+  assert.equal(sold('Mafia II: Definitive Edition', 'Mafia: Trilogy'), null, 'a coleção é outra coisa');
+  assert.equal(sold('Mafia II: Definitive Edition', 'Mafia II: Definitive Edition', { recurrence_info: { renewal_price_in_cents: '4894' } }), null);
+  // Com o jogo sozinho à venda, o preço é o dele.
+  const both = [option({ included_game_count: 2, purchase_option_name: 'Cuphead' }), option({ final_price_in_cents: '3000' })];
+  assert.equal(readPrice(item({ best_purchase_option: both[0], purchase_options: both }), now).price, 30);
+});
+
+const trilogy = extra => item({ appid: 1547000, name: 'Grand Theft Auto: San Andreas – The Definitive Edition',
+  best_purchase_option: option({ packageid: 817628, included_game_count: 3, purchase_option_name: 'Grand Theft Auto: The Trilogy – The Definitive Edition' }), ...extra });
+const packCover = { asset_url_format: 'steam/subs/817628/${FILENAME}?t=3', main_capsule: 'capsule_616x353.jpg' };
+
+test('o jogo que só sai em um pacote entra com o nome e a capa do pacote', async () => {
+  const deal = readDeal(trilogy(), now);
+  assert.deepEqual([deal.id, deal.title, deal.category, deal.price], ['1547000', 'Grand Theft Auto: The Trilogy – The Definitive Edition', 'bundle', 34.93]);
+  assert.equal(readDeal(trilogy({ best_purchase_option: option({ packageid: 9, included_game_count: 3, purchase_option_name: 'Outro pacote' }) }), now), null);
+  await checkPacks([[deal.id, deal]], async paths => {
+    assert.deepEqual(paths, ['sub/817628']);
+    return new Map([['sub/817628', { assets: packCover }]]);
+  });
+  assert.equal(deal.cover, 'https://shared.akamai.steamstatic.com/store_item_assets/steam/subs/817628/capsule_616x353.jpg');
+  assert.equal(readSheet(trilogy({ assets: { asset_url_format: 'steam/apps/1547000/${FILENAME}', main_capsule_2x: 'a_2x.jpg' } })).cover, null, 'a capa da ficha é a da oferta');
+});
+
+const definitive = extra => option({ packageid: 132479, included_game_count: 2, purchase_option_name: 'METAL GEAR SOLID V: The Definitive Experience',
+  final_price_in_cents: '2000', original_price_in_cents: '9900', formatted_final_price: 'R$ 20,00', formatted_original_price: 'R$ 99,00', ...extra });
+const withOptions = (...options) => readPrice(item({ purchase_options: [option(), ...options] }), now);
+
+test('mostra o pacote com mais jogos que sai mais barato que o jogo sozinho', () => {
+  assert.deepEqual(withOptions(definitive()).pack, { title: 'METAL GEAR SOLID V: The Definitive Experience', price: 20, regularPrice: 99, endsAt: '2027-01-04T18:00:00.000Z', url: 'https://store.steampowered.com/sub/132479/' });
+  assert.equal(withOptions(definitive({ packageid: undefined, bundleid: 77 })).pack.url, 'https://store.steampowered.com/bundle/77/');
+  assert.equal(withOptions(definitive(), definitive({ packageid: 5, final_price_in_cents: '1500' })).pack.price, 15, 'vale o mais barato');
+  // A melhoria para quem já tem o jogo e o passe do amigo são pacotes de um jogo só.
+  assert.equal(withOptions(definitive({ included_game_count: 1 })).pack, undefined);
+  assert.equal(withOptions(definitive({ final_price_in_cents: '3300' })).pack, undefined, 'centavos a menos não pagam a linha');
+  assert.equal(withOptions(definitive({ recurrence_info: {} })).pack, undefined);
+});
+
+test('o pacote que não traz o jogo, ou que a loja não confirma, não aparece', async () => {
+  const check = async read => {
+    const game = withOptions(definitive());
+    await checkPacks([['268910', game]], read);
+    return game.pack?.price;
+  };
+  const answer = (...apps) => async () => new Map([['sub/132479', { included_items: { included_apps: apps.map(appid => ({ appid })) } }]]);
+  assert.equal(await check(answer(268910, 311340)), 20);
+  assert.equal(await check(answer(311340)), undefined);
+  assert.equal(await check(async () => new Map()), undefined);
+  assert.equal(await check(async () => { throw new Error('sem resposta'); }), undefined);
+});
+
+test('a captura de um jogo antigo, com um nome só de números, também vale', () => {
+  const sheet = readSheet(item({ screenshots: { all_ages_screenshots: [{ filename: 'steam/apps/70/0000002354.jpg?t=1' }, { filename: 'steam/apps/70/capa.jpg' }] } }));
+  assert.deepEqual(sheet.screenshots, ['https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/70/0000002354.jpg']);
+});
+
+test('a campanha do Halo Infinite é um jogo, mesmo cadastrada como extra do modo grátis', () => {
+  assert.equal(readGame(item({ appid: 1708091, name: 'Halo Infinite (Campanha)', type: 4 }), now).category, 'game');
+  assert.equal(readGame(item({ type: 4 }), now), null, 'os outros extras continuam fora');
 });

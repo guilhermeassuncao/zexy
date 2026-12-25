@@ -1,28 +1,35 @@
 ---
 import { getImage } from 'astro:assets';
 import brand from '../assets/zexy-games-pixel-v2.png';
+import { assetLink, pageLink } from '../lib/enderecos.js';
 import BuscaJogos from './BuscaJogos.astro';
+import LinkConta from './LinkConta.astro';
 import Menu from './Menu.astro';
-// O cabeçalho das páginas que não têm a vitrine nem a ficha. Os links partem da raiz.
+// O cabeçalho das páginas que não têm a vitrine nem a ficha. O espaço de dentro é do atalho da página.
+interface Props { /** O caminho até a raiz do site. */ base?: string }
+const { base = '/' } = Astro.props;
 const logo = await getImage({ src: brand, width: 600, format: 'webp', quality: 95 });
 ---
 <header>
   <div class="frame top">
-    <a class="brand" href="/" aria-label="Zexy Games, início"><img class="logo" src={logo.src} alt="Zexy Games" width="186" height="62" /></a>
-    <div class="topo-busca"><BuscaJogos base="/" /></div>
+    <a class="brand" href={pageLink(base)} aria-label="Zexy Games, início"><img class="logo" src={assetLink(base, logo.src)} alt="Zexy Games" width="186" height="62" /></a>
+    <div class="topo-busca"><BuscaJogos base={base} /></div>
     <slot />
+    <LinkConta base={base} />
   </div>
 </header>
-<Menu base="/" />
+<Menu base={base} />
 <style>
   .top { gap: 12px 20px; }
   .topo-busca { flex: 0 1 380px; margin-left: auto; }
-  .top > :global(a:not(.brand)) { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 7px; background: #231736; font-size: 14px; font-weight: 700; }
-  .top > :global(a:not(.brand):hover) { color: var(--lime); }
+  .top > :global(a:not(.brand, .conta)) { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 7px; background: #231736; font-size: 14px; font-weight: 700; }
+  .top > :global(a:not(.brand, .conta):hover) { color: var(--lime); }
   @media (max-width: 760px) {
-    .top { flex-wrap: wrap; padding-block: 10px; }
-    .top > :global(a:not(.brand)) { margin-left: auto; padding: 0 11px; font-size: 13px; }
-    .topo-busca { order: 3; flex: 1 0 100%; }
+    .top { flex-wrap: wrap; gap: 12px 8px; padding-block: 10px; }
+    .top > :global(a:not(.brand, .conta)) { margin-left: auto; padding: 0 11px; font-size: 13px; }
+    /* A busca divide a segunda linha com a conta, e o atalho mais comprido cabe na primeira. */
+    .topo-busca, .top > :global(.conta) { order: 3; }
+    .topo-busca { flex: 1 0 calc(100% - 52px); margin-left: 0; }
   }
   /* Com a busca na segunda linha, este cabeçalho é mais alto que o da vitrine, e o título da seção pararia atrás dele. */
   @media (max-width: 760px) and (min-height: 481px) { :global(html:root) { scroll-padding-top: 131px; } }

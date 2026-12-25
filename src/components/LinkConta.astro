@@ -1,0 +1,18 @@
+---
+import { pageLink } from '../lib/enderecos.js';
+// O caminho para Minha conta nas páginas que não carregam o login. O botão das páginas com a vitrine é o de Conta.astro.
+interface Props { /** O caminho até a raiz do site. */ base?: string }
+const { base = '/' } = Astro.props;
+const here = Astro.url.pathname.startsWith('/minha-conta');
+---
+<a class="conta" href={pageLink(base, 'minha-conta/')} aria-label="Minha conta" aria-current={here ? 'page' : undefined}>
+  <svg aria-hidden="true" width="19" height="19" viewBox="0 0 16 16" fill="currentColor">
+    <path d="M6 1h4v1h1v5h-1v1H6V7H5V2h1zM4 9h8v1h2v2h1v3H1v-3h1v-2h2z" />
+  </svg><span>Minha conta</span>
+</a>
+<style>
+  .conta { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 7px; min-width: 44px; min-height: 44px; padding: 0 13px; border-radius: 7px; background: #402067; color: #e6d4ff; font-size: 14px; font-weight: 700; }
+  .conta:hover, .conta[aria-current] { color: var(--lime); }
+  /* No celular fica só o desenho, ao lado da busca ou do outro botão. */
+  @media (max-width: 760px) { .conta { padding: 0; } span { display: none; } }
+</style>

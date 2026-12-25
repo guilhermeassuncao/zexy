@@ -98,11 +98,11 @@ export const guide = consoleGuide({
     tip: 'Se os preços estiverem parecidos, leve o de 1 TB: ele guarda mais que o dobro. Um HD externo só serve de depósito: o jogo feito para o Series S precisa voltar para a memória interna antes de abrir.',
   },
   costs: [
-    { name: 'Um ano de Game Pass Premium', note: '12 meses de R$ 59,90, com jogos e modo online', price: 718.8, chosen: true },
-    { name: 'Bateria para o controle', note: 'Ele vem com pilhas comuns. Preço em loja brasileira, no Pix', price: 58, chosen: true },
-    { name: 'Um jogo barato para a família', note: 'Minecraft, preço cheio na loja digital', price: 77.9 },
-    { name: 'Um lançamento de 2026', note: 'Halo: Campaign Evolved, preço cheio', price: 249 },
-    { name: 'Segundo controle', note: 'Modelo oficial, em loja brasileira, no Pix', price: 349 },
+    { name: 'Um ano de Game Pass Premium', note: '12 meses de R$ 59,90, com jogos e modo online', price: 718.8, chosen: true, page: '/assinaturas/game-pass/' },
+    { name: 'Baterias para o controle', note: 'Ele vem com pilhas comuns. Base com duas, de outra marca', price: 79.99, chosen: true, offers: ['xbox-base-baterias'], page: '/acessorios/xbox/' },
+    { name: 'Um jogo barato para a família', note: 'Minecraft, na loja digital', price: 77.9, game: 'minecraft-xbox' },
+    { name: 'Um lançamento de 2026', note: 'Halo: Campaign Evolved, na loja digital', price: 249, game: 'halo-campaign-evolved-standard-edition-xbox' },
+    { name: 'Segundo controle', note: 'O oficial, da Microsoft', price: 349, offers: ['xbox'], page: '/controles/xbox/' },
   ],
   compare: {
     title: 'Series S ou Series X?', ours: 'Series S', other: 'Series X', otherOffer: { page: 'xbox-series-x', model: 'Xbox Series X' },

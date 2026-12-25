@@ -122,15 +122,31 @@ function gameQuery(term, loose = false) {
 const discountOf = (price, regularPrice) => Math.min(price > 0 ? 99 : 100, Math.round(100 * (1 - price / regularPrice)));
 // `root` é o caminho da página até a raiz do site: "./" na inicial e "../../" nas listas.
 const gamePage = (slug, root = './') => `./jogos/${slug}/index.html`.replace('./', root);
-// As mesmas etiquetas de src/lib/tipos.js. Sem ficha, o código 7005 no endereço da Nintendo já diz que é conteúdo extra.
+// As mesmas etiquetas de src/lib/tipos.js.
 const needsGame = { dlc: 'DLC', upgrade: 'Melhoria' };
-const extraLabel = (slug, category) => needsGame[category ?? (/-7005\d{10}-switch(?:-2)?$/.test(slug) ? 'dlc' : 'game')] ?? '';
+// Sem ficha, o tipo sai do endereço da Nintendo: o código 7005 é conteúdo extra, e o 7007 mistura pacotes com melhorias e
+// passes, que se conhecem pelo nome. A "Upgrade Edition" e o pacote de jogo com passe trazem o jogo e ficam sem etiqueta.
+function guessCategory(slug) {
+  const [, name = '', code] = slug.match(/^(.+?)(?:-(70\d\d)\d{10})?-switch(?:-2)?$/) ?? [];
+  if (code === '7005') return 'dlc';
+  if (/(?:^|-)upgrade(?:-pack|-pass|-kit)?$/.test(name) || (code === '7007' && /(?:^|-)upgrade-/.test(name))) return 'upgrade';
+  const extra = code === '7007' ? /(?:^|-)(?:dlcs?|seasonpass|pass|expansion|add-on|costumes?|outfit|skins)(?:-|$)/.test(name)
+    : /-(?:season|expansion|course)-pass$/.test(name) && !/-(?:plus|and)-/.test(name);
+  return extra ? 'dlc' : 'game';
+}
+const extraLabel = (slug, category) => needsGame[category ?? guessCategory(slug)] ?? '';
+// O preço cheio que a eShop deixa inventar, igual à conta de src/lib/busca.js. Nas ordens por desconto, ele vai para o fim.
+const inflated = ({ slug, price, regularPrice }) => Number(regularPrice > 400 && price / regularPrice < 0.22 && onNintendo(slug));
 // A ordem das páginas de promoção, igual à de src/lib/temas.js, que monta os primeiros cartões: os jogos completos
 // antes do resto e, na página dos maiores descontos, quem mais baixou em reais.
-const themeOrder = bySaving => (a, b) => (b.category === 'game') - (a.category === 'game')
+const themeOrder = bySaving => (a, b) => (bySaving ? inflated(a) - inflated(b) : 0) || (b.category === 'game') - (a.category === 'game')
   || (bySaving ? (b.regularPrice - b.price) - (a.regularPrice - a.price) : 0);
+// Se a plataforma escolhida tem jogo do gênero. A lista de cada gênero vem pronta na página (src/lib/filtros.js).
+const genreFits = (platforms, { genre, platform }) => platforms[genre]?.some(name => onPlatform(name, platform)) ?? true;
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const dayAndMonth = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
+// O último dia inteiro da oferta: a eShop encerra às 4h59, e o Xbox, às 6h59. A mesma conta está em src/lib/agenda.js.
+const lastDay = endsAt => new Date(new Date(endsAt).getTime() - 8 * 3600_000);
 const storePage = (platform, id) => platform === 'Steam' ? `https://store.steampowered.com/app/${id}/` : `https://www.xbox.com/pt-BR/games/store/jogo/${id}`;
 
 // Desfaz o formato compacto criado por src/lib/busca.js.
@@ -225,7 +241,7 @@ function fillCard(card, game, root) {
   card.querySelector('.console-name').textContent = game.platform;
   const time = card.querySelector('time');
   time.dateTime = game.endsAt ?? '';
-  time.textContent = game.endsAt ? `Até ${dayAndMonth.format(new Date(game.endsAt))}` : onSale ? 'Sem prazo' : 'Sem promoção';
+  time.textContent = game.endsAt ? `Até ${dayAndMonth.format(lastDay(game.endsAt))}` : onSale ? 'Sem prazo' : 'Sem promoção';
   const gameLink = card.querySelector('.card-game');
   gameLink.textContent = game.title;
   gameLink.href = gamePage(game.slug, root);
@@ -490,7 +506,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
         if (game.endsAt) {
           const time = node.querySelector('time');
           time.dateTime = game.endsAt;
-          time.querySelector('span').textContent = `Até ${dayAndMonth.format(new Date(game.endsAt))}`;
+          time.querySelector('span').textContent = `Até ${dayAndMonth.format(lastDay(game.endsAt))}`;
           time.hidden = false;
         }
       } else {
@@ -688,5 +704,5 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
   });
   more.addEventListener('click', () => { limit += 12; update(); });
   setInterval(refresh, 3600000);
-  return { render, query, toggle, setAccount, addGames, has: slug => tracked.has(slug), size: () => tracked.size };
+  return { render, query, toggle, setAccount, addGames, /** Se o catálogo inteiro já pode ser procurado. */ searched: () => Boolean(index), has: slug => tracked.has(slug), size: () => tracked.size };
 }

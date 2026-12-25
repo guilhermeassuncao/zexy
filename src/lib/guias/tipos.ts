@@ -12,6 +12,16 @@ export interface GuideBox { key: string; title: string; note: string }
 /** O texto de uma cena animada. `items` são as escolhas que a pessoa pode tocar. */
 export interface GuideScene { title: string; text: string; items?: [name: string, text: string][]; tip?: string }
 
+/** Um gasto além do console. O preço do dia vem das ofertas do site (custos.js). */
+export interface Cost {
+  name: string; note: string;
+  /** Vale quando o site não tem o preço do dia. */ price: number;
+  chosen?: boolean;
+  /** As chaves das ofertas em controles.json ou acessorios.json. Vale a mais barata, e a `page` é a que mostra todas elas. */ offers?: string[];
+  /** O endereço da ficha, quando o gasto é um jogo que tem uma. */ game?: string;
+  /** Para onde levar quem quer saber mais. */ page?: string;
+}
+
 /** O texto de uma página de console. Todo número daqui foi conferido na fonte em `checkedOn`. */
 export interface ConsoleGuide {
   /** O endereço da página e a chave das ofertas (src/lib/consoles.js). */ slug: string;
@@ -38,8 +48,7 @@ export interface ConsoleGuide {
   /** Os textos das cenas animadas. */ scenes?: Record<string, GuideScene>;
   /** Quantos jogos cabem: o espaço livre de cada modelo e o tamanho de jogos conhecidos, em GB. */
   space?: { title: string; text: string; models: { name: string; free: number }[]; games: { name: string; size: number }[]; tip: string };
-  /** Os gastos além do console. */
-  costs: { name: string; note: string; price: number; chosen?: boolean }[];
+  costs: Cost[];
   compare: {
     title: string; text: string[]; ours: string; other: string;
     /** O modelo do lado de cá, quando a página fala de mais de um e a comparação é só com ele. */ oursModel?: string;

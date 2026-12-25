@@ -8,17 +8,20 @@ import Icones from '../components/Icones.astro';
 import Rodape from '../components/Rodape.astro';
 import Seo from '../components/Seo.astro';
 import Topo from '../components/Topo.astro';
+import gearData from '../data/acessorios.json';
 import offerData from '../data/consoles.json';
+import padData from '../data/controles.json';
 import shopee from '../data/shopee.json';
 import { editionCover, gameCover } from '../lib/capas';
 import { boxOffer, consoleOffers, currentOffers, kebab, priceWithoutOffer } from '../lib/consoles.js';
 import { editions } from '../lib/edicoes';
 import { guides } from '../lib/guias';
+import { costToday } from '../lib/guias/custos.js';
 import type { ConsoleGuide } from '../lib/guias/tipos';
 import { summaryKey } from '../lib/detalhes.js';
 import { breadcrumbSchema } from '../lib/seo.js';
 import { versioned } from '../lib/versao.js';
-import { physicalOffers } from '../lib/shopee.js';
+import { boxFinder } from '../lib/shopee.js';
 import { getOffers } from '../lib/vitrine';
 
 // A página de um console. O texto vem do guia (src/lib/guias/). O desenho do aparelho e as cenas animadas vêm da página:
@@ -29,6 +32,7 @@ const { guide, scenery } = Astro.props;
 // A página de controles do aparelho: os dois Switch dividem uma, e os dois Xbox, outra.
 const pads = guide.slug.split('-')[0];
 const gear = guide.slug.startsWith('xbox') ? 'xbox' : guide.slug;
+const subs = { switch: ['nintendo-switch-online', 'Switch Online'], ps5: ['ps-plus', 'PS Plus'], xbox: ['game-pass', 'Game Pass'] }[pads]!;
 const path = `/consoles/${guide.slug}/`;
 const now = Date.now();
 const offers = consoleOffers(offerData, guide.slug, now);
@@ -43,24 +47,38 @@ const day = guide.seen?.on.split('-').reverse().slice(0, 2).join('/');
 const suggested = Object.values(guide.suggested)[0];
 const fallback = priceWithoutOffer(guide);
 const base = cheapest?.price ?? fallback.price;
-const chosen = guide.costs.filter(cost => cost.chosen).reduce((sum, cost) => sum + cost.price, 0);
 // O PlayStation não tem loja digital no site: a lista de promoções dele é a dos jogos em caixa que têm página.
 const digital = Boolean(guide.store);
 const onSale = (await getOffers()).filter(game => game.platform === guide.platform);
+const costs = guide.costs.map(cost => {
+  const last = cost.game ? editions[cost.game]?.prices.at(-1) : undefined;
+  const game = last && { full: (last[2] || last[1]) / 100, sale: onSale.find(({ slug }) => slug === cost.game) };
+  return { ...cost, ...costToday(cost, { pads: padData, gear: gearData, game }, now) };
+});
+const chosen = costs.filter(cost => cost.chosen).reduce((sum, cost) => sum + cost.price, 0);
 // Na ordem de destaque da loja: o maior desconto costuma ser de jogo que ninguém conhece. De cada jogo, só uma edição.
 const bestSales = [...Map.groupBy(onSale.filter(game => game.category === 'game' && game.discount >= 50), game => summaryKey(game.title)).values()]
   .map(([first]) => first).slice(0, 5);
-const boxed = digital ? [] : [...Map.groupBy(Object.entries(shopee.ofertas).flatMap(([slug, entry]) => {
-  const offer = physicalOffers(entry, now).find(offer => offer.console === guide.platform);
-  return offer && editions[slug] ? [{ slug, ...offer }] : [];
-}), offer => offer.url).values()].map(([first, ...others]) => ({ ...first, pages: others.length + 1 })).sort((a, b) => a.price - b.price);
+// A mesma caixa aparece em mais de uma ficha. A da edição especial só conta quando o site não tem a da comum, e o quadro leva à
+// de nome mais curto, para não dizer "for Nintendo Switch" na página do PS5.
+const caseOf = boxFinder(shopee, offerData, editions, now);
+const boxed = digital ? [] : [...Map.groupBy(Object.keys(editions).flatMap(slug => {
+  const offer = caseOf.ofPage(slug).find(offer => offer.console === guide.platform);
+  return offer ? [{ slug, ...offer }] : [];
+}), offer => offer.url).values()].map(list => {
+  const own = list.filter(({ common }) => !common);
+  const [first] = (own.length ? own : list).toSorted((a, b) => editions[a.slug].title.length - editions[b.slug].title.length);
+  return { ...first, pages: own.length || 1 };
+}).sort((a, b) => a.price - b.price);
 // Quem sai para mais de uma loja costuma ser o jogo mais conhecido.
 const cheapBoxes = boxed.filter(({ pages, slug }) => pages > 1 && editions[slug].cover).slice(0, 5);
 /** O quadro tem quatro colunas no computador e duas no celular: a linha que sobraria pela metade fica de fora. */
 const fullRows = <Item,>(list: Item[]) => list.length > 4 ? list.slice(0, list.length - list.length % 4) : list;
 const boxes = (guide.boxes ?? []).map(group => ({ ...group, list: group.list.flatMap(game => {
   const offer = boxOffer(offerData, guide.slug, game.key, now);
-  return offer ? [{ game, offer }] : [];
+  // A outra busca às vezes acha a mesma caixa por menos. O cartão e a ficha do jogo mostram o mesmo preço.
+  const cheap = caseOf.ofGuide(guide.slug, game.key);
+  return offer ? [{ game, offer: cheap && cheap.price < offer.price ? { ...offer, ...cheap } : offer }] : [];
 }) })).map(({ list, ...group }, index) => {
   const shown = fullRows(list);
   // Quem ficou sem cartão continua citado pelo nome: o visitante precisa saber que o jogo existe.
@@ -202,14 +220,17 @@ const covers = new Map(games.flatMap(({ list }) => list).map(game => [game.title
         {/* Sem o roteiro, não há o que marcar: a lista mostra só o que entra no total. */}
         <form id="conta">
           <div class="gasto"><span><b>{guide.name}</b><small><span data-menor-rotulo>{cheapest ? 'A partir de' : fallback.label}</span></small></span><b data-menor>{money.format(base)}</b></div>
-          {guide.costs.map(cost => <label class:list={['gasto', { 'so-com-roteiro': !cost.chosen }]}><input type="checkbox" class="so-com-roteiro" data-preco={cost.price} checked={cost.chosen} /><span><b>{cost.name}</b><small>{cost.note}</small></span><b>{money.format(cost.price)}</b></label>)}
+          {costs.map(cost => <div class:list={['gasto', { 'so-com-roteiro': !cost.chosen }]} data-ate={cost.until} data-reserva={cost.reserve} data-depois={cost.later}>
+            <label><input type="checkbox" class="so-com-roteiro" data-preco={cost.price} checked={cost.chosen} /><span><b>{cost.name}</b><small>{cost.note}</small><small data-fonte>{cost.source}</small></span></label>
+            {cost.href ? <a class="valor" href={cost.href}><b data-valor>{money.format(cost.price)}</b><span>{cost.action}</span></a> : <span class="valor"><b data-valor>{money.format(cost.price)}</b></span>}
+          </div>)}
           <div class="total">
             <p>Para começar<strong data-total>{money.format(base + chosen)}</strong><small data-extra>{money.format(chosen)} além do console</small></p>
             <div class="parte" aria-hidden="true"><i data-parte style={`width:${100 * base / (base + chosen)}%`}></i></div>
           </div>
         </form>
-        <p class="aviso">Preços dos jogos e acessórios vistos em {checked}. Eles mudam: confira antes de comprar.</p>
-        <p class="aviso mais-caixas"><a href={`/gift-cards/${guide.store?.key ?? 'playstation'}/`}>Pagar os jogos com gift card</a><a href={`/controles/${pads}/`}>Controles para {pads === 'switch' ? 'Switch' : pads === 'ps5' ? 'PS5' : 'Xbox'}</a><a href={`/acessorios/${gear}/`}>Acessórios que servem nele</a></p>
+        <p class="aviso">As ofertas da Shopee e as promoções são de hoje, sem frete. Os outros preços foram vistos em {checked}. Eles mudam: confira antes de comprar.</p>
+        <p class="aviso mais-caixas"><a href={`/gift-cards/${guide.store?.key ?? 'playstation'}/`}>Pagar os jogos com gift card</a><a href={`/controles/${pads}/`}>Controles para {pads === 'switch' ? 'Switch' : pads === 'ps5' ? 'PS5' : 'Xbox'}</a><a href={`/acessorios/${gear}/`}>Acessórios que servem nele</a><a href={`/assinaturas/${subs[0]}/`}>Vale assinar o {subs[1]}?</a></p>
       </div>
       {digital ? <div class="promocoes">
         <h3>Para gastar menos com jogos</h3>
@@ -273,6 +294,24 @@ const covers = new Map(games.flatMap(({ list }) => list).map(game => [game.title
   <Rodape base="../../" />
   <script>
     import '../scripts/console.js';
+
+    // A oferta de um gasto venceu com a página aberta: a linha volta ao preço de reserva, e a conta é refeita.
+    const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+    const form = document.querySelector<HTMLFormElement>('#conta')!;
+    function expire() {
+      const over = [...form.querySelectorAll<HTMLElement>('[data-ate]')].filter(row => Date.now() >= Number(row.dataset.ate));
+      for (const row of over) {
+        row.querySelector('input')!.dataset.preco = row.dataset.reserva;
+        row.querySelector('[data-valor]')!.textContent = money.format(Number(row.dataset.reserva));
+        row.querySelector('[data-fonte]')!.textContent = row.dataset.depois!;
+        const link = row.querySelector('.valor span');
+        if (link?.textContent === 'Ver oferta') link.textContent = 'Ver opções';
+        row.removeAttribute('data-ate');
+      }
+      if (over.length) form.dispatchEvent(new Event('change'));
+    }
+    expire();
+    setInterval(expire, 60000);
   </script>
 </body>
 </html>

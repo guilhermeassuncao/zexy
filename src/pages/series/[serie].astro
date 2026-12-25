@@ -1,12 +1,15 @@
 ---
+import ps5Art from '../../assets/consoles/lista/cartao-ps5.webp';
 import CartaoSerie from '../../components/CartaoSerie.astro';
 import Icon from '../../components/Icon.astro';
 import Listas from '../../components/Listas.astro';
 import Perguntas from '../../components/Perguntas.astro';
 import Guia from '../../layouts/Guia.astro';
+import { assetLink } from '../../lib/enderecos.js';
 import { listSchema } from '../../lib/seo.js';
 import { getSeries, storyTime } from '../../lib/series';
 import checked from '../../data/listas.json';
+import texts from '../../data/series.json';
 import { oldestUpdate, updatedAt } from '../../lib/vitrine';
 
 export async function getStaticPaths() {
@@ -22,9 +25,11 @@ const inStory = games.filter(({ story }) => story !== null).sort((a, b) => a.sto
 const short = all.length <= 3;
 // A ordem da história só aparece quando ela é diferente da ordem dos cartões.
 const reordered = !short && inStory.some((game, index) => game !== games.filter(({ story }) => story !== null)[index]);
+// O jogo da série que só existe no PS5 não tem ficha aqui. A página do console mostra as caixas à venda.
+const onlyPs5 = (texts as Record<string, { noPs5?: { titulo: string; texto: string } }>)[series.slug].noPs5;
 const checkedOn = checked.conferidoEm.split('-').reverse().join('/');
 ---
-<Guia wide path={path} store={store} title={title} description={description} heading={heading} kicker="Séries de jogos" updatedAt={store ? updatedAt[store.key] : oldestUpdate}
+<Guia path={path} store={store} title={title} description={description} heading={heading} kicker="Séries de jogos" updatedAt={store ? updatedAt[store.key] : oldestUpdate}
   parents={[['Listas de jogos', '/listas/']]} schema={listSchema(games.map(({ name, slug }) => ({ title: name, slug })))}>
   <p class="answer">{answer}</p>
 
@@ -53,7 +58,15 @@ const checkedOn = checked.conferidoEm.split('-').reverse().join('/');
     <h2 id="historia"><Icon name="clock" size={26} />A ordem da história, em resumo</h2>
     <ol class="story">{inStory.map(({ name, slug, when, year }) => <li><a href={`../../jogos/${slug}/index.html`}>{name}</a> <small>{when ? `se passa ${storyTime(when)}` : `lançado em ${year}`}</small></li>)}</ol>
   </section>}
-  {missing.length > 0 && <p class="missing">Também fazem parte da série, mas não estão à venda nas lojas que o Zexy acompanha: {new Intl.ListFormat('pt-BR').format(missing)}.</p>}
+  {onlyPs5 && <section class="only-ps5" aria-labelledby="no-ps5">
+    <img src={assetLink('../../', ps5Art.src)} alt="" width={ps5Art.width} height={ps5Art.height} loading="lazy" decoding="async" />
+    <div>
+      <h2 id="no-ps5">{onlyPs5.titulo}, só no PS5</h2>
+      <p>{onlyPs5.texto}</p>
+      <a class="primary" href="../../consoles/ps5/index.html#jogos">Ver jogos de PS5</a>
+    </div>
+  </section>}
+  {missing.length > 0 && <p class="missing">{missing.length > 1 ? 'Também fazem parte da série, mas não estão à venda' : 'Também faz parte da série, mas não está à venda'} nas lojas que o Zexy acompanha: {new Intl.ListFormat('pt-BR').format(missing)}.</p>}
 
   <section aria-labelledby="perguntas">
     <h2 id="perguntas"><Icon name="chat" size={26} />O que todo mundo pergunta</h2>
@@ -133,11 +146,17 @@ const checkedOn = checked.conferidoEm.split('-').reverse().join('/');
   .story a { display: inline-block; padding: 10px 0; }
   .story a:hover { color: var(--lime); }
   .story small { color: var(--muted); font-size: 13px; }
+  .only-ps5 { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); align-items: center; overflow: hidden; border: 1px solid var(--card-line); border-radius: 12px; background: var(--panel); box-shadow: 0 4px 0 #090510; }
+  .only-ps5 img { display: block; width: 100%; height: 100%; min-height: 200px; object-fit: cover; object-position: 60% 50%; }
+  .only-ps5 div { padding: 22px 28px; }
+  .only-ps5 h2 { margin: 0 0 8px; }
+  .only-ps5 p { max-width: 62ch; margin: 0 0 16px; color: #d5c9e9; font-size: 17px; line-height: 1.55; }
   .missing { max-width: 90ch; margin: 26px 0 0; color: #cbbfdd; font-size: 15px; line-height: 1.6; }
   .sources { max-width: 110ch; margin: 28px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
   .sources a { text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 1280px) { .cards:not(.two) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 920px) { .cards:not(.two) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .three li:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 700px) { .only-ps5 { grid-template-columns: minmax(0, 1fr); } .only-ps5 img { height: auto; min-height: 0; aspect-ratio: 16/8; } .only-ps5 div { padding: 18px; } .only-ps5 p { font-size: 16px; } }
   @media (max-width: 600px) { .cards:is(*, .two) { grid-template-columns: minmax(0, 1fr); gap: 16px; } section { margin-top: 36px; } .answer { font-size: 17px; } .list-tabs { margin-inline: 0; padding-inline: 0; } }
   :global(.guide article .game-lists) { width: auto; margin-top: 44px; padding: 0; }
 </style>

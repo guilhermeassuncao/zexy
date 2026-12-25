@@ -4,15 +4,15 @@ import { storeOf } from '../lib/lojas.js';
 import { store as eshop } from '../../scripts/eshop.mjs';
 
 /** O jogo que a pessoa precisa ter para usar um DLC ou uma melhoria. Sem ficha no site, vai para a loja, sem foto. */
-interface Props { games: { slug: string; title: string; platform: string; page: boolean; cover?: string | null; price?: number; deal?: { regularPrice: number; endsAt: string } }[] }
-const { games } = Astro.props;
+interface Props { /** Traz extras de todos os jogos da lista, e não de um deles em mais de uma versão. */ all?: boolean; games: { slug: string; title: string; platform: string; page: boolean; cover?: string | null; price?: number; deal?: { regularPrice: number; endsAt: string } }[] }
+const { games, all = false } = Astro.props;
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 ---
 <div class="needed-game">
-  {games.length > 1 && <p>Precisa de um destes jogos</p>}
+  {games.length > 1 && <p>{all ? 'Traz extras para estes jogos' : 'Precisa de um destes jogos'}</p>}
   {games.map(({ slug, title, platform, page, cover, price, deal }) => <a href={page ? `../../jogos/${slug}/index.html` : `${eshop}${slug}/`} target={page ? undefined : '_blank'} rel={page ? undefined : 'noopener noreferrer'}>
     <span class="needed-cover">{cover ? <img src={cover} alt="" width="180" height="102" decoding="async" /> : <Icon name={storeOf(slug).icon} size={24} />}</span>
-    <span class="needed-name"><small>{games.length > 1 ? `Versão de ${platform}` : 'Precisa do jogo'}</small><b>{title}</b></span>
+    <span class="needed-name"><small>{games.length > 1 && !all ? `Versão de ${platform}` : 'Precisa do jogo'}</small><b>{title}</b></span>
     {price != null && <strong class:list={{ sale: deal }} data-end={deal && Date.parse(deal.endsAt)} data-full-price={deal && money.format(deal.regularPrice)}>{money.format(price)}</strong>}
     <Icon name={page ? 'chevron' : 'link'} size={16} />
   </a>)}

@@ -156,6 +156,7 @@ h2 .icon { filter: drop-shadow(0 3px #34133d) }
 .filter-select option { background: var(--panel) }
 .filter-select .icon { position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none }
 .filter-select .i-chevron { right: 9px }
+.filter-note { margin: 8px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted) }
 .offer-results-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 38px; margin: 0 0 12px }
 /* A caixa de ordenar tem borda, símbolo e a palavra "Ordenar:". Sem isso, ela parecia um texto solto. */
 .sort { width: 236px; flex-shrink: 0; border-color: #9468cd }
@@ -174,6 +175,17 @@ h2 .icon { filter: drop-shadow(0 3px #34133d) }
 .atalhos a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid #8251bf; border-radius: 6px; background: #302044; color: #f3e9ff; font-weight: 700; text-decoration: none }
 .atalhos a:hover { border-color: var(--lime); color: white }
 .atalhos .icon { color: var(--lime) }
+.atalhos img { display: none }
+.atalhos.sozinhos { display: grid; align-items: stretch; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-bottom: 40px }
+.atalhos.sozinhos span { grid-column: 1/-1; color: white; font: 400 34px/1.05 var(--arcade); overflow-wrap: anywhere }
+.atalhos.sozinhos a { flex-direction: column; justify-content: center; gap: 12px; padding: 20px 12px 17px; border-radius: 12px; background: radial-gradient(ellipse at 50% 30%, #57329a, #21123c 76%); box-shadow: 0 4px #080511; font-size: 17px; text-align: center }
+.atalhos.sozinhos img { display: block; width: auto; max-width: 90%; height: 104px; object-fit: contain; filter: drop-shadow(0 5px 0 #0a041799) }
+.atalhos.sozinhos .icon { display: none }
+@media (max-width: 760px) {
+  .atalhos.sozinhos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+  .atalhos.sozinhos a { gap: 9px; padding: 14px 8px 12px; font-size: 15px; line-height: 1.25 }
+  .atalhos.sozinhos img { height: 78px }
+}
 .atalhos[hidden], .atalhos a[hidden] { display: none }
 #empty { display: grid; justify-items: center; text-align: center; gap: 8px; padding: 65px 0 100px }
 #empty h3 { font: 400 36px/1 var(--arcade) }
@@ -255,6 +267,7 @@ body:has(dialog[open]) { overflow: hidden }
 .filter-drawer-body h3 { font-size: 13px; font-weight: 700; margin-bottom: 12px; color: #d7c5e7 }
 .filter-drawer-body .filter-choice { min-height: 44px; font-size: 14px; gap: 11px }
 .filter-drawer-body select { min-height: 46px; font-size: 13px }
+.filter-drawer-body .filter-note { font-size: 13px }
 .filter-drawer-actions { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid var(--rule); padding: 20px 24px max(20px,env(safe-area-inset-bottom)); background: #21152e }
 #clear-draft-filters { min-width: 44px; min-height: 44px; padding: 10px 0; font-size: 13px; color: #cfabf1 }
 #apply-filters { min-height: 44px; padding: 10px 17px; background: var(--lime); border-radius: 6px; color: #1c2610; font-size: 14px; font-weight: 700 }
@@ -328,7 +341,7 @@ footer .i-down { transform: rotate(180deg) }
 }
 @media (max-width: 900px) {
   .top { gap: 20px }
-  .divider, kbd { display: none }
+  .divider, .search kbd { display: none }
   .scene img { object-position: 62% center }
   h1 { font-size: 7.4vw }
   .grid { grid-template-columns: repeat(3,minmax(0,1fr)) }

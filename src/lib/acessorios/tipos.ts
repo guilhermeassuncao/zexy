@@ -18,6 +18,7 @@ export interface Group {
   title: string;
   text: string;
   /** Um aviso curto depois dos produtos, em HTML. */ tip?: string;
+  /** Mostra do mais barato para o mais caro, e não na ordem da lista: para quando qualquer um serve e o preço muda muito. */ byPrice?: boolean;
   /** Os produtos. Com mais de uma chave, aparece o mais barato delas. */ picks: [key: string | string[], text: string][];
 }
 

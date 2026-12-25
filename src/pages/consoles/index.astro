@@ -92,7 +92,8 @@ const description = 'Compare Switch 2, Switch, PS5, Xbox Series X e Series S: pa
     <div class="faixa"><section id="tabela" class="frame bloco" style="--cor: #ffd34a">
       <h2><Icon name="chart" size={36} /><span>Os cinco lado a lado</span></h2>
       <p class="chamada">O preço do console é só uma parte. Veja também o que você paga depois e o que cada um aceita.</p>
-      <div class="rolagem" tabindex="0" role="region" aria-label="Tabela que compara os cinco consoles"><table>
+      <p class="arraste" aria-hidden="true">Arraste para o lado <Icon name="down" size={16} /></p>
+      <div class="rolagem larga" style={`--colunas:${list.length}`} tabindex="0" role="region" aria-label="Tabela que compara os cinco consoles"><table>
         <thead><tr><td></td>{list.map(({ short }) => <th scope="col">{short}</th>)}</tr></thead>
         <tbody>{table.map(([label, ...values]) => <tr><th scope="row">{label}</th>{values.map(value => <td>{value.replaceAll('R$ ', 'R$\u00a0')}</td>)}</tr>)}</tbody>
       </table></div>

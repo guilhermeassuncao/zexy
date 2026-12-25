@@ -100,6 +100,20 @@ export function refreshMembers(games, current, now) {
   }).filter(({ offers }) => offers.length);
 }
 
+/**
+ * As assinaturas dos jogos com ficha e sem oferta, pelo endereço, para a ficha dizer que o jogo já está no Game Pass. A loja
+ * só informa isso na leitura diária do catálogo (`read`, pelo código). Nas outras coletas vale a última, e o jogo que saiu
+ * de promoção leva as assinaturas que a oferta dele tinha.
+ */
+export function includedPlans(history, offers, previous, read) {
+  const last = new Map([...Object.entries(previous.included ?? {}), ...previous.games.flatMap(({ slug, plans }) => plans ? [[slug, plans]] : [])]);
+  const active = new Set(offers.map(({ slug }) => slug));
+  return Object.fromEntries(Object.entries(history).flatMap(([slug, { id }]) => {
+    const plans = active.has(slug) ? null : read ? read.get(id) : last.get(slug);
+    return plans ? [[slug, plans]] : [];
+  }));
+}
+
 /** Uma lista pela metade tiraria do site ofertas que ainda valem. */
 export function trustworthy(previous, deals, confirmed, now) {
   const active = new Set(deals.map(({ id }) => id));
@@ -118,12 +132,14 @@ export function showcase(available, previous, confirmed, now, { most, accept = f
 
 /** Guarda só as mudanças de preço, em centavos. Um jogo que some da loja não ganha preço nenhum. */
 export function record(history, deals, confirmed, checkedAt) {
+  // O pacote que sai mais barato que o jogo sozinho é o da última leitura, e some com ela.
+  const setPack = (entry, pack) => { if (pack) entry.pack = pack; else delete entry.pack; };
   const add = (entry, price, regularPrice, time) => {
     const last = entry.prices.at(-1);
     if (!last || last[1] !== cents(price) || last[2] !== cents(regularPrice)) entry.prices.push([time, cents(price), cents(regularPrice)]);
     entry.checkedAt = time;
   };
-  for (const { slug, id, price, regularPrice, title, cover, publisher, category, consoles, genres, released, ageRating } of deals) {
+  for (const { slug, id, price, regularPrice, title, cover, publisher, category, consoles, genres, released, ageRating, pack } of deals) {
     if (!/^[a-z0-9-]+$/.test(slug) || !validPrice(price, regularPrice)) throw new Error(`Registro inválido: ${id}`);
     if (history[slug] && history[slug].id !== id) throw new Error(`O endereço ${slug} já é de outro jogo.`);
     const entry = history[slug] = {
@@ -131,10 +147,13 @@ export function record(history, deals, confirmed, checkedAt) {
       ...(released && { released }), ...(ageRating && { ageRating }), checkedAt, prices: history[slug]?.prices ?? [],
     };
     add(entry, price, regularPrice, checkedAt);
+    setPack(entry, pack);
   }
   for (const entry of Object.values(history)) {
     const current = confirmed.get(entry.id);
-    if (current && current.checkedAt > entry.checkedAt) add(entry, current.price, current.regularPrice, current.checkedAt);
+    if (!current || current.checkedAt <= entry.checkedAt) continue;
+    add(entry, current.price, current.regularPrice, current.checkedAt);
+    setPack(entry, current.pack);
   }
   return history;
 }

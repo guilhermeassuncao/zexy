@@ -1,4 +1,7 @@
+import marks from '../data/marcas.json' with { type: 'json' };
+import { inflated } from './busca.js';
 import { storeOf, stores } from './lojas.js';
+import { publicOf, worthOf } from './vale-a-pena.js';
 
 // Páginas de promoção que o buscador consegue ler. O filtro da vitrine só existe depois do JavaScript.
 const phrases = {
@@ -23,6 +26,35 @@ export const eshopGuide = '/guias/nintendo-eshop/';
 
 /** O Xbox junta ação e aventura em um gênero só. No filtro, o jogo aparece nos dois. @param {string[]} genres */
 export const filterGenres = genres => genres.flatMap(genre => genre === 'Ação e aventura' ? ['Ação', 'Aventura'] : genre);
+
+/**
+ * A eShop não usa estes três gêneros, e quem os escolhia com o Switch via zero ofertas. Eles saem das marcas da Steam, pelo
+ * nome do jogo. Os números são os da tabela de scripts/steam.mjs. @type {Record<string, string>}
+ */
+export const genreOfMark = { 1625: 'Plataforma', 5379: 'Plataforma', 5395: 'Plataforma', 1667: 'Terror', 3978: 'Terror', 5350: 'Família' };
+// O jogo que não está na Steam traz as marcas pelo nome, no texto dele.
+const markNames = /** @type {Record<string, string>} */ (marks.nomes);
+const genreOfName = Object.fromEntries(Object.entries(genreOfMark).map(([id, genre]) => [markNames[id], genre]));
+/** Voto de brincadeira na Steam: o jogo infantil do Inspetor Bugiganga tem a marca de terror. @type {Record<string, string[]>} */
+const wrongGenres = { 'inspector-gadget-mad-time-party-switch': ['Terror'] };
+/** As marcas vêm das mais votadas para as menos, e as do fim erram mais. */
+const topMarks = 8;
+/** @type {Map<string, string[]>} */
+const markGenres = new Map();
+
+/**
+ * Os gêneros de um jogo com os que faltam na loja dele. O extra e a melhoria ficam como estão: a marca é do jogo.
+ * @param {string} slug @param {{ title?: string, category?: string, genres?: string[] }} game
+ */
+export function genresOf(slug, { title, category = 'game', genres = [] }) {
+  if (!title || storeOf(slug) !== stores.nintendo || !['game', 'bundle'].includes(category)) return genres;
+  if (!markGenres.has(slug)) {
+    const found = publicOf(marks.jogos, { slug, title, makers: [] })?.marcas.map(id => genreOfMark[id])
+      ?? worthOf(title, slug)?.marcas?.map(name => genreOfName[name]) ?? [];
+    markGenres.set(slug, found.slice(0, topMarks).filter(genre => genre && !wrongGenres[slug]?.includes(genre)));
+  }
+  return [...new Set([...genres, ...markGenres.get(slug) ?? []])];
+}
 
 /** @param {string} genre @param {import('./lojas.js').Store} store @returns {Theme} */
 function genreTheme(genre, store) {
@@ -49,19 +81,19 @@ function valueThemes(store) {
 
 /**
  * Os gêneros saem do histórico, que só cresce. Assim uma página não some quando poucas ofertas estão no ar.
- * @param {Record<string, { genres?: string[] }>} history @returns {Theme[]}
+ * @param {Record<string, { title?: string, category?: string, genres?: string[] }>} history @returns {Theme[]}
  */
 export function saleThemes(history) {
   const all = Object.values(stores);
   /** @type {Record<string, Map<string, number>>} */
   const counts = Object.fromEntries(all.map(({ key }) => [key, new Map()]));
   const games = Object.fromEntries(all.map(({ key }) => [key, 0]));
-  for (const [slug, { genres = [] }] of Object.entries(history)) {
+  for (const [slug, game] of Object.entries(history)) {
     const store = storeOf(slug);
     games[store.key]++;
-    for (const genre of genres) counts[store.key].set(genre, (counts[store.key].get(genre) ?? 0) + 1);
+    for (const genre of genresOf(slug, game)) counts[store.key].set(genre, (counts[store.key].get(genre) ?? 0) + 1);
   }
-  const genresOf = (/** @type {import('./lojas.js').Store} */ store) => [...counts[store.key]].filter(([, count]) => count >= minimumGames)
+  const genreThemes = (/** @type {import('./lojas.js').Store} */ store) => [...counts[store.key]].filter(([, count]) => count >= minimumGames)
     .sort(([a], [b]) => a.localeCompare(b, 'pt-BR')).map(([genre]) => genreTheme(genre, store));
   /** @param {import('./lojas.js').Store} store @param {string} platform @param {string} title @returns {Theme} */
   const consoleTheme = (store, platform, title) => {
@@ -76,7 +108,7 @@ export function saleThemes(history) {
       consoleTheme(store, 'Switch', 'Jogos de Nintendo Switch em promoção no Brasil'),
     ] : [consoleTheme(store, store.platforms[0], store.sales)]),
     ...valueThemes(store),
-    ...genresOf(store),
+    ...genreThemes(store),
   ]);
 }
 
@@ -101,11 +133,12 @@ export function themeOffers({ store, platform, genre, maxPrice = Infinity, minDi
 }
 
 /**
- * A ordem dessas páginas. Na vitrine entram também DLC e pacotes, e aqui os jogos completos vêm primeiro. Em ordem de
- * desconto, os primeiros seriam jogos de preço cheio inflado: a página dos maiores descontos começa por quem mais
- * baixou em reais. Nas outras vale o destaque da vitrine. A mesma conta está em public/seguindo.js.
- * @param {boolean} [bySaving]
- * @returns {(a: { category: string, price: number, regularPrice: number }, b: { category: string, price: number, regularPrice: number }) => number}
+ * A ordem dessas páginas. Na vitrine entram também DLC e pacotes, e aqui os jogos completos vêm primeiro. A página dos
+ * maiores descontos começa por quem mais baixou em reais, e o preço cheio inflado vai para o fim dela. Nas outras vale o
+ * destaque da vitrine. A mesma conta está em public/seguindo.js.
+ * @typedef {{ slug: string, category: string, price: number, regularPrice: number }} Priced
+ * @param {boolean} [bySaving] @returns {(a: Priced, b: Priced) => number}
  */
-export const themeOrder = bySaving => (a, b) => Number(b.category === 'game') - Number(a.category === 'game')
+export const themeOrder = bySaving => (a, b) => (bySaving ? inflated(a) - inflated(b) : 0)
+  || Number(b.category === 'game') - Number(a.category === 'game')
   || (bySaving ? (b.regularPrice - b.price) - (a.regularPrice - a.price) : 0);

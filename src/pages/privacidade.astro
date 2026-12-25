@@ -1,17 +1,13 @@
 ---
 import Rodape from '../components/Rodape.astro';
 import { versioned } from '../lib/versao.js';
-import { getImage } from 'astro:assets';
 import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
 import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
-import brand from '../assets/zexy-games-pixel-v2.png';
 import Icones from '../components/Icones.astro';
-import Icon from '../components/Icon.astro';
-import Menu from '../components/Menu.astro';
 import Seo from '../components/Seo.astro';
+import Topo from '../components/Topo.astro';
+import { assetLink } from '../lib/enderecos.js';
 
-const logo = await getImage({ src: brand, width: 450, format: 'webp' });
-const local = (src: string) => src.replace(/^\//, '../');
 const contactName = import.meta.env.PUBLIC_ZEXY_RESPONSAVEL?.trim();
 const email = import.meta.env.PUBLIC_ZEXY_EMAIL_CONTATO?.trim() ?? '';
 const contactEmail = /^[a-z0-9_.+-]+@(?:[a-z0-9-]+\.)+[a-z0-9-]+$/i.test(email) ? email : undefined;
@@ -24,29 +20,24 @@ const telegramAvailable = /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(import.meta.env.PU
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#100b1d" />
     <Seo path="/privacidade/" title="Privacidade e contato | Zexy Games"
-      description="Veja como o Zexy Games usa os dados de login e jogos seguidos e como solicitar informações sobre sua conta." />
+      description="Veja como o Zexy Games usa os dados de login e jogos seguidos, como funcionam os links de afiliado e como pedir informações sobre sua conta." />
     <Icones />
     <link rel="stylesheet" href={`../${versioned('portal.css')}`} is:inline />
     <style is:inline set:html={`
-      @font-face{font-family:Arcade;src:url("${local(arcade)}") format("woff2");font-display:swap}
-      @font-face{font-family:Space;src:url("${local(space)}") format("woff2");font-weight:300 700;font-display:swap}
+      @font-face{font-family:Arcade;src:url("${assetLink('../', arcade)}") format("woff2");font-display:swap}
+      @font-face{font-family:Space;src:url("${assetLink('../', space)}") format("woff2");font-weight:300 700;font-display:swap}
     `} />
   </head>
   <body>
     <a class="skip" href="#privacidade">Ir para o conteúdo</a>
-    <header>
-      <div class="frame top">
-        <a href="../index.html"><img class="logo" src={local(logo.src)} width="155" height="52" alt="Zexy Games" /></a>
-        <a class="back-link" href="../index.html#ofertas"><Icon name="chevron" size={14} />Voltar às ofertas</a>
-      </div>
-    </header>
-    <Menu base="../" />
+    <Topo base="../"><a href="../index.html#ofertas">Voltar às ofertas</a></Topo>
     <main id="privacidade" class="frame privacy-page">
       <h1>Privacidade e contato</h1>
       <article aria-label="Aviso de privacidade">
         <section aria-labelledby="conta-title">
           <h2 id="conta-title">Sua conta e seus jogos</h2>
-          <p>Você pode consultar ofertas, buscar jogos e abrir fichas sem conta. Para seguir um jogo, entre com Google. Usamos o identificador da conta para sincronizar os jogos que você segue. O e-mail aparece no menu da conta para você identificar a sessão.</p>
+          <p>Você pode consultar ofertas, buscar jogos e abrir fichas sem conta. Para seguir um jogo, entre com Google. Usamos o identificador da conta para sincronizar os jogos que você segue. O e-mail aparece na sua conta para você identificar a sessão.</p>
+          <p>No login, o Google informa o seu nome, o seu e-mail e a sua foto de perfil ao Supabase, o serviço que cuida das contas. O Zexy mostra só o e-mail, e só para você.</p>
           <p>Para remover um jogo da sua lista, toque novamente no botão de seguir. Você pode pedir a remoção de favoritos salvos em versões anteriores pelo contato abaixo.</p>
         </section>
         <section aria-labelledby="navegador-title">
@@ -54,13 +45,18 @@ const telegramAvailable = /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(import.meta.env.PU
           <p>O navegador guarda a sessão e dados usados para exibir os jogos seguidos. A lista é vinculada à sua conta e sincronizada quando você entra com Google.</p>
           <p>Para sair da conta neste navegador, use <strong>Sair da conta</strong>. Você pode apagar os dados locais nas configurações do navegador. Para remover as listas sincronizadas, remova os itens com a conta conectada ou solicite a exclusão da conta.</p>
         </section>
+        <section id="afiliados" aria-labelledby="afiliados-title">
+          <h2 id="afiliados-title">Links de compra e comissão</h2>
+          <p>Os links da Shopee e do Mercado Livre no Zexy são de afiliado. Se você comprar por eles, o Zexy pode receber uma comissão da loja. Você não paga mais por isso.</p>
+          <p>A compra e o pagamento são feitos na loja. O preço, a entrega, a troca e os seus dados seguem as regras dela. Os links da Nintendo, do Xbox e da Steam não são de afiliado.</p>
+        </section>
         <section aria-labelledby="servicos-title">
           <h2 id="servicos-title">Serviços usados pelo Zexy</h2>
           <ul>
             <li>O Google autentica a conta. O Supabase gerencia a sessão e guarda as listas sincronizadas.</li>
             <li>A Cloudflare hospeda o site e recebe o endereço IP dos visitantes para entregar as páginas e proteger o serviço. Ela também conta as visitas e mede a velocidade das páginas, sem cookies e sem identificar quem visita. <a href="https://www.cloudflare.com/pt-br/privacypolicy/">Política de privacidade da Cloudflare</a></li>
-            <li>As imagens das fichas podem carregar dos servidores da Nintendo, da Microsoft e da Steam.</li>
-            <li>O player do YouTube só é carregado ao abrir um trailer. Ao visitar a Nintendo eShop, a loja Xbox, a Steam ou outro link externo, valem as políticas daquele serviço.</li>
+            <li>As imagens podem carregar dos servidores da Nintendo, da Microsoft, da Steam e da Shopee. Nesse caso, eles recebem o seu endereço IP, como em qualquer site.</li>
+            <li>O player do YouTube só é carregado ao abrir um trailer. Ao abrir a Nintendo eShop, a loja Xbox, a Steam, a Shopee, o Mercado Livre ou outro link externo, valem as políticas daquele serviço.</li>
           </ul>
         </section>
         {telegramAvailable && <section aria-labelledby="telegram-privacy-title">
@@ -84,11 +80,6 @@ const telegramAvailable = /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(import.meta.env.PU
 </html>
 
 <style>
-  .top { min-height: 74px; gap: 12px }
-  .top .logo { width: min(155px, 38vw) }
-  .back-link { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700 }
-  .back-link :global(svg) { rotate: 90deg; color: #c398ff }
-  .back-link:hover { color: var(--lime) }
   .privacy-page { max-width: 760px; padding-block: clamp(26px, 5vw, 62px) 64px }
   h1 { font: 400 clamp(38px, 6vw, 58px)/.95 var(--arcade); letter-spacing: 0; text-transform: none; transform: none; margin-bottom: 24px }
   article { background: var(--panel); border: 1px solid var(--line); border-radius: 12px }

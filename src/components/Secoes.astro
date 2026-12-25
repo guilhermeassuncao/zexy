@@ -21,7 +21,7 @@ const tiles = await Promise.all(sections.map(async section => {
 ---
 <nav class="secoes" aria-label="Partes do site">
   <ul class="frame">{tiles.map(({ key, label, path, text, src, width, height }) => <li class={`secao-${key}`}>
-    <a href={pageLink(base, path)}><img src={src} alt="" width={width} height={height} decoding="async" /><b>{label}</b><small>{text}</small></a>
+    <a href={pageLink(base, path)}><img src={src} alt="" width={width} height={height} fetchpriority="low" decoding="async" /><b>{label}</b><small>{text}</small></a>
   </li>)}</ul>
 </nav>
 <style>

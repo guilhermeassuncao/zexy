@@ -87,6 +87,8 @@ test('a ficha de criança não mostra jogo de adulto, e jogo erótico só aparec
   // A Steam não classifica uns jogos antigos. Sem a idade em loja nenhuma, valem as marcas.
   assert.equal(suits(tenYears, game(undefined, 'Violência Detalhada', 'Crime')), false);
   assert.equal(suits(kids, game(undefined, 'Quebra-Cabeça')), true);
+  // Sem a idade e sem as marcas, ninguém sabe se ele serve.
+  assert.deepEqual([kids, tenYears, teens].map(from => suits(from, game(undefined))), [false, false, true]);
   // O EA FC e o NBA 2K têm 18 anos pelas compras.
   assert.equal(suits(game(0, 'Futebol'), game(18, 'Futebol', 'Esportes')), true);
   // Na eShop, estes têm 12 ou 14 anos, e a idade sozinha não os seguraria.

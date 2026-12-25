@@ -1,5 +1,5 @@
 import offerData from '../../data/acessorios.json';
-import { gearOffer, type ShopOffer } from '../controle.js';
+import { cheapestFirst, gearOffer, type ShopOffer } from '../controle.js';
 import { products } from './produtos.ts';
 import type { GearPage, Group, Product } from './tipos';
 
@@ -14,7 +14,8 @@ export function shownIn(group: Group, now: number): Shown[] {
     return { ...best, product: products[best.key], text };
   });
   const open = all.filter(({ offer }) => offer);
-  return open.length >= 2 ? open : all;
+  const shown = open.length >= 2 ? open : all;
+  return group.byPrice ? cheapestFirst(shown) : shown;
 }
 
 /** Os menores preços de uma página e de quem são, para o cartão dela. No do SSD só conta SSD: o dissipador custa muito menos e enganaria. */

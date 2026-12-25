@@ -7,7 +7,7 @@
   const nextPage = find('#next-offers');
   const pageLinks = find('#page-numbers');
   const pageSize = Number(pages.dataset.size);
-  const { offers, totalOffers, examples = [], checkedAt, release, root = './', start = {}, bySaving, source, unit } = JSON.parse(find('#offer-data').textContent);
+  const { offers, totalOffers, examples = [], checkedAt, release, root = './', start = {}, bySaving, source, unit, genrePlatforms = {} } = JSON.parse(find('#offer-data').textContent);
   // Fora da página inicial, a lista já abre com um recorte: um console, um gênero, um preço máximo ou uma lista própria (`source`),
   // que traz também os jogos fora de promoção.
   const isHome = root === './';
@@ -58,6 +58,7 @@
   let page = 0;
   let pageCount = 0;
   let focusGrid = false;
+  let tabsPlaced = false;
   let nextExpiry = Infinity;
 
   const filterParams = { platform: 'console', mode: 'modo', discount: 'desconto', genre: 'genero', plan: 'assinatura', category: 'tipo', price: 'preco' };
@@ -163,17 +164,22 @@
     if (window.zexyLists.requestLogin) window.zexyLists.requestLogin(slug, title);
     else notify('O login está indisponível. Recarregue a página para tentar novamente.');
   }
-  const hints = [...document.querySelectorAll('#atalhos a')].map(link => ({ link, names: link.dataset.busca.split('|').map(name => fullName(searchText(name))) }));
-  // As páginas que combinam com a busca, no máximo três. Devolve quantas apareceram.
-  function showHints(term) {
+  const namesIn = list => (list ?? '').split('|').filter(Boolean).map(name => fullName(searchText(name)));
+  const hints = [...document.querySelectorAll('#atalhos a')].map(link => ({ link, names: namesIn(link.dataset.busca), more: namesIn(link.dataset.mais) }));
+  // As páginas que combinam com a busca, no máximo três. Sem nenhum jogo, são até seis, em cartões. Devolve quantas apareceram.
+  function showHints(term, alone = false) {
     const phrase = fullName(searchText(term));
     const fits = name => ` ${phrase} `.includes(` ${name} `) || (phrase.length > 3 && ` ${name}`.includes(` ${phrase}`));
     let shown = 0;
-    for (const { link, names } of hints) {
-      link.hidden = !phrase || shown === 3 || !names.some(fits);
+    for (const { link, names, more } of hints) {
+      link.hidden = !phrase || shown === (alone ? 6 : 3) || !(names.some(fits) || (alone && more.some(fits)));
       if (!link.hidden) shown += 1;
     }
-    if (hints.length) find('#atalhos').hidden = !shown;
+    if (hints.length) {
+      find('#atalhos').hidden = !shown;
+      find('#atalhos').classList.toggle('sozinhos', alone);
+      find('#atalhos span').textContent = alone ? `O que o Zexy tem para “${term.trim()}”` : 'Veja também:';
+    }
     return shown;
   }
   const watch = createWatchlist({ find, notify, update, requireLogin, coverAt, release, root, knownGames: [
@@ -189,7 +195,10 @@
       script.remove();
       // Uma publicação durante a visita traz uma coleta mais nova, que substitui a da página.
       if (payload?.checkedAt >= checkedAt && Array.isArray(payload.slugs)) {
-        if (payload.checkedAt > checkedAt) grid.replaceChildren();
+        if (payload.checkedAt > checkedAt) {
+          grid.replaceChildren();
+          find('[data-on-sale]')?.remove();
+        }
         catalogState = 'ready';
         const games = expandOffers(payload, root).map(game => ({ ...game, ...initialCovers.get(game.slug) }));
         all = prepare(games);
@@ -275,7 +284,21 @@
   // A assinatura só existe no Xbox. Com outra loja escolhida, o filtro some e a escolha é desfeita.
   const showsXbox = platform => platform === 'all' || platform === 'Xbox';
 
+  // Cada loja tem os próprios gêneros. O que não tem jogo na plataforma escolhida sai da lista, para ninguém cair em uma
+  // página vazia, e a escolha volta ao gênero da página ou, se ele também não servir, a todos.
+  function dropGenre(selection) {
+    if (genreFits(genrePlatforms, selection)) return null;
+    const { genre } = selection;
+    selection.genre = genreFits(genrePlatforms, { ...selection, genre: defaultFilters.genre }) ? defaultFilters.genre : noFilters.genre;
+    return genre;
+  }
+
   function syncFilterControls(container, selection) {
+    for (const control of container.querySelectorAll('input[data-offer-filter="genre"], [data-offer-filter="genre"] option')) {
+      const item = control.tagName === 'OPTION' ? control : control.parentElement;
+      // O Safari do iPhone mostra a opção escondida. Desligada, ela ao menos não dá para escolher.
+      item.hidden = control.disabled = !genreFits(genrePlatforms, { ...selection, genre: control.value });
+    }
     const planGroup = container.querySelector('[data-filter-group="plan"]');
     if (planGroup) planGroup.hidden = !showsXbox(selection.platform);
     for (const control of container.querySelectorAll('[data-offer-filter]')) {
@@ -298,6 +321,7 @@
 
   function renderDraftFilters() {
     if (!showsXbox(draftFilters.platform)) draftFilters.plan = '';
+    dropGenre(draftFilters);
     syncFilterControls(filterDrawer, draftFilters);
     const apply = find('#apply-filters');
     if (catalogState !== 'ready') {
@@ -314,8 +338,11 @@
 
   function update() {
     if (!showsXbox(filters.platform)) filters.plan = '';
+    const dropped = dropGenre(filters);
+    if (dropped && isHome) notify(`O filtro ${dropped} não existe nesta plataforma. Mostrando todos os gêneros.`);
     if (!fitsPage(filters)) {
-      openHome(filters);
+      // O gênero que não serve vai junto, e a página inicial avisa que o tirou.
+      openHome(dropped ? { ...filters, genre: dropped } : filters);
       return;
     }
     // Fora da página inicial, o campo de busca é um formulário comum, que abre os resultados nela.
@@ -339,11 +366,13 @@
       if (game.end <= now) continue;
       nextExpiry = Math.min(nextExpiry, game.end);
     }
+    // Na página de promoção, a frase do alto conta as ofertas do dia da coleta. Quando uma delas acaba, a conta não vale mais.
+    if (!isHome && !source && matchingGames(defaultFilters, 0).length > matchingGames(defaultFilters, now).length) find('[data-on-sale]')?.remove();
     // Com uma assinatura escolhida, o que só ela paga mais barato vem antes do que ela já inclui.
     const themed = isHome || source ? () => 0 : themeOrder(bySaving);
     const games = matchingGames(filters, now).sort((a, b) => (field === 'position'
       ? (term ? a.rank - b.rank : 0) || Boolean(b.memberOnly) - Boolean(a.memberOnly) || themed(a, b)
-      : direction * (a[field] - b[field])) || a.position - b.position);
+      : (field === 'discount' ? inflated(a) - inflated(b) : 0) || direction * (a[field] - b[field])) || a.position - b.position);
     const total = !watching && initialView && partial ? totalOffers : games.length;
     if (!waitingForOffers) {
       const position = seeking ? games.findIndex(game => game.slug === returnSlug) : -1;
@@ -396,7 +425,8 @@
     find('#filter-count').textContent = filterCount;
     find('#filter-count').hidden = !filterCount;
     // No celular as abas rolam para o lado, e a escolhida precisa aparecer. O contador ao lado muda o espaço delas.
-    if (chosenTab && changedTab) chosenTab.parentElement.scrollLeft = chosenTab.offsetLeft - chosenTab.parentElement.offsetLeft - 60;
+    if (chosenTab && (changedTab || !tabsPlaced)) chosenTab.parentElement.scrollLeft = chosenTab.offsetLeft - chosenTab.parentElement.offsetLeft - 60;
+    tabsPlaced = true;
     updateFilterLayout();
     if (filterDrawer.open) renderDraftFilters();
     if (isHome) find('#offers-title span').textContent = watching ? 'Seguindo' : 'Jogos em oferta';
@@ -411,8 +441,10 @@
     retryOffers.hidden = !waitingForOffers || catalogState !== 'error';
     empty.hidden = waitingForOffers || total > 0 || (watching && !term);
     const hinted = showHints(watching ? '' : term);
-    empty.querySelector('h3').textContent = hinted ? 'Nenhum jogo das lojas digitais' : 'Nenhum jogo encontrado';
-    empty.querySelector('p').textContent = hinted ? 'Mas o Zexy tem uma página sobre isso. O link está logo acima.' : filters.mode === 'tela-4' && platform === 'Steam'
+    // Sem nenhuma escolha a mais, a página de promoção ficou vazia porque as ofertas dela acabaram.
+    const over = !isHome && !source && !changed;
+    empty.querySelector('h3').textContent = over ? 'Estas ofertas já acabaram' : 'Nenhum jogo encontrado';
+    empty.querySelector('p').textContent = over ? 'As próximas aparecem aqui quando a loja mudar os preços. Veja as outras promoções logo abaixo.' : filters.mode === 'tela-4' && platform === 'Steam'
       ? 'A Steam não informa quantas pessoas jogam no mesmo PC. Escolha “Na mesma tela” para ver os jogos dela.' : 'Tente outro nome ou altere os filtros.';
     if (waitingForOffers) {
       find('.watch-results').hidden = find('#watch-intro').hidden = true;
@@ -422,6 +454,11 @@
       offerSlugs: term && !categorized ? new Set(games.map(game => game.slug)) : null });
     if (term && !watching && !total && others) {
       find('#summary').textContent = `${results} · ${number.format(others)} ${others === 1 ? 'jogo' : 'jogos'} fora de promoção`;
+    }
+    if (hinted && !total && !others && watch.searched()) {
+      showHints(term, true);
+      empty.hidden = true;
+      find('#summary').textContent = 'Nenhum jogo das lojas digitais';
     }
     restoreCard();
     if (focusGrid) {

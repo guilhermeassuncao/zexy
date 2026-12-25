@@ -117,6 +117,8 @@ test('o que não traz o jogo é reconhecido pelo nome', () => {
   assert.equal(category('Pacote de Expansões do Jogo'), 'dlc');
   assert.equal(category('Pacote do Jogo + DLC'), 'bundle', 'este traz o jogo');
   assert.equal(category('Upgraded Heroes'), 'game');
+  // O extra que a loja cadastra como jogo, sem nada no nome que o entregue.
+  assert.equal(readDeal(product({ productId: '9PL14MJJ8N0P', title: "Grounded 2: Founder's Pack" }), now).category, 'dlc');
 });
 
 test('o pacote só de conteúdos extras é marcado, e uma leitura que falha não acusa ninguém', async () => {
@@ -164,4 +166,19 @@ test('um jogo escolhido pelo código entra com o preço e a data da loja', async
   assert.deepEqual([title, price, regularPrice, endsAt, released, category, others.length], ['Grand Theft Auto VI', 449.9, 449.9, undefined, '2026-11-19', 'game', 0]);
   listed = false;
   assert.deepEqual(await xbox.readGames([id]), [], 'o que não está à venda fica de fora');
+});
+
+test('a leitura do catálogo traz as assinaturas também de quem está a preço cheio', async t => {
+  const [listed, plain] = ['9NB8Z7TGS7LB', 'BZQTQH0MZ90H'];
+  const products = [product({ productId: listed, title: 'Psychonauts 2', includedWithPassesProductIds: ['CFQ7TTC0KGQ8'] }), product({ productId: plain, title: 'Fable' })];
+  const encodedCT = Buffer.from(JSON.stringify({ HasMore: false, TotalCount: products.length })).toString('base64');
+  const page = id => ({ ProductId: id, DisplaySkuAvailabilities: [{ Sku: { SkuType: 'full' }, Availabilities: [{ Actions: ['Purchase'],
+    OrderManagementData: { Price: { ListPrice: 299, MSRP: 299, CurrencyCode: 'BRL' } },
+    Conditions: { StartDate: '2026-01-01T00:00:00Z', EndDate: '9998-12-30T00:00:00Z', ClientConditions: { AllowedPlatforms: [{ PlatformName: 'Windows.Xbox' }] } } }] }] });
+  t.mock.method(globalThis, 'fetch', async (url, { body } = {}) => new Response(JSON.stringify(String(url).includes('displaycatalog')
+    ? { Products: [listed, plain].filter(id => String(url).includes(id)).map(page) }
+    : { productSummaries: products, channels: { [JSON.parse(body).ChannelKeyToBeUsedInResponse]: { encodedCT } } })));
+  const { deals, plans } = await xbox.findMemberDeals();
+  assert.deepEqual(deals, [], 'nenhum dos dois está em promoção');
+  assert.deepEqual([...plans], [[listed, plansOf(['CFQ7TTC0KGQ8'])]]);
 });

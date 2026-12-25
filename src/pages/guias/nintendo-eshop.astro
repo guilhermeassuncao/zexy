@@ -24,7 +24,7 @@ const steps = [
 const short = (value: string) => value.slice(5).split('-').reverse().join('/');
 const calendar = eshopCalendar(Date.now());
 ---
-<Guia wide path={eshopGuide} store={store} title="O que é a Nintendo eShop e como funciona no Brasil" updatedAt={updatedAt.nintendo}
+<Guia path={eshopGuide} store={store} title="O que é a Nintendo eShop e como funciona no Brasil" updatedAt={updatedAt.nintendo}
   heading="O que é a Nintendo eShop"
   description="A loja digital do Switch e do Switch 2: como comprar no Brasil, se aceita Pix, se tem cupom e quando voltam as promoções da eShop. Veja as ofertas de agora.">
   <div class="opening">
@@ -61,14 +61,14 @@ const calendar = eshopCalendar(Date.now());
     <h2 id="calendario-titulo"><Icon name="clock" size={26} />Quando a eShop faz promoção</h2>
     <p class="lead">Não encontramos um calendário oficial, mas várias das grandes promoções voltam na mesma época do ano. Estas são as datas da última vez, e também há ofertas fora delas.</p>
     <ol class="calendar">
-      {calendar.map(({ name, month, starts, ends, before, running }) => <li class:list={{ running }}>
+      {calendar.map(({ name, month, starts, last, before, running }) => <li class:list={{ running }}>
         <small>{running ? 'No ar agora' : month}</small>
         <h3>{name}</h3>
-        <p>{short(starts)} a {short(ends)}<span>Em {before && `${before} e `}{starts.slice(0, 4)}</span></p>
+        <p>{short(starts)} a {short(last)}<span>Em {before && `${before} e `}{starts.slice(0, 4)}</span></p>
       </li>)}
     </ol>
     <ul class="tips">
-      <li><b>Compre na noite anterior.</b> As grandes promoções acabam de madrugada, às 3h59 ou às 4h59 de Brasília. Cada jogo tem a própria data final, que aparece no cartão dele.</li>
+      <li><b>Não deixe para depois da data.</b> As grandes promoções acabam de madrugada. O dia no cartão do jogo é o último dia inteiro para comprar.</li>
       <li><b>Jogo da própria Nintendo cai menos.</b> O desconto costuma ser de 20% a 33%, e nem toda promoção inclui jogos dela. Os de 50% para cima costumam ser de outras editoras.</li>
       <li><b>Não precisa ficar olhando.</b> <a href="../../como-funciona/index.html">Siga o jogo no Zexy</a> e receba uma mensagem no Telegram quando ele entrar em promoção.</li>
     </ul>

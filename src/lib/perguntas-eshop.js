@@ -8,7 +8,7 @@ const questions = {
   brasil: { icon: 'switch', question: 'Tem eShop no Brasil?', answer: 'Sim, em reais',
     note: 'No console, a loja segue o país da Conta Nintendo. Para ver ali os preços daqui, a conta precisa estar com o país Brasil.' },
   pix: { icon: 'bag', question: 'Aceita Pix?', answer: 'Só no cartão-presente',
-    note: 'Pix e boleto compram o cartão-presente da eShop, de R$ 30 a R$ 500, no site da Nintendo. O código chega por e-mail e vira saldo. O boleto leva de 2 a 3 dias.' },
+    note: 'Pix e boleto compram o cartão-presente da eShop, de R$ 30 a R$ 500, e o código vira saldo. Veja onde comprar cada valor na página de gift card da Nintendo, aqui no Zexy. O boleto leva de 2 a 3 dias.' },
   cartoes: { icon: 'copy', question: 'Quais cartões aceita?', answer: 'Visa e Mastercard',
     note: 'O cartão precisa ser emitido no Brasil. A loja não aceita PayPal, e a Nintendo não fala em parcelar.' },
   cupom: { icon: 'star', question: 'Existe cupom de desconto?', answer: 'Não',

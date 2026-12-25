@@ -73,11 +73,11 @@ export const guide = consoleGuide({
     },
   },
   costs: [
-    { name: 'Um jogo grande da Nintendo', note: 'Mario Kart World, no digital', price: 439.9, chosen: true },
-    { name: 'Um ano de jogo online', note: 'Nintendo Switch Online, plano individual', price: 109.9, chosen: true },
-    { name: 'Cartão microSD Express de 256 GB', note: 'Preço de promoção em loja brasileira, no Pix', price: 379.9 },
-    { name: 'Controle Pro', note: 'Preço em loja brasileira', price: 599.9 },
-    { name: 'Mais um par de Joy-Con 2', note: 'Preço em loja brasileira', price: 629 },
+    { name: 'Um jogo grande da Nintendo', note: 'Mario Kart World, no digital', price: 439.9, chosen: true, game: 'mario-kart-world-switch-2' },
+    { name: 'Um ano de jogo online', note: 'Nintendo Switch Online, plano individual', price: 109.9, chosen: true, page: '/assinaturas/nintendo-switch-online/' },
+    { name: 'Cartão microSD Express de 256 GB', note: 'O cartão comum não roda jogo no Switch 2', price: 379.9, offers: ['microsd-express-samsung-256', 'microsd-express-sandisk-256'], page: '/acessorios/switch-2/' },
+    { name: 'Controle Pro', note: 'Um controle comum, para jogar na TV', price: 599.9, offers: ['switch-2-pro'], page: '/controles/switch/' },
+    { name: 'Mais um par de Joy-Con 2', note: 'Vale por dois controles', price: 629, offers: ['joy-con-2'], page: '/controles/switch/' },
   ],
   compare: {
     title: 'Switch 2 ou Switch OLED?', ours: 'Switch 2', other: 'Switch OLED', otherOffer: { page: 'switch', model: 'Switch OLED' },

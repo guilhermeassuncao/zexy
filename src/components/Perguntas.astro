@@ -1,9 +1,10 @@
 ---
+import type { ComponentProps } from 'astro/types';
 import Icon from './Icon.astro';
 import type { Question } from '../lib/perguntas-eshop.js';
 
 /** Perguntas curtas em cartões, com a resposta em destaque. */
-interface Props { questions: Question[]; /** Quantos cartões por linha na tela larga. */ columns?: 3 | 4 }
+interface Props { questions: (Omit<Question, 'icon'> & { icon: ComponentProps<typeof Icon>['name'] })[]; /** Quantos cartões por linha na tela larga. */ columns?: 3 | 4 }
 const { questions, columns = 4 } = Astro.props;
 ---
 <ul class="questions" style={`--columns:${columns}`}>

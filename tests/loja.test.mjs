@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { conditions, offerOf, record, refreshMembers, sheetOf, showcase, slugFor, stillOnSale, trustworthy, withCategory, withoutTwins, withSlugs, withStart } from '../scripts/loja.mjs';
+import { conditions, includedPlans, offerOf, record, refreshMembers, sheetOf, showcase, slugFor, stillOnSale, trustworthy, withCategory, withoutTwins, withSlugs, withStart } from '../scripts/loja.mjs';
 import { gamePattern } from '../src/lib/lojas.js';
 
 const now = Date.parse('2026-12-22T12:00:00Z');
@@ -105,4 +105,25 @@ test('o jogo sem desconto com o nome de outra ficha da loja fica de fora', () =>
     { id: 'AAAAAAAAAAAA', title: 'Screamride', offers: [{ price: 10 }] }, { id: 'CCCCCCCCCCCC', title: 'Fable', offers: [] },
   ];
   assert.deepEqual(withoutTwins(found, history).map(({ id }) => id), ['BZQTQH0MZ90H', 'AAAAAAAAAAAA', 'CCCCCCCCCCCC']);
+});
+
+test('as assinaturas de um jogo sem oferta vêm do catálogo e valem até a próxima leitura dele', () => {
+  const history = { 'psychonauts-2-xbox': { id: 'A' }, 'hades-xbox': { id: 'B' }, 'saiu-xbox': { id: 'C' }, 'fifa-xbox': { id: 'D' } };
+  const previous = { games: [{ slug: 'hades-xbox', plans: ['Game Pass Premium'] }], included: { 'saiu-xbox': ['EA Play'] } };
+  const catalog = new Map([['A', ['Game Pass Ultimate']], ['B', ['Game Pass Ultimate']], ['Z', ['EA Play']]]);
+  assert.deepEqual(includedPlans(history, [{ slug: 'hades-xbox' }], previous, catalog), { 'psychonauts-2-xbox': ['Game Pass Ultimate'] }, 'a oferta já diz as dela, e o código sem ficha fica de fora');
+  // Sem o catálogo, o jogo que saiu de promoção leva as que a oferta tinha.
+  assert.deepEqual(includedPlans(history, [], previous), { 'hades-xbox': ['Game Pass Premium'], 'saiu-xbox': ['EA Play'] });
+  assert.deepEqual(includedPlans(history, [], { games: [] }), {});
+});
+
+test('o pacote mais barato acompanha o preço e some quando a loja não o mostra mais', () => {
+  const pack = { title: 'Pacote', price: 59.4, regularPrice: 99, url: 'https://store.steampowered.com/sub/132479/' };
+  const deal = { id: '287700', slug: 'mgs-v-steam', title: 'MGS V', cover: null, publisher: null, category: 'game', genres: [], price: 129, regularPrice: 129 };
+  const history = record({}, [{ ...deal, pack }], new Map(), now);
+  assert.deepEqual(history['mgs-v-steam'].pack, pack);
+  const read = (extra, time) => record(history, [], new Map([['287700', { price: 129, regularPrice: 129, checkedAt: time, ...extra }]]), time)['mgs-v-steam'];
+  assert.equal(read({ pack: { ...pack, price: 50 } }, now + 1000).pack.price, 50);
+  assert.equal('pack' in read({}, now + 2000), false);
+  assert.equal('pack' in record({}, [deal], new Map(), now)['mgs-v-steam'], false);
 });

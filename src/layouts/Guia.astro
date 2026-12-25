@@ -1,24 +1,20 @@
 ---
 import Rodape from '../components/Rodape.astro';
 import { versioned } from '../lib/versao.js';
-import { getImage } from 'astro:assets';
 import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
 import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
-import art from '../assets/zexy-games-pixel-v2.png';
 import Icones from '../components/Icones.astro';
-import Menu from '../components/Menu.astro';
 import Seo from '../components/Seo.astro';
+import Topo from '../components/Topo.astro';
+import { assetLink, pageLink } from '../lib/enderecos.js';
 import type { Store } from '../lib/lojas.js';
 import { breadcrumbSchema, siteTitle } from '../lib/seo.js';
 
 interface Props { path: string; /** Título na busca. */ title: string; description: string; /** Título na página. */ heading: string;
   /** O dia dos preços, em AAAA-MM-DD. */ updatedAt: string; /** A loja, quando o guia trata de uma só. */ store?: Store;
   /** O caminho até a raiz do site. */ base?: '../' | '../../'; /** O que vem antes da data, em cima do título. */ kicker?: string;
-  /** Os passos entre a página inicial e esta, para os buscadores. */ parents?: [name: string, path: string][]; /** Outros dados no formato schema.org. */ schema?: object | null;
-  /** Página com listas e cartões, na largura do site. Sem isso, o guia é um texto em coluna estreita. */ wide?: boolean }
-const { path, title, description, heading, updatedAt, store, wide = false, base = '../../', kicker = 'Guias de compra', parents = [], schema = null } = Astro.props;
-const logo = await getImage({ src: art, width: 552, format: 'webp' });
-const local = (src: string) => src.replace(/^\//, base);
+  /** Os passos entre a página inicial e esta, para os buscadores. */ parents?: [name: string, path: string][]; /** Outros dados no formato schema.org. */ schema?: object | null }
+const { path, title, description, heading, updatedAt, store, base = '../../', kicker = 'Guias de compra', parents = [], schema = null } = Astro.props;
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -30,16 +26,15 @@ const local = (src: string) => src.replace(/^\//, base);
   <Icones />
   <link rel="stylesheet" href={`${base}${versioned('portal.css')}`} is:inline />
   <style is:inline set:html={`
-    @font-face{font-family:Arcade;src:url("${local(arcade)}") format("woff2");font-display:swap}
-    @font-face{font-family:Space;src:url("${local(space)}") format("woff2");font-weight:300 700;font-display:swap}
+    @font-face{font-family:Arcade;src:url("${assetLink(base, arcade)}") format("woff2");font-display:swap}
+    @font-face{font-family:Space;src:url("${assetLink(base, space)}") format("woff2");font-weight:300 700;font-display:swap}
   `}/>
 </head>
 <body class="guide">
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
-  <header><div class="frame top"><a href={`${base}index.html`}><img src={local(logo.src)} width="165" height="55" alt="Zexy Games"/></a><a href={`${base}index.html#ofertas`}>Ver ofertas</a></div></header>
-  <Menu base={base} />
+  <Topo base={base}><a href={`${pageLink(base)}#ofertas`}>Ver ofertas</a></Topo>
   <main id="conteudo">
-    <article class={wide ? 'frame' : 'text'}>
+    <article class="frame">
       <small class="guide-date">{kicker} · {updatedAt.split('-').reverse().join('/')}</small>
       <h1>{heading}</h1>
       <slot />
@@ -49,22 +44,8 @@ const local = (src: string) => src.replace(/^\//, base);
 </body>
 </html>
 <style is:global>
-  .guide header .top{gap:8px;font-weight:700;font-size:14px}
   .guide main{background:linear-gradient(#27104c,transparent 480px)}
   .guide article{margin:44px auto 64px}
-  .guide .text{width:min(92%,810px)}
-  .guide h1{font:400 clamp(42px,7vw,74px)/.91 var(--arcade);text-transform:none;transform:none;color:white;margin:16px 0 28px;letter-spacing:0;text-shadow:none}
-  .guide .text h2{margin:36px 0 14px;font-size:35px}
-  .guide .text p{font-size:17px;color:#d9cfe8;line-height:1.65;margin:0 0 16px}
-  .guide .text ul{margin:0 0 16px;padding-left:22px;font-size:17px;color:#d9cfe8;line-height:1.9}
-  .guide .text p a,.guide .top a:last-child{color:var(--lime)}
-  .guide .text small,.guide-date{display:block;color:#c7acd9;font-size:14px}
-  .guide .list{display:grid;gap:8px;margin-top:24px}
-  .guide .list a{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--panel);padding:14px 18px;border-radius:8px;border:1px solid var(--line)}
-  .guide .list a:hover{border-color:#a363f6}
-  .guide .list div:first-child{min-width:0;overflow-wrap:anywhere}
-  .guide .list div:last-child{text-align:right;flex-shrink:0}
-  .guide .list strong{font-size:22px;color:var(--lime)}
-  .guide .list small{margin-top:4px;font-size:13px}
-  @media(max-width:520px){.guide .list a{padding:12px;gap:8px;font-size:14px}.guide .list small{font-size:12px}.guide .list div:last-child{max-width:110px}.guide .list strong{font-size:18px}}
+  .guide h1{font:400 clamp(42px,7vw,74px)/.91 var(--arcade);text-transform:none;transform:none;color:white;margin:16px 0 28px;letter-spacing:0;text-shadow:none;text-wrap:balance}
+  .guide-date{display:block;color:#c7acd9;font-size:14px}
 </style>

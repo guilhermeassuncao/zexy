@@ -1,30 +1,65 @@
 ---
+import cards from '../assets/secoes/gift-cards.webp';
+import nintendoCard from '../assets/cartoes/cartao-nintendo.webp';
+import psCard from '../assets/cartoes/cartao-playstation.webp';
+import steamCard from '../assets/cartoes/cartao-steam.webp';
+import xboxCard from '../assets/cartoes/cartao-xbox.webp';
+import consoles from '../assets/consoles/lista/familia.webp';
+import ps5 from '../assets/consoles/ps5/ps5-leitor.webp';
+import dualSense from '../assets/consoles/ps5/controle.webp';
+import controls from '../assets/controles/controle-pro.webp';
+import box from '../assets/jogos/caixa.webp';
+import games from '../assets/secoes/jogos.webp';
+import gear from '../assets/acessorios/headset.webp';
+import ssd from '../assets/acessorios/ssd.webp';
+import passes from '../assets/secoes/assinaturas.webp';
+import pass from '../assets/acessorios/passe.webp';
+import { getImage } from 'astro:assets';
 import Icon from './Icon.astro';
-import { pageLink } from '../lib/enderecos.js';
+import { assetLink, pageLink } from '../lib/enderecos.js';
+import { giftCards } from '../lib/cartoes';
 import { guides } from '../lib/guias';
 import { definitions } from '../lib/series';
 
 // As páginas do site que combinam com a busca. Sem elas, quem procura "ps5", "gift card" ou "astro bot" lê que não existe.
-// Quem mostra é public/portal.js, pelas palavras de data-busca, separadas por "|".
+// Quem mostra é public/portal.js, pelas palavras de data-busca, separadas por "|". Quando a busca não acha nenhum jogo, os
+// atalhos viram cartões com desenho, e entram também os de data-mais.
 interface Props { base?: string }
 const { base = './' } = Astro.props;
 const boxes = (guides.find(({ slug }) => slug === 'ps5')?.boxes ?? []).flatMap(({ list }) => list).map(({ title }) => title);
 const extra: Record<string, string[]> = { 'dark-souls': ['Elden Ring', 'Sekiro', 'Bloodborne'], 'red-dead': ['RDR'], 'the-witcher': ['Witcher'] };
-const pages = [
-  { path: 'consoles/ps5/#jogos', icon: 'bag', label: 'Jogos de PS5 em caixa', words: ['ps5', 'playstation', 'playstation 5', ...boxes] },
-  { path: 'acessorios/ps4/', icon: 'bag', label: 'Acessórios de PS4', words: ['ps4', 'playstation 4'] },
-  { path: 'gift-cards/', icon: 'bag', label: 'Gift cards', words: ['gift card', 'giftcard', 'cartao presente', 'vale presente', 'saldo', 'credito'] },
-  { path: 'controles/', icon: 'pad', label: 'Controles', words: ['controle', 'joy con', 'joycon', 'dualsense', 'dualshock', '8bitdo', 'gamesir', 'gamepad', 'joystick', 'pro controller'] },
-  { path: 'assinaturas/', icon: 'star', label: 'Assinaturas', words: ['assinatura', 'game pass', 'gamepass', 'ps plus', 'psn', 'switch online', 'nintendo online', 'ea play'] },
-  { path: 'acessorios/', icon: 'pad', label: 'Acessórios', words: ['acessorio', 'headset', 'fone', 'ssd', 'hd externo', 'microsd', 'micro sd', 'cartao de memoria', 'carregador', 'volante', 'capinha'] },
-  { path: 'consoles/', icon: 'pad', label: 'Qual console comprar', words: ['console', 'videogame', 'video game', 'switch oled', 'switch lite', 'xbox series', 'ps5 slim'] },
-  { path: 'listas/jogos-coop/', icon: 'star', label: 'Jogos coop', words: ['coop', 'cooperativo', 'multiplayer', 'tela dividida'] },
-  { path: 'listas/jogos-dublados/', icon: 'star', label: 'Jogos dublados', words: ['dublado', 'dublados'] },
-  { path: 'listas/jogos-em-portugues/', icon: 'star', label: 'Jogos em português', words: ['portugues', 'pt br', 'legendado'] },
-  ...definitions.map(({ slug, path, label }) => ({ path: path.slice(1), icon: 'star', label, words: [slug.replaceAll('-', ' '), ...extra[slug] ?? []] })),
-] as const;
+const gifts = ['gift card', 'giftcard', 'cartao presente', 'vale presente', 'saldo', 'credito'];
+const cardArt: Record<string, ImageMetadata> = { nintendo: nintendoCard, playstation: psCard, xbox: xboxCard, steam: steamCard };
+const cardWords: Record<string, string[]> = { playstation: ['psn', 'gift card ps5'], nintendo: ['gift card eshop', 'gift card switch'] };
+const playstation = ['ps5', 'playstation', 'playstation 5'];
+interface Shortcut { path: string; icon: 'bag' | 'pad' | 'star'; label: string; art: ImageMetadata; words: string[]; more?: string[] }
+const pages: Shortcut[] = [
+  { path: 'consoles/ps5/', icon: 'pad', label: 'PS5: qual comprar', art: ps5, words: ['ps5 slim', 'ps5 pro', 'console ps5'], more: playstation },
+  { path: 'consoles/ps5/#jogos', icon: 'bag', label: 'Jogos de PS5 em caixa', art: box, words: [...playstation, ...boxes] },
+  { path: 'controles/ps5/', icon: 'pad', label: 'Controles de PS5', art: dualSense, words: ['controle ps5', 'controle de ps5', 'dualsense'], more: playstation },
+  { path: 'acessorios/ps5/', icon: 'bag', label: 'Acessórios de PS5', art: ssd, words: ['ssd ps5', 'headset ps5'], more: playstation },
+  { path: 'assinaturas/ps-plus/', icon: 'star', label: 'PS Plus: jogos do mês', art: pass, words: ['ps plus', 'psn plus', 'playstation plus'], more: [...playstation, 'ps4', 'playstation 4'] },
+  { path: 'acessorios/ps4/', icon: 'bag', label: 'Acessórios de PS4', art: gear, words: ['ps4', 'playstation 4'] },
+  { path: 'gift-cards/', icon: 'bag', label: 'Gift cards', art: cards, words: gifts },
+  ...giftCards.map(({ slug, name }) => ({ path: `gift-cards/${slug}/`, icon: 'bag' as const, label: `Gift card ${name}`, art: cardArt[slug], words: [`gift card ${name}`, `cartao ${name}`, ...cardWords[slug] ?? []],
+    more: [...gifts, ...slug === 'playstation' ? [...playstation, 'ps4', 'playstation 4'] : []] })),
+  { path: 'controles/', icon: 'pad', label: 'Controles', art: controls, words: ['controle', 'joy con', 'joycon', 'dualshock', '8bitdo', 'gamesir', 'gamepad', 'joystick', 'pro controller'] },
+  { path: 'assinaturas/', icon: 'star', label: 'Assinaturas', art: passes, words: ['assinatura', 'game pass', 'gamepass', 'switch online', 'nintendo online', 'ea play'] },
+  { path: 'acessorios/', icon: 'pad', label: 'Acessórios', art: gear, words: ['acessorio', 'headset', 'fone', 'ssd', 'hd externo', 'microsd', 'micro sd', 'cartao de memoria', 'carregador', 'volante', 'capinha'] },
+  { path: 'consoles/', icon: 'pad', label: 'Qual console comprar', art: consoles, words: ['console', 'videogame', 'video game', 'switch oled', 'switch lite', 'xbox series'] },
+  { path: 'listas/jogos-coop/', icon: 'star', label: 'Jogos coop', art: games, words: ['coop', 'cooperativo', 'multiplayer', 'tela dividida'] },
+  { path: 'listas/jogos-dublados/', icon: 'star', label: 'Jogos dublados', art: games, words: ['dublado', 'dublados'] },
+  { path: 'listas/jogos-em-portugues/', icon: 'star', label: 'Jogos em português', art: games, words: ['portugues', 'pt br', 'legendado'] },
+  ...definitions.map(({ slug, path, label }) => ({ path: path.slice(1), icon: 'star' as const, label, art: games, words: [slug.replaceAll('-', ' '), ...extra[slug] ?? []] })),
+];
+const links = await Promise.all(pages.map(async page => {
+  const image = await getImage({ src: page.art, height: 150, format: 'webp', quality: 86 });
+  return { ...page, src: assetLink(base, image.src), width: image.attributes.width, height: image.attributes.height };
+}));
 ---
 <nav id="atalhos" class="atalhos" aria-label="Páginas sobre a sua busca" hidden>
   <span>Veja também:</span>
-  {pages.map(({ path, icon, label, words }) => <a href={pageLink(base, path)} data-busca={words.join('|')} hidden><Icon name={icon} size={16} />{label}</a>)}
+  {links.map(({ path, icon, label, words, more, src, width, height }) => <a href={pageLink(base, path)} data-busca={words.join('|')} data-mais={more?.join('|')} hidden>
+    <img src={src} alt="" width={width} height={height} loading="lazy" decoding="async" /><Icon name={icon} size={16} />{label}
+  </a>)}
 </nav>

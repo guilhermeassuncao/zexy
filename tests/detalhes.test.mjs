@@ -4,7 +4,7 @@ import { readingQueue, staleAfter } from '../scripts/detalhes.mjs';
 import { readFacts as nintendoFacts } from '../scripts/eshop.mjs';
 import { readFacts as steamFacts } from '../scripts/steam.mjs';
 import { readFacts as xboxFacts } from '../scripts/xbox.mjs';
-import { agreed, countLabel, gameCards, plainKey, portugueseNote, sizeLabel, styleLabels, summaryKey } from '../src/lib/detalhes.js';
+import { agreed, countLabel, gameCards, plainKey, portugueseNote, sizeLabel, styleLabels, summaryKey, translatedIn } from '../src/lib/detalhes.js';
 import { squareImage, stores } from '../src/lib/lojas.js';
 
 const card = (facts, question, store = stores.nintendo) => gameCards('game', { id: '1', readAt: '2026-12-24', ...facts }, store, 'Nintendo Switch').find(entry => entry.question.startsWith(question));
@@ -214,4 +214,26 @@ test('a arte quadrada só aceita o endereço das lojas', () => {
   assert.match(squareImage(`${'a1'.repeat(16)}_1024`), /^https:\/\/assets\.nintendo\.com\/image\/fetch\/c_fill,w_1200,h_1200/);
   assert.match(squareImage('https://store-images.s-microsoft.com/image/apps.1.2.a'), /w=1200&h=1200/);
   for (const bad of [undefined, 'https://exemplo.com/a.jpg', '../a_1024']) assert.equal(squareImage(bad), null);
+});
+
+test('quando outra loja tem o jogo em português, a ficha não diz só "Não"', () => {
+  const facts = { portuguese: false };
+  const read = (own, ...elsewhere) => gameCards('game', translatedIn(own, elsewhere), stores.steam, 'PC').find(entry => entry.question === 'Tem português?');
+  const xbox = portuguese => ({ store: stores.xbox, facts: { portuguese } });
+  assert.deepEqual([read(facts, xbox(['menus', 'legendas']))].map(({ answer, note }) => [answer, note]), [['A loja não informa', 'Na loja Xbox, o mesmo jogo tem português do Brasil.']]);
+  for (const other of [xbox(false), xbox(['voz']), xbox(undefined), { store: stores.xbox }]) assert.equal(read(facts, other).answer, 'Não');
+  assert.equal(read({ portuguese: ['menus'] }, xbox(true)).answer.startsWith('Sim'), true);
+  assert.equal(read({ portuguese: false, european: true }, xbox(true)).answer, 'Só o de Portugal');
+  assert.equal(translatedIn(undefined, [xbox(true)]), undefined);
+});
+
+test('o jogo pela internet sem o número de pessoas não repete a resposta', () => {
+  const note = facts => card(facts, 'Dá para jogar', stores.xbox);
+  assert.deepEqual([note({ online: true }).answer, note({ online: true }).note], ['Sim, pela internet', 'A loja Xbox não diz quantos jogam.']);
+  assert.equal(note({ online: true, coop: ['online'] }).note, 'Tem modo cooperativo.');
+  assert.match(note({ online: 4 }).note, /4/);
+});
+
+test('o que há no jogo não entra como característica dele', () => {
+  assert.deepEqual(styleLabels(['Conteúdo Sexual', 'RPG', 'Nudez', 'Rico em História', 'Hentai', 'NSFW']), ['Rico em História']);
 });

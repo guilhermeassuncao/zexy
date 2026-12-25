@@ -10,18 +10,25 @@ const steamSales = [
 
 const brasilDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' });
 
+/**
+ * O último dia inteiro de uma oferta. A eShop encerra às 4h59, e o Xbox, às 6h59: quem lê "Até 04/01" conta com o dia 4 e perde o preço.
+ * Por isso, o que acaba antes das 8h de Brasília vale até o dia anterior. A mesma conta está em public/seguindo.js.
+ * @param {string | number} endsAt
+ */
+export const lastDay = endsAt => new Date(new Date(endsAt).getTime() - 8 * 3600_000);
+
 /** As promoções da Steam que ainda não acabaram, na ordem. @param {number} now */
 export function steamDates(now) {
   const today = brasilDay.format(now);
   return steamSales.filter(({ ends }) => ends >= today).map(sale => ({ ...sale, running: sale.starts <= today }));
 }
 
-/** O dia em que mais ofertas acabam, no horário de Brasília. @param {{ endsAt: string }[]} offers */
+/** O último dia do maior grupo de ofertas, no horário de Brasília e com a conta de `lastDay`. @param {{ endsAt: string }[]} offers */
 export function busiestEnd(offers) {
   /** @type {Map<string, number>} */
   const days = new Map();
   for (const { endsAt } of offers) {
-    const day = brasilDay.format(new Date(endsAt));
+    const day = brasilDay.format(lastDay(endsAt));
     days.set(day, (days.get(day) ?? 0) + 1);
   }
   const [first] = [...days].sort(([dayA, a], [dayB, b]) => b - a || (dayA < dayB ? -1 : 1));
@@ -33,7 +40,7 @@ export const eshopCheckedAt = '2026-12-25';
 /**
  * As promoções da eShop Brasil que já se repetiram ou que têm data comemorativa. Não achamos uma agenda da Nintendo: as datas são
  * as da última edição, e o começo é o dia em que ela foi noticiada. Elas acabam de madrugada, então o dia de `ends` já não conta
- * como no ar. `before` é o outro ano em que a promoção foi confirmada.
+ * como no ar, e a página mostra `last`, o último dia inteiro, como nos cartões. `before` é o outro ano em que a promoção foi confirmada.
  */
 const eshopSales = [
   { name: 'Dia do Mario', starts: '2026-03-05', ends: '2026-03-16', before: '2024' },
@@ -45,12 +52,13 @@ const eshopSales = [
   { name: 'Promoção de fim de ano', starts: '2026-12-21', ends: '2027-01-04', before: '2025' },
 ];
 const monthName = new Intl.DateTimeFormat('pt-BR', { month: 'long', timeZone: 'UTC' });
+const dayBefore = (/** @type {string} */ day) => new Date(Date.parse(`${day}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
 
 /** As promoções da eShop a partir de hoje: a que está no ar e, depois, na ordem em que costumam voltar. @param {number} now */
 export function eshopCalendar(now) {
   const today = brasilDay.format(now);
   const dayOfYear = today.slice(5);
-  return eshopSales.map(sale => ({ ...sale, running: sale.starts <= today && today < sale.ends, month: monthName.format(new Date(`${sale.starts}T00:00:00Z`)) }))
+  return eshopSales.map(sale => ({ ...sale, last: dayBefore(sale.ends), running: sale.starts <= today && today < sale.ends, month: monthName.format(new Date(`${sale.starts}T00:00:00Z`)) }))
     .sort((a, b) => Number(b.running) - Number(a.running)
       || Number(a.ends.slice(5) <= dayOfYear) - Number(b.ends.slice(5) <= dayOfYear) || a.ends.slice(5).localeCompare(b.ends.slice(5)));
 }

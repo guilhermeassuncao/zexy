@@ -14,7 +14,7 @@ test('o aviso inclui a edição, os preços, o prazo e botões com URLs HTTPS', 
   assert.match(template.caption, /<b>Jogo &lt;teste&gt; &amp; companhia<\/b>/);
   assert.match(template.caption, /Nintendo Switch 2/);
   assert.match(template.caption, /44,99<\/b>.*<s>R\$\s*59,99<\/s>.*−25%/);
-  assert.match(template.caption, /04\/01\/2027/);
+  assert.match(template.caption, /03\/01\/2027/);
   assert.match(template.buttons.inline_keyboard[0][0].url, /nintendo\.com\/pt-br\/store\/products\/jogo-de-teste-switch-2\/$/);
   assert.equal(template.buttons.inline_keyboard[1][0].url, 'https://zexy.com.br/#seguindo');
   const image = await promotionImage(game, template);

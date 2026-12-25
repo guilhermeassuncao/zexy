@@ -1,19 +1,17 @@
 ---
 import Icon from './Icon.astro';
-import type { physicalOffer } from '../lib/shopee.js';
+import type { Box } from '../lib/shopee.js';
 
-type Offer = NonNullable<ReturnType<typeof physicalOffer>>;
 // own: o console da página. A página da Steam não tem: jogo de PC em caixa, na Shopee, é cópia gravada em DVD.
-interface Props { offers: Offer[]; own: string | null }
+interface Props { offers: Box[]; own: string | null }
 const { offers, own } = Astro.props;
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
-// Todo console usa o mesmo cartão, e o da página vem primeiro. A oferta sem console vem do formato antigo do Engine, que só
-// mandava a do console da página.
-const boxes = offers.map(offer => ({ ...offer, console: offer.console ?? own })).filter(offer => offer.console !== null)
-  .sort((a, b) => Number(b.console === own) - Number(a.console === own));
-// O que o visitante precisa saber antes de clicar. Sem o formato, a ficha não afirma cartucho nem cartão-chave.
-const warnings = ({ format, notes }: Offer) => [format === 'Cartão-chave' && 'Cartão-chave: o jogo é baixado pela internet',
+// Todo console usa o mesmo cartão, e o da página vem primeiro.
+const boxes = offers.toSorted((a, b) => Number(b.console === own) - Number(a.console === own));
+// O que o visitante precisa saber antes de clicar. Sem o formato, a ficha não afirma cartucho nem cartão-chave. O aviso da
+// edição comum e o da versão de Switch vêm em `notes` (src/lib/shopee.js).
+const warnings = ({ format, notes }: Box) => [format === 'Cartão-chave' && 'Cartão-chave: o jogo é baixado pela internet',
   format === 'A confirmar' && 'Cartucho ou cartão-chave: confira no anúncio', ...notes].filter(Boolean).join(' · ');
 const marks: Record<string, { key: string; icon: 'switch' | 'xbox' | 'playstation' }> = {
   Switch: { key: 'nintendo', icon: 'switch' }, 'Switch 2': { key: 'nintendo', icon: 'switch' }, Xbox: { key: 'xbox', icon: 'xbox' },
@@ -32,9 +30,9 @@ const affiliate = `${many ? 'Links' : 'Link'} de afiliado. O Zexy pode receber u
   {/* A sacola genérica é de propósito: os termos do programa de afiliados da Shopee (2.3 a) não deixam o site cadastrado usar o logotipo dela. */}
   <h2 id="physical-title"><Icon name="bag" size={19} /> Mídia física na Shopee</h2>
   <ul class:list={{ pairs: boxes.length === 4 }}>
-    {boxes.map(box => <li data-physical-expires={box.expiresAt} data-physical-seen={date.format(box.seenAt)} data-physical-drive={noDrive[box.console!]}>
+    {boxes.map(box => <li data-physical-expires={box.expiresAt} data-physical-seen={date.format(box.seenAt)} data-physical-drive={noDrive[box.console]}>
       <a href={box.url} target="_blank" rel="sponsored noopener">
-        <span class:list={['store-mark', marks[box.console!].key]}><Icon name={marks[box.console!].icon} size={17} /></span>
+        <span class:list={['store-mark', marks[box.console].key]}><Icon name={marks[box.console].icon} size={17} /></span>
         <span class="physical-console">Para {box.console}<small>{box.seller}</small></span>
         <strong>{money.format(box.price)}</strong>
         <Icon name="link" size={16} />
@@ -42,7 +40,7 @@ const affiliate = `${many ? 'Links' : 'Link'} de afiliado. O Zexy pode receber u
       </a>
     </li>)}
   </ul>
-  <p><span data-physical-seen-note>{seen}</span>{own === null && ' A caixa é do console: não roda no PC.'} <span data-physical-drive-note>{driveNote(boxes.flatMap(box => noDrive[box.console!] ?? []))}</span> <span data-physical-affiliate>{affiliate}</span></p>
+  <p><span data-physical-seen-note>{seen}</span>{own === null && ' A caixa é do console: não roda no PC.'} <span data-physical-drive-note>{driveNote(boxes.flatMap(box => noDrive[box.console] ?? []))}</span> <span data-physical-affiliate>{affiliate}</span></p>
 </section>}
 <style>
   /* Na largura toda, embaixo da galeria e do preço, com os mesmos cartões da mídia digital (OutrasLojas.astro), que vêm em seguida. */

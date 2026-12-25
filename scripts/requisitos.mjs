@@ -103,18 +103,46 @@ const leftovers = [
   [/\bany (?:GPU|placa de vídeo)\b/gi, 'qualquer placa de vídeo'], [/\bany (dois|quatro|seis|oito) núcleos\b/gi, 'qualquer um de $1 núcleos'], [/\bany (\d[\d.]* ?GHz\+?) (?:CPU\b)?(Intel ou AMD)?/gi, (_, clock, makers) => makers ? `qualquer ${makers} de ${clock}` : `qualquer um de ${clock}`], [/\bany\b/gi, 'qualquer'], [/(?<!not )(?<!un)\s*\b(?:is |are )?(?:required|mandatory|needed)\b/gi, ''], [/(ou superior|\d) supported\b/gi, '$1'], [/\s*[([]\s*[)\]]/g, ''], [/\b(com|ou) (?:the )?\1\b/gi, '$1'],
   [/\.?\s*\(recomendado: if running [^()]*\)/gi, ''],
 ];
+/** A terceira passada: o que ainda sobrava em inglês nos 3.115 jogos lidos até 25/12/2026. */
+const api = String.raw`(?:DirectX|Direct3D|DX|OpenGL|WebGL|Vulkan)(?: API)?(?: ?[\d.]+[abc]?\+?(?:\/[\d.]+)?)?(?: ou superior| \([^()]*\)|\/shader ?[\d.]+| shader model \w+)?`;
+const lastWords = [
+  // Nomes escritos de um jeito raro, para as regras de baixo os reconhecerem.
+  [/ГБ/g, 'GB'], [/\bOpen GL\b/gi, 'OpenGL'], [/\b(?:Direct X|DxX) ?(?=\d)/gi, 'DirectX '], [/\(w\/ ?/gi, '(com '], [/(\d)-threads\b/gi, '$1 threads'], [/\b(\d+) HW threads\b/gi, '$1 threads'],
+  // Memória e disco.
+  [/(\d) ?([MG])b(\+?) (?:of )?(?:system )?ram\b/gi, (_, digit, unit, plus) => `${digit} ${unit.toUpperCase()}B${plus} de RAM`], [/\b(512|1024|2048) RAM\b/g, '$1 MB de RAM'], [/(\d) ?gb v-ram\b/gi, '$1 GB de memória de vídeo'],
+  [/(\d ?[MG]B\+?) (?:video memory|VRAM)\b/gi, '$1 de memória de vídeo'], [/\bGraphic Memory (\d+ ?GB) ou superior/gi, 'memória de vídeo de $1 ou mais'], [/\bit needs (\d+ ?GB de memória) allocation\b/gi, 'precisa de $1'],
+  // Placa de vídeo.
+  [new RegExp(String.raw`\b(${api})[- ](?:compatible|compatibe|compliant|capable|based|supporting)\b(?: (?:placa de vídeo|GPU|hardware)\b)?`, 'gi'), 'placa compatível com $1'], [/^compatible (?=OpenGL)/i, 'placa compatível com '], [/^com (?=compatível com )/i, 'placa '],
+  [/(?<=compatível com (?:DirectX|DX|Vulkan) ?[\d.]+(?: ou \d+)?) (?:hardware|driver|for Windows)\b/gi, ''], [/(placa compatível com .+) e driver$/i, '$1'], [/^placa compatível com Vulkan API (Nvidia) \/ (AMD) GPU\b/i, 'placa $1 ou $2 compatível com Vulkan,'], [/^(DirectX \d+) Graphics Adapter\b/i, 'placa compatível com $1'],
+  [/^(DirectX \d+) GPU com hardware (\S+) decode\b/i, 'placa compatível com $1 e vídeo $2'], [/^(\d+ ?[MG]B) (?:100% )?(DirectX \d+) e shaders? ([\d.]+) compatible (?=AMD|Nvidia)/i, 'placa de $1 compatível com $2 e shader $3: '], [/^(\d+ ?[MG]B) shader-capable placa de vídeo/i, 'placa de vídeo de $1 com shader'],
+  [/, 32 bits 3D Accelerated placa de vídeo supporting hardware Pixel shaders \(versão (\d)\)/gi, ' e pixel shader $1'], [/, (shader [\d.]+)[–-]enabled placa de vídeo based on /gi, ' e $1, como '], [/\bhardware-accelerated (?=WebGL)/gi, ''], [/\(support (?=WebGL)/gi, '(compatível com '], [/\bcom (?:full (?=Vulkan)|hardware (?=T&L))/gi, 'com '],
+  [/^(\d+ ?[MG]B) 3D placa de vídeo\b/i, 'placa de vídeo 3D de $1'], [/^(\d+ ?[MG]B) placa compatível\b/i, 'placa de $1 compatível'], [/ e the (\w+) extension\b/gi, ' e a extensão $1'], [/\bqualquer entry-level GPU\b/gi, 'qualquer placa de entrada'], [/\boff-board placa de vídeo of (?=pelo menos)/gi, 'placa de vídeo dedicada com '], [/\bcom base frequency (?=\d)/gi, 'com frequência base de '],
+  [/^dedicada graphics: /i, 'placa de vídeo dedicada com '], [/^dedicada graphics\b/i, 'placa de vídeo dedicada'], [/\bdedicada graphics\b/gi, 'dedicada'], [/^integrado placa de vídeo will do$/i, 'Vídeo integrado serve'], [/^onboard$/i, 'vídeo integrado'], [/\bvídeo integrado supported\b/gi, 'vídeo integrado também serve'], [/^no GPU$/i, 'Não precisa de placa de vídeo dedicada'],
+  [/ cards?(?= ou superior|\)|$)/gi, ''], [/ class(?: placa de vídeo)?(?=\)| ou |$)/gi, ''], [/\ball (?=Nvidia|ATI|AMD)/gi, ''], [/ chipsets\b/gi, ''], [/ family ?(?=\()/gi, ' '], [/ family\b/gi, ''], [/\(excluding /gi, '(menos '], [/\s*-\s*latest drivers$/i, ''], [/\b(\w+) architecture\b/gi, 'arquitetura $1'],
+  [/\b(shader model [\d./]+) support\b/gi, '$1'], [/, com a placa (?=compatível)/gi, ', '], [/(compatível com DirectX [\d.]+) (?=\d+ ?[MG]B)/gi, '$1 com '], [/\b(de RAM)\(/g, '$1 ('],
+  // Processador.
+  [/^64 bits Intel compatible (dois|quatro) núcleos CPU$/i, 'Processador de 64 bits de $1 núcleos'], [/^(.+?) high end (dois|quatro) núcleos CPU$/i, '$2 núcleos a $1, de linha alta'], [/^high-performance (dois|quatro) núcleos CPU ou quatro núcleos CPU$/i, '$1 núcleos rápidos ou quatro núcleos'], [/^high-range (.+)$/i, '$1 de linha alta'], [/^Prozessor (quatro núcleos) CPU\b/i, '$1'],
+  [/\b(SSE\d|AVX2?) compatible instruction set\b/gi, 'processador com $1'], [/\bx86-compatible\b/gi, 'x86'], [/ for netbook class devices\b/gi, ' em netbook'], [/^com a clock frequency of /i, ''], [/\s*\(for MP host\)/gi, ''], [/\bup (?=até\b)/gi, ''], [/\bat (?=~?\d)/gi, 'a '],
+  [/\bfrom (?:around )?(20\d\d) ou superior\b/gi, 'de $1 ou mais novo'], [/^from (?=\d)/i, 'a partir de '],
+  // Windows.
+  [/^Precisa de 64 bits Operating system: /i, ''], [/(com as atualizações) installed\b/gi, '$1'], [/\((64 bits) supported\)/gi, '(inclusive $1)'], [/(?<=\d) all x64\b/gi, ' 64 bits'], [/\bcom Platform Update for Windows Vista\b/gi, 'com a atualização de plataforma'],
+  // Tela, qualidade e recados.
+  [/\b(\d+) ?hz monitor\b/gi, 'tela de $1 Hz'], [/\(game in (\d+p)\)/gi, '(em $1)'], [/^(\d+x\d+) High Color ?\+?$/i, 'tela de $1 ou maior'], [/\bpreset (low|high)\b/gi, (_, level) => `qualidade ${/low/i.test(level) ? 'baixa' : 'alta'}`], [/\bhardware ray tracing (on|off)\b/gi, (_, state) => `${/on/i.test(state) ? 'com' : 'sem'} ray tracing`],
+  [/\(Non-VR\/Minimum VR\)/gi, ' (sem VR, ou o mínimo para VR)'], [/\(Recommended VR\)/gi, '(recomendado para VR)'], [/\bruns on (?=Intel)/gi, 'Roda em '], [/\((\d{4}) onwards\)/gi, '(de $1 em diante)'], [/\(i\.e\. /gi, '(como '], [/^an? (?=\d)/i, ''], [/\b(ou equivalente) supported\b/gi, '$1'],
+  [/ for really nice \w+$/i, ''], [/^(?:.*\btsp of\b.*|you'll need a screen)$/i, ''],
+];
 const english = new Set('the is are not that this you we so may should can could will be been have has for from to of below such which than some most an it if when however please note only allows due unsupported supported enhanced specific released requires your our'.split(' '));
 /** Uma frase em que sobraram várias palavras do inglês. Uma só, como em "Creators Update", é nome. */
 const foreign = phrase => /\b(?:not|un)\s?(?:supported|recommended)\b|\bno support\b|\bnot guaranteed\b|\bmight not\b|\b(?:doesn't|don't|does not) support\b/i.test(phrase) || phrase.split(/[^\p{L}']+/u).filter(word => english.has(word.toLowerCase())).length > 1;
 /** O valor de uma linha da tabela em português. A frase que continua em inglês sai: ela é sempre um aviso à parte. */
 export function tidy(text) {
-  for (const [from, to] of leftovers) text = text.replace(from, to);
+  for (const [from, to] of [...leftovers, ...lastWords]) text = text.replace(from, to);
   // "GTX 1060, Intel Arc not supported" perde só o aviso. Em "a série X, como a Y, are not supported", quem não serve é a frase toda.
   text = text.replace(/,(?!\s*(?:is|are|not|but)\b)[^,;.()]*\b(?:not|un)\s?(?:supported|recommended)\b[^,;.()]*/gi, '');
   text = text.replace(/\s*[([]([^()[\]]*)[)\]]/g, (all, inside) => foreign(inside) ? '' : all)
     .split(/(?<=[.;]\s)|(?=\s-\s)/).filter(phrase => !foreign(phrase)).join('');
   return text.replace(/\s+/g, ' ').replace(/\s+([,.;)])/g, '$1').replace(/([([])\s+/g, '$1').replace(/^[\s:*,.-]+|[\s.;,|/*-]+$/g, '').replace(/^compatível com/, 'placa compatível com')
-    .replace(/^(?:placa|qualquer|pelo menos|no mínimo|vídeo|arquitetura|para|tela|melhor|quase|equivalente|um|dois|quatro|seis|oito)\b/, start => start[0].toUpperCase() + start.slice(1));
+    .replace(/^(?:placa|processador|a partir|qualquer|pelo menos|no mínimo|vídeo|arquitetura|para|tela|melhor|quase|equivalente|um|dois|quatro|seis|oito)\b/, start => start[0].toUpperCase() + start.slice(1));
 }
 
 /** O tamanho em uma linha: "60 GB de espaço disponível" vira "60 GB". */
@@ -135,7 +163,8 @@ const memory = value => {
 
 /** O disco só precisa do número: "Pelo menos 10 GB of available space for installation, plus…" vira "10 GB". */
 const space = text => {
-  const [, size, unit] = text.match(/(\d[\d.,]*)\+?\s*(?:SSD\s*)?([GMT]B)\b/i) ?? [];
+  // Em "5available space GB", o texto pronto da loja entrou no meio do número.
+  const [, size, unit] = text.replace(/(\d)\s*available space\s*(?=[GMT]B)/i, '$1 ').match(/(\d[\d.,]*)\+?\s*(?:SSD\s*)?([GMT]B)\b/i) ?? [];
   const read = size ? `${size} ${unit.toUpperCase()}` : amount(text);
   return size && tooSmall(read) ? '' : read;
 };
@@ -209,6 +238,16 @@ export function readRequirements(data) {
   return { ...(min && { min }), ...(rec && { rec }), ...(data?.platforms?.mac && { mac: true }), ...(data?.platforms?.linux && { linux: true }) };
 }
 
+/** A leitura guardada passa de novo pela tradução. Assim, uma regra nova vale na coleta seguinte, sem esperar o prazo nem pedir nada à loja. */
+export function refresh(game) {
+  const again = ([key, value]) => [key, key === 'ssd' ? value : key === 'disco' ? space(value) : tidy(value)];
+  for (const name of ['min', 'rec']) if (game[name]) {
+    game[name] = Object.fromEntries(Object.entries(game[name]).map(again).filter(([, value]) => value));
+    if (!Object.keys(game[name]).length) delete game[name];
+  }
+  return game;
+}
+
 /** Quem ler agora: sem leitura primeiro, na ordem da vitrine, e depois os vencidos. */
 export function readingQueue(history, offers, known, now) {
   const order = new Map(offers.map(({ slug }, position) => [slug, position]));
@@ -226,6 +265,7 @@ async function run() {
     throw error;
   });
   const [offers, history, known] = await Promise.all([read('steam.json'), read('historico-steam.json'), read('requisitos-steam.json', {})]);
+  Object.values(known).forEach(refresh);
   const readAt = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format();
   let [done, streak] = [0, 0];
   // A coleta dá dois minutos a este passo. Com a loja lenta, é melhor guardar o que já veio.

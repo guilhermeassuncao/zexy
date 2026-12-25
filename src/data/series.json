@@ -3882,7 +3882,7 @@
   ]
  },
  "dark-souls": {
-  "resposta": "Há 6 jogos à venda, da trilogia Dark Souls a Elden Ring, e The Duskbloods está em pré-venda para 18 de março de 2027. Comece por Elden Ring, apontado como o mais fácil para quem chega agora: quando um inimigo trava você, dá para explorar outro lugar e voltar mais forte. Deixe Sekiro, o mais difícil, para depois.",
+  "resposta": "Há 6 jogos à venda para Switch, Xbox e PC, da trilogia Dark Souls a Elden Ring, e The Duskbloods está em pré-venda para 18 de março de 2027. Comece por Elden Ring, apontado como o mais fácil para quem chega agora: quando um inimigo trava você, dá para explorar outro lugar e voltar mais forte. Deixe Sekiro, o mais difícil, para depois.",
   "comecar": [
    {
     "slug": "elden-ring-steam",
@@ -3996,8 +3996,11 @@
     "texto": "Em pré-venda para 18 de março de 2027. Ação pela internet para até oito pessoas, que se aliam e se enfrentam."
    }
   ],
+  "noPs5": {
+   "titulo": "Demon's Souls",
+   "texto": "Foi ele que deu origem à série, em 2009, no PS3. Em 2020, saiu refeito para o PS5, e dá para comprar em caixa. Não tem para Switch, Xbox nem PC."
+  },
   "faltam": [
-   "Demon's Souls (2009)",
    "Bloodborne (2015)"
   ],
   "perguntas": [

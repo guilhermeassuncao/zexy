@@ -9,7 +9,7 @@ import { collections } from './colecoes';
 import { editions } from './edicoes';
 import { byInitial } from './indice.js';
 import { platformOf, storeOf, storePicture, type StoreKey } from './lojas.js';
-import { filterGenres } from './temas.js';
+import { filterGenres, genresOf } from './temas.js';
 
 const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/capas/*.jpg', { eager: true });
 const relative = (src: string) => src.replace(/^\//, './');
@@ -22,7 +22,8 @@ export type MemberOffer = Omit<Offer, 'endsAt'> & { endsAt: string | null; membe
 
 /** Um jogo de qualquer lista da vitrine. Sem data, ele está fora de promoção ou a loja não informa o prazo. */
 export type ListedGame = Omit<Offer, 'endsAt'> & { endsAt: string | null;
-  /** Nas listas de `listas.js`, por que o jogo está ali e como dá para jogar junto. */ note?: string; modes?: string[] };
+  /** Nas listas de `listas.js`, por que o jogo está ali e como dá para jogar junto. */ note?: string; modes?: string[];
+  /** Só quem assina um dos `plans` paga este preço. */ memberOnly?: true };
 
 const others = Object.entries(collections);
 /** O dia e a hora da coleta mais nova entre as lojas. */
@@ -89,12 +90,12 @@ async function nintendoArt(id: string, cover: string) {
 function nintendoOffers(now: number, fallback: string): Promise<Offer[]> {
   return Promise.all(catalogue.games.filter(game => Date.parse(game.endsAt) > now).map(async game => {
     const { id, title, url, platform, price, regularPrice, endsAt } = game;
+    const slug = url.split('/').at(-2)!;
+    const category = 'category' in game ? game.category : offerCategory(id);
     return {
       id, title, url, platform, price, regularPrice, endsAt, ...await nintendoArt(id, game.cover || fallback),
       discount: discountOf(price, regularPrice),
-      genres: game.genres || [],
-      category: 'category' in game ? game.category : offerCategory(id),
-      slug: url.split('/').at(-2)!,
+      genres: genresOf(slug, { title, category, genres: game.genres || [] }), category, slug,
       plans: [],
     };
   }));
@@ -123,7 +124,7 @@ async function fullPriceGames(slugs: string[]): Promise<ListedGame[]> {
     const art = store === 'nintendo' ? await nintendoArt(id, cover || fallback)
       : { cover: cover ? storePicture(cover, 768) : fallback, smallCover: cover ? storePicture(cover, 384) : fallback };
     return { id, slug, title, url: store === 'nintendo' ? `${nintendoStore}${slug}/` : collections[store].url(id), platform: platformOf(slug),
-      price, regularPrice: price, endsAt: null, ...art, discount: 0, genres: filterGenres(genres), category, plans: [] };
+      price, regularPrice: price, endsAt: null, ...art, discount: 0, genres: filterGenres(genresOf(slug, { title, category, genres })), category, plans: [] };
   }));
 }
 

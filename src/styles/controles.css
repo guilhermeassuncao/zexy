@@ -97,7 +97,6 @@
 @keyframes sinal { 0%, 70%, 100% { opacity: .22; transform: none } 25% { opacity: 1; transform: translateY(-5px) } }
 
 /* O que funciona onde */
-.funciona table { min-width: 960px }
 .rolagem.funciona :is(th, td) { padding: 11px 16px; vertical-align: middle }
 .funciona thead th { white-space: nowrap }
 .funciona tbody th { width: 26%; color: white; line-height: 1.3 }
@@ -171,9 +170,6 @@
   .controle.pequeno .primary { width: auto; padding-inline: 16px }
   .controle.pequeno .de-fora { grid-column: 1 / 3 }
   .palavras { grid-template-columns: minmax(0, 1fr); gap: 12px }
-  .funciona table { min-width: 800px }
-  .funciona :is(tbody th, thead td) { width: 146px; min-width: 146px }
-  .rolagem.funciona :is(th, td) { padding: 10px 12px }
   :is(.sem-faixa, .faixa) + :is(#cuidados, #duvidas) { padding-top: 36px }
 }
 @media (max-width: 350px) {

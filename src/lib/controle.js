@@ -45,5 +45,20 @@ export const gearOffer = (data, key, now) => shopOffer(data?.acessorios?.[key], 
  */
 export const pickPad = (keys, offerOf) => keys.find(key => offerOf(key)?.abroad === false) ?? keys.find(offerOf) ?? keys[0];
 
+/**
+ * Do mais barato para o mais caro. O que está sem oferta vai para o fim.
+ * @template {{ offer: ShopOffer | null }} Item
+ * @param {Item[]} items
+ */
+export const cheapestFirst = items => [...items].sort((a, b) => (a.offer?.price ?? Number.MAX_VALUE) - (b.offer?.price ?? Number.MAX_VALUE));
+
+/**
+ * O controle do nível "Mais barato": o de menor preço de loja no Brasil. Sem nenhum, vale a regra dos outros níveis.
+ * @param {string[]} keys
+ * @param {(key: string) => PadOffer | null} offerOf
+ */
+export const cheapestPad = (keys, offerOf) =>
+  cheapestFirst(keys.map(key => ({ key, offer: offerOf(key) })).filter(({ offer }) => offer?.abroad === false))[0]?.key ?? pickPad(keys, offerOf);
+
 /** "PC e celular", para dizer onde mais o controle funciona. @param {string[]} names */
 export const joined = names => new Intl.ListFormat('pt-BR').format(names);

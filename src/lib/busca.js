@@ -1,4 +1,4 @@
-import { storePicture } from './lojas.js';
+import { storeOf, storePicture, stores } from './lojas.js';
 import { needsGame } from './tipos.js';
 
 // Formato dos dados que a vitrine baixa para buscar e filtrar. A leitura fica em public/seguindo.js.
@@ -9,6 +9,14 @@ export const pageSize = 36;
 
 // O arredondamento levaria um jogo de R$ 0,01 a 100%, que só vale para o que é de graça.
 export const discountOf = (price, regularPrice) => Math.min(price > 0 ? 99 : 100, Math.round(100 * (1 - price / regularPrice)));
+
+/**
+ * Na eShop, há jogo pequeno com preço cheio inventado, para o desconto parecer grande: "R$ 2.250" por R$ 11,99. Preço cheio acima de
+ * R$ 400 com 78% de desconto ou mais vai para o fim das ordens por desconto. Só o preço não basta: as edições completas dos jogos
+ * grandes também passam de R$ 400, e a promoção delas para antes disso. No Xbox, todas elas são de jogo grande, e nada muda.
+ * A mesma conta está em public/seguindo.js. @param {{ slug: string, price: number, regularPrice: number }} game
+ */
+export const inflated = ({ slug, price, regularPrice }) => Number(regularPrice > 400 && price / regularPrice < 0.22 && storeOf(slug) === stores.nintendo);
 
 const nintendoCovers = 'https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/';
 
@@ -30,7 +38,7 @@ function compactCover({ id, slug, cover, smallCover }) {
 function firstCovers(offers) {
   const covers = {};
   const games = offers.map((game, position) => ({ position, price: game.price, end: Date.parse(game.endsAt),
-    discount: -discountOf(game.price, game.regularPrice) }));
+    discount: 100 * inflated(game) - discountOf(game.price, game.regularPrice) }));
   for (const field of ['discount', 'price', 'end']) {
     const page = games.toSorted((a, b) => a[field] - b[field] || a.position - b.position).slice(0, pageSize);
     for (const { position } of page) covers[position] = compactCover(offers[position]);

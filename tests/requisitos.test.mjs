@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { plain, readingQueue, readLevel, readRequirements, staleAfter, tidy } from '../scripts/requisitos.mjs';
+import { plain, readingQueue, readLevel, readRequirements, refresh, staleAfter, tidy } from '../scripts/requisitos.mjs';
 import { requirementRows, requirementText } from '../src/lib/requisitos.js';
 
 const read = file => JSON.parse(readFileSync(new URL(`../src/data/${file}`, import.meta.url), 'utf8'));
@@ -181,4 +181,29 @@ test('a frase que envelhece e o "não informado" ficam fora da ficha', () => {
   // O "não recomendado" nunca pode virar "recomendado".
   assert.equal(read('NVIDIA GeForce 8800 or ATI Radeon X1900 (integrated graphics card not recommended)').video, 'Nvidia GeForce 8800 ou ATI Radeon X1900');
   assert.equal(read('GeForce GTX 1060', 'Anything made after 2012').cpu, 'Qualquer um lançado depois de 2012');
+});
+
+test('a palavra que sobrava em inglês é traduzida, e o nome da peça fica', () => {
+  for (const [from, to] of Object.entries({
+    '64 MB shader-capable video card': 'Placa de vídeo de 64 MB com shader',
+    'A 256 MB Radeon 9800 Pro or GeForce 6600 or equivalent supported': '256 MB Radeon 9800 Pro ou GeForce 6600 ou equivalente',
+    'Windows XP, x64 or 2000 with latest service pack installed': 'Windows XP, x64 ou 2000 com as atualizações',
+    'Open GL compliant video card': 'Placa compatível com OpenGL', 'WebGL 2 capable GPU, Intel HD Graphics 520 or higher': 'Placa compatível com WebGL 2, Intel HD Graphics 520 ou superior',
+    'DirectX 11 compatible GPU, integrated graphics supported': 'Placa compatível com DirectX 11, vídeo integrado também serve',
+    'GeForce GTX 650 (2GB) or better (DirectX 11 card)': 'GeForce GTX 650 (2GB) ou superior (DirectX 11)', 'Integrated Graphics Card will do': 'Vídeo integrado serve',
+    'NV8600 512 Mb RAM, or AMD equivalent': 'NV8600 512 MB de RAM, ou AMD equivalente', 'Intel i5 or AMD Ryzen 7 from 2018 or newer': 'Intel i5 ou AMD Ryzen 7 de 2018 ou mais novo',
+    'Intel HD Graphics 4000-5000 series': 'Intel HD Graphics 4000-5000 series', 'AMD Radeon RX 580 (driver 21.3.1)': 'AMD Radeon RX 580 (driver 21.3.1)',
+  })) assert.equal(tidy(plain(from)), to);
+  assert.equal(readLevel('<li>Armazenamento: 5available space GB de espaço disponível</li><li></li><li></li>').disco, '5 GB');
+});
+
+test('o que já está guardado se corrige sozinho, e a segunda passada não muda mais nada', () => {
+  const game = { id: '1', readAt: '2026-12-25', min: { video: 'Open GL compliant placa de vídeo', ram: '256 MB of ram', disco: '5available space GB', ssd: 'recomendado' }, rec: { video: "you'll need a screen" }, mac: true };
+  const fixed = { id: '1', readAt: '2026-12-25', min: { video: 'Placa compatível com OpenGL', ram: '256 MB de RAM', disco: '5 GB', ssd: 'recomendado' }, mac: true };
+  assert.deepEqual(refresh(game), fixed);
+  assert.deepEqual(refresh(game), fixed);
+  for (const [slug, saved] of Object.entries(read('requisitos-steam.json'))) {
+    const once = JSON.stringify(refresh(saved));
+    assert.equal(JSON.stringify(refresh(saved)), once, slug);
+  }
 });

@@ -1,7 +1,7 @@
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
 import { adultProduct } from './adulto.mjs';
-import { conditions, memberOf, offerOf, record, refreshMembers, sheetOf, showcase, stillOnSale, withCategory, withoutTwins, withStart } from './loja.mjs';
+import { conditions, includedPlans, memberOf, offerOf, record, refreshMembers, sheetOf, showcase, stillOnSale, withCategory, withoutTwins, withStart } from './loja.mjs';
 import { steam } from './steam.mjs';
 import { xbox } from './xbox.mjs';
 
@@ -50,22 +50,24 @@ const offers = showcase(available, previous.games, confirmed, checkedAt, { most:
 if (!offers) throw new Error(`Falha: a lista perdeu ofertas que ainda valem: ${name}. Os dados publicados foram preservados.`);
 if (offers.length < available.length) console.log(`${available.length - offers.length} ofertas menos procuradas ficaram fora da vitrine: ${name}.`);
 
-// Os descontos de assinante, as promoções escondidas e os jogos da própria loja são procurados no catálogo uma vez por dia. Nas
-// outras coletas, só os descontos conhecidos são relidos.
+// Os descontos de assinante, as promoções escondidas, os jogos da própria loja e as assinaturas de cada jogo são procurados no
+// catálogo uma vez por dia. Nas outras coletas, só os descontos conhecidos são relidos.
 const lastMembers = previous.members ?? { checkedAt: 0, games: [] };
-let fromCatalog;
-if (store.findMemberDeals && checkedAt - lastMembers.checkedAt > 20 * 3600000) {
-  fromCatalog = await store.findMemberDeals().then(allowed).catch(error => {
+let catalog;
+if (store.findMemberDeals && (!previous.included || checkedAt - lastMembers.checkedAt > 20 * 3600000)) {
+  catalog = await store.findMemberDeals().catch(error => {
     console.warn(`A busca dos descontos de assinante parou (${error.message}) Valem os da última leitura: ${name}.`);
   });
 }
+const fromCatalog = catalog && allowed(catalog.deals);
 
 // A lista de ofertas esconde alguns jogos. O que o catálogo mostra em promoção para todos também é oferta.
 const listedOffers = new Set(offers.map(({ id }) => id));
 offers.push(...(fromCatalog ?? []).filter(({ id, endsAt, price, regularPrice }) => endsAt && price < regularPrice && !listedOffers.has(id)));
-// A página do jogo não diz em quais assinaturas ele está. A lista do catálogo diz.
-const included = new Map((fromCatalog ?? []).map(({ id, plans }) => [id, plans]));
-for (const offer of offers) if (!offer.plans && included.get(offer.id)) offer.plans = included.get(offer.id);
+// A página do jogo não diz em quais assinaturas ele está. A lista do catálogo diz, e a de ofertas também: sem a leitura do
+// catálogo, a última só vale para quem não veio na de ofertas.
+const plansOf = catalog?.plans ?? new Map(Object.entries(previous.included ?? {}).map(([slug, plans]) => [history[slug]?.id, plans]));
+for (const offer of offers) if (!offer.plans && plansOf.has(offer.id) && (catalog || !inList.has(offer.id))) offer.plans = plansOf.get(offer.id);
 
 const inOffers = new Set(offers.map(({ id }) => id));
 const slugged = store.slugged([...offers, ...withoutTwins(fromCatalog ?? [], history).filter(({ id }) => !inOffers.has(id))], history);
@@ -73,13 +75,21 @@ const outsideOffers = slugged.slice(offers.length);
 const deals = withStart(slugged.slice(0, offers.length), previous.games, checkedAt);
 console.log(`${deals.length} promoções ativas, ${kept.length} confirmadas só na página do jogo, ${confirmed.size} de ${absent.length} jogos fora da lista relidos: ${name}.`);
 
-// As imagens de um jogo quase não mudam. Só o que ainda não tem ficha é lido.
-const missing = [...deals, ...outsideOffers].filter(({ slug }) => !sheets[slug]);
+// As imagens de um jogo quase não mudam. Só é lido o que ainda não tem ficha ou ficou sem capturas, que a loja pode ter ganhado.
+const missing = [...deals, ...outsideOffers].filter(({ slug }) => !sheets[slug]?.screenshots.length);
 const found = await store.readSheets(missing.map(({ id }) => id));
-for (const { slug, id, cover } of missing) if (found.has(id)) sheets[slug] = sheetOf(id, found.get(id), cover);
+let newSheets = 0;
+for (const { slug, id, cover } of missing) {
+  const sheet = found.has(id) && sheetOf(id, found.get(id), cover);
+  if (!sheet || (sheets[slug] && !sheet.screenshots.length)) continue;
+  sheets[slug] = sheet;
+  newSheets++;
+}
 
-const records = () => JSON.stringify(Object.values(history).map(({ id, prices }) => [id, prices.length]));
+const records = () => JSON.stringify(Object.values(history).map(({ id, category, genres, pack, prices }) => [id, category, genres, pack, prices.length]));
 const before = records();
+// O extra que entrou como jogo, antes de ir para a lista da loja, se corrige mesmo fora de promoção.
+for (const entry of Object.values(history)) if (store.extras.has(entry.id)) entry.category = 'dlc';
 record(history, [...deals, ...outsideOffers].map(deal => withCategory(deal, sheets[deal.slug])), confirmed, checkedAt);
 
 let members;
@@ -91,9 +101,12 @@ if (fromCatalog) {
   members = { ...lastMembers, games: refreshMembers(lastMembers.games, current, checkedAt) };
 }
 if (members) console.log(`${members.games.length} jogos com desconto só para assinante: ${name}.`);
+// Sem nenhuma leitura do catálogo até hoje, a chave fica de fora e a próxima coleta tenta de novo.
+const included = catalog || previous.included ? includedPlans(history, deals, previous, catalog?.plans) : undefined;
+if (included) console.log(`${Object.keys(included).length} jogos fora de promoção em alguma assinatura: ${name}.`);
 
-if (!found.size && before === records() && isDeepStrictEqual(conditions(previous.games), conditions(deals))
-  && isDeepStrictEqual(previous.members, members)) {
+if (!newSheets && before === records() && isDeepStrictEqual(conditions(previous.games), conditions(deals))
+  && isDeepStrictEqual(previous.members, members) && isDeepStrictEqual(previous.included, included)) {
   console.log(`Ofertas e preços continuam iguais: ${name}. Nenhuma alteração para publicar.`);
 } else {
   const updatedAt = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Sao_Paulo' }).format(checkedAt);
@@ -101,6 +114,7 @@ if (!found.size && before === records() && isDeepStrictEqual(conditions(previous
   await saveRecords(`fichas-${key}.json`, sheets);
   await save(`${key}.json`, `{"updatedAt":${JSON.stringify(updatedAt)},"checkedAt":${checkedAt},"games":[\n${
     lines(deals.map(deal => JSON.stringify(offerOf(deal))))}\n]${
-    members ? `,"members":{"checkedAt":${members.checkedAt},"games":[\n${lines(members.games.map(game => JSON.stringify(game)))}\n]}` : ''}}\n`);
-  console.log(`${Object.keys(history).length} jogos com preço registrado e ${found.size} fichas novas: ${name}.`);
+    members ? `,"members":{"checkedAt":${members.checkedAt},"games":[\n${lines(members.games.map(game => JSON.stringify(game)))}\n]}` : ''}${
+    included ? `,"included":{\n${lines(Object.entries(included).map(([slug, plans]) => `${JSON.stringify(slug)}:${JSON.stringify(plans)}`))}\n}` : ''}}\n`);
+  console.log(`${Object.keys(history).length} jogos com preço registrado e ${newSheets} fichas novas: ${name}.`);
 }

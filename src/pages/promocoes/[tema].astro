@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Perguntas from '../../components/Perguntas.astro';
 import Temas from '../../components/Temas.astro';
 import Vitrine from '../../components/Vitrine.astro';
@@ -23,24 +24,36 @@ const count = games.length.toLocaleString('pt-BR');
 const lowest = money.format(Math.min(...games.map(game => game.price)));
 // Um jogo de R$ 0,01 arredonda para 100%, mas não é de graça.
 const biggest = Math.min(99, Math.max(...games.map(game => game.discount)));
-const range = `a partir de ${lowest} e com até ${biggest}% de desconto.`;
-const summary = games.length > 1 ? `${count} ofertas na ${theme.store.inText}, ${range}` : 'Nenhuma promoção confirmada na última coleta. Veja as outras promoções.';
-const description = games.length > 1 ? listDescription(`${theme.title}: ${count} ofertas ${range}`, games.map(game => game.title)) : `${theme.title}. ${summary}`;
+const range = games.length === 1 ? `por ${lowest} e com ${biggest}% de desconto.` : `a partir de ${lowest} e com até ${biggest}% de desconto.`;
+const amount = `${count} ${games.length === 1 ? 'oferta' : 'ofertas'}`;
+const summary = games.length ? `${amount} na ${theme.store.inText}, ${range}` : 'Nenhuma promoção confirmada na última coleta. Veja as outras promoções.';
+const description = games.length ? listDescription(`${theme.title}: ${amount} ${range}`, games.map(game => game.title)) : `${theme.title}. ${summary}`;
+// Na eShop e no Xbox, quem quer pagar com Pix compra o cartão. A Steam aceita Pix, e o que ajuda ali é saber pôr saldo.
+const gift = { nintendo: 'Pague com Pix: gift card da eShop', xbox: 'Pague com Pix: gift card do Xbox', steam: 'Como pôr saldo na Steam com Pix' }[theme.store.key];
 ---
 <Portal base="../../" seo={{ path: theme.path, store: theme.store, title: siteTitle(theme.title), description,
   schema: [breadcrumbSchema([[theme.title, theme.path]]), listSchema(games.slice(0, pageSize))] }}>
   <Vitrine base="../../" title={theme.title} games={games} filtersFrom={all} search={theme.search} bySaving={Boolean(theme.minDiscount)} updatedAt={updatedAt[theme.store.key]}>
-    <p slot="lead" class="list-lead">{summary}</p>
-    <Fragment slot="note">{' '}<a href="../../guias/proximas-promocoes/index.html">Quando é a próxima promoção?</a>{theme.slug === 'steam' && <>{' '}<a href="../../gift-cards/steam/index.html">Como pôr saldo na Steam com Pix</a></>}</Fragment>
+    <div slot="lead" class="store-lead">
+      <p class="list-lead" data-on-sale={games.length ? '' : undefined}>{summary}</p>
+      <a href={`../../gift-cards/${theme.store.key}/index.html`}><Icon name="bag" size={17} />{gift}</a>
+    </div>
+    <Fragment slot="note">{' '}<a href="../../guias/proximas-promocoes/index.html">Quando é a próxima promoção?</a></Fragment>
   </Vitrine>
   {theme.slug === 'eshop' && <section class="frame about-store" aria-labelledby="sobre-eshop">
-    <div><h2 id="sobre-eshop">Antes de comprar na eShop</h2><a href="../../guias/nintendo-eshop/index.html">O que é a eShop e como funciona</a></div>
+    <div><h2 id="sobre-eshop">Antes de comprar na eShop</h2><p><a href="../../guias/nintendo-eshop/index.html">O que é a eShop e como funciona</a><a href="../../gift-cards/nintendo/index.html">Gift card da Nintendo</a></p></div>
     <Perguntas questions={saleQuestions} />
   </section>}
   <Temas base="../../" current={theme.path} />
 </Portal>
 <style>
+  .store-lead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-bottom: 18px; }
+  .store-lead p { margin: 0; }
+  .store-lead a { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 14px; border: 1px solid #8251bf; border-radius: 6px; background: #302044; color: #f3e9ff; font-size: 14px; font-weight: 700; }
+  .store-lead a:hover { border-color: var(--lime); color: white; }
+  .store-lead :global(.icon) { flex-shrink: 0; color: var(--lime); }
   .about-store { padding-bottom: 44px; }
+  .about-store p { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; }
   .about-store div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; margin-bottom: 16px; }
   .about-store h2 { margin: 0; font-size: clamp(28px, 3vw, 36px); }
   .about-store a { color: var(--lime); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }

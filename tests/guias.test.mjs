@@ -2,13 +2,63 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { consolePages, kebab } from '../src/lib/consoles.js';
+import { gearPages } from '../src/lib/acessorios/index.ts';
+import { devices } from '../src/lib/controles/index.ts';
+import { costToday } from '../src/lib/guias/custos.js';
 import { guides } from '../src/lib/guias/index.ts';
 
 const covers = new Set(readFileSync('src/data/capas-nintendo.txt', 'utf8').split('\n').map(line => line.split('\t')[0]));
 const xbox = JSON.parse(readFileSync('src/data/fichas-xbox.json', 'utf8'));
 const hasCover = { nintendo: slug => covers.has(slug), xbox: slug => Boolean(xbox[slug]?.cover) };
 
+const now = Date.parse('2026-12-25T12:00:00Z');
+const offer = { titulo: 'Controle', loja: 'Kabum', preco_centavos: 39900, de_fora: false, afiliado: 'https://s.shopee.com.br/abc',
+  visto_em: '2026-12-25T11:00:00+00:00', vence_em: '2026-12-26T23:00:00+00:00' };
+const cost = { name: 'Mais um controle', note: '', price: 464.07, offers: ['a', 'b'], page: '/controles/ps5/' };
+
+test('a conta do console usa a oferta mais barata do dia, com link para ela', () => {
+  const today = { pads: { controles: { a: [offer] } }, gear: { acessorios: { b: [{ ...offer, loja: 'Pichau', preco_centavos: 35000 }] } } };
+  const result = costToday(cost, today, now);
+  assert.deepEqual([result.price, result.href, result.source], [350, '/controles/ps5/#b', 'Na Pichau, pela Shopee']);
+  assert.deepEqual([result.reserve, result.until], [464.07, Date.parse(offer.vence_em)], 'quando ela vencer, volta o preço escrito');
+});
+
+test('no acessório vendido por tipo, a conta usa o mais em conta, e não o mais vendido', () => {
+  const list = [{ ...offer, preco_centavos: 5989, vendas: 20 }, { ...offer, loja: 'Outra', preco_centavos: 4490, vendas: 3 }];
+  const result = costToday(cost, { pads: {}, gear: { acessorios: { b: list } } }, now);
+  assert.deepEqual([result.price, result.source], [44.9, 'Na Outra, pela Shopee']);
+});
+
+test('sem oferta de loja no Brasil, a conta usa o preço escrito no guia', () => {
+  for (const list of [[], [{ ...offer, de_fora: true }], [{ ...offer, vence_em: '2026-12-25T11:59:00Z' }]]) {
+    const result = costToday(cost, { pads: { controles: { a: list } }, gear: {} }, now);
+    assert.deepEqual([result.price, result.until, result.href], [464.07, null, '/controles/ps5/']);
+  }
+});
+
+test('na conta, o jogo com ficha segue a promoção e depois volta ao preço cheio', () => {
+  const game = { name: 'Um lançamento', note: '', price: 299, game: 'jogo-xbox' };
+  const sale = { price: 209.3, regularPrice: 319, endsAt: '2026-12-31T00:00:00Z', discount: 34 };
+  const result = costToday(game, { pads: {}, gear: {}, game: { full: 319, sale } }, now);
+  assert.deepEqual([result.price, result.reserve, result.until, result.href], [209.3, 319, Date.parse(sale.endsAt), '/jogos/jogo-xbox/']);
+  assert.equal(costToday(game, { pads: {}, gear: {}, game: { full: 319 } }, now).price, 319);
+  assert.deepEqual([costToday(game, { pads: {}, gear: {} }, now).price, costToday(game, { pads: {}, gear: {} }, now).href], [299, null], 'sem ficha, não há link');
+});
+
+/** As chaves que cada página de controles e de acessórios mostra. */
+const shownAt = new Map([
+  ...devices.map(({ slug, originals, brands, others }) => [`/controles/${slug}/`, [...originals.pads.map(([key]) => key), ...brands.flatMap(({ levels }) => levels.flatMap(({ pads }) => pads)), ...others.pads.map(([key]) => key)]]),
+  ...gearPages.map(({ slug, groups }) => [`/acessorios/${slug}/`, groups.flatMap(({ picks }) => picks.flatMap(([keys]) => keys))]),
+]);
+
 for (const guide of guides) {
+  test(`os gastos do ${guide.name} levam a uma página que mostra o produto`, () => {
+    for (const { name, price, offers = [], page } of guide.costs) {
+      assert.ok(price > 0, name);
+      for (const key of offers) assert.ok(shownAt.get(page)?.includes(key), `${name}: ${key} não está em ${page}`);
+    }
+  });
+
   test(`a página do ${guide.name} tem tudo de que precisa para ir ao ar`, () => {
     assert.ok(consolePages.includes(guide.slug), 'o endereço é a chave das ofertas');
     assert.ok(existsSync(`src/pages/consoles/${guide.slug}.astro`));

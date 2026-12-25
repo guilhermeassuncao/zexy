@@ -39,3 +39,14 @@ test('liga a mesma edição entre as lojas, sem misturar tipos nem nomes repetid
   assert.deepEqual(others('inside-switch'), []);
   assert.deepEqual(others('inside-1-xbox'), []);
 });
+
+test('o mesmo jogo é ligado mesmo quando uma loja o chama de pacote ou de prévia', () => {
+  const others = sameGame({
+    'cuphead-xbox': { title: 'Cuphead & The Delicious Last Course', category: 'bundle' }, 'cuphead-steam': { title: 'Cuphead & The Delicious Last Course', category: 'game' },
+    'cuphead-dlc-switch': { title: 'Cuphead & The Delicious Last Course', category: 'dlc' },
+    'phasmophobia-xbox': { title: 'Phasmophobia (Prévia do Jogo)', category: 'game' }, 'phasmophobia-steam': { title: 'Phasmophobia', category: 'game' },
+    'sonic-switch-2': { title: 'Sonic Racing: CrossWorlds – Edição Nintendo Switch 2', category: 'game' }, 'sonic-steam': { title: 'Sonic Racing: CrossWorlds', category: 'game' },
+  });
+  assert.deepEqual(['cuphead-xbox', 'phasmophobia-xbox', 'sonic-switch-2'].map(others), [['cuphead-steam'], ['phasmophobia-steam'], ['sonic-steam']]);
+  assert.deepEqual(others('cuphead-dlc-switch'), []);
+});

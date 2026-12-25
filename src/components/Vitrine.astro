@@ -6,7 +6,7 @@ import OfferFilters from './OfferFilters.astro';
 import PlatformBadge from './PlatformBadge.astro';
 import { pageSize } from '../lib/busca.js';
 import { assetLink, pageLink } from '../lib/enderecos.js';
-import { chosenFilters, filterGroups } from '../lib/filtros.js';
+import { chosenFilters, filterGroups, fitsChosen, genrePlatforms } from '../lib/filtros.js';
 import { playModes } from '../lib/listas.js';
 import { categoryOptions } from '../lib/tipos.js';
 import { checkedAt, oldestUpdate, release, type ListedGame } from '../lib/vitrine';
@@ -30,13 +30,15 @@ interface Props {
 const { base = './', title, games, filtersFrom = games, search = '', source, order = 'Destaques', modes = false, size = pageSize, perStore = false, bySaving, updatedAt = oldestUpdate } = Astro.props;
 const home = base === './';
 const Title = home ? 'h2' : 'h1';
-const everyGroup = filterGroups({
-  genres: [...new Set(filtersFrom.flatMap(game => game.genres))].sort((a, b) => a.localeCompare(b, 'pt-BR')),
+const platformsOf = genrePlatforms(filtersFrom);
+const lists = {
+  genres: Object.keys(platformsOf).sort((a, b) => a.localeCompare(b, 'pt-BR')),
   plans: planOrder.filter(plan => filtersFrom.some(game => game.plans.includes(plan))),
   categories: categoryOptions(filtersFrom),
   modes: modes ? playModes : [], fullPrice: Boolean(source),
-});
-const chosen = chosenFilters(search, everyGroup);
+};
+const chosen = chosenFilters(search, filterGroups(lists));
+const everyGroup = filterGroups({ ...lists, memberOffers: filtersFrom.filter(game => game.memberOnly && fitsChosen(game, chosen)).length });
 // A lista própria de uma loja só tem os jogos dela: as outras plataformas sairiam da página, e o tipo tem uma opção só.
 const onlyStore = source ? chosen.platform?.value : undefined;
 const groups = everyGroup.map(group => group.key === 'platform' && onlyStore
@@ -48,7 +50,7 @@ const total = `${games.length.toLocaleString('pt-BR')} ${unit[games.length === 1
 const first = games.slice(0, size);
 const data = JSON.stringify({
   offers: first.map(game => ({ ...game, cover: assetLink(base, game.cover), smallCover: assetLink(base, game.smallCover) })),
-  totalOffers: games.length, checkedAt, release, root: base, source, unit, bySaving,
+  totalOffers: games.length, checkedAt, release, root: base, source, unit, bySaving, genrePlatforms: platformsOf,
   start: Object.fromEntries(Object.entries(chosen).map(([key, { value }]) => [key, value])),
 }).replace(/</g, '\\u003c');
 const everyTab = [['all', 'Todos'], ['Switch', 'Switch', 'switch'], ['Switch 2', 'Switch 2', 'switch'], ['Xbox', 'Xbox', 'xbox'], ['Steam', 'Steam', 'steam']] as const;
@@ -120,7 +122,8 @@ const tabs = !onlyStore ? everyTab : onlyStore === 'Nintendo' ? [['Nintendo', 'T
       </div>
       <button type="button" id="retry-offers" hidden>Tentar carregar a lista novamente</button>
       <div class="grid" id="grid">
-        {first.map((game, i) => <OfferCard game={game} eager={i < 4} base={base} />)}
+        {/* Na página inicial, os cartões ficam abaixo da primeira tela e atrasariam a arte do alto. */}
+        {first.map((game, i) => <OfferCard game={game} eager={!home && i < 4} base={base} />)}
       </div>
       <nav id="offer-pages" data-size={size} aria-label="Páginas da lista" hidden>
         <button type="button" id="previous-offers">Anterior</button>

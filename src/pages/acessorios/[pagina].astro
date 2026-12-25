@@ -65,7 +65,7 @@ const sources = [...new Map([...page.sources, ...groups.flatMap(({ items }) => i
     {groups.map((group, index) => <div class:list={[index % 2 ? 'faixa' : 'sem-faixa']}><section id={group.id} class="frame bloco" style={`--cor: ${colors[index]}`}>
       <h2><Icon name={group.icon} size={36} /><span>{group.title}</span></h2>
       <p class="chamada">{group.text}</p>
-      <div class="controles" data-quantos={group.items.length}>{group.items.map(({ product, offer, text }) => <Produto product={product} offer={offer} text={text} />)}</div>
+      <div class="controles" data-quantos={group.items.length}>{group.items.map(({ key, product, offer, text }) => <Produto id={key} product={product} offer={offer} text={text} />)}</div>
       {group.tip && <p class="dica"><Icon name="search" /><span set:html={group.tip} /></p>}
       {index === 0 && <p class="aviso">Preços da Shopee, sem frete. Eles mudam todo dia. Os links são de afiliado: o Zexy pode receber uma comissão, e você não paga mais por isso.</p>}
     </section></div>)}

@@ -1,3 +1,4 @@
+import { lastDay } from './agenda.js';
 import { discountOf } from './busca.js';
 import { stores } from './lojas.js';
 
@@ -15,17 +16,23 @@ const firstThatFits = (options, limit) => options.find(text => text.length <= li
  * Textos da ficha para a busca e para o link compartilhado. O preço fica fora do título,
  * porque o buscador pode demorar a ler a página de novo; na descrição ele vai com a data final.
  * @param {{ name: string, platform: string, store?: import('./lojas.js').Store, lastPrice: number,
- *   offer?: { price: number, regularPrice: number, endsAt: string }, record?: boolean, note?: string, requirements?: boolean }} game preços em reais;
+ *   offer?: { price: number, regularPrice: number, endsAt: string }, record?: boolean, note?: string, requirements?: boolean, gone?: boolean }} game preços em reais;
  *   `record` diz que a oferta é o menor preço já registrado; `note` é uma frase sobre o jogo, que entra quando cabe;
- *   `requirements` diz que a ficha mostra o que o PC precisa ter
+ *   `requirements` diz que a ficha mostra o que o PC precisa ter; `gone`, que a loja não confirma mais o jogo
  */
-export function gameSeo({ name, platform, store = stores.nintendo, lastPrice, offer, record = false, note = '', requirements = false }) {
+export function gameSeo({ name, platform, store = stores.nintendo, lastPrice, offer, record = false, note = '', requirements = false, gone = false }) {
   const title = name.replace(/\s+/g, ' ').trim();
   const full = new RegExp(`\\b${store.console}\\b`, 'i').test(title) ? title : `${title} para ${platform}`;
   const pageTitle = firstThatFits([
     ...(requirements ? [`${full}: preço, histórico e requisitos`, `${full}: preço e requisitos`] : []),
     `${full}: preço e histórico | Zexy Games`, `${full}: preço e histórico`, `${full}: preço`, full,
   ], titleLimit);
+  // O preço guardado não vale mais, e esperar uma promoção também não adianta.
+  if (gone) {
+    const start = `Não achamos ${full} à venda na ${store.inText}.`;
+    return { title: pageTitle, shareTitle: `${title}: preço e histórico`,
+      description: firstThatFits([`${start} ${note} Veja o histórico de preços e jogos parecidos.`.replace(/ {2}/g, ' '), `${start} Veja o histórico de preços.`, start], descriptionLimit) };
+  }
   if (!offer) {
     const start = `Último preço de ${full} na ${store.inText}: ${money.format(lastPrice)}.`;
     return {
@@ -41,7 +48,7 @@ export function gameSeo({ name, platform, store = stores.nintendo, lastPrice, of
   const price = money.format(offer.price);
   const discount = discountOf(offer.price, offer.regularPrice);
   const cut = discount > 0 ? `, ${discount}% de desconto` : '';
-  const start = `${full} por ${price}${cut} na ${store.local} até ${day.format(new Date(offer.endsAt))}.`;
+  const start = `${full} por ${price}${cut} na ${store.local} até ${day.format(lastDay(offer.endsAt))}.`;
   return {
     title: pageTitle, shareTitle: `${title} por ${price}${discount > 0 ? ` (−${discount}%)` : ''}`,
     description: firstThatFits([
@@ -69,10 +76,10 @@ export function priceAnswer({ name, platform, store, checkedAt, points, latest, 
     ? `O Zexy acompanha este preço desde ${day.format(Math.min(...points.map(point => point.time)))}.`
     : `O menor preço já registrado foi ${cents(low.price)}, em ${day.format(low.time)}.`;
   if (offer) {
-    const until = day.format(new Date(offer.endsAt));
+    const until = day.format(lastDay(offer.endsAt));
     return { question, record,
       now: `Está por ${money.format(offer.price)} na ${store.local} até ${until}, com ${discountOf(offer.price, offer.regularPrice)}% de desconto. Fora da promoção, custa ${money.format(offer.regularPrice)}.`,
-      ended: `A última promoção que o Zexy viu acabou em ${until}. O preço cheio era ${money.format(offer.regularPrice)}.` };
+      ended: `A última promoção que o Zexy viu valeu até ${until}. O preço cheio era ${money.format(offer.regularPrice)}.` };
   }
   return { question, record, now: latest.price < latest.regular
     ? `A última promoção que o Zexy viu na ${store.local} foi de ${cents(latest.price)}, e já acabou. O preço cheio era ${cents(latest.regular)}.`

@@ -183,7 +183,8 @@
       const deal = members.some(item => !item.hidden) ? 'members' : 'none';
       if (shop.dataset.deal !== deal) {
         shop.dataset.deal = deal;
-        shop.querySelector('.price-label').textContent = deal === 'none' ? 'Sem promoção agora' : 'Preço para todos';
+        const label = shop.querySelector('.price-label');
+        label.textContent = deal === 'none' ? label.dataset.none : 'Preço para todos';
         if (deal === 'none') {
           shop.querySelector('[data-record-low]')?.removeAttribute('hidden');
           shop.querySelector('.game-follow-panel').after(shop.querySelector('.shop-actions'));

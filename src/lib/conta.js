@@ -1,9 +1,10 @@
 import { gamePattern, platformOf } from './lojas.js';
 
+/** As páginas com a vitrine, fora a inicial. Depois do login, quem tocou em Seguir volta para a mesma lista, com os filtros. */
+export const listPath = /^\/(?:promocoes|catalogo|listas|guias\/jogos-switch-ate-50-reais)\//;
+
 export async function startAccount(url, key, botName) {
   const followIntentKey = 'zexy-seguir-apos-login';
-  // As listas com o botão de seguir. Depois do login, a pessoa volta para a mesma página da lista.
-  const listPath = /^\/(?:promocoes|catalogo|guias\/jogos-switch-ate-50-reais)\//;
   const parameters = new URLSearchParams(location.search);
   const oauthReturn = parameters.has('code');
   const authError = parameters.get('error_code') ?? parameters.get('error');

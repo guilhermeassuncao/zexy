@@ -32,6 +32,14 @@ const table: [string, ...string[]][] = [
   ['O saldo vence?', 'Não', 'Não achamos prazo', 'Não', 'Não achamos prazo'],
   ['Cartão de outro país', 'Não entra', 'Não entra', 'Não entra', 'Pode ser recusado'],
 ];
+const questions: [string, string][] = [
+  ['Dá para comprar com Pix?', 'Sim. Nas lojas que mostramos, você paga com Pix e recebe o código. A Steam aceita Pix na própria página dela.'],
+  ['Qual valor escolher?', 'Veja o preço do jogo ou da assinatura e pegue o cartão logo acima. A página de cada marca faz essa conta e mostra quanto sobra.'],
+  ['Qual comprar para dar de presente?', 'O da marca do videogame da pessoa. Cartão de uma marca não entra em outra. Se ela joga no computador, vá de Steam.'],
+  ['O gift card paga a assinatura?', 'Paga o Switch Online, o PS Plus e o Game Pass. Mas o plano família da Nintendo pede também um cartão de crédito cadastrado. A Sony e a Microsoft podem pedir uma forma de pagamento na conta.'],
+  ['Posso juntar o saldo com o cartão de crédito?', 'Sim, nas quatro lojas. O saldo entra primeiro, e a outra forma de pagamento cobre o que faltar.'],
+  ['Comprei o cartão errado. Dá para devolver?', 'Na Shopee e no Mercado Livre, não. Antes de pagar, confira a marca, o valor e se o cartão é do Brasil.'],
+];
 const checked = giftCards.map(({ checkedOn }) => checkedOn).sort()[0].split('-').reverse().join('/');
 const title = 'Gift card de jogos: valores e onde comprar | Zexy Games';
 const description = 'Gift card da Nintendo, PlayStation, Xbox e Steam: veja os valores, onde comprar, qual é o preço certo, como usar o código e como fugir dos golpes.';
@@ -83,7 +91,7 @@ const description = 'Gift card da Nintendo, PlayStation, Xbox e Steam: veja os v
     <div class="faixa"><section id="tabela" class="frame bloco" style="--cor: #ffd34a">
       <h2><Icon name="chart" size={36} /><span>Os quatro lado a lado</span></h2>
       <p class="chamada">O cartão de uma marca não serve em outra. Confira antes de comprar, principalmente se for presente.</p>
-      <div class="rolagem" tabindex="0" role="region" aria-label="Tabela que compara os quatro gift cards"><table>
+      <div class="rolagem" style={`--colunas:${giftCards.length}`} tabindex="0" role="region" aria-label="Tabela que compara os quatro gift cards"><table>
         <thead><tr><td></td>{giftCards.map(({ short }) => <th scope="col">{short}</th>)}</tr></thead>
         <tbody>{table.map(([label, ...values]) => <tr><th scope="row">{label}</th>{values.map(value => <td>{value}</td>)}</tr>)}</tbody>
       </table></div>
@@ -97,6 +105,12 @@ const description = 'Gift card da Nintendo, PlayStation, Xbox e Steam: veja os v
         <li><strong>Veja se é do Brasil</strong>O anúncio precisa dizer que o cartão é em reais. O de outro país pode não entrar na sua conta.</li>
         <li><strong>Ninguém cobra com gift card</strong>Dívida, frete, imposto ou prêmio que se paga com cartão-presente é golpe.</li>
       </ol>
+    </section>
+
+    <section id="duvidas" class="frame bloco">
+      <h2><Icon name="chat" size={36} /><span>Perguntas frequentes</span></h2>
+      <div class="perguntas">{questions.map(([question, answer]) => <details><summary>{question}<Icon name="chevron" size={16} /></summary><p>{answer}</p></details>)}</div>
+      <p class="aviso mais-caixas"><a href="/assinaturas/">Vale a pena assinar?</a><a href="/consoles/">Qual console comprar?</a><a href="/#ofertas">Jogos em promoção hoje</a></p>
     </section>
   </main>
   <Rodape base="../" />

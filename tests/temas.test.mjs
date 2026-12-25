@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
-import { chosenFilters, filterGroups } from '../src/lib/filtros.js';
-import { filterGenres, minimumGames, saleThemes, switchGuide, themeLinkGroups, themeLinks, themeOffers, themeOrder } from '../src/lib/temas.js';
+import { readGame } from '../scripts/steam.mjs';
+import { chosenFilters, filterGroups, fitsChosen, genrePlatforms } from '../src/lib/filtros.js';
+import { filterGenres, genreOfMark, genresOf, minimumGames, saleThemes, switchGuide, themeLinkGroups, themeLinks, themeOffers, themeOrder } from '../src/lib/temas.js';
 
 const history = (ending, genres) => Array.from({ length: minimumGames }, (_, i) => [`${genres.join('-')}-${i}${ending}`, { genres }]);
 const paths = themes => themes.map(theme => theme.path.slice('/promocoes/'.length, -1));
@@ -91,9 +92,57 @@ test('os primeiros cartões da página e os que o navegador monta saem na mesma 
   const source = readFileSync(new URL('../public/seguindo.js', import.meta.url), 'utf8');
   const { themeOrder: inBrowser } = runInNewContext(source + '\n({ themeOrder })');
   const game = (slug, category, price, regularPrice) => ({ slug, category, price, regularPrice });
-  const games = [game('dlc-caro', 'dlc', 10, 500), game('jogo-barato', 'game', 5, 20), game('pacote', 'bundle', 50, 100), game('jogo-caro', 'game', 100, 400)];
+  const games = [game('dlc-caro', 'dlc', 10, 390), game('jogo-barato', 'game', 5, 20), game('pacote', 'bundle', 50, 100), game('jogo-caro', 'game', 100, 400),
+    game('inventado-switch', 'game', 12, 2250), game('completa-xbox', 'game', 90, 600)];
   const order = compare => games.toSorted(compare).map(({ slug }) => slug);
-  assert.deepEqual(order(themeOrder()), ['jogo-barato', 'jogo-caro', 'dlc-caro', 'pacote']);
-  assert.deepEqual(order(themeOrder(true)), ['jogo-caro', 'jogo-barato', 'dlc-caro', 'pacote']);
+  assert.deepEqual(order(themeOrder()), ['jogo-barato', 'jogo-caro', 'inventado-switch', 'completa-xbox', 'dlc-caro', 'pacote']);
+  assert.deepEqual(order(themeOrder(true)), ['completa-xbox', 'jogo-caro', 'jogo-barato', 'dlc-caro', 'pacote', 'inventado-switch']);
   for (const bySaving of [false, true]) assert.deepEqual(order(inBrowser(bySaving)), order(themeOrder(bySaving)));
+});
+
+test('o jogo da Nintendo ganha os gêneros que a eShop não usa, e o extra e as outras lojas não mudam', () => {
+  const game = { title: 'Super Mario Odyssey', category: 'game', genres: ['Ação'] };
+  assert.deepEqual(genresOf('super-mario-odyssey-switch', game), ['Ação', 'Plataforma', 'Família']);
+  assert.deepEqual(genresOf('super-mario-odyssey-extra-switch', { ...game, category: 'dlc' }), ['Ação']);
+  assert.deepEqual(genresOf('super-mario-odyssey-xbox', game), ['Ação']);
+  assert.ok(!genresOf('inspector-gadget-mad-time-party-switch', { ...game, title: 'Inspector Gadget - MAD Time Party' }).includes('Terror'));
+  assert.deepEqual(genresOf('nome-que-nao-existe-em-lugar-nenhum-switch', { ...game, title: 'Nome que não existe em lugar nenhum' }), ['Ação']);
+  const history = JSON.parse(readFileSync(new URL('../src/data/historico.json', import.meta.url), 'utf8'));
+  const slugs = paths(saleThemes(history));
+  for (const slug of ['plataforma', 'terror', 'familia']) assert.ok(slugs.includes(slug), slug);
+  assert.equal(new Set(slugs).size, slugs.length);
+});
+
+test('cada marca dá o mesmo gênero que a coleta da Steam', () => {
+  const { nomes } = JSON.parse(readFileSync(new URL('../src/data/marcas.json', import.meta.url), 'utf8'));
+  const steam = id => readGame({ success: 1, visible: true, type: 0, appid: 1, name: 'Jogo', tagids: [Number(id)],
+    best_purchase_option: { packageid: 1, included_game_count: 1, final_price_in_cents: '100', formatted_final_price: 'R$ 1,00' } })?.genres ?? [];
+  const wanted = new Set(Object.values(genreOfMark));
+  for (const id of new Set([...Object.keys(nomes), ...Object.keys(genreOfMark)])) {
+    assert.deepEqual([genreOfMark[id]].filter(Boolean), steam(id).filter(genre => wanted.has(genre)), nomes[id] ?? id);
+  }
+});
+
+test('com uma plataforma escolhida, só aparecem os gêneros que ela tem', () => {
+  const { genreFits } = runInNewContext(readFileSync(new URL('../public/seguindo.js', import.meta.url), 'utf8') + '\n({ genreFits })');
+  const platforms = genrePlatforms([offer({ genres: ['RPG', 'Treino'] }), offer({ platform: 'Switch 2', genres: ['RPG'] }), offer({ platform: 'Xbox', genres: ['RPG', 'MOBA'] })]);
+  assert.deepEqual(platforms, { RPG: ['Switch', 'Switch 2', 'Xbox'], Treino: ['Switch'], MOBA: ['Xbox'] });
+  const shown = platform => ['', 'RPG', 'Treino', 'MOBA'].filter(genre => genreFits(platforms, { genre, platform }));
+  assert.deepEqual(shown('all'), ['', 'RPG', 'Treino', 'MOBA']);
+  assert.deepEqual(shown('Nintendo'), ['', 'RPG', 'Treino']);
+  assert.deepEqual(shown('Switch 2'), ['', 'RPG']);
+  assert.deepEqual(shown('Xbox'), ['', 'RPG', 'MOBA']);
+});
+
+test('o filtro de assinatura diz quantas ofertas são só de quem assina', () => {
+  const plan = memberOffers => filterGroups({ plans: ['EA Play'], memberOffers }).find(group => group.key === 'plan');
+  assert.deepEqual(plan(0).options[0], ['', 'Sem assinatura']);
+  assert.deepEqual([0, 1, 1159].map(count => plan(count).note), ['', 'Quem assina tem mais 1 oferta. Escolha o seu plano.', 'Quem assina tem mais 1.159 ofertas. Escolha o seu plano.']);
+});
+
+test('a conta de ofertas de assinante segue o recorte da página', () => {
+  const game = { genres: ['Luta'], price: 45, discount: 60 };
+  const fits = search => fitsChosen(game, chosenFilters(search, filterGroups({ genres: ['Luta', 'RPG'] })));
+  assert.deepEqual(['console=Xbox', 'console=Xbox&genero=Luta', 'console=Xbox&preco=50', 'console=Xbox&desconto=50'].map(fits), [true, true, true, true]);
+  assert.deepEqual(['console=Xbox&genero=RPG', 'console=Xbox&preco=20', 'console=Xbox&preco=200%2B', 'console=Xbox&desconto=75'].map(fits), [false, false, false, false]);
 });

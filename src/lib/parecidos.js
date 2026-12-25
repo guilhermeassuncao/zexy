@@ -107,8 +107,8 @@ export const suits = (from, to) => {
   if (from.age === undefined || from.age > 12) return true;
   if (marked(to.raw, sexual) && !marked(from.raw, sexual)) return false;
   if (from.age > 10) return true;
-  // Sem classificação em loja nenhuma, as marcas decidem.
-  if (to.age === undefined) return !marked(to.raw, harsh) || marked(from.raw, harsh);
+  // Sem classificação em loja nenhuma, as marcas decidem. Sem elas também, ninguém sabe o que o jogo mostra, e ele fica de fora.
+  if (to.age === undefined) return Boolean(to.raw?.length) && (!marked(to.raw, harsh) || marked(from.raw, harsh));
   return to.age < (from.age <= 6 ? 16 : 18) || (marked(from.raw, sports) && marked(to.raw, sports));
 };
 

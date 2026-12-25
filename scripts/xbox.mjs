@@ -77,10 +77,12 @@ const coverOf = (images = {}) => imageUrl((images.superHeroArt ?? images.boxArt 
 // Toda edição com um destes nomes pede o jogo, em geral com "requer o jogo base" no texto da loja: conferido nos 3.456
 // títulos do histórico em 24/12/2026. O pacote sem um nome assim é reconhecido pelo que traz dentro, em `readSheets`.
 const upgrade = /\b(?:upgrade|atualiza[cç][aã]o)\b/i;
+/** A loja cadastra como jogo este extra, que não abre sem o jogo: o Founder's Pack do Grounded 2 só traz visuais, livro de arte e trilha. */
+const extras = new Set(['9PL14MJJ8N0P']);
 
-function categoryOf({ productKind, title }) {
+function categoryOf({ productId, productKind, title }) {
   if (upgrade.test(title)) return 'upgrade';
-  if (productKind !== 'Game' || /\bpacote de expans/i.test(title)) return 'dlc';
+  if (productKind !== 'Game' || extras.has(productId) || /\bpacote de expans/i.test(title)) return 'dlc';
   return /\b(bundle|pacote|cole[cç][aã]o|collection|trilogy|trilogia)\b/i.test(title) ? 'bundle' : 'game';
 }
 
@@ -337,7 +339,7 @@ export const ownGame = ({ category, publisher }) => category === 'game' && /^(?:
  * Procura, no catálogo inteiro, os jogos que saem mais baratos para quem assina, os que estão em promoção para todos e os da
  * própria Microsoft, que podem vir sem desconto nenhum. Só os primeiros trazem algo em `offers`. A loja não tem uma lista
  * deles: em 23/12/2026, eram 151 em 14 mil jogos de console. A lista de promoções abertas existe, mas esconde algumas. Leva
- * uns 6 minutos, e por isso a coleta faz uma vez por dia.
+ * uns 6 minutos, e por isso a coleta faz uma vez por dia. Em `plans` vão as assinaturas do catálogo inteiro, pelo código.
  * Depois de `budget`, ela desiste, para o prazo da coleta não derrubar também as promoções abertas.
  */
 async function findMemberDeals({ budget = 9 * 60000, workers = 4 } = {}) {
@@ -360,7 +362,10 @@ async function findMemberDeals({ budget = 9 * 60000, workers = 4 } = {}) {
     })));
   if (read < ids.length * 0.95) throw new Error(`Só ${read} de ${ids.length} páginas do Xbox foram lidas.`);
   console.log(`${read} jogos do catálogo do Xbox conferidos para achar os descontos de assinante.`);
-  return found.flatMap(prices => [...prices]).map(([id, deal]) => ({ ...games.get(id), ...deal }));
+  return {
+    deals: found.flatMap(prices => [...prices]).map(([id, deal]) => ({ ...games.get(id), ...deal })),
+    plans: new Map([...games].flatMap(([id, { plans }]) => plans ? [[id, plans]] : [])),
+  };
 }
 
 /** Os jogos destes códigos, com o preço de agora. O que não está à venda no Brasil fica de fora. */
@@ -387,7 +392,7 @@ const slugged = (deals, history) => withSlugs(deals, history, 'xbox', ({ title }
 
 /** O que a coleta e os avisos usam desta loja. */
 export const xbox = {
-  key: 'xbox', name: 'Xbox', slugged,
+  key: 'xbox', name: 'Xbox', extras, slugged,
   async listDeals(checkedAt) {
     const products = await listProducts({ channel: dealsChannel, onPage: ({ page, found, total }) => { if (page % 40 === 0) console.log(`${found} de ${total} jogos do Xbox lidos.`); } });
     return products.map(product => readDeal(product, checkedAt)).filter(Boolean);

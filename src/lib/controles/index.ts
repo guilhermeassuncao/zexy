@@ -41,7 +41,10 @@ export const devices: Device[] = [
         name: 'GameSir', text: 'Costuma ser a mais barata. Aqui, um modelo só serve no Switch, no PC e no celular.',
         tip: 'O Nova Lite e o Nova Lite 2 <strong>não têm sensor de movimento</strong>. Se você mira mexendo o controle, vá de Super Nova ou Cyclone 2.',
         levels: [
-          { pads: ['gamesir-nova-lite'], text: 'Sem fio no Switch e no PC, por pouco dinheiro.' },
+          { pads: ['gamesir-nova-lite', 'gamesir-tegenaria-lite'], text: {
+            'gamesir-nova-lite': 'Sem fio no Switch e no PC, por pouco dinheiro.',
+            'gamesir-tegenaria-lite': 'Custa pouco, mas só funciona com cabo. Tem dois botões atrás.',
+          } },
           { pads: ['gamesir-nova-lite-2'], text: 'O Nova Lite com dois botões atrás.' },
           { pads: ['gamesir-super-nova', 'gamesir-cyclone-2'], text: 'Tem sensor de movimento, botões atrás e uma base para carregar.' },
         ],
@@ -52,6 +55,7 @@ export const devices: Device[] = [
       pads: [
         ['gamesir-cyclone-2', 'Alavanca mais precisa e sensor de movimento.'],
         ['8bitdo-sn30-pro', 'Igual ao controle do Super Nintendo, só que com alavancas. É pequeno.'],
+        ['gamesir-nova-lite', 'Sem fio e barato. Também serve no PC e no celular.'],
         ['gamesir-tegenaria-lite', 'Costuma ser o mais barato, mas só funciona com cabo.'],
         ['horipad-switch', 'Licenciado pela Nintendo. No Switch 2, fica sem o botão C.'],
         ['gulikit-es-pro', 'Alavanca mais precisa, e liga o Switch 2 de longe.'],
@@ -107,10 +111,14 @@ export const devices: Device[] = [
         ],
       },
       {
-        name: 'GameSir', text: 'Para o Xbox, procure a linha G7. Todos estes têm dois botões atrás.',
+        name: 'GameSir', text: 'Para o Xbox, procure a linha G7 ou o Kaleid Flux. Todos estes têm dois botões atrás.',
         tip: 'O <strong>G7 Pro comum</strong> só fica sem fio no PC. Para jogar sem fio no Xbox, o anúncio precisa dizer edição <strong>Wuchang</strong>, <strong>Zenless Zone Zero</strong> ou <strong>Yakuza</strong>.',
         levels: [
-          { pads: ['gamesir-g7-se', 'gamesir-g7-he'], text: 'Licenciado pela Xbox e só com cabo. Já tem dois botões atrás.' },
+          { pads: ['gamesir-g7-se', 'gamesir-g7-he', 'gamesir-kaleid-flux'], text: {
+            'gamesir-g7-se': 'Licenciado pela Xbox e só com cabo. Já tem dois botões atrás.',
+            'gamesir-g7-he': 'O G7 SE com botões de clique mais curto. Só com cabo.',
+            'gamesir-kaleid-flux': 'Transparente e com luzes coloridas. Só com cabo, com dois botões atrás.',
+          } },
           { pads: ['gamesir-g7-pro', 'gamesir-kaleid-flux'], text: 'Alavanca mais precisa e base para carregar. No Xbox, use com o cabo.' },
           { pads: ['gamesir-g7-pro-wireless'], text: 'O G7 Pro que também joga sem fio no Xbox.' },
         ],
@@ -119,7 +127,9 @@ export const devices: Device[] = [
     others: {
       text: 'Mais controles que ligam no Xbox. Todos estes são só com cabo.',
       pads: [
+        ['8bitdo-ultimate-c-xbox', 'Simples, bom como segundo controle da casa.'],
         ['8bitdo-ultimate-3c-xbox', 'Alavanca mais precisa e dois botões atrás.'],
+        ['gamesir-g7-se', 'Licenciado pela Xbox, com dois botões atrás.'],
         ['gamesir-kaleid-flux', 'Transparente e com luzes coloridas.'],
         ['gamesir-g7-he', 'O G7 SE com botões de clique mais curto.'],
       ],
@@ -213,7 +223,10 @@ export const devices: Device[] = [
         name: '8BitDo', text: 'Para o computador, a versão certa é a Wireless. Ela vem com o adaptador na caixa.',
         tip: 'O <strong>Ultimate 2C Wireless</strong> e o <strong>Ultimate 2 Wireless</strong> não funcionam no Switch nem no Xbox. Quer um só para o PC e o Switch? Vá de Pro 3.',
         levels: [
-          { pads: ['8bitdo-ultimate-2c-wireless', '8bitdo-ultimate-2c-wired'], text: 'Sem fio, com alavanca e gatilhos que não gastam por atrito.' },
+          { pads: ['8bitdo-ultimate-2c-wireless', '8bitdo-ultimate-2c-wired'], text: {
+            '8bitdo-ultimate-2c-wireless': 'Sem fio, com alavanca e gatilhos que não gastam por atrito.',
+            '8bitdo-ultimate-2c-wired': 'Só com cabo, com alavanca e gatilhos que não gastam por atrito.',
+          } },
           { pads: ['8bitdo-ultimate-2-wireless'], text: 'Alavanca mais precisa, botões atrás e base para carregar.' },
           { pads: ['8bitdo-pro-3'], text: 'O mesmo controle no PC, no Switch e no celular.' },
         ],
@@ -232,6 +245,7 @@ export const devices: Device[] = [
       text: 'Outras marcas e versões que funcionam no computador.',
       pads: [
         ['easysmx-x05-pro', 'Sem fio e barato, com adaptador na caixa.'],
+        ['8bitdo-ultimate-2c-wireless', 'O Ultimate 2C sem fio, com adaptador na caixa.'],
         ['8bitdo-ultimate-2c-wired', 'O Ultimate 2C só com cabo.'],
         ['gamesir-nova-lite', 'Sem fio e barato. Também serve no Switch.'],
         ['gamesir-cyclone-2', 'Alavanca mais precisa e sensor de movimento.'],

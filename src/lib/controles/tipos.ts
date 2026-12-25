@@ -18,8 +18,8 @@ export interface Pad {
 }
 
 export interface Level {
-  /** Os controles deste nível, em ordem de preferência: aparece o primeiro que tem oferta. */ pads: string[];
-  text: string;
+  /** Os controles deste nível, em ordem de preferência: aparece o primeiro que tem oferta. No nível mais barato, aparece o de menor preço. */ pads: string[];
+  /** Um texto só ou, quando os controles são diferentes, um para cada um. */ text: string | Record<string, string>;
 }
 
 export interface Device {

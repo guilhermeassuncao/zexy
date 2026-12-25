@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import PlatformBadge from './PlatformBadge.astro';
+import { lastDay } from '../lib/agenda.js';
 import { assetLink, pageLink } from '../lib/enderecos.js';
 import { storeOf } from '../lib/lojas.js';
 import { needsGame } from '../lib/tipos.js';
@@ -30,7 +31,7 @@ const [cover, smallCover] = game ? [game.cover, game.smallCover].map(src => asse
   <div class="card-body">
     <div class="meta">
       <span><Icon name="switch" size={15}/><Icon name="xbox" size={15}/><Icon name="steam" size={15}/><span class="console-name">{game?.platform}</span></span>
-      <span><Icon name="clock" size={13}/><time datetime={game?.endsAt || undefined}>{game && (game.endsAt ? `Até ${date.format(new Date(game.endsAt))}` : 'Sem promoção')}</time></span>
+      <span><Icon name="clock" size={13}/><time datetime={game?.endsAt || undefined}>{game && (game.endsAt ? `Até ${date.format(lastDay(game.endsAt))}` : 'Sem promoção')}</time></span>
     </div>
     <h3><a class="card-game" href={game && pageLink(base, `jogos/${game.slug}/`)}>{game?.title}</a></h3>
     <p class="fact" hidden={!game?.note}>{game?.note}</p>

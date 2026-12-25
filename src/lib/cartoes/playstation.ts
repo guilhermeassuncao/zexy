@@ -17,7 +17,7 @@ export const card = giftCard({
     title: 'Qual cartão paga o PS Plus', values: [60, 150, 360],
     text: 'O PS Plus é a assinatura para jogar online na maioria dos jogos pagos. Escolha o tempo e veja qual cartão, sozinho, paga o plano Essential.',
     plans: [{ name: 'PS Plus Essential', time: '1 mês', price: 49.9 }, { name: 'PS Plus Essential', time: '3 meses', price: 129.9 }, { name: 'PS Plus Essential', time: '12 meses', price: 359.9 }],
-    note: 'Preços publicados em maio de 2026. A Sony só mostra o preço de hoje para quem entra na conta: confira antes.', link: ['Ver jogos de PS5 em caixa', '/consoles/ps5/'],
+    note: 'Preços do PS Plus na loja oficial. Confira o preço na loja antes de pagar.', link: ['Ver jogos de PS5 em caixa', '/consoles/ps5/'],
   },
   shops: {
     text: 'Escolha o valor e a loja. O preço normal é o mesmo nas duas: o valor do cartão.',
@@ -54,7 +54,7 @@ export const card = giftCard({
   ],
   questions: [
     ['O gift card da PlayStation serve para jogo em disco?', 'Não. O saldo só compra o que é digital na PlayStation Store: jogos, expansões, moedas de jogo, pré-vendas e o PS Plus.'],
-    ['Qual cartão comprar para um ano de PS Plus?', 'O de R$ 360. Ele cobre os 12 meses do Essential, que custava R$ 359,90 em maio de 2026.'],
+    ['Qual cartão comprar para um ano de PS Plus?', 'O de R$ 360. Ele cobre os 12 meses do Essential, que custa R$ 359,90.'],
     ['Posso juntar o saldo com o cartão de crédito?', 'Sim. O saldo entra primeiro, e a outra forma de pagamento cobre o que faltar. No navegador, algumas contas já deixam escolher quanto do saldo usar.'],
     ['O saldo compra jogo para maiores de 18 anos?', 'Sim, mas a Sony pede antes uma prova de idade, uma única vez, na conta brasileira de adulto. Vale para jogos como GTA VI. Faça isso antes de comprar o cartão.'],
     ['A PlayStation Store aceita Pix?', 'Em novembro de 2026, sites de jogos mostraram o Pix aparecendo aos poucos, só no navegador. A ajuda da Sony ainda não fala nele. Se não aparecer para você, compre o cartão com Pix.'],

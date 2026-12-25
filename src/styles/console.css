@@ -102,12 +102,18 @@ html:not(.parado) #pausar .i-play, .parado #pausar .i-pause { display: none }
 /* A conta */
 #custos { --cor: #70dffd; align-items: start }
 .gasto { display: flex; align-items: center; gap: 13px; min-height: 60px; padding: 9px 0; border-bottom: 1px solid var(--rule) }
-label.gasto { cursor: pointer }
-label.gasto:hover b { color: var(--lime) }
+label.gasto, .gasto label { cursor: pointer }
+label.gasto:hover b, .gasto label:hover b { color: var(--lime) }
+.gasto label { display: flex; flex: 1; align-items: center; gap: 13px; min-width: 0 }
 .gasto input { appearance: auto; flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--lime) }
-.gasto > span { flex: 1; min-width: 0; line-height: 1.35 }
+.gasto > span:not(.valor), .gasto label > span { flex: 1; min-width: 0; line-height: 1.35 }
 .gasto small { display: block; font-size: 14px; color: var(--muted) }
-.gasto > b { white-space: nowrap }
+.gasto small:empty { display: none }
+.gasto [data-fonte] { color: #d5b2ff }
+.gasto > b, .valor { white-space: nowrap }
+.valor { display: grid; align-content: center; justify-items: end; min-height: 44px; line-height: 1.35; text-decoration: none }
+.valor span { font-size: 14px; font-weight: 700; color: var(--lime); text-decoration: underline; text-underline-offset: 3px }
+a.valor:hover b { color: var(--lime) }
 .total { margin-top: 18px; padding: 18px 20px; border: 1px solid #7b55ab; border-radius: 11px; background: linear-gradient(120deg, #36195b, #211435) }
 .total p { display: grid; grid-template-columns: 1fr auto; align-items: center; font-weight: 700; color: white }
 .total strong { grid-row: span 2; font-size: 34px; letter-spacing: -.04em; color: var(--lime) }

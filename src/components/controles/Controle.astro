@@ -16,7 +16,7 @@ const extras = [pad.back && `${pad.back} botões atrás`, pad.gyro && (pad.gyro 
 const showBrand = small && !['Nintendo', 'Sony', 'Microsoft'].includes(pad.brand);
 const art = padArt(id, pad);
 ---
-<article class:list={['card', 'controle', { pequeno: small, 'sem-oferta': !offer }]} data-vence={offer?.expiresAt}>
+<article id={id} class:list={['card', 'controle', { pequeno: small, 'sem-oferta': !offer }]} data-vence={offer?.expiresAt}>
   <div class="foto">
     {level && <span class="nivel">{level}</span>}
     {offer?.photo ? <img src={offer.photo} alt="" width="450" height="450" loading="lazy" referrerpolicy="no-referrer" /> : <img class="desenho" src={art.src} alt="" width={art.width} height={art.height} loading="lazy" />}
@@ -34,9 +34,9 @@ const art = padArt(id, pad);
     </div>
     <div class="buy">
       {offer && <div class="com-oferta">
-        <div class="prices"><strong>{money.format(offer.price)}</strong><small>na {offer.seller}{offer.abroad && ', pode vir de fora do Brasil'}</small></div>
+        <div class="prices">{offer.from && <small>A partir de</small>}<strong>{money.format(offer.price)}</strong><small>na {offer.seller}{offer.abroad && ', pode vir de fora do Brasil'}</small></div>
         <a class="primary" href={offer.url} target="_blank" rel="sponsored noopener" aria-label={`Ver o ${pad.name} na Shopee`}>Ver na Shopee <Icon name="link" size={16} /></a>
-        {offer.other && <a class="de-fora" href={offer.other.url} target="_blank" rel="sponsored noopener" data-some={offer.other.expiresAt}>De fora do Brasil: <b>{money.format(offer.other.price)}</b></a>}
+        {offer.other && <a class="de-fora" href={offer.other.url} target="_blank" rel="sponsored noopener" data-some={offer.other.expiresAt}>De fora do Brasil{offer.other.from ? ', a partir de' : ':'} <b>{money.format(offer.other.price)}</b></a>}
       </div>}
       <p class="falta" hidden={Boolean(offer)}>{pad.suggested && <strong>{money.format(pad.suggested)}<small>preço sugerido</small></strong>}Sem oferta de loja de confiança agora.</p>
     </div>

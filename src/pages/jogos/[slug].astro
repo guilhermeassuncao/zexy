@@ -20,22 +20,26 @@ import OutrasLojas from '../../components/OutrasLojas.astro';
 import Requisitos from '../../components/Requisitos.astro';
 import ValeAPena from '../../components/ValeAPena.astro';
 import JogoNecessario from '../../components/JogoNecessario.astro';
+import LinkConta from '../../components/LinkConta.astro';
 import PriceHistory from '../../components/PriceHistory.astro';
 import PhysicalOffer from '../../components/PhysicalOffer.astro';
 import Seo from '../../components/Seo.astro';
 import storeDetails from '../../data/fichas-nintendo.json';
+import guides from '../../data/consoles.json';
 import nintendoFacts from '../../data/detalhes-nintendo.json';
 import xboxFacts from '../../data/detalhes-xbox.json';
 import steamFacts from '../../data/detalhes-steam.json';
 import summaries from '../../data/resumos.json';
 import editorialData from '../../data/curadoria-jogos.json';
+import mainGames from '../../data/jogo-principal.json';
 import catalogue from '../../data/offers.json';
 import shopee from '../../data/shopee.json';
 import publicTags from '../../data/marcas.json';
 import requirements from '../../data/requisitos-steam.json';
+import { lastDay } from '../../lib/agenda.js';
 import { collections, type MemberDeal } from '../../lib/colecoes';
 import { gameKey, sameGame } from '../../lib/comparar.js';
-import { agreed, gameCards, plainKey, portugueseNote, styleLabels, type Facts } from '../../lib/detalhes.js';
+import { agreed, gameCards, plainKey, portugueseNote, styleLabels, translatedIn, type Facts } from '../../lib/detalhes.js';
 import { editions, type Edition } from '../../lib/edicoes';
 import type { GameEditorial, PriceObservation } from '../../lib/editorial';
 import { deviceOf, platformOf, shareImage, squareImage, storeOf, stores, storePicture } from '../../lib/lojas.js';
@@ -44,8 +48,8 @@ import { ageOf, commonLabel, own, similarIn, suits, usefulTags } from '../../lib
 import { requirementRows, type Requirements } from '../../lib/requisitos.js';
 import { headingName, plainName, publicOf, summaryName, worthOf, type Public } from '../../lib/vale-a-pena.js';
 import { breadcrumbSchema, gameSeo, pickHighlights, priceAnswer, productSchema } from '../../lib/seo.js';
-import { physicalOffers } from '../../lib/shopee.js';
-import { filterGenres, saleThemes } from '../../lib/temas.js';
+import { boxFinder } from '../../lib/shopee.js';
+import { filterGenres, genresOf, saleThemes } from '../../lib/temas.js';
 import { seriesOf } from '../../lib/series';
 import { getGames, getOffers } from '../../lib/vitrine';
 import { relatedGames } from '../../../scripts/relacionados.mjs';
@@ -59,6 +63,7 @@ type Sheet = { id: string; publisher?: string; released?: string; ageRating?: st
 type StoreDetails = { modes?: string[]; onlineFeatures?: string[]; portugueseBR?: boolean; switch2Compatibility?: string | null;
   players?: { system: string | null; local: string | null; online: string | null };
   /** O jogo que a pessoa precisa ter, nos conteúdos extras. */ base?: { slug: string; title: string }[] };
+/** Na Steam, o pacote com mais jogos que sai mais barato que este sozinho (scripts/steam.mjs). */
 
 export async function getStaticPaths() {
   const igdbFiles = import.meta.glob<Record<string, GameEditorial>>('../../data/igdb.local.json', { eager: true, import: 'default' });
@@ -67,6 +72,10 @@ export async function getStaticPaths() {
     ...catalogue.games.map(game => [productSlug(game), game] as const),
     ...Object.values(collections).flatMap(({ games }) => games.map(game => [game.slug, game] as const)),
   ].filter(([, game]) => Date.parse(game.endsAt) > Date.now()));
+  const boxes = boxFinder(shopee, guides, editions, Date.now());
+  // A loja do Xbox não diz qual é o jogo dos extras, e a Nintendo e a Steam às vezes esquecem. Esta lista foi conferida à mão,
+  // na página de cada extra. Sem uma página certa para apontar, a ficha só avisa que precisa do jogo.
+  const owners: Record<string, string[]> = mainGames;
   const memberDeals = new Map<string, MemberDeal>(Object.values(collections).flatMap(({ members }) => (members?.games ?? []).map(game => [game.slug, game] as const)));
   const logo = await getImage({ src: logoArt, width: 320, format: 'webp', quality: 95 });
   const covers = import.meta.glob<{ default: ImageMetadata }>('../../assets/capas/*.jpg', { eager: true });
@@ -98,7 +107,7 @@ export async function getStaticPaths() {
     if (extra?.developer && extra.developer.toLowerCase() !== fields.Editora?.toLowerCase()) Object.assign(fields, { 'Estúdio': extra.developer });
     const style = styleLabels(extra?.style);
     if (style.length) Object.assign(fields, { [storeOf(slug) === stores.xbox ? 'Recursos no console' : 'Características']: style.join(', ') });
-    return { slug, edition, extra, fields, official, preorder: releaseTime > Date.now(), offer: deal?.id === edition.id ? deal : undefined };
+    return { slug, edition, extra, fields, official, preorder: releaseTime > Date.now() ? release : undefined, offer: deal?.id === edition.id ? deal : undefined };
   });
   const offerOf = new Map(pages.map(({ slug, offer }) => [slug, offer]));
   const others = sameGame(editions);
@@ -114,10 +123,12 @@ export async function getStaticPaths() {
   // A coleta de uma loja pode parar sem que as outras parem, e por isso cada jogo é comparado só com a loja dele.
   const newestIn: Record<string, number> = {};
   for (const { slug, edition } of pages) newestIn[storeOf(slug).key] = Math.max(newestIn[storeOf(slug).key] ?? 0, edition.checkedAt);
+  // Todo jogo é conferido a cada coleta. Se a loja não confirma um há dois dias, com os outros em dia, ele saiu de venda.
+  const missing = (slug: string) => newestIn[storeOf(slug).key] - editions[slug].checkedAt > 2 * 86400_000;
   const priceNow = (slug: string) => {
-    if (newest - editions[slug].checkedAt >= 14 * 86400_000) return undefined;
-    const [, price, regularPrice] = editions[slug].prices.at(-1)!;
     const deal = offerOf.get(slug);
+    if (newest - editions[slug].checkedAt >= 14 * 86400_000 || (!deal && missing(slug))) return undefined;
+    const [, price, regularPrice] = editions[slug].prices.at(-1)!;
     // Uma promoção que venceu depois da última leitura não diz o preço de agora.
     return !deal && price < regularPrice ? undefined : { price: deal ? deal.price : price / 100, deal };
   };
@@ -180,7 +191,8 @@ export async function getStaticPaths() {
   }));
   return pages.map(({ slug, edition, extra, fields, official, preorder, offer }) => {
     const platform = platformOf(slug);
-    const genres = filterGenres(edition.genres ?? []);
+    const listed = genresOf(slug, edition);
+    const genres = filterGenres(listed);
     const isGame = ['game', 'bundle'].includes(edition.category);
     // São oito ou quatro, para a última linha ficar cheia. Com menos, e nos conteúdos extras, entram as promoções do mesmo gênero.
     const close = isGame ? similarTo(slug) : [];
@@ -193,17 +205,19 @@ export async function getStaticPaths() {
     const steam = storeOf(slug) === stores.steam;
     const mainArt = steam ? edition.cover || art : art;
     const details = edition.details as StoreDetails | undefined;
+    const owned = official?.base?.length ? official.base : (owners[slug] ?? []).filter(other => editions[other]).map(other => ({ slug: other, title: editions[other].title }));
     return {
     params: { slug },
     props: {
-      edition, extra: agreed(extra && played?.confere && played.analises >= 50 ? { ...extra, rating: { percent: played.gostaram, count: played.analises, pc: true } } : extra,
+      edition, extra: translatedIn(agreed(extra && played?.confere && played.analises >= 50 ? { ...extra, rating: { percent: played.gostaram, count: played.analises, pc: true } } : extra,
         [...others(slug), ...plainEditions(slug)].map(other => known[other])),
+        others(slug).filter(other => storeOf(other) !== storeOf(slug)).map(other => ({ store: storeOf(other), facts: known[other] }))),
       worth: isGame ? worthOf(edition.title, slug) : undefined,
       needs: needs?.id === edition.id && requirementRows(needs).length ? needs : undefined,
       // O resumo conta o que é o jogo, e um conteúdo extra com o mesmo nome é outra coisa. O pacote só acha texto quando o
       // nome dele é o de uma edição do jogo ou quando tem um texto próprio.
       summary: ['game', 'bundle'].includes(edition.category) ? own(texts, summaryName(edition.title, slug)) : undefined,
-      themes: themes.filter(theme => theme.genre && theme.store === storeOf(slug) && edition.genres?.includes(theme.genre)),
+      themes: themes.filter(theme => theme.genre && theme.store === storeOf(slug) && listed.includes(theme.genre)),
       elsewhere: elsewhere(slug),
       otherEditions: isGame ? otherEditions(slug) : [],
       // Boa parte dos conteúdos extras vem sem gênero. Nesse caso entram os destaques do console.
@@ -213,13 +227,19 @@ export async function getStaticPaths() {
       screenshots: official?.screenshots ?? [],
       offer,
       preorder,
-      base: needed(official?.base ?? []),
+      base: needed(owned),
+      // O pacote que traz extras de dois jogos. Nos outros com mais de um, qualquer um deles serve.
+      forAll: !official?.base?.length && owned.length > 1,
+      physical: boxes.ofPage(slug),
+      // A loja do Xbox diz as assinaturas de cada jogo em uma leitura à parte, uma vez por dia. Com oferta, elas vêm nela.
+      included: collections.xbox.included?.[slug],
       members: memberDeals.get(slug)?.id === edition.id ? memberDeals.get(slug)!.offers : [],
       igdb: igdb[slug]?.id === edition.id ? igdb[slug] : undefined,
       facts: Object.entries(fields).flatMap(([label, value]) => value ? [{ label, value }] : []),
       cover: coverPaths.get(edition.id) || (storeOf(slug) !== stores.nintendo && mainArt ? storePicture(mainArt, 960) : mainArt),
       largeCover: steam && art !== mainArt ? art : null,
       newestCheck: newestIn[storeOf(slug).key],
+      missing: missing(slug),
       details: { players: official?.players, portugueseBR: official?.portugueseBR, switch2Compatibility: official?.switch2Compatibility,
         modes: official?.modes?.length ? official.modes : details?.modes,
         onlineFeatures: official?.onlineFeatures?.length ? official.onlineFeatures : details?.onlineFeatures },
@@ -229,9 +249,8 @@ export async function getStaticPaths() {
   }; });
 }
 
-const { edition, base, extra, worth, needs, summary, facts, details, cover, largeCover, newestCheck, picture, screenshots, logo, igdb, offer, preorder, themes, similar, alikeBy, elsewhere, otherEditions, members } = Astro.props;
+const { edition, base, forAll, physical, included, extra, worth, needs, summary, facts, details, cover, largeCover, newestCheck, missing, picture, screenshots, logo, igdb, offer, preorder, themes, similar, alikeBy, elsewhere, otherEditions, members } = Astro.props;
 const { slug } = Astro.params;
-const physical = physicalOffers((shopee.ofertas as Record<string, unknown>)[slug!], Date.now());
 const shop = storeOf(slug!);
 const platform = platformOf(slug!);
 const consoleName = deviceOf(slug!);
@@ -254,9 +273,12 @@ const comparison = offer && compareOfferPrice(timeline, activePrice, Date.parse(
 const badge = comparison?.kind === 'new-low' ? 'Menor preço histórico'
   : comparison?.kind === 'back-to-low' ? 'De volta ao menor preço' : null;
 const previousPrice = comparison?.point;
-const plans = offer?.plans ?? [];
+const plans = offer?.plans ?? included ?? [];
 const memberPrices = members.filter(({ price, endsAt }) => Math.round(price * 100) < activePrice && (!endsAt || Date.parse(endsAt) > Date.now()));
 const deal = offer ? 'sale' : memberPrices.length ? 'members' : 'none';
+const gone = deal === 'none' && missing;
+const { pack } = edition;
+const cheaperPack = pack && !gone && Math.round(pack.price * 100) < activePrice && (!pack.endsAt || Date.parse(pack.endsAt) > Date.now()) ? pack : undefined;
 const anyOf = new Intl.ListFormat('pt-BR', { type: 'disjunction' });
 const discount = offer ? discountOf(offer.price, offer.regularPrice) : 0;
 const product = shop.key === 'nintendo' ? `${store}${slug}/` : collections[shop.key].url(edition.id);
@@ -265,7 +287,7 @@ const displayName = edition.title.replace(/: ([AaOo]) /, ': $1\u00a0');
 // No resultado da busca e no link compartilhado não há etiqueta. O nome é que diz.
 const name = edition.category === 'dlc' && !/\bDLC\b/i.test(edition.title) ? `${edition.title} (DLC)` : edition.title;
 const seoGame = { name, platform: shop === stores.nintendo ? platform : shop.console, store: shop, offer };
-const seo = gameSeo({ ...seoGame, lastPrice: latest[1] / 100, record: comparison?.kind === 'new-low', note: portugueseNote(extra), requirements: Boolean(needs) });
+const seo = gameSeo({ ...seoGame, lastPrice: latest[1] / 100, record: comparison?.kind === 'new-low', note: portugueseNote(extra), requirements: Boolean(needs), gone });
 const about = (entry?.id === edition.id && entry.summary) || summary;
 // Antes do lançamento, a loja informa o tamanho de um arquivo provisório.
 const cards = gameCards(edition.category, preorder && extra ? { ...extra, size: undefined } : extra, shop, consoleName);
@@ -281,9 +303,9 @@ const heading = headingName(edition.title, slug);
 const similarTitle = alikeBy === 'close' ? heading ? `Jogos parecidos com ${heading}` : 'Jogos parecidos' : theme ? 'Parecidos em promoção' : `Mais promoções de ${platform}`;
 const series = seriesOf.get(slug!);
 const schema = [
-  productSchema({ id: edition.id, slug: slug!, name: edition.title, description: about ?? seo.description, image: picture, square, publisher: edition.publisher,
+  gone ? null : productSchema({ id: edition.id, slug: slug!, name: edition.title, description: about ?? seo.description, image: picture, square, publisher: edition.publisher,
     genres: edition.genres, store: product, seller: shop.name, lastPrice: latest[1] / 100, lastRegular: latest[2] / 100, offer,
-    checkedAt: edition.checkedAt, newestCheck, preorder }),
+    checkedAt: edition.checkedAt, newestCheck, preorder: Boolean(preorder) }),
   breadcrumbSchema([...(themes[0] ? [[themes[0].title, themes[0].path] as [string, string]] : []), [edition.title, `/jogos/${slug}/`]]),
 ];
 // Sem a conta ligada na publicação, os avisos não existem e o painel nem aparece.
@@ -322,6 +344,7 @@ const gameScript = `../../${versioned('jogo.js')}`;
           {alikeBy === 'close' && <a href="#outros-jogos">Parecidos</a>}
         </nav>
         <a class="back-offers" href="../../index.html#ofertas"><Icon name="down" size={14}/> Voltar às ofertas</a>
+        <LinkConta base="../../" />
       </div>
     </header>
     <Menu base="../../" />
@@ -344,11 +367,11 @@ const gameScript = `../../${versioned('jogo.js')}`;
                 <b><Icon name="bag" size={19} /> {shop.name}</b>
                 {offer && <span class="offer-deadline" data-active-deal><Icon name="clock" size={14} />Até <time datetime={offer.endsAt}>{preciseDate.format(new Date(offer.endsAt))}</time></span>}
               </div>
-              {needsGame[edition.category] && <JogoNecessario games={base} />}
-              <small class="price-label">{{ sale: 'Preço em oferta', members: 'Preço para todos', none: preorder ? 'Em pré-venda' : 'Sem promoção agora' }[deal]}</small>
+              {needsGame[edition.category] && <JogoNecessario games={base} all={forAll} />}
+              <small class="price-label" data-none={preorder ? 'Em pré-venda' : 'Sem promoção agora'}>{{ sale: preorder ? 'Pré-venda em oferta' : 'Preço em oferta', members: 'Preço para todos', none: gone ? `Preço na ${shop.link}` : preorder ? 'Em pré-venda' : 'Sem promoção agora' }[deal]}</small>
               <div class="offer-value">
                 <div class="offer-amounts">
-                  <strong data-ended-text={offer && money.format(fullPrice / 100)}>{money.format(activePrice / 100)}</strong>
+                  <strong style={gone && 'text-wrap: balance'} data-ended-text={offer && money.format(fullPrice / 100)}>{gone ? 'Não achamos à venda nesta loja' : money.format(activePrice / 100)}</strong>
                   {offer && <s data-active-deal>{money.format(offer.regularPrice)}</s>}
                 </div>
                 {offer && <div class="offer-badges" data-active-deal>
@@ -356,7 +379,11 @@ const gameScript = `../../${versioned('jogo.js')}`;
                   {badge && <a class:list={['offer-history-badge', comparison?.kind]} href="#historico">{badge}</a>}
                 </div>}
               </div>
-              {lowest.price < fullPrice && <p class="deal-comparison" data-record-low hidden={deal !== 'none'}>
+              {gone && <p class="deal-comparison">
+                Custava <strong>{money.format(latest[1] / 100)}</strong> na última vez em que apareceu, em <time datetime={new Date(edition.checkedAt).toISOString()}>{shortDate.format(edition.checkedAt)}</time>.
+              </p>}
+              {preorder && <p class="deal-comparison">Sai em <strong><time datetime={preorder}>{preorder.split('-').reverse().join('/')}</time></strong></p>}
+              {lowest.price < fullPrice && !gone && <p class="deal-comparison" data-record-low hidden={deal !== 'none'}>
                 Menor preço já registrado: <strong>{money.format(lowest.price / 100)}</strong>{' em '}
                 <time datetime={lowest.reference?.date ?? new Date(lowest.time).toISOString()}>{shortDate.format(lowest.time)}</time>
               </p>}
@@ -365,11 +392,15 @@ const gameScript = `../../${versioned('jogo.js')}`;
                 <strong>{money.format(previousPrice.price / 100)}</strong>{' em '}
                 <time datetime={previousPrice.reference?.date ?? new Date(previousPrice.time).toISOString()}>{shortDate.format(previousPrice.time)}</time>.
               </p>}
-              {plans.length > 0 && <p class="plan-note" data-active-deal>Já incluído para quem assina <strong>{anyOf.format(plans)}</strong>.</p>}
+              {cheaperPack && <p class="deal-comparison">
+                Sai mais barato em pacote: <a class="detail-source" href={cheaperPack.url} target="_blank" rel="noopener noreferrer">{cheaperPack.title}</a>{' por '}
+                <strong>{money.format(cheaperPack.price)}</strong>{cheaperPack.endsAt && <>, até <time datetime={cheaperPack.endsAt}>{shortDate.format(lastDay(cheaperPack.endsAt))}</time></>}.
+              </p>}
+              {plans.length > 0 && <p class="plan-note" data-active-deal={included ? undefined : ''}>Já incluído para quem assina <strong>{anyOf.format(plans)}</strong>.</p>}
               {memberPrices.map(({ plans, price, endsAt }) => <div class="member-price" data-member-end={endsAt && Date.parse(endsAt)}>
                 <small>Preço para quem assina</small>
                 <p><strong>{money.format(price)}</strong><span class="offer-discount" data-ended-text={offer && `−${discountOf(price * 100, fullPrice)}%`}>−{discountOf(price * 100, activePrice)}%</span></p>
-                <p>{anyOf.format(plans)}{endsAt && <>, até <time datetime={endsAt}>{shortDate.format(new Date(endsAt))}</time></>}</p>
+                <p>{anyOf.format(plans)}{endsAt && <>, até <time datetime={endsAt}>{shortDate.format(lastDay(endsAt))}</time></>}</p>
               </div>)}
               {corrections.length > 0 && <a class="detail-source deal-correction" href="#price-corrections">O preço de {money.format(corrections[0].price / 100)} foi corrigido pela editora</a>}
               {(() => {

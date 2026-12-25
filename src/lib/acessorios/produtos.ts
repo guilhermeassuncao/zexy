@@ -66,6 +66,7 @@ export const products: Record<string, Product> = {
   'microsd-express-samsung-256': { name: 'microSD Express Samsung, 256 GB', art: 'memoria', tb: .256, facts: [['No Switch 2', 'Guarda e roda jogos'], ['No Switch 1', 'Serve, na velocidade comum']], source: ['Nintendo: microSD Express', `${nintendo}68218`] },
   'microsd-express-sandisk-256': { name: 'microSD Express SanDisk, 256 GB', art: 'memoria', tb: .256, facts: [['No Switch 2', 'Guarda e roda jogos'], ['No Switch 1', 'Serve, na velocidade comum']], source: ['Nintendo: microSD Express', `${nintendo}68218`] },
   'microsd-express-512': { name: 'microSD Express, 512 GB', art: 'memoria', tb: .512, facts: [['No Switch 2', 'Guarda e roda jogos'], ['No Switch 1', 'Serve, na velocidade comum']], source: ['Nintendo: microSD Express', `${nintendo}68218`] },
+  'microsd-128': { name: 'microSD comum, 128 GB', art: 'memoria', tb: .128, facts: [['No Switch 1', 'Guarda e roda jogos'], ['No Switch 2', 'Não roda jogo']], source: ['Nintendo: microSD no Switch', `${nintendo}22481`] },
   'microsd-256': { name: 'microSD comum, 256 GB', art: 'memoria', tb: .256, facts: [['No Switch 1', 'Guarda e roda jogos'], ['No Switch 2', 'Não roda jogo']], source: ['Nintendo: microSD no Switch', `${nintendo}22481`] },
   'switch-2-pelicula': { name: 'Película de vidro', art: 'estojo', facts: [['Serve em', 'Switch 2, tela de 7,9"'], ['Filme de fábrica', 'Não tire']] },
   'switch-2-estojo': { name: 'Estojo de viagem', art: 'estojo', facts: [['Serve em', 'Switch 2'], ['Marca', 'Varia conforme a loja']] },

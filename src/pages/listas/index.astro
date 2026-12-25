@@ -4,7 +4,7 @@ import Listas from '../../components/Listas.astro';
 import Guia from '../../layouts/Guia.astro';
 import { oldestUpdate } from '../../lib/vitrine';
 ---
-<Guia wide base="../" path="/listas/" kicker="Para escolher o próximo jogo" title="Listas de jogos: coop, dublados, melhores e séries" updatedAt={oldestUpdate} heading="Listas de jogos"
+<Guia base="../" path="/listas/" kicker="Para escolher o próximo jogo" title="Listas de jogos: coop, dublados, melhores e séries" updatedAt={oldestUpdate} heading="Listas de jogos"
   description="Listas para escolher o próximo jogo de Switch, Xbox ou PC: coop, dublados, em português, os melhores e as séries, de GTA e God of War a Zelda e Mario.">
   <p class="intro">Não sabe o que jogar agora? Escolha por onde quer procurar. Toda lista mostra o preço de hoje em reais e o que está em promoção.</p>
   <Listas base="../" only="listas" />

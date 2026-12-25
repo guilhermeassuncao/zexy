@@ -1,4 +1,4 @@
-import { gameKey } from './comparar.js';
+import { gameKey, matchKey } from './comparar.js';
 import { stores } from './lojas.js';
 
 // As perguntas de quem está para comprar, respondidas com o que a página da loja informa.
@@ -9,7 +9,8 @@ import { stores } from './lojas.js';
  * `same`, `near` e `online` são quantos jogam no mesmo aparelho, com outro console por perto e pela internet; `true` é sem o número.
  * @typedef {{ id: string, readAt: string, portuguese?: boolean | string[], european?: boolean, alone?: boolean, corrected?: boolean, same?: number | boolean,
  *   near?: number | boolean, online?: number | boolean, group?: boolean, coop?: string[], coopSame?: number, cross?: boolean, developer?: string, size?: number, style?: string[],
- *   deck?: string, rating?: { score?: number, percent?: number, count: number, pc?: boolean }, square?: string }} Facts
+ *   deck?: string, rating?: { score?: number, percent?: number, count: number, pc?: boolean }, square?: string, translated?: string }} Facts
+ *   `translated` é a outra loja que lista o português do mesmo jogo, quando esta não lista;
  *   `rating.pc` diz que a nota é a da versão de PC, na Steam: a Nintendo não publica avaliações
  * @typedef {{ icon: 'chat' | 'pad' | 'bag' | 'star' | 'steam', question: string, answer: string, note?: string }} Card
  */
@@ -36,12 +37,14 @@ export function countLabel(count) {
 }
 
 /** @param {Facts} facts @param {import('./lojas.js').Store} store @returns {Card | null} */
-function portugueseCard({ portuguese, european }, store) {
+function portugueseCard({ portuguese, european, translated }, store) {
   if (portuguese === undefined) return null;
   const card = { icon: /** @type {const} */ ('chat'), question: 'Tem português?' };
   if (portuguese === true) return { ...card, answer: 'Sim, do Brasil', note: `Informado pela ${store.link}.` };
   // A eShop escreve só "Português". Se é o do Brasil ou o de Portugal, ela não diz.
   if (european && store === stores.nintendo) return { ...card, answer: 'Sim', note: `A ${store.link} informa português, sem dizer se é o do Brasil.` };
+  // O jogo costuma ser o mesmo nas duas lojas, e a falta pode ser só do cadastro. A ficha não afirma nem que tem nem que não tem.
+  if (translated) return { ...card, answer: 'A loja não informa', note: `Na ${translated}, o mesmo jogo tem português do Brasil.` };
   if (!portuguese) return european ? { ...card, answer: 'Só o de Portugal', note: `A ${store.link} não lista o português do Brasil.` }
     : { ...card, answer: 'Não', note: `A ${store.link} não lista o português entre os idiomas.` };
   const [voice, text] = [portuguese.includes('voz'), portuguese.filter(part => part !== 'voz')];
@@ -71,8 +74,10 @@ function playersCard({ alone, corrected, same, near, online, group, coop = [], c
   const extras = [coop.length && 'Tem modo cooperativo.', cross && 'Joga com quem está em outra plataforma.'].filter(Boolean);
   if (!places.length) return !group ? null
     : { ...card, answer: 'Sim', note: [`A ${store.link} não diz se é pela internet ou ${device}.`, ...extras].join(' ') };
-  return { ...card, answer: same ? 'Sim, até no sofá' : near && !online ? 'Sim, por perto' : 'Sim, pela internet',
-    note: [`${capital(list.format(places))}.`, ...extras].join(' ') };
+  const answer = same ? 'Sim, até no sofá' : near && !online ? 'Sim, por perto' : 'Sim, pela internet';
+  // Sem o número, "Pela internet." só repetiria a resposta.
+  const repeated = !same && !near && online === true;
+  return { ...card, answer, note: repeated ? extras.join(' ') || `A ${store.link} não diz quantos jogam.` : [`${capital(list.format(places))}.`, ...extras].join(' ') };
 }
 
 /** @param {Facts} facts @param {import('./lojas.js').Store} store @returns {Card | null} */
@@ -106,6 +111,19 @@ const factCards = (facts, store, device) => [portugueseCard(facts, store), playe
 export const agreed = (facts, elsewhere) => facts?.alone && elsewhere.some(other => other?.same || other?.near || other?.online || other?.group || other?.cross)
   ? { ...facts, alone: undefined } : facts;
 
+/** Se dá para ler o jogo em português do Brasil: a loja diz que tem, ou lista mais que a voz. @param {Facts | undefined} facts */
+const readable = facts => Boolean(facts?.portuguese && (facts.portuguese === true || facts.portuguese.some(part => part !== 'voz')));
+
+/**
+ * A loja lista os idiomas sem o português, e outra diz que o mesmo jogo tem: guarda o nome dela, para a ficha não dizer só "Não".
+ * @param {Facts | undefined} facts @param {{ store: import('./lojas.js').Store, facts?: Facts }[]} elsewhere @returns {Facts | undefined}
+ */
+export function translatedIn(facts, elsewhere) {
+  if (facts?.portuguese !== false || facts.european) return facts;
+  const found = elsewhere.find(other => readable(other.facts));
+  return found ? { ...facts, translated: found.store.link } : facts;
+}
+
 /** O jogo comum de uma edição maior: "Rogue Trader - Deluxe Edition" vira "rogue trader". Sem edição no nome, null. @param {string} title */
 export function plainKey(title) {
   const key = gameKey(title);
@@ -124,11 +142,13 @@ export function gameCards(category, facts, store, device) {
 }
 
 /** A frase curta que entra na descrição da busca. @param {Facts | undefined} facts */
-export const portugueseNote = facts => facts?.portuguese && (facts.portuguese === true || facts.portuguese.some(part => part !== 'voz')) ? 'Tem português do Brasil.' : '';
+export const portugueseNote = facts => readable(facts) ? 'Tem português do Brasil.' : '';
 
 // Marcas da Steam que repetem outro campo da ficha ou não dizem nada do jogo.
 const vague = new Set(['Indie', 'Um Jogador', 'Multijogador', 'Cooperativo', 'Cooperativo On-line', 'Campanha Cooperativa', 'Local para 4 Jogadores', 'Ação / Aventura', 'Cooperativo Local', 'Multijogador Local', '2D', '3D', 'Casual', 'Ação', 'Aventura', 'RPG',
-  'Estratégia', 'Simulação', 'Corrida', 'Esportes', 'Gratuito para Jogar', 'Acesso Antecipado', 'Multijogador Massivo', 'Suporte a Controle', 'Controle']);
+  'Estratégia', 'Simulação', 'Corrida', 'Esportes', 'Gratuito para Jogar', 'Acesso Antecipado', 'Multijogador Massivo', 'Suporte a Controle', 'Controle',
+  // Dizem o que há no jogo, e não como ele é. Saem também em jogos famosos, como Baldur's Gate 3.
+  'Conteúdo Sexual', 'Nudez', 'Hentai', 'NSFW']);
 /** @param {string[]} [style] */
 export const styleLabels = style => (style ?? []).filter(label => !vague.has(label)).slice(0, 6);
 
@@ -136,5 +156,5 @@ export const styleLabels = style => (style ?? []).filter(label => !vague.has(lab
 const editionName = /\b(?:the )?(?:(?:standard|digital|deluxe|ultimate|gold|complete|definitive|premium|launch|legendary|enhanced|anniversary|special) )+(?:edition|version)\b/g;
 const editionWords = /\b(?:standard|digital|deluxe|ultimate|gold|enhanced|game of the year|goty|padrao|definitiva|completa|ouro|especial|lancamento)\b/g;
 /** O jogo, sem a edição: a "Edição Deluxe" conta a mesma história da comum. @param {string} title */
-export const summaryKey = title => gameKey(title).replace(editionName, ' ').replace(editionWords, ' ')
+export const summaryKey = title => matchKey(title).replace(editionName, ' ').replace(editionWords, ' ')
   .replace(/\b(?:edition|edicao|version|versao)\b(?: d[eo]\b)?/g, ' ').replace(/\s+/g, ' ').trim().replace(/^d[aeo] /, '');

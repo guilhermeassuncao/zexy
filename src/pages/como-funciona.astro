@@ -1,21 +1,27 @@
 ---
 import Rodape from '../components/Rodape.astro';
 import { versioned } from '../lib/versao.js';
-import { getImage } from 'astro:assets';
 import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
 import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
-import brand from '../assets/zexy-games-pixel-v2.png';
 import Icones from '../components/Icones.astro';
 import Conta from '../components/Conta.astro';
 import Icon from '../components/Icon.astro';
-import Menu from '../components/Menu.astro';
+import Perguntas from '../components/Perguntas.astro';
 import Seo from '../components/Seo.astro';
+import Topo from '../components/Topo.astro';
 
-const logo = await getImage({ src: brand, width: 450, format: 'webp' });
 const steps = [
-  { title: 'Siga um jogo', text: 'Busque um jogo e toque em Seguir jogo, mesmo que ele esteja a preço cheio.' },
+  { title: 'Siga um jogo', text: 'Entre com Google e toque em Seguir no cartão ou na página do jogo, mesmo que ele esteja a preço cheio.' },
   { title: 'Conecte o Telegram', text: 'Abra o bot do Zexy e toque em Iniciar. Esse vínculo vale para todos os jogos que você segue.' },
   { title: 'Receba o aviso', text: 'O bot manda uma mensagem privada com o preço e o link da loja, uma vez por promoção. Para parar, envie /stop ao bot.' },
+];
+const about = [
+  { icon: 'bag' as const, question: 'De onde vêm os preços?', answer: 'Das próprias lojas',
+    note: 'Os jogos digitais vêm da Nintendo eShop, da loja Xbox e da Steam, sempre com o preço do Brasil. O preço de jogo em caixa, console, controle e acessório vem da Shopee.' },
+  { icon: 'clock' as const, question: 'Quando os preços são conferidos?', answer: 'Quatro vezes por dia',
+    note: 'É assim com a eShop, a loja Xbox e a Steam. As ofertas da Shopee são procuradas uma vez por dia. Confira o valor na loja antes de pagar.' },
+  { icon: 'heart' as const, question: 'Como o Zexy ganha dinheiro?', answer: 'Com comissão',
+    note: 'Os links da Shopee e do Mercado Livre são de afiliado. Se você comprar por eles, o Zexy pode receber uma comissão, e você não paga mais por isso.' },
 ];
 ---
 <!doctype html>
@@ -35,13 +41,7 @@ const steps = [
   </head>
   <body class="guide-page">
     <a class="skip" href="#alerts-guide">Ir para o conteúdo</a>
-    <header>
-      <div class="top frame">
-        <a href="/" aria-label="Início do Zexy Games"><img class="logo" src={logo.src} alt="Zexy Games" width="150" height="50" /></a>
-        <a href="/#ofertas" class="guide-back" data-guide-return>Voltar às ofertas</a>
-      </div>
-    </header>
-    <Menu base="/" />
+    <Topo><a href="/#ofertas" data-guide-return>Voltar às ofertas</a></Topo>
     <main class="frame" id="alerts-guide">
       <section class="guide-intro" aria-labelledby="guide-title">
         <div class="guide-heading">
@@ -70,14 +70,17 @@ const steps = [
         <Conta inline showTrigger={false} />
         <a class="guide-back" href="/#ofertas" data-guide-return>Continuar para as ofertas</a>
       </div>
+      <section class="guide-about" aria-labelledby="sobre-o-zexy">
+        <h2 id="sobre-o-zexy">Como o Zexy funciona</h2>
+        <Perguntas questions={about} columns={3} />
+        <a class="guide-back" href="/privacidade/">Privacidade, afiliados e contato</a>
+      </section>
     </main>
     <Rodape base="/" />
   </body>
 </html>
 <style>
   .guide-page { min-height: 100vh; background: radial-gradient(ellipse at 75% 24%, #291445 0%, #100b1d 53%); }
-  .guide-page .top { min-height: 68px; gap: 12px; }
-  .guide-page .logo { width: min(142px, 38vw); }
   .guide-page main { max-width: 1090px; padding-block: clamp(28px, 5vw, 65px) 54px; }
   .guide-intro { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-areas: "heading motion" "steps motion"; grid-template-rows: auto 1fr; column-gap: clamp(22px, 5vw, 65px); row-gap: 12px; align-items: start; }
   .guide-heading { grid-area: heading; padding-top: clamp(0px, 3vw, 40px); }
@@ -96,7 +99,9 @@ const steps = [
   .guide-setup { margin: clamp(24px, 5vw, 48px) 0 0; scroll-margin-top: 84px; }
   .guide-back { display: inline-flex; align-items: center; min-height: 44px; color: #ead6ff; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
   .guide-setup > .guide-back { margin-top: 9px; }
-  .guide-page footer .frame { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .guide-about { margin-top: clamp(30px, 5vw, 56px); }
+  .guide-about h2 { margin: 0 0 18px; font-size: clamp(32px, 4vw, 42px); }
+  .guide-about > .guide-back { margin-top: 12px; }
   @media (max-width: 760px) {
     .guide-intro { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "heading" "motion" "steps"; }
     .guide-heading h1 { font-size: clamp(43px, 10vw, 59px); }

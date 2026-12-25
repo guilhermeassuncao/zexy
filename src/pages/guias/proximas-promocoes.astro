@@ -1,49 +1,203 @@
 ---
+import gift from '../../assets/cartoes/sacola.webp';
+import nintendoArt from '../../assets/cartoes/cartao-nintendo.webp';
+import steamArt from '../../assets/cartoes/cartao-steam.webp';
+import xboxArt from '../../assets/cartoes/cartao-xbox.webp';
+import nintendoScene from '../../assets/cartoes/cenario-nintendo.webp';
+import steamScene from '../../assets/cartoes/cenario-steam.webp';
+import Icon from '../../components/Icon.astro';
+import ListaPromocoes from '../../components/ListaPromocoes.astro';
+import Perguntas from '../../components/Perguntas.astro';
 import Guia from '../../layouts/Guia.astro';
-import { agendaCheckedAt, busiestEnd, eshopCalendar, steamAgenda, steamDates } from '../../lib/agenda.js';
+import { agendaCheckedAt, busiestEnd, eshopCalendar, eshopCheckedAt, lastDay, steamAgenda, steamDates } from '../../lib/agenda.js';
+import { summaryKey } from '../../lib/detalhes.js';
+import { assetLink } from '../../lib/enderecos.js';
 import { stores } from '../../lib/lojas.js';
 import { getOffers, oldestUpdate } from '../../lib/vitrine';
 
+const base = '../../';
 const day = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' });
-const long = (value: string) => day.format(new Date(`${value}T00:00:00Z`));
+const monthName = new Intl.DateTimeFormat('pt-BR', { month: 'long', timeZone: 'UTC' });
+const at = (value: string) => new Date(`${value}T00:00:00Z`);
+const long = (value: string) => day.format(at(value));
 const short = (value: string) => value.split('-').reverse().join('/');
+const brief = (value: string) => short(value).slice(0, 5);
 // No mesmo mês, o período sai como "de 18 a 25 de março de 2027".
 const span = (starts: string, ends: string) => starts.slice(0, 7) === ends.slice(0, 7)
   ? `de ${Number(starts.slice(8))} a ${long(ends)}` : `de ${long(starts)} a ${long(ends)}`;
+const count = (value: number) => value.toLocaleString('pt-BR');
+
 const offers = await getOffers();
+const pages = { nintendo: { page: 'eshop', art: nintendoArt }, xbox: { page: 'xbox', art: xboxArt }, steam: { page: 'steam', art: steamArt } };
 const now = Object.values(stores).flatMap(store => {
   const games = offers.filter(game => store.platforms.includes(game.platform));
   const end = busiestEnd(games);
-  return end ? [{ store, count: games.length.toLocaleString('pt-BR'), end }] : [];
+  return end ? [{ store, total: count(games.length), end, ...pages[store.key] }] : [];
 });
+const brasilDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' });
+const today = brasilDay.format(Date.now());
+// Os destaques entre os que saem de promoção até o primeiro desses dias, um cartão por jogo.
+const firstEnd = now.map(({ end }) => end.day).sort()[0];
+const ending = [...new Map(offers.filter(game => game.category === 'game' && brasilDay.format(lastDay(game.endsAt)) <= firstEnd)
+  .map(game => [summaryKey(game.title), game] as const)).values()].slice(0, 8);
+
 const dates = steamDates(Date.now());
+const eshop = eshopCalendar(Date.now());
 const next = dates.find(sale => !sale.running);
-const nextEshop = eshopCalendar(Date.now()).find(sale => !sale.running)!;
-const salePage = { nintendo: 'eshop', xbox: 'xbox', steam: 'steam' };
+const nextEshop = eshop.find(sale => !sale.running)!;
+/** O dia em que a promoção da eShop deve voltar, para ela entrar na ordem junto com as da Steam. A que está no ar fica no lugar dela. */
+const comesBack = ({ starts, ends }: { starts: string; ends: string }) => {
+  const length = at(ends).getTime() - at(starts).getTime();
+  return [-1, 0, 1].map(add => `${Number(today.slice(0, 4)) + add}${starts.slice(4)}`).find(start => at(start).getTime() + length > at(today).getTime())!;
+};
+const calendar = [
+  ...dates.map(sale => ({ ...sale, store: stores.steam, order: sale.starts, when: `${brief(sale.starts)} a ${short(sale.ends)}`, note: 'Data oficial' })),
+  ...eshop.map(sale => ({ ...sale, store: stores.nintendo, order: comesBack(sale), when: `${brief(sale.starts)} a ${brief(sale.last)}`,
+    note: `Foi assim em ${sale.starts.slice(0, 4)}` })),
+].sort((a, b) => Number(b.running) - Number(a.running) || a.order.localeCompare(b.order))
+  .map(sale => ({ ...sale, month: monthName.format(at(sale.starts)) }));
+
+const highlight = next ? { scene: steamScene, icon: 'steam' as const, label: 'Próxima com data confirmada', name: `${next.name} da Steam`, when: brief(next.starts), text: `Vai até ${long(next.ends)}.` }
+  : { scene: nintendoScene, icon: 'switch' as const, label: 'A próxima do calendário', name: `${nextEshop.name} da eShop`, when: nextEshop.month, text: `Em ${nextEshop.starts.slice(0, 4)}, ela foi de ${brief(nextEshop.starts)} a ${brief(nextEshop.last)}.` };
+const xbox = now.find(({ store }) => store.key === 'xbox');
+const questions = [
+  { icon: 'switch' as const, question: 'Quando é a próxima promoção da eShop?', answer: `${nextEshop.name}, em ${nextEshop.month}`,
+    note: `É a próxima do nosso calendário. Em ${nextEshop.starts.slice(0, 4)}, ela começou em ${brief(nextEshop.starts)}. Não encontramos uma agenda oficial da Nintendo, então a data pode mudar.` },
+  { icon: 'xbox' as const, question: 'E a próxima promoção do Xbox?', answer: 'Sem data oficial',
+    note: `Não encontramos uma agenda da loja Xbox.${xbox ? ` Hoje ela tem ${xbox.total} ofertas, e ${count(xbox.end.count)} delas valem só até ${brief(xbox.end.day)}.` : ''}` },
+  { icon: 'clock' as const, question: 'Quando a promoção nova aparece aqui?', answer: 'Na conferência seguinte',
+    note: 'O Zexy confere os preços das três lojas quatro vezes por dia. O que entrou em promoção já aparece na próxima vez.' },
+];
 ---
 <Guia path="/guias/proximas-promocoes/" title="Próximas promoções da Steam, da eShop e do Xbox" updatedAt={oldestUpdate}
   heading="Quando é a próxima promoção da eShop, do Xbox e da Steam?"
   description={`${next ? `A próxima promoção da Steam vai de ${short(next.starts)} a ${short(next.ends)}. ` : ''}Veja também quando acabam as promoções de agora na eShop, no Xbox e na Steam.`}>
-  {next && <p>A próxima com data confirmada é a <strong>{next.name} da Steam</strong>, {span(next.starts, next.ends)}. Para a Nintendo eShop e a loja Xbox, não encontramos uma data oficial.</p>}
-  <h2>Quando acabam as promoções de agora</h2>
-  <p>Cada jogo tem a própria data final. Este é o dia em que mais ofertas acabam em cada loja.</p>
-  <div class="list">
-    {now.map(({ store, count, end }) => <a href={`../../promocoes/${salePage[store.key]}/index.html`}>
-      <div><b>{store.name}</b><small>{count} ofertas agora</small></div>
-      <div><strong>{short(end.day)}</strong><small>{end.count.toLocaleString('pt-BR')} acabam nesse dia</small></div>
-    </a>)}
+  <div class="opening">
+    <div>
+      <p class="answer">{next && <>A próxima com data confirmada é a <strong>{next.name} da Steam</strong>, {span(next.starts, next.ends)}. </>}Para a Nintendo eShop e a loja Xbox, não encontramos uma data oficial. Na eShop, várias promoções voltam na mesma época do ano.</p>
+      <div class="actions">
+        <a class="primary" href="#calendario">Ver o calendário <Icon name="down" size={18} /></a>
+        <a class="second" href="#acabam">Quando acabam as de agora?</a>
+      </div>
+    </div>
+    <div class="highlight" style={`--scene:url("${assetLink(base, highlight.scene.src)}")`}>
+      <span><Icon name={highlight.icon} size={17} />{highlight.label}</span>
+      <strong>{highlight.when}</strong>
+      <b>{highlight.name}</b>
+      <small>{highlight.text}</small>
+    </div>
   </div>
-  {dates.length > 0 && <>
-    <h2>Datas das promoções da Steam</h2>
-    <ul>
-      {dates.map(sale => <li><strong>{sale.name}</strong>: {span(sale.starts, sale.ends)}{sale.running && ' (no ar agora)'}</li>)}
+
+  <section id="acabam" aria-labelledby="acabam-titulo">
+    <h2 id="acabam-titulo"><Icon name="clock" size={26} />Quando acabam as promoções de agora</h2>
+    <p class="lead">Cada jogo tem a própria data final. Este é o último dia do maior grupo de ofertas de cada loja.</p>
+    <ul class="stores">
+      {now.map(({ store, total, end, page, art }) => <li><a href={`${base}promocoes/${page}/index.html`}>
+        <span class="art"><img src={assetLink(base, art.src)} alt="" width={art.width} height={art.height} decoding="async" /><small>Valem até</small><strong>{brief(end.day)}</strong></span>
+        <b><Icon name={store.icon} size={17} />{store.name}</b>
+        <span>{count(end.count)} ofertas só valem até esse dia.</span>
+        <em>Ver as {total} ofertas de agora</em>
+      </a></li>)}
     </ul>
-    <p>As datas são da <a href={steamAgenda} target="_blank" rel="noopener noreferrer">agenda oficial da Steam</a>, conferida em {short(agendaCheckedAt)}. A loja pode mudar os dias.</p>
-  </>}
-  <h2>E a próxima da Nintendo eShop e do Xbox?</h2>
-  <p>Não encontramos uma agenda oficial dessas duas lojas. Na eShop, várias das grandes promoções voltam na mesma época do ano. A próxima do nosso calendário: <strong>{nextEshop.name}</strong>. Em {nextEshop.starts.slice(0, 4)}, ela foi em {nextEshop.month}. <a href="../../guias/nintendo-eshop/index.html#calendario">Ver o calendário da eShop</a></p>
-  <p>O Zexy confere os preços quatro vezes por dia, e uma promoção nova entra na lista na conferência seguinte.</p>
-  <h2>Como receber um aviso</h2>
-  <p>Siga o jogo que você quer, e o Zexy manda uma mensagem no Telegram quando ele entrar em promoção. É grátis.</p>
-  <a class="primary" href="../../como-funciona/index.html">Ver como funciona</a>
+  </section>
+
+  {ending.length >= 4 && <section aria-labelledby="ultimos-dias">
+    <h2 id="ultimos-dias"><Icon name="fire" size={26} />Acabam até {brief(firstEnd)}</h2>
+    <ListaPromocoes games={ending.slice(0, ending.length - ending.length % 4)} />
+  </section>}
+
+  <section id="calendario" aria-labelledby="calendario-titulo">
+    <h2 id="calendario-titulo"><Icon name="star" size={26} />O que vem pela frente</h2>
+    <p class="lead">As datas da Steam são as oficiais. As da eShop são da última vez, e servem para você saber a época.</p>
+    <ol class="calendar">
+      {calendar.map(({ store, name, month, when, note, running }) => <li class:list={{ running }}>
+        <div><strong>{month}</strong><span class={`store-mark ${store.key}`}><Icon name={store.icon} size={15} /></span></div>
+        <h3>{name}<span class="sr-only">, {store.brief}</span></h3>
+        <p>{when}<small>{running ? 'No ar agora' : note}</small></p>
+      </li>)}
+    </ol>
+    <p class="sources">Steam: <a href={steamAgenda} target="_blank" rel="noopener noreferrer">agenda oficial</a>, conferida em {short(agendaCheckedAt)}. eShop: notícias de cada promoção, conferidas em {short(eshopCheckedAt)}. As lojas podem mudar os dias. <a href="../../guias/nintendo-eshop/index.html#calendario">Ver o calendário da eShop com dicas</a></p>
+  </section>
+
+  <section aria-labelledby="perguntas">
+    <h2 id="perguntas"><Icon name="chat" size={26} />O que todo mundo pergunta</h2>
+    <Perguntas questions={questions} columns={3} />
+  </section>
+
+  <section class="notice" aria-labelledby="aviso">
+    <img src={assetLink(base, gift.src)} alt="" width={gift.width} height={gift.height} loading="lazy" decoding="async" />
+    <div>
+      <h2 id="aviso">Não precisa ficar olhando</h2>
+      <p>Siga o jogo que você quer. O Zexy manda uma mensagem no Telegram quando ele entrar em promoção. É grátis.</p>
+    </div>
+    <a class="primary" href="../../como-funciona/index.html">Ver como funciona</a>
+  </section>
 </Guia>
+<style>
+  .opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px 48px; align-items: center; }
+  .answer { max-width: 60ch; margin: 0; color: #e6dcf3; font-size: 19px; line-height: 1.6; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 22px; }
+  .second { padding: 10px 0; color: var(--lime); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .highlight { display: grid; align-content: end; justify-items: start; min-height: 270px; padding: 22px 26px; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(90deg, #14082ae0, #14082a80 46%, transparent 72%), var(--scene) 100% 50% / cover #1e0c4c; box-shadow: 0 4px 0 #090510; }
+  .highlight span { display: flex; align-items: center; gap: 8px; color: #e4d3ff; font-size: 15px; font-weight: 700; }
+  .highlight strong { margin: 8px 0 6px; color: var(--lime); font: 400 clamp(72px, 7vw, 96px)/.8 var(--arcade); text-shadow: 0 4px #34133d; }
+  .highlight b { font-size: 21px; line-height: 1.2; text-shadow: 0 2px 4px #160630; }
+  .highlight small { margin-top: 4px; color: #e6dcf3; font-size: 15px; text-shadow: 0 2px 4px #160630; }
+  section { margin-top: 52px; scroll-margin-top: 20px; }
+  h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; font-size: clamp(30px, 3.4vw, 40px); }
+  h2 :global(.icon) { flex: none; }
+  h2 :global(.icon:not(.i-fire)) { color: var(--lime); }
+  .lead { max-width: 76ch; margin: -6px 0 18px; color: #d9cfe8; font-size: 17px; line-height: 1.6; }
+  ul, ol { margin: 0; padding: 0; list-style: none; }
+  .stores { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .stores a { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--card-line); border-radius: 12px; background: var(--panel); box-shadow: 0 4px 0 #090510; }
+  .stores a:hover { border-color: #9653e3; }
+  /* O lado esquerdo do desenho é escuro, e a data fica em cima dele. */
+  .art { position: relative; display: grid; align-content: center; justify-items: start; aspect-ratio: 16 / 8.4; padding-left: 20px; }
+  .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .art small, .art strong { position: relative; }
+  .art small { color: #f0e6ff; font-size: 14px; font-weight: 600; }
+  .art strong { color: white; font: 400 clamp(46px, 4.6vw, 62px)/.95 var(--arcade); text-shadow: 0 3px #00000080; }
+  .stores b { display: flex; align-items: center; gap: 9px; margin: 14px 18px 4px; font-size: 18px; }
+  .stores a > span:not(.art) { margin: 0 18px; color: #cbbfdd; font-size: 15px; }
+  .stores em { margin: auto 18px 16px; padding-top: 10px; color: var(--lime); font-size: 15px; font-style: normal; font-weight: 700; }
+  .calendar { display: flex; flex-wrap: wrap; gap: 12px; }
+  .calendar li { flex: 1 1 200px; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: #1c152d; box-shadow: 0 4px 0 #090510; }
+  .calendar div { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px 8px 15px; background: #3a1d61; }
+  .calendar strong { font: 400 28px/1 var(--arcade); }
+  .calendar strong::first-letter { text-transform: uppercase; }
+  .calendar h3 { margin: 12px 15px 6px; font: 700 17px/1.25 Space, sans-serif; }
+  .calendar p { margin: 0 15px 14px; color: #d9cfe8; font-size: 15px; line-height: 1.45; }
+  .calendar small { display: block; color: var(--muted); font-size: 13px; }
+  .calendar .running { border-color: var(--lime); background: #202a12; }
+  .calendar .running div { background: #35500d; }
+  .calendar .running small { color: var(--lime); font-weight: 700; }
+  .sources { max-width: 110ch; margin: 18px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+  .sources a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; }
+  .notice { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; gap: 14px 28px; align-items: center; padding: 20px 28px; border: 1px solid #6b3fa5; border-radius: 12px; background: linear-gradient(120deg, #35175c, #1d1233); }
+  .notice img { width: 100%; height: auto; }
+  .notice h2 { margin: 0 0 8px; }
+  .notice p { max-width: 56ch; margin: 0; color: #e6dcf3; font-size: 17px; line-height: 1.55; }
+  @media (max-width: 900px) {
+    .opening { grid-template-columns: minmax(0, 1fr); }
+    .stores { grid-template-columns: minmax(0, 1fr); }
+    .art { aspect-ratio: 16 / 7; }
+    .art strong { font-size: 58px; }
+    .notice { grid-template-columns: 110px minmax(0, 1fr); }
+    .notice .primary { grid-column: 1 / -1; }
+  }
+  @media (max-width: 580px) {
+    section { margin-top: 42px; }
+    .answer { font-size: 17px; }
+    .lead { font-size: 16px; }
+    .highlight { min-height: 230px; padding: 18px; }
+    .calendar { gap: 10px; }
+    .calendar li { flex-basis: 142px; }
+    .calendar strong { font-size: 25px; }
+    .calendar h3 { margin-inline: 12px; font-size: 16px; }
+    .calendar p { margin-inline: 12px; }
+    .calendar div { padding-left: 12px; }
+    .notice { grid-template-columns: 84px minmax(0, 1fr); gap: 14px 16px; padding: 18px 16px; }
+    .notice p { font-size: 16px; }
+  }
+</style>

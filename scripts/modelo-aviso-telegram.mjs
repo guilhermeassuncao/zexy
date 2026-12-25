@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import sharp from 'sharp';
+import { lastDay } from '../src/lib/agenda.js';
 import { storeIcons } from '../src/lib/icones-lojas.js';
 import { deviceOf, steamImage, storeOf, storePicture, stores, xboxImage } from '../src/lib/lojas.js';
 import { needsGame } from '../src/lib/tipos.js';
@@ -25,7 +26,7 @@ export function promotionTemplate(slug, game) {
   const regular = money.format(game.regularPrice);
   // O arredondamento levaria um jogo de R$ 0,01 a 100%, que só vale para o que é de graça.
   const percent = Math.min(game.price > 0 ? 99 : 100, Math.round(100 * (1 - game.price / game.regularPrice)));
-  const deadline = date.format(Date.parse(game.endsAt));
+  const deadline = date.format(lastDay(game.endsAt));
   const title = markup(Array.from(game.title.trim()).slice(0, 350).join(''));
   const caption = [
     `<b>${title}</b>`,

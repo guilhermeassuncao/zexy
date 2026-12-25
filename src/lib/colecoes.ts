@@ -17,7 +17,8 @@ export interface MemberOffer { plans: string[]; price: number; endsAt?: string }
 /** Um jogo mais barato para quem assina, com o preço para todos. */
 export interface MemberDeal { id: string; slug: string; price: number; regularPrice: number; offers: MemberOffer[] }
 export interface StoreSheet { id: string; cover: string | null; screenshots: string[] }
-interface Collection { updatedAt: string; checkedAt: number; games: StoreOffer[]; members?: { checkedAt: number; games: MemberDeal[] }; history: Record<string, Edition>;
+interface Collection { updatedAt: string; checkedAt: number; games: StoreOffer[]; members?: { checkedAt: number; games: MemberDeal[] };
+  /** Só no Xbox: as assinaturas em que já vem cada jogo sem oferta. */ included?: Record<string, string[]>; history: Record<string, Edition>;
   sheets: Record<string, StoreSheet>; url: (id: string) => string }
 
 /**

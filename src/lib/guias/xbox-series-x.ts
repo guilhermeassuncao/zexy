@@ -98,11 +98,11 @@ export const guide = consoleGuide({
     tip: 'Encheu? Apague um jogo que você terminou: ele continua na sua conta e pode ser baixado de novo.',
   },
   costs: [
-    { name: 'Um lançamento da Microsoft', note: 'Gears of War: E-Day, preço cheio na loja Xbox', price: 299, chosen: true },
-    { name: 'Um ano de Game Pass Essential', note: 'Pagando mês a mês, R$ 43,90. É o plano mais barato para jogar online', price: 526.8, chosen: true },
-    { name: 'GTA VI', note: 'Versão digital, na loja Xbox', price: 449.9 },
-    { name: 'Mais um controle', note: 'Oficial, verde, em loja brasileira, no Pix. A garantia dele é de 90 dias', price: 349 },
-    { name: 'Bateria recarregável para o controle', note: 'Ele vem só com pilhas. De outra marca, com cabo, em loja brasileira, no Pix', price: 58, chosen: true },
+    { name: 'Um lançamento da Microsoft', note: 'Gears of War: E-Day, na loja Xbox', price: 299, chosen: true, game: 'gears-of-war-e-day-xbox' },
+    { name: 'Um ano de Game Pass Essential', note: 'Pagando mês a mês, R$ 43,90. É o plano mais barato para jogar online', price: 526.8, chosen: true, page: '/assinaturas/game-pass/' },
+    { name: 'GTA VI', note: 'Versão digital, na loja Xbox', price: 449.9, game: 'grand-theft-auto-vi-xbox' },
+    { name: 'Mais um controle', note: 'O oficial, da Microsoft. A garantia dele é de 90 dias', price: 349, offers: ['xbox'], page: '/controles/xbox/' },
+    { name: 'Baterias para o controle', note: 'Ele vem só com pilhas. Base com duas, de outra marca', price: 79.99, chosen: true, offers: ['xbox-base-baterias'], page: '/acessorios/xbox/' },
   ],
   compare: {
     title: 'Xbox Series X ou PS5?', ours: 'Series X', other: 'PS5', otherOffer: { page: 'ps5', model: 'PS5 com leitor de disco' },

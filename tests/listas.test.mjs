@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { compactList } from '../src/lib/busca.js';
+import { gameKey } from '../src/lib/comparar.js';
 import { summaryKey } from '../src/lib/detalhes.js';
 import { filterGroups } from '../src/lib/filtros.js';
 import { bestGames, byFame, dubbedGames, inPortuguese, lists, mostBest, playModes, playTogether, waitingFor } from '../src/lib/listas.js';
@@ -140,5 +141,13 @@ test('cada série tem tudo o que a página mostra, sem jogo repetido', () => {
     }
     assert.ok(resposta && comecar.length === Math.min(3, jogos.length) && perguntas.length === 4 && fontes.length, name);
     for (const { slug } of comecar) assert.ok(jogos.some(({ slugs }) => slugs.includes(slug)), `${name}: ${slug}`);
+  }
+});
+
+test('a série não diz que falta um jogo que a página do PS5 mostra em caixa', () => {
+  const boxes = new Set([...readFileSync(new URL('../src/lib/guias/ps5.ts', import.meta.url), 'utf8').matchAll(/key: '([^']+)'/g)].map(([, key]) => key));
+  assert.ok(boxes.has('demons-souls'));
+  for (const [name, { faltam = [] }] of Object.entries(read('series.json'))) {
+    for (const missing of faltam) assert.ok(!boxes.has(gameKey(missing.replace(/ \(\d{4}\)$/, '')).replaceAll(' ', '-')), `${name}: ${missing}`);
   }
 });

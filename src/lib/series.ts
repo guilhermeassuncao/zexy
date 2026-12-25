@@ -1,10 +1,11 @@
+import guides from '../data/consoles.json';
 import data from '../data/series.json';
 import shopee from '../data/shopee.json';
 import type { Question } from './perguntas-eshop.js';
 import { editions } from './edicoes';
 import { waitingFor } from './listas.js';
 import { stores, type Store } from './lojas.js';
-import { physicalOffers } from './shopee.js';
+import { boxFinder } from './shopee.js';
 import { getGames, type ListedGame } from './vitrine';
 
 // As páginas de série: um cartão por jogo, com o preço em cada loja. O ano, a ordem da história e os textos foram escritos e
@@ -102,13 +103,12 @@ export const definitions: Series[] = [
     description: 'Veja os jogos de Fallout para Switch 2, Xbox e Steam, o ano em que cada história se passa, quais têm português e por qual começar.' },
 ];
 
-/** A caixa mais barata entre as páginas do jogo, com o console dela. */
-function cheapestBox(slugs: string[], now: number): SeriesGame['box'] {
-  const offers = slugs.flatMap(slug => physicalOffers((shopee.ofertas as Record<string, unknown>)[slug], now).map(offer => ({ ...offer, slug })))
-    .filter(offer => offer.console !== null).sort((a, b) => a.price - b.price);
-  const [first] = offers;
+/** A caixa mais barata entre as páginas do jogo, com o console dela. A edição especial repete a caixa da comum, e a página da comum vem antes. */
+function cheapestBox(slugs: string[], boxes: ReturnType<typeof boxFinder>): SeriesGame['box'] {
+  const [first] = slugs.flatMap(slug => boxes.ofPage(slug).map(offer => ({ ...offer, slug })))
+    .sort((a, b) => a.price - b.price || Number(a.common ?? false) - Number(b.common ?? false));
   if (!first) return null;
-  return { price: first.price, slug: first.slug, expiresAt: first.expiresAt, console: first.console! };
+  return { price: first.price, slug: first.slug, expiresAt: first.expiresAt, console: first.console };
 }
 
 /** "em 1899" ou "de 1986 a 2001", para completar "a história se passa…". */
@@ -121,6 +121,7 @@ async function buildSeries(): Promise<FullSeries[]> {
   const known = await getGames();
   const now = Date.now();
   const today = new Date(now).toISOString().slice(0, 10);
+  const boxes = boxFinder(shopee, guides, editions, now);
   const build = ({ titulo, slugs, ano, ano_versao, tipo, texto, historia = null, quando = null, grupo }: GameEntry): SeriesGame[] => {
     const found = slugs.flatMap(slug => known.get(slug) ?? []);
     if (!found.length) return [];
@@ -128,7 +129,7 @@ async function buildSeries(): Promise<FullSeries[]> {
     const versions = platforms.flatMap(platform => found.filter(game => game.platform === platform).sort((a, b) => a.price - b.price).slice(0, 1))
       .map(({ slug, platform, price, regularPrice, discount, endsAt }) => ({ slug, platform, price, regularPrice, discount, endsAt, preorder: Boolean(waitingFor({ editions, today }, slug)) }));
     return [{ name: titulo, slug: found[0].slug, cover: found[0].cover, smallCover: found[0].smallCover, year: ano, remade: ano_versao, kind: tipo, text: texto, group: grupo ?? null, story: historia, when: quando,
-      versions, box: cheapestBox(slugs, now) }];
+      versions, box: cheapestBox(slugs, boxes) }];
   };
   return definitions.map(series => {
     const { resposta, comecar, jogos, pacotes = [], faltam = [], perguntas, fontes } = (data as unknown as Record<string, SeriesData>)[series.slug];

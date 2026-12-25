@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { padOffer, pickPad } from '../src/lib/controle.js';
+import { cheapestFirst, cheapestPad, padOffer, pickPad } from '../src/lib/controle.js';
 import { checkedOn, devices, pads } from '../src/lib/controles/index.ts';
 
 const now = Date.parse('2026-12-25T12:00:00Z');
@@ -39,6 +39,19 @@ test('cada nível mostra o primeiro controle com oferta no Brasil', () => {
   assert.equal(pickPad(['a'], () => null), 'a');
 });
 
+test('o nível mais barato mostra o de menor preço no Brasil, e não o primeiro da lista', () => {
+  const offers = { a: { abroad: false, price: 329 }, b: { abroad: false, price: 310 }, c: { abroad: true, price: 234.6 } };
+  const offerOf = key => offers[key] ?? null;
+  assert.equal(cheapestPad(['a', 'b', 'c'], offerOf), 'b');
+  assert.equal(cheapestPad(['d', 'c'], offerOf), 'c', 'sem loja no Brasil, vale a regra dos outros níveis');
+  assert.equal(cheapestPad(['d'], offerOf), 'd');
+});
+
+test('do mais barato para o mais caro, com o que está sem oferta no fim', () => {
+  const list = [{ key: 'a', offer: null }, { key: 'b', offer: { price: 719.99 } }, { key: 'c', offer: { price: 422.11 } }, { key: 'd', offer: null }];
+  assert.deepEqual(cheapestFirst(list).map(({ key }) => key), ['c', 'b', 'a', 'd']);
+});
+
 test('os dados dos controles estão completos', () => {
   assert.match(checkedOn, /^\d{4}-\d{2}-\d{2}$/);
   for (const [key, pad] of Object.entries(pads)) {
@@ -66,6 +79,10 @@ for (const device of devices) {
       assert.ok(pads[key].works[device.slug], `${key} não funciona em ${device.name}`);
     }
     for (const { name, levels } of device.brands) for (const key of levels.flatMap(level => level.pads)) assert.equal(pads[key].brand, name, key);
+    for (const { pads: keys, text } of device.brands.flatMap(({ levels }) => levels)) if (typeof text !== 'string') assert.deepEqual(Object.keys(text).sort(), [...keys].sort(), 'um texto para cada controle');
+    // O nível "Mais barato" troca de controle com o preço: quem perde o lugar continua na página.
+    const others = device.others.pads.map(([key]) => key);
+    for (const { levels: [{ pads: keys }] } of device.brands) if (keys.length > 1) for (const key of keys) assert.ok(others.includes(key), `${key} sumiria da página`);
   });
 }
 

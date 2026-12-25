@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { catalogBlock, catalogBlockCount, catalogCoverBlocks, compactEditions, compactList, compactOffers, coverBlocks, discountOf, pageSize } from '../src/lib/busca.js';
+import { catalogBlock, catalogBlockCount, catalogCoverBlocks, compactEditions, compactList, compactOffers, coverBlocks, discountOf, inflated, pageSize } from '../src/lib/busca.js';
 import { needsGame } from '../src/lib/tipos.js';
 
 // Carrega a leitura usada pela vitrine estática.
@@ -119,6 +119,36 @@ test('a etiqueta de quem precisa do jogo é a mesma no site montado e no navegad
   assert.equal(extraLabel('colecao-70070000012345-switch-2', undefined), '');
   assert.equal(extraLabel('passe-70070000012345-switch', 'dlc'), needsGame.dlc);
   assert.equal(extraLabel('hades-switch', 'game'), '');
+});
+
+test('sem ficha, a melhoria e o passe se conhecem pelo nome, e o que traz o jogo fica sem etiqueta', () => {
+  const { extraLabel } = runInNewContext(source + '\n({ extraLabel })');
+  for (const slug of ['stardew-valley-nintendo-switch-2-edition-upgrade-pack-switch-2', 'minecraft-dungeons-ii-deluxe-upgrade-70070000099999-switch-2']) {
+    assert.equal(extraLabel(slug), needsGame.upgrade, slug);
+  }
+  for (const slug of ['mario-kart-8-deluxe-booster-course-pass-70070000013726-switch', 'mario-plus-rabbids-kingdom-battle-season-pass-70070000000121-switch', 'splatoon-3-expansion-pass-switch']) {
+    assert.equal(extraLabel(slug), needsGame.dlc, slug);
+  }
+  for (const slug of ['jogo-upgrade-edition-switch', 'friends-pass-switch', 'overpass-switch', 'jogo-plus-expansion-pass-switch', 'jogo-digital-deluxe-edition-70070000012345-switch', 'hades-switch', 'hades-xbox']) {
+    assert.equal(extraLabel(slug), '', slug);
+  }
+});
+
+test('na ordem de maior desconto, o preço cheio inventado da eShop fica no fim', () => {
+  const { inflated: inBrowser } = runInNewContext(source + '\n({ inflated })');
+  const game = (slug, price, regularPrice) => ({ id: '9NB8Z7TGS7LB', slug, title: slug, price, regularPrice, endsAt: '2027-01-05T07:59:59.000Z', genres: [], category: 'game', plans: [],
+    cover: `./_astro/${slug}.webp`, smallCover: './_astro/menor.webp' });
+  const [fake, complete] = [game('falso-switch', 11.99, 2250), game('completa-xbox', 89.99, 599.95)];
+  for (const [offer, end] of [[fake, 1], [{ ...fake, slug: 'falso-switch-2' }, 1], [complete, 0], [game('normal-switch', 29.99, 299.9), 0], [game('no-limite-switch', 40, 400), 0],
+    // A edição completa de um jogo grande, que custa isso mesmo.
+    [game('borderlands-collection-switch', 199.97, 799.9), 0]]) {
+    assert.deepEqual([inflated(offer), inBrowser(offer)], [end, end], offer.slug);
+  }
+  // As capas que vão junto com a lista são as da primeira página de cada ordem.
+  const rest = Array.from({ length: pageSize }, (_, i) => game(`jogo-${i}-switch`, 5, 50));
+  const { covers } = plain(compactOffers([...rest, { ...fake, endsAt: '2027-02-05T07:59:59.000Z' }], 1));
+  assert.equal(covers[pageSize], undefined);
+  assert.match(readFileSync(new URL('../public/portal.js', import.meta.url), 'utf8'), /field === 'discount' \? inflated\(a\) - inflated\(b\) : 0/);
 });
 
 test('a paginação mostra as pontas, as vizinhas e um salto só onde há mais de uma página', () => {

@@ -95,7 +95,8 @@ const arts = [gearArt.headset, gearArt.volante, gearArt['hd-externo']];
     <div class="faixa"><section id="tabela" class="frame bloco" style="--cor: #ffd34a">
       <h2><Icon name="chart" size={36} /><span>O que serve onde</span></h2>
       <p class="chamada">Muita gente compra o acessório certo para o console errado. Confira aqui antes.</p>
-      <div class="rolagem funciona" tabindex="0" role="region" aria-label="Tabela de acessórios e consoles"><table>
+      <p class="arraste" aria-hidden="true">Arraste para o lado <Icon name="down" size={16} /></p>
+      <div class="rolagem funciona larga" style={`--colunas:${columns.length}`} tabindex="0" role="region" aria-label="Tabela de acessórios e consoles"><table>
         <thead><tr><td></td>{columns.map(name => <th scope="col">{name}</th>)}</tr></thead>
         <tbody>{table.map(([kind, name, ...values], index) => <tr class:list={{ 'muda-marca': index > 0 && table[index - 1][0] !== kind }}><th scope="row"><small>{kind}</small>{name}</th>{values.map(value => <td class={value === no ? 'nao' : value === yes ? 'sim' : 'limite'}><span>{value}</span></td>)}</tr>)}</tbody>
       </table></div>

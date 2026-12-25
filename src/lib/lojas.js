@@ -29,16 +29,18 @@ export const deviceOf = slug => storeOf(slug) === stores.nintendo ? `Nintendo ${
 
 const nintendoImage = /^(https:\/\/assets\.nintendo\.com\/image\/upload\/)[^/]*[_,][^/]*\/(.+)$/;
 export const xboxImage = /^https:\/\/store-images\.s-microsoft\.com\/image\/[a-zA-Z0-9.-]+$/;
-export const steamImage = /^https:\/\/shared\.akamai\.steamstatic\.com\/store_item_assets\/steam\/apps\/[a-zA-Z0-9._/-]+\.(?:jpg|png)$/;
+/** De um jogo, de um pacote ou de um conjunto. */
+export const steamImage = /^https:\/\/shared\.akamai\.steamstatic\.com\/store_item_assets\/steam\/(?:apps|subs|bundles)\/[a-zA-Z0-9._/-]+\.(?:jpg|png)$/;
 
 /**
  * Imagem de Xbox ou Steam na largura pedida. O Xbox corta pelo endereço. A Steam só guarda tamanhos prontos:
- * a captura tem um menor, e a capa vem como está.
+ * a captura tem dois, de 600 e de 1.920, e a capa vem como está. O original da captura chega a 3 MB e nunca é usado.
  * @param {string} url @param {number} width
  */
 export function storePicture(url, width) {
   if (xboxImage.test(url)) return `${url}?w=${width}&h=${Math.round(width * 9 / 16)}&q=80&mode=crop`;
-  return width <= 600 ? url.replace(/(\/ss_[a-f0-9]+)\.jpg$/, '$1.600x338.jpg') : url;
+  // Nos jogos antigos, a captura tem só números no nome.
+  return url.replace(/(\/(?:ss_[a-f0-9]+|\d+))\.jpg$/, `$1.${width <= 600 ? '600x338' : '1920x1080'}.jpg`);
 }
 
 /** A arte quadrada do jogo. A Nintendo guarda só o código dela, e o Xbox, o endereço. @param {string | undefined} square */

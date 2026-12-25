@@ -38,5 +38,6 @@ const Group = location === 'sidebar' ? 'details' : 'section';
         <Icon name="chevron" size={12} />
       </div>
     )}
+    {group.note && <p class="filter-note">{group.note}</p>}
   </Group>
 ))}

@@ -11,7 +11,7 @@ test('a oferta aparece na descrição e no link compartilhado, nunca no título 
   const seo = gameSeo({ name: 'Tunic', platform: 'Switch 2', lastPrice: 44.99, offer });
   assert.equal(seo.title, 'Tunic para Switch 2: preço e histórico | Zexy Games');
   assert.equal(plain(seo.shareTitle), 'Tunic por R$ 44,99 (−25%)');
-  assert.match(plain(seo.description), /^Tunic para Switch 2 por R\$ 44,99, 25% de desconto na eShop Brasil até 04\/01\/2027\./);
+  assert.match(plain(seo.description), /^Tunic para Switch 2 por R\$ 44,99, 25% de desconto na eShop Brasil até 03\/01\/2027\./, 'a oferta que acaba de madrugada vale até a véspera');
 });
 
 test('a ficha com os requisitos do PC diz isso no título e na descrição', () => {
@@ -51,9 +51,9 @@ test('a resposta de quanto custa diz o preço, o prazo e o menor valor registrad
     points: [{ time: before, price: 5999 }, { time: after, price: 4499 }] };
   const deal = priceAnswer({ ...game, offer });
   assert.equal(deal.question, 'Quanto custa Tunic no Switch 2?');
-  assert.equal(plain(deal.now), 'Está por R$ 44,99 na eShop Brasil até 04/01/2027, com 25% de desconto. Fora da promoção, custa R$ 59,99.');
+  assert.equal(plain(deal.now), 'Está por R$ 44,99 na eShop Brasil até 03/01/2027, com 25% de desconto. Fora da promoção, custa R$ 59,99.');
   assert.equal(plain(deal.record), 'O menor preço já registrado foi R$ 44,99, em 23/12/2026.');
-  assert.match(plain(deal.ended), /acabou em 04\/01\/2027\. O preço cheio era R\$ 59,99\.$/);
+  assert.match(plain(deal.ended), /valeu até 03\/01\/2027\. O preço cheio era R\$ 59,99\.$/);
 
   assert.match(plain(priceAnswer(game).now), /^A última promoção .* foi de R\$ 44,99, e já acabou\./);
   const full = priceAnswer({ ...game, store: stores.xbox, platform: 'Xbox', name: 'NHL 27 para Xbox', latest: { price: 5999, regular: 5999 }, points: [game.points[0]] });
@@ -72,7 +72,7 @@ test('a ficha do Xbox fala da loja certa', () => {
   const game = { name: 'Tunic', platform: 'Xbox', store: stores.xbox, lastPrice: 44.99 };
   const seo = gameSeo({ ...game, offer });
   assert.equal(seo.title, 'Tunic para Xbox: preço e histórico | Zexy Games');
-  assert.match(plain(seo.description), /^Tunic para Xbox por R\$ 44,99, 25% de desconto na loja Xbox Brasil até 04\/01\/2027\./);
+  assert.match(plain(seo.description), /^Tunic para Xbox por R\$ 44,99, 25% de desconto na loja Xbox Brasil até 03\/01\/2027\./);
   assert.doesNotMatch(`${seo.description} ${gameSeo(game).description}`, /eShop/);
   assert.equal(gameSeo({ ...game, name: 'NHL 27 para XBOX Series X|S' }).title.match(/xbox/gi).length, 1);
 });
@@ -151,4 +151,9 @@ test('os destaques mudam de uma ficha para outra, são sempre os mesmos na mesma
   assert.deepEqual(pickHighlights(games.slice(0, 1), games[0].id), []);
   const editions = [{ id: 'a', title: 'Tunic' }, { id: 'b', title: 'Tunic' }, { id: 'c', title: 'PEAK' }];
   assert.equal(pickHighlights(editions, 'z').length, 2);
+});
+
+test('o jogo que saiu da loja não anuncia o preço antigo na busca', () => {
+  const { description } = gameSeo({ name: 'LEGO The Incredibles', platform: 'PC', store: stores.steam, lastPrice: 8.99, note: 'Tem português do Brasil.', gone: true });
+  assert.equal(description, 'Não achamos LEGO The Incredibles para PC à venda na Steam. Tem português do Brasil. Veja o histórico de preços e jogos parecidos.');
 });

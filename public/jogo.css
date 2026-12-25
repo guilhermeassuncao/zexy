@@ -329,3 +329,10 @@
   .history-summary strong { font-size: 19px }
   .history-periods button { padding-inline: 7px; font-size: 12px }
 }
+/* O caminho para Minha conta fica ao lado de "Voltar às ofertas", só com o desenho quando falta largura. */
+.back-offers { flex: none; white-space: nowrap }
+@media (max-width: 1300px) {
+  .game-page .conta { padding: 0 }
+  .game-page .conta span { display: none }
+}
+@media (max-width: 360px) { .game-page .top .logo { width: 28vw } }

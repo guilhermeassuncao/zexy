@@ -38,7 +38,7 @@ const { rows, free, questions } = glue({
     ['Preciso assinar para jogar sozinho?', 'Não. O jogo comprado, em disco ou digital, funciona sem assinatura.'],
     ['No PC precisa pagar para jogar online?', 'Não. Na Steam e nas outras lojas de PC, jogar online é de graça.'],
     ['Os jogos da assinatura são meus?', 'Não. Eles funcionam enquanto você paga. Se cancelar, perde o acesso, mas o progresso fica salvo.'],
-    ['Como assinar sem cartão de crédito?', 'Compre um gift card do seu console com Pix, resgate na conta e assine com o saldo. A exceção é o plano família da Nintendo, que pede um cartão de crédito cadastrado mesmo assim.'],
+    ['Como assinar sem cartão de crédito?', 'Compre um gift card do seu console com Pix, resgate na conta e assine com o saldo. O plano família da Nintendo pede um cartão de crédito mesmo assim. No Game Pass e no PS Plus, a loja pode pedir uma forma de pagamento cadastrada.'],
     ['Como não ser cobrado de novo?', 'Desligue a renovação automática logo depois de assinar. Você continua usando até o fim do tempo que pagou.'],
   ] as [string, string][],
 }) as { rows: [string, ...string[]][]; free: [string, string][]; questions: [string, string][] };
@@ -84,7 +84,7 @@ const description = 'Compare o preço do Game Pass, do PS Plus e do Nintendo Swi
 
     <div class="faixa"><section id="tabela" class="frame bloco" style="--cor: #ffd34a">
       <h2><Icon name="chart" size={36} /><span>As três lado a lado</span></h2>
-      <div class="rolagem funciona" tabindex="0" role="region" aria-label="Tabela que compara as três assinaturas"><table>
+      <div class="rolagem funciona" style={`--colunas:${columns.length}`} tabindex="0" role="region" aria-label="Tabela que compara as três assinaturas"><table>
         <thead><tr><td></td>{columns.map(name => <th scope="col">{name}</th>)}</tr></thead>
         <tbody>{rows.map(([name, ...values]) => <tr><th scope="row">{name}</th>{values.map(value => <td class={value === 'Não' ? 'nao' : value.startsWith('Sim') ? 'sim' : 'texto'}><span>{value}</span></td>)}</tr>)}</tbody>
       </table></div>

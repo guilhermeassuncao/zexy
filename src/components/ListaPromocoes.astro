@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import PlatformBadge from './PlatformBadge.astro';
+import { lastDay } from '../lib/agenda.js';
 import { assetLink, pageLink } from '../lib/enderecos.js';
 import { storeOf } from '../lib/lojas.js';
 import { needsGame } from '../lib/tipos.js';
@@ -26,7 +27,7 @@ const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit'
         <PlatformBadge />
         {needsGame[game.category] && <span class="needs-game">{needsGame[game.category]}</span>}
       </span>
-      <small><span><Icon name={storeOf(game.slug).icon} size={14} />{game.platform}</span>{game.endsAt ? <span><Icon name="clock" size={13} />Até {date.format(new Date(game.endsAt))}</span> : <span>Sem promoção</span>}</small>
+      <small><span><Icon name={storeOf(game.slug).icon} size={14} />{game.platform}</span>{game.endsAt ? <span><Icon name="clock" size={13} />Até {date.format(lastDay(game.endsAt))}</span> : <span>Sem promoção</span>}</small>
       <b>{game.title}</b>
       {game.note && <span class="sale-note">{game.note}</span>}
       <span class="sale-price"><strong>{money.format(game.price)}</strong>{game.price < game.regularPrice && <Fragment><s>{money.format(game.regularPrice)}</s><em>-{game.discount}%</em></Fragment>}</span>
@@ -46,9 +47,10 @@ const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit'
       for (const old of price.querySelectorAll('s, em')) old.remove();
     } else item.hidden = true;
   }
-  // Na ficha do jogo, o título não pode ficar sem nenhum cartão embaixo.
-  const similar = document.querySelector('#outros-jogos');
-  if (similar && !similar.querySelector('li:not([hidden])')) similar.hidden = true;
+  // O título não pode ficar sem nenhum cartão embaixo. Nos gift cards, a lista divide a seção com as contas, e a seção fica.
+  for (const list of document.querySelectorAll('section > .sale-list')) {
+    if (!list.querySelector('li:not([hidden])')) list.parentElement.hidden = true;
+  }
 }
 </script>
 <style>
