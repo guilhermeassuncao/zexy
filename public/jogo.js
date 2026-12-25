@@ -159,6 +159,12 @@
   const others = document.querySelector('.other-stores');
   for (const item of others?.querySelectorAll('[data-end]') ?? []) item.hidden = Number(item.dataset.end) <= Date.now();
   if (others) others.hidden = !others.querySelector('li:not([hidden])');
+  // A do jogo que o DLC pede também: sem ela, vale o preço cheio.
+  for (const price of document.querySelectorAll('.needed-game [data-end]')) {
+    if (Number(price.dataset.end) > Date.now()) continue;
+    price.textContent = price.dataset.fullPrice;
+    price.classList.remove('sale');
+  }
 
   const shop = document.querySelector('[data-deal]');
   const members = [...shop.querySelectorAll('.member-price')];

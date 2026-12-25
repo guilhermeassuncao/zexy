@@ -7,7 +7,7 @@ export const typeLabels = { game: 'Jogo', dlc: 'Conteúdo extra (DLC)', bundle: 
 export const categoryOptions = games => Object.entries(typeLabels).filter(([type]) => games.some(game => game.category === type));
 
 /**
- * O que não traz o jogo, com a etiqueta do cartão. Quem compra um deles sem ter o jogo fica sem poder jogar.
+ * O que não traz o jogo, com a etiqueta da capa. Quem compra um deles sem ter o jogo fica sem poder jogar.
  * @type {Record<string, string>}
  */
-export const needsGame = { dlc: 'DLC · precisa do jogo', upgrade: 'Melhoria · precisa do jogo' };
+export const needsGame = { dlc: 'DLC', upgrade: 'Melhoria' };

@@ -30,7 +30,7 @@ export function promotionTemplate(slug, game) {
   const caption = [
     `<b>${title}</b>`,
     `${platform} · ${store.name}`,
-    ...(needsGame[game.category] ? [`⚠️ ${needsGame[game.category]}`] : []),
+    ...(needsGame[game.category] ? [`⚠️ ${needsGame[game.category]} · precisa do jogo`] : []),
     '',
     `<b>${price}</b>  <s>${regular}</s>  ·  −${percent}%`,
     `Oferta até ${deadline}`,

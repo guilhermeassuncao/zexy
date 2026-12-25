@@ -33,7 +33,7 @@ const discountOf = (price, regularPrice) => Math.min(price > 0 ? 99 : 100, Math.
 // `root` é o caminho da página até a raiz do site: "./" na inicial e "../../" nas listas.
 const gamePage = (slug, root = './') => `./jogos/${slug}/index.html`.replace('./', root);
 // As mesmas etiquetas de src/lib/tipos.js. Sem ficha, o código 7005 no endereço da Nintendo já diz que é conteúdo extra.
-const needsGame = { dlc: 'DLC · precisa do jogo', upgrade: 'Melhoria · precisa do jogo' };
+const needsGame = { dlc: 'DLC', upgrade: 'Melhoria' };
 const extraLabel = (slug, category) => needsGame[category ?? (/-7005\d{10}-switch(?:-2)?$/.test(slug) ? 'dlc' : 'game')] ?? '';
 // A ordem das páginas de promoção, igual à de src/lib/temas.js, que monta os primeiros cartões: os jogos completos
 // antes do resto e, na página dos maiores descontos, quem mais baixou em reais.

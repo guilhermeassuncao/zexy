@@ -22,8 +22,8 @@ const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit'
       <span class="sale-cover">
         <img src={assetLink(base, game.smallCover)} alt="" width="384" height="216" loading={index < eager ? 'eager' : 'lazy'} decoding="async" />
         <PlatformBadge />
+        {needsGame[game.category] && <span class="needs-game">{needsGame[game.category]}</span>}
       </span>
-      {needsGame[game.category] && <span class="needs-game">{needsGame[game.category]}</span>}
       <small><span><Icon name={storeOf(game.slug).icon} size={14} />{game.platform}</span><span><Icon name="clock" size={13} />Até {date.format(new Date(game.endsAt))}</span></small>
       <b>{game.title}</b>
       <span class="sale-price"><strong>{money.format(game.price)}</strong><s>{money.format(game.regularPrice)}</s><em>-{game.discount}%</em></span>

@@ -24,9 +24,9 @@ const [cover, smallCover] = game ? [game.cover, game.smallCover].map(src => asse
   <div class="cover">
     <img src={cover} srcset={game && smallCover !== cover ? `${smallCover} 384w, ${cover} 768w` : undefined} sizes="(max-width: 349px) 92vw, (max-width: 760px) 48vw, 360px" alt="" width="768" height="432" loading={eager ? 'eager' : 'lazy'} />
     <PlatformBadge />
+    <span class="needs-game" hidden={!label}>{label}</span>
     <span class="deal" hidden={!sale}>{game && `-${game.discount}%`}</span>
   </div>
-  <p class="needs-game" hidden={!label}>{label}</p>
   <div class="card-body">
     <div class="meta">
       <span><Icon name="switch" size={15}/><Icon name="xbox" size={15}/><Icon name="steam" size={15}/><span class="console-name">{game?.platform}</span></span>

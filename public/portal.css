@@ -468,8 +468,13 @@ h1#offers-title .i-pad { color: #c398ff }
 .snapshot a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px }
 .theme-stores a[aria-current] { color: var(--lime); font-weight: 700 }
 
-/* O que não traz o jogo leva uma faixa de ponta a ponta, entre a capa e o nome. */
-.needs-game { padding: 6px 16px 7px; background: #ffb52e; color: #2b1600; font-size: 13px; font-weight: 800; line-height: 1.2 }
+/* O que não traz o jogo leva a etiqueta roxa: no canto da capa, com o recorte da etiqueta de desconto. */
+.needs-game { padding: 2px 8px 3px; border-radius: 4px; background: var(--violet); color: #fff; font-size: 12px; font-weight: 700; line-height: 1.3 }
+:is(.cover, .sale-cover) .needs-game {
+  position: absolute; top: 0; right: 0; padding: 1px 11px 4px 13px; border-radius: 0;
+  font: 400 24px/28px var(--arcade); box-shadow: inset 0 -3px #6220b5;
+  clip-path: polygon(0 0,100% 0,100% 100%,5px 100%,5px calc(100% - 5px),0 calc(100% - 5px));
+}
 .card:has(.deal[hidden]) .prices strong { color: #fcfaff }
 
 /* A a Z: as letras em uma linha, ou em três no celular. */
@@ -478,9 +483,6 @@ h1#offers-title .i-pad { color: #c398ff }
 .letters a:first-child { font-size: 13px }
 .letters a:hover { border-color: #a363f6; background: #2e1d40 }
 .letters a[aria-current] { border-color: var(--lime); background: var(--lime); color: #100b1d }
-@media (max-width: 1120px) {
-  .needs-game { padding-inline: 13px }
-}
 @media (max-width: 1000px) {
   .letters { grid-template-columns: repeat(9,minmax(0,1fr)) }
   .letters a { min-height: 44px }
@@ -488,8 +490,5 @@ h1#offers-title .i-pad { color: #c398ff }
 @media (max-width: 580px) {
   h1#offers-title { font-size: 33px }
   .list-lead { margin: -2px 0 12px; font-size: 14px }
-  .needs-game { padding: 5px 11px 6px; font-size: 12px }
-}
-@media (max-width: 375px) {
-  .needs-game { padding-inline: 9px; font-size: 11px }
+  :is(.cover, .sale-cover) .needs-game { padding: 0 8px 3px 10px; font-size: 20px; line-height: 22px }
 }

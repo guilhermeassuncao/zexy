@@ -15,6 +15,7 @@ import GameGallery from '../../components/GameGallery.astro';
 import GameDetails from '../../components/GameDetails.astro';
 import ListaPromocoes from '../../components/ListaPromocoes.astro';
 import OutrasLojas from '../../components/OutrasLojas.astro';
+import JogoNecessario from '../../components/JogoNecessario.astro';
 import PriceHistory from '../../components/PriceHistory.astro';
 import PhysicalOffer from '../../components/PhysicalOffer.astro';
 import Seo from '../../components/Seo.astro';
@@ -34,6 +35,7 @@ import { filterGenres, saleThemes } from '../../lib/temas.js';
 import { getOffers } from '../../lib/vitrine';
 import { relatedGames } from '../../../scripts/relacionados.mjs';
 import { store } from '../../../scripts/eshop.mjs';
+import { assetLink } from '../../lib/enderecos.js';
 import { compareOfferPrice, priceTimeline, productSlug } from '../../../scripts/historico.mjs';
 
 type Deal = { id: string; price: number; regularPrice: number; startsAt: string; endsAt: string; plans?: string[] };
@@ -82,13 +84,22 @@ export async function getStaticPaths() {
   // A coleta de uma loja pode parar sem que as outras parem, e por isso cada jogo é comparado só com a loja dele.
   const newestIn: Record<string, number> = {};
   for (const { slug, edition } of pages) newestIn[storeOf(slug).key] = Math.max(newestIn[storeOf(slug).key] ?? 0, edition.checkedAt);
-  const elsewhere = (slug: string) => others(slug).filter(other => newest - editions[other].checkedAt < 14 * 86400_000).flatMap(other => {
-    const [, price, regularPrice] = editions[other].prices.at(-1)!;
-    const deal = offerOf.get(other);
+  const priceNow = (slug: string) => {
+    if (newest - editions[slug].checkedAt >= 14 * 86400_000) return undefined;
+    const [, price, regularPrice] = editions[slug].prices.at(-1)!;
+    const deal = offerOf.get(slug);
     // Uma promoção que venceu depois da última leitura não diz o preço de agora.
-    if (!deal && price < regularPrice) return [];
-    return [{ slug: other, platform: platformOf(other), price: deal ? deal.price : price / 100, deal }];
+    return !deal && price < regularPrice ? undefined : { price: deal ? deal.price : price / 100, deal };
+  };
+  const elsewhere = (slug: string) => others(slug).flatMap(other => {
+    const now = priceNow(other);
+    return now ? [{ slug: other, platform: platformOf(other), ...now }] : [];
   }).sort((a, b) => a.price - b.price);
+  const smallCovers = new Map(offers.map(game => [game.slug, assetLink('../../', game.smallCover)]));
+  const needed = (games: { slug: string; title: string }[]) => games.map(({ slug, title }) => ({
+    slug, title, platform: platformOf(slug), page: Boolean(editions[slug]),
+    ...(editions[slug] && { cover: smallCovers.get(slug) ?? (sheets[slug]?.cover ?? editions[slug].cover)?.replace(/\bw_768\b/, 'w_384'), ...priceNow(slug) }),
+  }));
   return pages.map(({ slug, edition, fields, official, offer }) => {
     const platform = platformOf(slug);
     const genres = filterGenres(edition.genres ?? []);
@@ -109,7 +120,7 @@ export async function getStaticPaths() {
       byGenre: similar.length === 4,
       screenshots: official?.screenshots ?? [],
       offer,
-      base: official?.base ?? [],
+      base: needed(official?.base ?? []),
       members: memberDeals.get(slug)?.id === edition.id ? memberDeals.get(slug)!.offers : [],
       igdb: igdb[slug]?.id === edition.id ? igdb[slug] : undefined,
       facts: Object.entries(fields).flatMap(([label, value]) => value ? [{ label, value }] : []),
@@ -225,13 +236,7 @@ const gameScript = `../../${versioned('jogo.js')}`;
                 <b><Icon name="bag" size={19} /> {shop.name}</b>
                 {offer && <span class="offer-deadline" data-active-deal><Icon name="clock" size={14} />Até <time datetime={offer.endsAt}>{preciseDate.format(new Date(offer.endsAt))}</time></span>}
               </div>
-              {needsGame[edition.category] && <p class="needs-notice">
-                <Icon name="alert" size={18} />
-                <span><strong>{edition.category === 'dlc' ? 'Este DLC não vem com o jogo.' : 'Esta melhoria não vem com o jogo.'}</strong> Para usar, você precisa
-                  ter {base.length ? base.map(({ slug: game, title }, index) => <>{index > 0 && ' ou '}{editions[game]
-                    ? <a href={`../../jogos/${game}/index.html`}>{title}</a>
-                    : <a href={`${store}${game}/`} target="_blank" rel="noopener noreferrer">{title}</a>}</>) : 'o jogo principal'}.</span>
-              </p>}
+              {needsGame[edition.category] && <JogoNecessario games={base} />}
               <small class="price-label">{{ sale: 'Preço em oferta', members: 'Preço para todos', none: 'Sem promoção agora' }[deal]}</small>
               <div class="offer-value">
                 <div class="offer-amounts">
