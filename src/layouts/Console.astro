@@ -26,6 +26,8 @@ import { getOffers } from '../lib/vitrine';
 // Um modelo com desenho próprio usa `produto-` e o nome dele, como `produto-switch-lite`.
 interface Props { guide: ConsoleGuide; /** O cenário do topo. */ scenery: string }
 const { guide, scenery } = Astro.props;
+// A página de controles do aparelho: os dois Switch dividem uma, e os dois Xbox, outra.
+const pads = guide.slug.split('-')[0];
 const path = `/consoles/${guide.slug}/`;
 const now = Date.now();
 const offers = consoleOffers(offerData, guide.slug, now);
@@ -206,7 +208,7 @@ const covers = new Map(games.flatMap(({ list }) => list).map(game => [game.title
           </div>
         </form>
         <p class="aviso">Preços dos jogos e acessórios vistos em {checked}. Eles mudam: confira antes de comprar.</p>
-        <p class="aviso mais-caixas"><a href={`/gift-cards/${guide.store?.key ?? 'playstation'}/`}>Pagar os jogos com gift card</a></p>
+        <p class="aviso mais-caixas"><a href={`/gift-cards/${guide.store?.key ?? 'playstation'}/`}>Pagar os jogos com gift card</a><a href={`/controles/${pads}/`}>Controles para {pads === 'switch' ? 'Switch' : pads === 'ps5' ? 'PS5' : 'Xbox'}</a></p>
       </div>
       {digital ? <div class="promocoes">
         <h3>Para gastar menos com jogos</h3>

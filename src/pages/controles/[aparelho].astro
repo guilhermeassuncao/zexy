@@ -1,0 +1,131 @@
+---
+import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import '../../styles/controles.css';
+import scenery from '../../assets/controles/cenario.webp';
+import Aparelhos from '../../components/controles/Aparelhos.astro';
+import Controle from '../../components/controles/Controle.astro';
+import Icon from '../../components/Icon.astro';
+import Icones from '../../components/Icones.astro';
+import Rodape from '../../components/Rodape.astro';
+import Seo from '../../components/Seo.astro';
+import Topo from '../../components/Topo.astro';
+import offerData from '../../data/controles.json';
+import { checkedOn, devices, pads } from '../../lib/controles';
+import { deviceArt } from '../../lib/controles/artes';
+import type { Device } from '../../lib/controles/tipos';
+import { padOffer, pickPad } from '../../lib/controle.js';
+import { breadcrumbSchema } from '../../lib/seo.js';
+import { versioned } from '../../lib/versao.js';
+
+// A página de controles de um aparelho: os originais e, em cada marca, um mais barato, um intermediário e um mais completo.
+export const getStaticPaths = () => devices.map(device => ({ params: { aparelho: device.slug }, props: { device } }));
+interface Props { device: Device }
+const { device } = Astro.props;
+const path = `/controles/${device.slug}/`;
+const now = Date.now();
+const offerOf = (key: string) => padOffer(offerData, key, now);
+const levels = ['Mais barato', 'Intermediário', 'Mais completo'];
+// Um controle aparece em um nível só: a reserva de um nível pode ser o principal de outro.
+const brands = device.brands.map(brand => {
+  const used = new Set<string>();
+  return { ...brand, picks: brand.levels.map(level => {
+    const free = level.pads.filter(id => !used.has(id));
+    const id = pickPad(free.length ? free : level.pads, offerOf);
+    used.add(id);
+    return { ...level, id };
+  }) };
+});
+// O controle que já apareceu nos níveis não se repete em "Outras opções", e o que está sem oferta só ocuparia espaço.
+const shown = new Set([...brands.flatMap(({ picks }) => picks.map(({ id }) => id))]);
+const others = device.others.pads.filter(([id]) => !shown.has(id) && offerOf(id));
+const art = deviceArt[device.slug];
+const checked = checkedOn.split('-').reverse().join('/');
+const sources = [...new Map([...device.sources, ...[...device.originals.pads.map(([id]) => id), ...brands.flatMap(({ picks }) => picks.map(({ id }) => id)), ...others.map(([id]) => id)]
+  .map(id => [`${pads[id].brand}: ${pads[id].name}`, pads[id].source] as [string, string])].map(([name, url]) => [url, name] as const).reverse()).entries()].reverse();
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#100b1d" />
+  <Seo path={path} image="/midia/controles.jpg" imageAlt="Desenho em pixel art de quatro controles de videogame" title={device.seo.title} description={device.seo.description} schema={breadcrumbSchema([['Controles', '/controles/'], [device.short, path]])} />
+  <Icones />
+  <link rel="preload" as="image" href={scenery.src} />
+  <link rel="stylesheet" href={`../../${versioned('portal.css')}`} is:inline />
+  <style is:inline set:html={`
+    @font-face{font-family:Arcade;src:url("${arcade}") format("woff2");font-display:swap}
+    @font-face{font-family:Space;src:url("${space}") format("woff2");font-weight:300 700;font-display:swap}
+  `} />
+</head>
+<body class="pagina-console pagina-controles">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <Topo><a href="#originais">Ver controles</a></Topo>
+  <main id="conteudo" style={`--cenario:url("${scenery.src}")`}>
+    <section class="capa" aria-labelledby="titulo">
+      <div class="frame">
+        <div class="capa-texto">
+          <h1 id="titulo">{device.heading[0]} <em>{device.heading[1]}</em></h1>
+          <p>{device.answer}</p>
+        </div>
+        <div class="capa-arte" aria-hidden="true"><div class={`float um-controle um-${device.slug}`}><img src={art.src} alt="" width={art.width} height={art.height} /><i></i><i></i><i></i><i></i></div></div>
+        <div class="capa-preco"><div class="acoes"><a class="primary" href="#originais">Ver os originais <Icon name="down" size={18} /></a>{brands.length > 0 ? <a class="botao" href="#marca-0">Ver os mais baratos</a> : <a class="botao" href="#outras">E os de outra marca?</a>}</div></div>
+      </div>
+      <button id="pausar" class="so-com-roteiro" type="button" aria-label="Pausar animações" title="Pausar animações"><Icon name="pause" size={16} /><Icon name="play" size={16} /></button>
+    </section>
+    <dl class="frame resumo">{device.facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+
+    <section id="originais" class="frame bloco" style="--cor: #ffd34a">
+      <h2><Icon name="star" size={36} /><span>{device.originals.title}</span></h2>
+      <p class="chamada">{device.originals.text}</p>
+      <div class="controles" data-quantos={device.originals.pads.length}>{device.originals.pads.map(([id, text]) => <Controle id={id} pad={pads[id]} offer={offerOf(id)} device={device} text={text} small />)}</div>
+      <p class="aviso">Os links da Shopee são de afiliado: o Zexy pode receber uma comissão se você comprar por eles, e você não paga mais por isso.</p>
+    </section>
+
+    {brands.map((brand, index) => <div class:list={[index % 2 ? 'sem-faixa' : 'faixa']}><section id={`marca-${index}`} class="frame bloco">
+      <h2><Icon name="pad" size={36} /><span>{brand.name}: três opções</span></h2>
+      <p class="chamada">{brand.text}</p>
+      <div class="controles niveis">{brand.picks.map(({ id, text }, step) => <Controle id={id} pad={pads[id]} offer={offerOf(id)} device={device} text={text} level={levels[step]} />)}</div>
+      {brand.tip && <p class="dica"><Icon name="search" /><span set:html={brand.tip} /></p>}
+    </section></div>)}
+
+    {device.instead && <div class="faixa"><section id="outras" class="frame bloco">
+      <h2><Icon name="pad" size={36} /><span>{device.instead.title}</span></h2>
+      <ol class="cuidados">{device.instead.text.map(text => <li>{text}</li>)}</ol>
+    </section></div>}
+
+    {others.length > 0 && <div class:list={[brands.length % 2 ? 'sem-faixa' : 'faixa']}><section id="outras" class="frame bloco">
+      <h2><Icon name="bag" size={36} /><span>Outras opções</span></h2>
+      <p class="chamada">{device.others.text}</p>
+      <div class="controles" data-quantos={others.length}>{others.map(([id, text]) => <Controle id={id} pad={pads[id]} offer={offerOf(id)} device={device} text={text} small />)}</div>
+      <p class="aviso">Os preços são sem frete e mudam todo dia. A oferta “de fora do Brasil” pode demorar mais e cobrar imposto: veja o total antes de pagar.</p>
+    </section></div>}
+
+    <section id="cuidados" class="frame bloco">
+      <h2><Icon name="search" size={36} /><span>Antes de comprar</span></h2>
+      <ol class="cuidados">{device.care.map(([title, text]) => <li><strong>{title}</strong>{text}</li>)}</ol>
+    </section>
+
+    <section id="duvidas" class="frame bloco">
+      <h2><Icon name="chat" size={36} /><span>Perguntas frequentes</span></h2>
+      <div class="perguntas">{device.questions.map(([question, answer]) => <details><summary>{question}<Icon name="chevron" size={16} /></summary><p>{answer}</p></details>)}</div>
+      <details class="fontes">
+        <summary>De onde vieram as informações<Icon name="chevron" size={16} /></summary>
+        <p>Conferido em {checked}. O que cada controle faz veio, na maior parte, da página ou do manual de quem fabrica. O Zexy Games é independente e não testou os controles.</p>
+        <ul>{sources.map(([url, name]) => <li><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></li>)}</ul>
+      </details>
+    </section>
+
+    <div class="faixa"><section id="aparelhos" class="frame bloco">
+      <h2><Icon name="tv" size={36} /><span>Controle para outro aparelho</span></h2>
+      <Aparelhos except={device.slug} base="../" />
+      <p class="aviso mais-caixas"><a href="../#tabela">Qual controle funciona em qual aparelho</a>{device.links.map(([label, url]) => <a href={url}>{label}</a>)}</p>
+    </section></div>
+  </main>
+  <Rodape base="../../" />
+  <script>
+    import '../../scripts/controles.js';
+  </script>
+</body>
+</html>

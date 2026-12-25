@@ -4,6 +4,7 @@ import { giftCards } from '../lib/cartoes';
 import { collections } from '../lib/colecoes';
 import { editions } from '../lib/edicoes';
 import { guides } from '../lib/guias';
+import { devices } from '../lib/controles';
 import { byInitial } from '../lib/indice.js';
 import { lists } from '../lib/listas.js';
 import { getSeries } from '../lib/series';
@@ -17,6 +18,7 @@ export const GET: APIRoute = async ({ site }) => {
   const pages: [path: string, changedAt?: number][] = [
     ['/', checkedAt], [switchGuide, collected.nintendo], ['/guias/proximas-promocoes/', checkedAt], [eshopGuide], ['/como-funciona/'], ['/privacidade/'],
     ['/consoles/'], ...guides.map((guide): [string] => [`/consoles/${guide.slug}/`]),
+    ['/controles/'], ...devices.map((device): [string] => [`/controles/${device.slug}/`]),
     ['/listas/', checkedAt], ...lists.map(({ path, store }): [string, number] => [path, store ? collected[store.key] : checkedAt]),
     ...(await getSeries()).map(({ path, store }): [string, number] => [path, store ? collected[store.key] : checkedAt]),
     ['/gift-cards/'], ...giftCards.map((card): [string] => [`/gift-cards/${card.slug}/`]),

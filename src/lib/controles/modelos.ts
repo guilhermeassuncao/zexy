@@ -1,0 +1,105 @@
+import type { Pad } from './tipos';
+
+// Os controles comparados em /controles/. Em que aparelho cada um funciona veio da página ou do manual da fabricante, lidos em
+// 25/12/2026. O que a fabricante não diz fica de fora: nunca vira um "sim".
+const bit = (path: string) => `https://www.8bitdo.com/${path}/`;
+const gamesir = (path: string) => `https://gamesir.com/support/manuals/${path}`;
+
+export const pads: Record<string, Pad> = {
+  // Os originais
+  'switch-2-pro': { name: 'Pro do Switch 2', brand: 'Nintendo', works: { switch: 'Sem fio, só no Switch 2', pc: 'Com cabo, pela Steam' }, stick: 'Comum', back: 2, gyro: 'Sim',
+    suggested: 599.9,
+    source: 'https://www.nintendo.com/au/support/articles/nintendo-switch-2-pro-controller-faq/' },
+  'switch-pro': { name: 'Pro do primeiro Switch', brand: 'Nintendo', works: { switch: 'Sem fio, no 1 e no 2', pc: 'Pela Steam', celular: 'Bluetooth, no iPhone' }, stick: 'Comum', gyro: 'Sim',
+    source: 'https://www.nintendo.com/en-gb/Hardware/Nintendo-Switch-2/Compatibility-with-Nintendo-Switch-accessories-2786091.html' },
+  'joy-con-2': { name: 'Joy-Con 2, o par', brand: 'Nintendo', works: { switch: 'Encaixe ou sem fio, só no Switch 2' }, stick: 'Comum', gyro: 'Sim',
+    suggested: 699.9,
+    source: 'https://en-americas-support.nintendo.com/app/answers/detail/a_id/68217/~/joy-con%202-faq' },
+  'joy-con': { name: 'Joy-Con, o par', brand: 'Nintendo', works: { switch: 'Encaixe no 1; sem fio no 2', pc: 'Pela Steam' }, stick: 'Comum', gyro: 'Sim',
+    source: 'https://pt-americas-support.nintendo.com/app/answers/detail/a_id/26477/' },
+  dualsense: { name: 'DualSense', brand: 'Sony', works: { ps5: 'Sem fio ou com cabo', pc: 'Bluetooth ou cabo', celular: 'Bluetooth' }, stick: 'Comum', gyro: 'Sim',
+    suggested: 499.9,
+    source: 'https://www.playstation.com/pt-br/accessories/dualsense-wireless-controller/' },
+  'dualsense-edge': { name: 'DualSense Edge', brand: 'Sony', works: { ps5: 'Sem fio ou com cabo', pc: 'Bluetooth ou cabo', celular: 'Bluetooth' }, stick: 'Comum', back: 2, gyro: 'Sim',
+    source: 'https://www.playstation.com/en-us/support/hardware/dualsense-edge-other-devices/' },
+  access: { name: 'Access', brand: 'Sony', works: { ps5: 'Sem fio ou com cabo' }, stick: 'Não informada',
+    source: 'https://www.playstation.com/pt-br/accessories/access-controller/' },
+  xbox: { name: 'Controle do Xbox', brand: 'Microsoft', works: { xbox: 'Sem fio ou com cabo', pc: 'Bluetooth ou cabo', celular: 'Bluetooth' }, stick: 'Comum',
+    suggested: 419.9,
+    source: 'https://www.xbox.com/pt-BR/accessories/controllers/xbox-wireless-controller' },
+  'xbox-nano': { name: 'Xbox Nano', brand: 'Microsoft', works: { xbox: 'Sem fio ou com cabo', pc: 'Bluetooth ou cabo', celular: 'Bluetooth' }, stick: 'Não informada',
+    suggested: 379,
+    source: 'https://news.xbox.com/pt-br/2026/10/14/conheca-o-controle-xbox-nano/' },
+
+  // 8BitDo de Xbox
+  '8bitdo-ultimate-c-xbox': { name: 'Ultimate C com fio', brand: '8BitDo', works: { xbox: 'Só com cabo', pc: 'Só com cabo' }, stick: 'Hall effect',
+    source: bit('ultimate-c-wired-controller-xbox') },
+  '8bitdo-ultimate-3c-xbox': { name: 'Ultimate 3C+ com fio', brand: '8BitDo', works: { xbox: 'Só com cabo', pc: 'Só com cabo' }, stick: 'TMR', back: 2,
+    source: bit('ultimate-3c-plus-wired-controller-xbox') },
+  '8bitdo-ultimate-3-mode-xbox': { name: 'Ultimate 3-mode', brand: '8BitDo', works: { xbox: 'Só com cabo', pc: 'Adaptador 2.4G ou cabo', celular: 'Bluetooth' }, stick: 'Hall effect', back: 2, dock: true,
+    source: bit('ultimate-3-mode-controller-xbox') },
+  '8bitdo-ultimate-rare-xbox': { name: 'Ultimate Rare 40 anos', brand: '8BitDo', works: { xbox: 'Adaptador 2.4G ou cabo', pc: 'Adaptador 2.4G ou cabo', celular: 'Bluetooth' }, stick: 'Hall effect', back: 2, dock: true,
+    source: bit('ultimate-3-mode-controller-rare-40th') },
+  '8bitdo-ultimate-3-xbox': { name: 'Ultimate 3 para Xbox', brand: '8BitDo', works: { xbox: 'Adaptador 2.4G ou cabo', pc: 'Adaptador 2.4G ou cabo', celular: 'Bluetooth' }, stick: 'TMR', back: 2, dock: true, gyro: 'Só no PC',
+    source: bit('ultimate-3-xbox-lavender-dusk') },
+
+  // 8BitDo de Switch, a que diz Bluetooth
+  '8bitdo-ultimate-2c-bluetooth': { name: 'Ultimate 2C Bluetooth', brand: '8BitDo', works: { switch: 'Bluetooth ou cabo, no 1 e no 2' }, stick: 'Hall effect', gyro: 'Sim',
+    source: bit('ultimate-2c-bluetooth-controller') },
+  '8bitdo-pro-2': { name: 'Pro 2 Bluetooth', brand: '8BitDo', works: { switch: 'Bluetooth ou cabo, no 1 e no 2', pc: 'Bluetooth ou cabo', celular: 'Bluetooth ou cabo' }, stick: 'Hall effect', back: 2, gyro: 'Só no Switch',
+    source: bit('pro2') },
+  '8bitdo-pro-3': { name: 'Pro 3', brand: '8BitDo', works: { switch: 'Bluetooth, adaptador 2.4G ou cabo, no 1 e no 2', pc: 'Adaptador 2.4G ou cabo', celular: 'Bluetooth ou cabo' }, stick: 'TMR', back: 2, dock: true, gyro: 'No Switch e na Steam',
+    source: bit('pro3') },
+  '8bitdo-ultimate-2-bluetooth': { name: 'Ultimate 2 Bluetooth', brand: '8BitDo', works: { switch: 'Bluetooth, adaptador 2.4G ou cabo, no 1 e no 2', pc: 'Adaptador 2.4G ou cabo' }, stick: 'TMR', back: 2, dock: true, gyro: 'Só no Switch',
+    source: bit('ultimate-2-bluetooth-controller') },
+  '8bitdo-sn30-pro': { name: 'SN30 Pro Bluetooth', brand: '8BitDo', works: { switch: 'Bluetooth ou cabo, no 1 e no 2', pc: 'Bluetooth ou cabo', celular: 'Bluetooth ou cabo' }, stick: 'Hall effect', gyro: 'Só no Switch',
+    source: bit('sn30-pro-g-classic-or-sn30-pro-sn') },
+
+  // 8BitDo de computador, a Wireless e a com fio
+  '8bitdo-ultimate-2c-wired': { name: 'Ultimate 2C com fio', brand: '8BitDo', works: { pc: 'Só com cabo', celular: 'Com cabo, no Android' }, stick: 'Hall effect',
+    source: bit('ultimate-2c-wired-controller') },
+  '8bitdo-ultimate-2c-wireless': { name: 'Ultimate 2C Wireless', brand: '8BitDo', works: { pc: 'Adaptador 2.4G ou cabo', celular: 'Bluetooth, no Android' }, stick: 'Hall effect',
+    source: bit('ultimate-2c-wireless-controller') },
+  '8bitdo-ultimate-2-wireless': { name: 'Ultimate 2 Wireless', brand: '8BitDo', works: { pc: 'Adaptador 2.4G ou cabo', celular: 'Bluetooth' }, stick: 'TMR', back: 2, dock: true, gyro: 'No PC',
+    source: bit('ultimate-2-wireless-controller') },
+
+  // GameSir
+  'gamesir-tegenaria-lite': { name: 'Tegenaria Lite', brand: 'GameSir', alias: 'T3 Lite', works: { switch: 'Só com cabo, no 1 e no 2', pc: 'Só com cabo', celular: 'Com cabo, no Android' }, stick: 'Hall effect', back: 2,
+    source: gamesir('gamesir-tegenaria-lite') },
+  'gamesir-nova-lite': { name: 'Nova Lite', brand: 'GameSir', alias: 'T4 Nova Lite', works: { switch: 'Bluetooth, no 1 e no 2', pc: 'Adaptador 2.4G, Bluetooth ou cabo', celular: 'Bluetooth' }, stick: 'Hall effect',
+    source: gamesir('gamesir-nova-lite') },
+  'gamesir-nova-lite-2': { name: 'Nova Lite 2', brand: 'GameSir', alias: 'Nova 2 Lite', works: { switch: 'Bluetooth, no 1 e no 2', pc: 'Adaptador 2.4G, Bluetooth ou cabo', celular: 'Bluetooth, no Android' }, stick: 'Hall effect', back: 2,
+    source: gamesir('gamesir-nova-lite-2-controller') },
+  'gamesir-super-nova': { name: 'Super Nova', brand: 'GameSir', works: { switch: 'Bluetooth, no 1 e no 2', pc: 'Adaptador 2.4G, Bluetooth ou cabo', celular: 'Bluetooth' }, stick: 'Hall effect', back: 2, dock: true, gyro: 'Sim',
+    source: gamesir('gamesir-super-nova') },
+  'gamesir-cyclone-2': { name: 'Cyclone 2', brand: 'GameSir', works: { switch: 'Bluetooth, no 1 e no 2', pc: 'Adaptador 2.4G, Bluetooth ou cabo', celular: 'Bluetooth' }, stick: 'TMR', back: 2, gyro: 'Sim',
+    source: gamesir('gamesir-cyclone2') },
+  'gamesir-g7-pro-8k': { name: 'G7 Pro 8K', brand: 'GameSir', works: { switch: 'Bluetooth, no 1 e no 2', pc: 'Adaptador 2.4G, Bluetooth ou cabo', celular: 'Bluetooth, no Android' }, stick: 'TMR', back: 2, dock: true, gyro: 'Sim',
+    source: gamesir('gamesir-g7-pro-8k-pc') },
+  'gamesir-g7-se': { name: 'G7 SE', brand: 'GameSir', works: { xbox: 'Só com cabo', pc: 'Só com cabo' }, stick: 'Hall effect', back: 2,
+    source: gamesir('gamesir-g7-se') },
+  'gamesir-g7-he': { name: 'G7 HE', brand: 'GameSir', works: { xbox: 'Só com cabo', pc: 'Só com cabo' }, stick: 'Hall effect', back: 2,
+    source: gamesir('gamesir-g7-he-xbox-controller') },
+  'gamesir-kaleid-flux': { name: 'Kaleid Flux', brand: 'GameSir', works: { xbox: 'Só com cabo', pc: 'Só com cabo' }, stick: 'Hall effect', back: 2,
+    source: 'https://gamesir.com/products/gamesir-kaleid-flux-xbox-controller/buy' },
+  'gamesir-g7-pro': { name: 'G7 Pro', brand: 'GameSir', works: { xbox: 'Só com cabo', pc: 'Adaptador 2.4G ou cabo', celular: 'Bluetooth, no Android' }, stick: 'TMR', back: 2, dock: true, gyro: 'Só no PC',
+    source: gamesir('gamesir-g7-pro') },
+  'gamesir-g7-pro-wireless': { name: 'G7 Pro sem fio no Xbox', brand: 'GameSir', alias: 'edição Wuchang ou Zenless Zone Zero', works: { xbox: 'Adaptador 2.4G ou cabo', pc: 'Adaptador 2.4G ou cabo', celular: 'Bluetooth, no Android' }, stick: 'TMR', back: 2, dock: true, gyro: 'Só no PC',
+    source: gamesir('gamesir-g7-pro-wuchang-wireless-controller') },
+  'gamesir-x5-lite': { name: 'X5 Lite', brand: 'GameSir', works: { celular: 'Encaixe USB-C' }, stick: 'Hall effect',
+    source: gamesir('gamesir-x5-lite') },
+  'gamesir-g8-galileo': { name: 'G8 Galileo', brand: 'GameSir', works: { celular: 'Encaixe USB-C' }, stick: 'Hall effect', back: 2,
+    source: gamesir('gamesir-g8-galileo') },
+  'gamesir-g8-plus': { name: 'G8 Plus Bluetooth', brand: 'GameSir', works: { celular: 'Bluetooth', switch: 'Bluetooth, no 1 e no 2', pc: 'Com cabo' }, stick: 'Hall effect', back: 2, gyro: 'Sim',
+    source: gamesir('g8plus-bluetooth-mobile-controller') },
+
+  // As outras marcas
+  'horipad-switch': { name: 'Horipad sem fio', brand: 'HORI', works: { switch: 'Bluetooth, no 1 e no 2' }, stick: 'Não informada', gyro: 'Sim',
+    source: 'https://stores.horiusa.com/NSW-077U' },
+  'gulikit-es-pro': { name: 'ES Pro', brand: 'GuliKit', works: { switch: 'Sem fio, no 1 e no 2', pc: 'Funciona', celular: 'Android e iPhone' }, stick: 'TMR', wakes: true,
+    source: 'https://gulikit.com/productinfo/1523654.html' },
+  'gulikit-tt-max': { name: 'TT Max', brand: 'GuliKit', works: { switch: 'Sem fio, no 1 e no 2', pc: 'Sem fio, com adaptador', celular: 'Android e iPhone' }, stick: 'TMR', back: 4, gyro: 'Sim', wakes: true,
+    source: 'https://engadget.com/2287745/gulikit-tt-max-review/' },
+  'easysmx-x05-pro': { name: 'X05 Pro', brand: 'EasySMX', works: { switch: 'Bluetooth, no Switch 1', pc: 'Adaptador 2.4G, Bluetooth ou cabo', celular: 'Bluetooth' }, stick: 'Hall effect',
+    source: 'https://www.easysmx.com/products/easysmx-x05pro-multiplatform-wireless-gaming-controller-with-noise-canceling-button' },
+};

@@ -8,8 +8,8 @@ export const consolePages = ['switch-2', 'switch', 'ps5', 'xbox-series-x', 'xbox
 /** O pedaço de endereço de um nome: "Switch padrão" vira "switch-padrao". @param {string} name */
 export const kebab = name => name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-/** @param {any} offer @param {number} now */
-function valid(offer, now) {
+/** Uma oferta do Zexy Engine com os campos combinados e no prazo, ou nada. @param {any} offer @param {number} now */
+export function valid(offer, now) {
   const url = shopeeLink(offer?.afiliado);
   const seenAt = Date.parse(offer?.visto_em);
   const expiresAt = Date.parse(offer?.vence_em);
@@ -43,6 +43,8 @@ export function consoleOffers(data, slug, now) {
 }
 
 const photo = /^https:\/\/cf\.shopee\.com\.br\/file\/[A-Za-z0-9_-]+$/;
+/** A foto do anúncio, no tamanho do cartão. @param {unknown} url */
+export const shopeePhoto = url => typeof url === 'string' && photo.test(url) ? `${url}@resize_w450_nl.webp` : null;
 
 /**
  * A oferta de um jogo em caixa, com a foto da Shopee, para o console que não tem loja digital no site.
@@ -54,7 +56,8 @@ const photo = /^https:\/\/cf\.shopee\.com\.br\/file\/[A-Za-z0-9_-]+$/;
 export function boxOffer(data, slug, key, now) {
   const offer = data?.caixas?.[slug]?.[key];
   const checked = valid(offer, now);
-  return checked && photo.test(offer.foto) ? { ...checked, photo: `${offer.foto}@resize_w450_nl.webp` } : null;
+  const picture = shopeePhoto(offer?.foto);
+  return checked && picture ? { ...checked, photo: picture } : null;
 }
 
 /**

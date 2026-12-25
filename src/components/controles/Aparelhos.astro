@@ -1,0 +1,30 @@
+---
+import offerData from '../../data/controles.json';
+import { devices } from '../../lib/controles';
+import { deviceArt } from '../../lib/controles/artes';
+import type { DeviceSlug } from '../../lib/controles/tipos';
+import { padOffer } from '../../lib/controle.js';
+
+// Os cartões que levam à página de cada aparelho, com o menor preço de loja no Brasil entre os controles dela.
+interface Props { except?: DeviceSlug; base?: string }
+const { except, base = '' } = Astro.props;
+const now = Date.now();
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const texts: Record<DeviceSlug, string> = {
+  switch: 'O Pro, os Joy-Con e os parecidos mais baratos.', xbox: 'Quais jogam sem fio no Xbox e quais usam cabo.', ps5: 'Por que o original ainda é a melhor compra.',
+  pc: 'Com fio, com adaptador ou por Bluetooth.', celular: 'De encaixe ou por Bluetooth, no Android e no iPhone.',
+};
+const list = devices.filter(({ slug }) => slug !== except).map(device => {
+  const ids = new Set([...device.originals.pads.map(([id]) => id), ...device.brands.flatMap(({ levels }) => levels.flatMap(({ pads }) => pads)), ...device.others.pads.map(([id]) => id)]);
+  const cheapest = [...ids].map(id => padOffer(offerData, id, now)).filter(offer => offer && !offer.abroad).sort((a, b) => a!.price - b!.price);
+  // Para src/scripts/ofertas.js: vale a primeira que ainda não venceu.
+  const prices = [...cheapest.slice(0, 4).map(offer => [offer!.expiresAt, 'A partir de', money.format(offer!.price)]), [null, 'Veja os preços na página', '']];
+  return { device, art: deviceArt[device.slug], prices };
+});
+---
+<ul class="aparelhos" data-quantos={list.length}>{list.map(({ device, art, prices }) => <li><a href={`${base}${device.slug}/`}>
+  <span class="loja-arte"><img src={art.src} alt="" width={art.width} height={art.height} loading="lazy" class={`arte-${device.slug}`} /></span>
+  <span class="nome">{device.short}</span>
+  <span class="para">{texts[device.slug]}</span>
+  <span class="preco" data-ofertas={JSON.stringify(prices)}><small data-texto>{prices[0][1]}</small><strong data-texto>{prices[0][2]}</strong></span>
+</a></li>)}</ul>

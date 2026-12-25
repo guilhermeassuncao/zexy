@@ -1,0 +1,44 @@
+---
+import Icon from '../Icon.astro';
+import { padArt } from '../../lib/controles/artes';
+import type { Device, DeviceSlug, Pad } from '../../lib/controles/tipos';
+import { joined, type PadOffer } from '../../lib/controle.js';
+
+// Um controle, com a foto e o preço da Shopee. Quando a oferta vence, src/scripts/controles.js troca o preço pelo aviso.
+interface Props { id: string; pad: Pad; offer: PadOffer | null; device: Device; text: string; level?: string; small?: boolean }
+const { id, pad, offer, device, text, level, small } = Astro.props;
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const on: Record<DeviceSlug, string> = { switch: 'no Switch', xbox: 'no Xbox', ps5: 'no PS5', pc: 'no PC', celular: 'no celular' };
+const elsewhere = (Object.keys(pad.works) as DeviceSlug[]).filter(slug => slug !== device.slug).map(slug => on[slug]);
+const capital = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
+const extras = [pad.back && `${pad.back} botões atrás`, pad.gyro && (pad.gyro === 'Sim' ? 'sensor de movimento' : `sensor de movimento ${pad.gyro.charAt(0).toLowerCase()}${pad.gyro.slice(1)}`), pad.dock && 'base para carregar'].filter(value => typeof value === 'string');
+// Nos originais, o nome já diz de quem é. Nos níveis, a marca está no título da seção.
+const showBrand = small && !['Nintendo', 'Sony', 'Microsoft'].includes(pad.brand);
+const art = padArt(id, pad);
+---
+<article class:list={['card', 'controle', { pequeno: small, 'sem-oferta': !offer }]} data-vence={offer?.expiresAt}>
+  <div class="foto">
+    {level && <span class="nivel">{level}</span>}
+    {offer?.photo ? <img src={offer.photo} alt="" width="450" height="450" loading="lazy" referrerpolicy="no-referrer" /> : <img class="desenho" src={art.src} alt="" width={art.width} height={art.height} loading="lazy" />}
+  </div>
+  <div class="card-body">
+    <div class="ficha">
+    <h3>{showBrand && <span class="marca">{pad.brand} </span>}{pad.name}</h3>
+    <p class="para">{text}</p>
+    <dl>
+      <div><dt>{device.on}</dt><dd>{pad.works[device.slug]}</dd></div>
+      <div><dt>Também serve</dt><dd>{elsewhere.length ? capital(joined(elsewhere)) : `Não, só ${on[device.slug]}`}</dd></div>
+      {pad.stick !== 'Não informada' && <div><dt>Alavanca</dt><dd>{pad.stick}</dd></div>}
+      {extras.length > 0 && <div class="extras"><dt>Tem</dt><dd>{capital(joined(extras))}</dd></div>}
+    </dl>
+    </div>
+    <div class="buy">
+      {offer && <div class="com-oferta">
+        <div class="prices"><strong>{money.format(offer.price)}</strong><small>na {offer.seller}{offer.abroad && ', pode vir de fora do Brasil'}</small></div>
+        <a class="primary" href={offer.url} target="_blank" rel="sponsored noopener" aria-label={`Ver o ${pad.name} na Shopee`}>Ver na Shopee <Icon name="link" size={16} /></a>
+        {offer.other && <a class="de-fora" href={offer.other.url} target="_blank" rel="sponsored noopener" data-some={offer.other.expiresAt}>De fora do Brasil: <b>{money.format(offer.other.price)}</b></a>}
+      </div>}
+      <p class="falta" hidden={Boolean(offer)}>{pad.suggested && <strong>{money.format(pad.suggested)}<small>preço sugerido</small></strong>}Sem oferta de loja de confiança agora.</p>
+    </div>
+  </div>
+</article>

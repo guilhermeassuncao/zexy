@@ -1,0 +1,145 @@
+---
+import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import '../../styles/controles.css';
+import '../../styles/tabela.css';
+import computer from '../../assets/controles/computador.webp';
+import scenery from '../../assets/controles/cenario.webp';
+import wide from '../../assets/controles/controle-pc.webp';
+import pro from '../../assets/controles/controle-pro.webp';
+import dual from '../../assets/consoles/ps5/controle.webp';
+import handheld from '../../assets/consoles/lista/switch-2.webp';
+import tower from '../../assets/consoles/xbox/series-x.webp';
+import pad from '../../assets/consoles/xbox/controle-preto.webp';
+import white from '../../assets/consoles/xbox/controle-branco.webp';
+import Aparelhos from '../../components/controles/Aparelhos.astro';
+import Icon from '../../components/Icon.astro';
+import Icones from '../../components/Icones.astro';
+import Rodape from '../../components/Rodape.astro';
+import Seo from '../../components/Seo.astro';
+import Topo from '../../components/Topo.astro';
+import { checkedOn } from '../../lib/controles';
+import { breadcrumbSchema } from '../../lib/seo.js';
+import { versioned } from '../../lib/versao.js';
+
+// A porta de entrada dos controles. O que cada um aceita foi conferido na fabricante (src/lib/controles/).
+const versions = [
+  { word: 'Bluetooth', where: 'Switch 1 e 2', art: pro, to: handheld, text: 'O Ultimate 2C, o Ultimate 2, o Pro 2, o Pro 3 e o SN30 Pro. Alguns também servem no PC.' },
+  { word: 'Wireless ou 2.4G', where: 'computador', art: wide, to: computer, text: 'O Ultimate 2C e o Ultimate 2 com este nome vêm com adaptador USB. Não servem no Switch nem no Xbox.' },
+  { word: 'Para Xbox', where: 'Xbox e PC', art: pad, to: tower, text: 'O Ultimate C, o 3C+, o 3-mode e o Ultimate 3. Quase todos usam cabo no Xbox.' },
+];
+const columns = ['Switch 1', 'Switch 2', 'Xbox', 'PS5', 'PC', 'Celular'];
+const yes = 'Sim', no = 'Não';
+const table: [string, string, ...string[]][] = [
+  ['Original', 'Pro do primeiro Switch', yes, yes, no, no, 'Pela Steam', 'No iPhone'],
+  ['Original', 'Pro do Switch 2', no, yes, no, no, 'Com cabo, pela Steam', no],
+  ['Original', 'Joy-Con do primeiro Switch', yes, 'Só sem fio', no, no, 'Pela Steam', 'No iPhone'],
+  ['Original', 'Joy-Con 2', no, yes, no, no, no, no],
+  ['Original', 'Controle do Xbox', no, no, yes, no, yes, yes],
+  ['Original', 'DualSense, do PS5', no, no, no, yes, yes, yes],
+  ['Original', 'DualShock 4, do PS4', no, no, no, 'Só jogo de PS4', yes, yes],
+  ['8BitDo', 'Ultimate 2C Bluetooth', yes, yes, no, no, no, no],
+  ['8BitDo', 'Pro 2, Pro 3 e SN30 Pro', yes, yes, no, no, yes, yes],
+  ['8BitDo', 'Ultimate 2 Bluetooth', yes, yes, no, no, yes, no],
+  ['8BitDo', 'Ultimate 2C Wireless', no, no, no, no, yes, 'No Android'],
+  ['8BitDo', 'Ultimate 2 Wireless', no, no, no, no, yes, yes],
+  ['8BitDo', 'Ultimate C e 3C+ para Xbox', no, no, 'Com cabo', no, 'Com cabo', no],
+  ['GameSir', 'Nova Lite, Super Nova e Cyclone 2', yes, yes, no, no, yes, yes],
+  ['GameSir', 'Tegenaria Lite, ou T3 Lite', 'Com cabo', 'Com cabo', no, no, 'Com cabo', 'No Android'],
+  ['GameSir', 'G7 SE e G7 HE', no, no, 'Com cabo', no, 'Com cabo', no],
+  ['GameSir', 'G7 Pro', no, no, 'Com cabo', no, yes, 'No Android'],
+  ['GameSir', 'G8 Plus Bluetooth', yes, yes, no, no, 'Com cabo', yes],
+];
+const words: [string, string][] = [
+  ['Hall effect', 'Alavanca que lê o movimento com ímã. Não gasta por atrito e demora muito mais para dar drift.'],
+  ['TMR', 'A versão mais nova do hall effect, com leitura mais fina.'],
+  ['Drift', 'Defeito em que o personagem anda sozinho, sem ninguém tocar na alavanca.'],
+  ['2.4G', 'Sem fio por um adaptador USB que vem na caixa. Responde mais rápido que o Bluetooth.'],
+  ['Giroscópio', 'O sensor de movimento. Serve para mirar mexendo o controle, como no Zelda.'],
+  ['Trigger ou RT e LT', 'Os gatilhos. Os analógicos sentem a força do dedo, o que ajuda em jogo de corrida.'],
+];
+const questions: [string, string][] = [
+  ['Qual é o melhor controle barato?', 'Depende de onde você joga. No PC e no Switch, os da GameSir costumam ter o menor preço. No Xbox, vá de um com cabo. No PS5, o original é a única compra barata que vale.'],
+  ['Existe um controle que funciona em tudo?', 'Não. O Xbox e o PS5 só aceitam o controle deles ou um licenciado. O mais perto disso é o Pro 2 ou o Pro 3 da 8BitDo, que servem no Switch, no PC e no celular.'],
+  ['8BitDo é confiável?', 'É uma marca conhecida e com muitos anos de mercado. O cuidado é comprar a versão certa: Bluetooth para o Switch, Wireless para o PC e “para Xbox” para o Xbox.'],
+  ['8BitDo ou GameSir funciona no PlayStation?', 'Não. Nenhuma das duas tem controle para PS4 ou PS5.'],
+  ['Vale a pena pagar mais no original?', 'Vale se você quer ligar o console de longe e usar todos os recursos. Para gastar menos, os de outras marcas costumam ter uma alavanca que dura mais.'],
+  ['Comprar controle de fora do Brasil é seguro?', 'Mostramos só loja com selo da Shopee ou anúncio bem avaliado e já vendido. Mesmo assim, o prazo é maior, pode ter imposto, e a troca é mais difícil. Veja o total antes de pagar.'],
+];
+const checked = checkedOn.split('-').reverse().join('/');
+const title = 'Qual controle comprar para cada console | Zexy Games';
+const description = 'Compare os controles originais com os da 8BitDo e da GameSir para Switch, Xbox, PS5, PC e celular. Veja qual funciona no seu aparelho e o preço de hoje.';
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#100b1d" />
+  <Seo path="/controles/" image="/midia/controles.jpg" imageAlt="Desenho em pixel art de quatro controles de videogame" title={title} description={description} schema={breadcrumbSchema([['Controles', '/controles/']])} />
+  <Icones />
+  <link rel="preload" as="image" href={scenery.src} />
+  <link rel="stylesheet" href={`../${versioned('portal.css')}`} is:inline />
+  <style is:inline set:html={`
+    @font-face{font-family:Arcade;src:url("${arcade}") format("woff2");font-display:swap}
+    @font-face{font-family:Space;src:url("${space}") format("woff2");font-weight:300 700;font-display:swap}
+  `} />
+</head>
+<body class="pagina-console pagina-controles">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <Topo><a href="#aparelhos">Escolher aparelho</a></Topo>
+  <main id="conteudo" style={`--cenario:url("${scenery.src}")`}>
+    <section class="capa" aria-labelledby="titulo">
+      <div class="frame">
+        <div class="capa-texto">
+          <h1 id="titulo">Qual controle <em>comprar?</em></h1>
+          <p>Escolha o seu aparelho. Você vê os originais e os parecidos mais baratos, só com os que funcionam nele.</p>
+        </div>
+        <div class="capa-arte" aria-hidden="true"><div class="float quatro">{[pro, white, dual, wide].map(art => <img src={art.src} alt="" width={art.width} height={art.height} />)}<i></i><i></i><i></i><i></i></div></div>
+        <div class="capa-preco"><div class="acoes"><a class="primary" href="#aparelhos">Ver aparelhos <Icon name="down" size={18} /></a><a class="botao" href="#tabela">Ver o que funciona</a></div></div>
+      </div>
+      <button id="pausar" class="so-com-roteiro" type="button" aria-label="Pausar animações" title="Pausar animações"><Icon name="pause" size={16} /><Icon name="play" size={16} /></button>
+    </section>
+
+    <section id="aparelhos" class="frame bloco" style="--cor: var(--lime)">
+      <h2><Icon name="pad" size={36} /><span>Onde você vai jogar?</span></h2>
+      <Aparelhos />
+      <p class="aviso">Preços da Shopee, sem frete. Eles mudam todo dia. Os links são de afiliado: o Zexy pode receber uma comissão, e você não paga mais por isso.</p>
+    </section>
+
+    <div class="faixa"><section id="versoes" class="frame bloco">
+      <h2><Icon name="search" size={36} /><span>8BitDo: o nome diz onde funciona</span></h2>
+      <p class="chamada">O mesmo controle tem versões diferentes, e muita gente compra a errada. Procure estas palavras no anúncio.</p>
+      <ul class="versoes">{versions.map(({ word, where, art, to, text }) => <li>
+        <div class="sinal palco" aria-hidden="true"><img src={art.src} alt="" width={art.width} height={art.height} loading="lazy" /><span><i></i><i></i><i></i></span><img src={to.src} alt="" width={to.width} height={to.height} loading="lazy" /></div>
+        <h3>{word}</h3><p class="destino">Para {where}</p><p>{text}</p>
+      </li>)}</ul>
+    </section></div>
+
+    <section id="tabela" class="frame bloco" style="--cor: #ffd34a">
+      <h2><Icon name="chart" size={36} /><span>Qual controle funciona onde</span></h2>
+      <p class="chamada">Só dissemos “sim” quando a fabricante ou quem testou confirma.</p>
+      <div class="rolagem funciona" tabindex="0" role="region" aria-label="Tabela de controles e aparelhos"><table>
+        <thead><tr><td></td>{columns.map(name => <th scope="col">{name}</th>)}</tr></thead>
+        <tbody>{table.map(([brand, name, ...values], index) => <tr class:list={{ 'muda-marca': index > 0 && table[index - 1][0] !== brand }}><th scope="row"><small>{brand}</small>{name}</th>{values.map(value => <td class={value === no ? 'nao' : value === yes ? 'sim' : 'limite'}><span>{value}</span></td>)}</tr>)}</tbody>
+      </table></div>
+      <p class="aviso">Conferido em {checked}. “Não” também vale para o que a fabricante não promete. As fontes estão no fim da página de cada aparelho.</p>
+    </section>
+
+    <div class="faixa"><section id="palavras" class="frame bloco" style="--cor: #70dffd">
+      <h2><Icon name="copy" size={34} /><span>As palavras do anúncio</span></h2>
+      <dl class="palavras">{words.map(([word, text]) => <div><dt>{word}</dt><dd>{text}</dd></div>)}</dl>
+    </section></div>
+
+    <section id="duvidas" class="frame bloco">
+      <h2><Icon name="chat" size={36} /><span>Perguntas frequentes</span></h2>
+      <div class="perguntas">{questions.map(([question, answer]) => <details><summary>{question}<Icon name="chevron" size={16} /></summary><p>{answer}</p></details>)}</div>
+      <p class="aviso mais-caixas"><a href="../consoles/">Qual console comprar</a><a href="../gift-cards/">Gift cards</a></p>
+    </section>
+  </main>
+  <Rodape base="../" />
+  <script>
+    import '../../scripts/controles.js';
+  </script>
+</body>
+</html>
