@@ -2,6 +2,8 @@ import { gamePattern, platformOf } from './lojas.js';
 
 export async function startAccount(url, key, botName) {
   const followIntentKey = 'zexy-seguir-apos-login';
+  // As listas com o botão de seguir. Depois do login, a pessoa volta para a mesma página da lista.
+  const listPath = /^\/(?:promocoes|catalogo|guias\/jogos-switch-ate-50-reais)\//;
   const parameters = new URLSearchParams(location.search);
   const oauthReturn = parameters.has('code');
   const authError = parameters.get('error_code') ?? parameters.get('error');
@@ -174,6 +176,7 @@ export async function startAccount(url, key, botName) {
       if (user?.id !== next.id) return;
       if (showGuide) location.replace(saved ? `/como-funciona/?jogo=${intent.slug}` : '/como-funciona/');
       else if (saved && intent.detail === true) location.replace(`/jogos/${intent.slug}/`);
+      else if (saved && listPath.test(intent.list ?? '')) location.replace(intent.list);
       else if (showAccount) location.replace('/minha-conta/');
       else {
         sync();
@@ -200,7 +203,8 @@ export async function startAccount(url, key, botName) {
   if (button) button.onclick = () => openAccount();
   signin.onclick = async () => {
     try {
-      if (requestedSlug) sessionStorage.setItem(followIntentKey, JSON.stringify({slug: requestedSlug, detail: Boolean(gameSlug), account: Boolean(dashboard)}));
+      if (requestedSlug) sessionStorage.setItem(followIntentKey, JSON.stringify({slug: requestedSlug, detail: Boolean(gameSlug), account: Boolean(dashboard),
+        ...(listPath.test(location.pathname) && {list: location.pathname + location.search})}));
       else if (guide) sessionStorage.setItem(followIntentKey, JSON.stringify({guide: true}));
       else sessionStorage.setItem(followIntentKey, JSON.stringify({account: true}));
     } catch { /* O login continua sem retomar a ação se o armazenamento estiver bloqueado. */ }

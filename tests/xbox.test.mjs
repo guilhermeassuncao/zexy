@@ -134,4 +134,12 @@ test('o pacote só de conteúdos extras é marcado, e uma leitura que falha não
   assert.deepEqual([...sheets].filter(([, sheet]) => sheet.onlyExtras).map(([id]) => id), ['EXTRAS']);
   assert.deepEqual(Object.keys(sheets.get('SIMPLES')), ['id', 'cover', 'screenshots']);
   assert.ok(!asked.includes('TESTE'), 'a versão de teste não conta');
+
+  // A segunda leitura, a dos itens, para no meio.
+  const failing = async (ids, reader, { onFailure } = {}) => {
+    onFailure?.();
+    return read(onFailure ? ids.filter(id => id === 'SIMPLES') : ids, reader);
+  };
+  const partial = await xbox.readSheets(['SIMPLES', 'EXTRAS', 'COMPLETO'], failing);
+  assert.deepEqual([...partial.keys()], ['SIMPLES'], 'o pacote sem resposta fica para a próxima coleta');
 });

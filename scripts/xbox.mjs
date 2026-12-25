@@ -218,18 +218,22 @@ export const bundledItems = product => [...new Set((product.DisplaySkuAvailabili
 
 /**
  * As fichas, com a marca do pacote que só tem conteúdos extras. A loja o vende como jogo, e quem não tem o jogo só
- * descobre depois de pagar. Se a leitura de um dos itens falhar, o pacote fica sem a marca.
+ * descobre depois de pagar. A ficha é lida uma vez só: se a loja falhar ao dizer o que são os itens, o pacote fica sem
+ * ficha, para ser lido de novo na próxima coleta. O item que não está à venda no Brasil deixa o pacote sem a marca.
  */
 async function readSheets(ids, read = readProducts) {
   const sheets = await read(ids, product => ({ ...readSheet(product), items: bundledItems(product) }));
-  const kinds = await read([...new Set([...sheets.values()].flatMap(({ items }) => items))], ({ ProductKind: kind }) => ({ kind }));
-  return new Map([...sheets].map(([id, { items, ...sheet }]) => [id, {
+  let failed = false;
+  const kinds = await read([...new Set([...sheets.values()].flatMap(({ items }) => items))], ({ ProductKind: kind }) => ({ kind }),
+    { onFailure: () => { failed = true; } });
+  const unread = items => failed && items.some(item => !kinds.has(item));
+  return new Map([...sheets].filter(([, { items }]) => !unread(items)).map(([id, { items, ...sheet }]) => [id, {
     ...sheet, ...(items.length && items.every(item => kinds.has(item) && kinds.get(item).kind !== 'Game') && { onlyExtras: true }),
   }]));
 }
 
 /** Lê as páginas dos produtos em lotes. Uma falha no meio não perde o que já foi lido. */
-export async function readProducts(ids, read, { pause = 200 } = {}) {
+export async function readProducts(ids, read, { pause = 200, onFailure } = {}) {
   const found = new Map();
   for (let offset = 0; offset < ids.length; offset += productsPerRequest) {
     const batch = ids.slice(offset, offset + productsPerRequest);
@@ -244,6 +248,7 @@ export async function readProducts(ids, read, { pause = 200 } = {}) {
       }
     } catch (error) {
       console.warn(`Leitura dos produtos do Xbox interrompida após ${offset} de ${ids.length} (${error.message}).`);
+      onFailure?.();
       break;
     }
     if (offset + productsPerRequest < ids.length) await setTimeout(pause);

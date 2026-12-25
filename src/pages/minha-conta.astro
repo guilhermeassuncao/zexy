@@ -172,7 +172,8 @@ const steps = [
     const game = live(base) ? base : { ...base, price: base.regularPrice, endsAt: null };
     fillCard(card, game, root);
     if (!known) {
-      // Sem ficha no site, o cartão leva para a loja.
+      // Sem ficha no site, o cartão leva para a loja. A marca serve para refazer o cartão se os preços chegarem depois.
+      card.dataset.unknown = 'true';
       card.querySelector('.prices strong')!.textContent = 'Preço na eShop';
       card.querySelector<HTMLAnchorElement>('.card-game')!.href = store ?? `/jogos/${slug}/`;
     }
@@ -187,16 +188,21 @@ const steps = [
     const onSale = order.filter(slug => live(games.get(slug))).length;
     summary.textContent = !order.length ? 'Você ainda não segue nenhum jogo. Escolha um abaixo para começar.'
       : `${order.length === 1 ? '1 jogo' : `${order.length} jogos`} · ${onSale === 0 ? 'nenhum em promoção agora' : `${onSale} em promoção agora`}`;
-    const shown = new Map([...grid.children].map(card => [(card as HTMLElement).dataset.slug, card]));
+    const shown = new Map(([...grid.children] as HTMLElement[]).filter(card => !card.dataset.unknown || !games.has(card.dataset.slug!))
+      .map(card => [card.dataset.slug, card]));
     grid.replaceChildren(...order.slice(0, limit).map(slug => shown.get(slug) ?? cardFor(slug)));
     more.hidden = order.length <= limit;
     markSuggestions();
   }
 
-  // Quem já segue muitos jogos não precisa de sugestão. Para os outros, sai da lista o que já é seguido.
+  // Quem já segue muitos jogos não precisa de sugestão. Para os outros, sai da lista o que já é seguido e a promoção
+  // que venceu depois da última coleta.
   function markSuggestions() {
     let visible = 0;
-    for (const card of suggested) card.hidden = followed.has(card.dataset.slug!) || (visible += 1) > 8;
+    for (const card of suggested) {
+      const ended = Date.parse(card.querySelector('time')!.dateTime) <= Date.now();
+      card.hidden = ended || followed.has(card.dataset.slug!) || (visible += 1) > 8;
+    }
     find('#account-suggestions').hidden = followed.size >= 12;
   }
   markSuggestions();
@@ -220,7 +226,8 @@ const steps = [
     button.disabled = true;
     const saved = await owner.change('seguindo', slug, adding);
     button.disabled = false;
-    if (!saved || owner !== account) return;
+    // Uma sincronização no meio do caminho refaz a conta, mas a pessoa é a mesma.
+    if (!saved || account?.id !== owner.id) return;
     if (adding) followed.add(slug);
     else followed.delete(slug);
     await show();

@@ -12,7 +12,7 @@ export async function exampleGames(now = Date.now(), pick = random) {
     const [offers, history, sheets] = await Promise.all([`${key}.json`, `historico-${key}.json`, `fichas-${key}.json`].map(readData));
     return offers.games.filter(({ slug }) => history[slug]).map(offer => ({
       slug: offer.slug,
-      game: { ...offer, title: history[offer.slug].title, cover: sheets[offer.slug]?.cover ?? history[offer.slug].cover },
+      game: { ...offer, title: history[offer.slug].title, category: history[offer.slug].category, cover: sheets[offer.slug]?.cover ?? history[offer.slug].cover },
     }));
   }));
   const valid = ({ slug, game }) => slug && game.cover && game.price > 0 && game.price < game.regularPrice && Date.parse(game.endsAt) > now;

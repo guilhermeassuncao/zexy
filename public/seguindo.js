@@ -67,7 +67,7 @@ function expandOffers(payload, root) {
 function expandEditions(entries, slugs, root) {
   return entries.map(([position, title, cents, checkedAt, cover, category = 'game']) => {
     const slug = slugs[position];
-    return { slug, title, price: cents / 100, regularPrice: cents / 100, checkedAt, category, cover: cover ? expandCover(cover, slug, root).cover : null };
+    return { slug, title, price: cents / 100, regularPrice: cents / 100, checkedAt, category, cover: null, ...(cover && expandCover(cover, slug, root)) };
   });
 }
 
@@ -159,13 +159,12 @@ function markFollowed(card, { title, platform }, following) {
 
 async function showCover(card, game, coverAt) {
   const image = card.querySelector('.cover img');
-  try {
-    if (!game.cover || !game.url) Object.assign(game, await coverAt(game));
-    if (game.url) card.querySelector('.buy a').href = game.url;
-    if (!game.cover) return;
-    if (game.smallCover && game.smallCover !== game.cover) image.srcset = `${game.smallCover} 384w, ${game.cover} 768w`;
-    image.src = game.cover;
-  } catch { /* O cartão continua útil sem a capa. */ }
+  // Se o bloco de capas falhar, vale o que já se sabe do jogo.
+  if (!game.cover || !game.url) Object.assign(game, await coverAt(game).catch(() => null));
+  if (game.url) card.querySelector('.buy a').href = game.url;
+  if (!game.cover) return;
+  if (game.smallCover && game.smallCover !== game.cover) image.srcset = `${game.smallCover} 384w, ${game.cover} 768w`;
+  image.src = game.cover;
 }
 
 // As capas chegam em blocos, só quando um jogo daquele trecho da vitrine aparece na tela.

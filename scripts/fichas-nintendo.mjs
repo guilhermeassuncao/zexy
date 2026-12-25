@@ -28,7 +28,8 @@ if (fullCatalogue) {
     if (!requestedSlugs.has(slug) || history[slug].id !== id || !Array.isArray(productGallery)) continue;
     const cached = previous[slug]?.id === id ? previous[slug] : {};
     previous[slug] = { ...cached, id, screenshots: storeScreenshots(productGallery, id, productImage) };
-    verified.add(slug);
+    // O jogo que um conteúdo extra pede só aparece na página dele.
+    if (cached.base || !['dlc', 'upgrade'].includes(history[slug].category)) verified.add(slug);
   }
   console.log(`${verified.size} fichas verificadas no índice de ofertas.`);
 }

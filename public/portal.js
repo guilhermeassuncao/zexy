@@ -45,7 +45,8 @@
     alias: searchText(game.slug.replace(platformSuffix, '')), end: game.endsAt ? Date.parse(game.endsAt) : Infinity,
   }));
   let all = prepare(offers);
-  let catalogState = all.length < totalOffers ? 'idle' : 'ready';
+  // Com um recorte, a página não basta para contar nem mostrar o que fica fora dele.
+  let catalogState = all.length < totalOffers || Object.keys(start).length ? 'idle' : 'ready';
   const initialCovers = new Map(offers.map(({ slug, cover, smallCover, url }) => [slug, { cover, smallCover, url }]));
   const coverAt = createCoverLoader({ release, size: pageSize, root });
   const number = new Intl.NumberFormat('pt-BR');
@@ -107,7 +108,7 @@
     const url = new URL(location.href);
     if (url.searchParams.has('code') || url.searchParams.has('error')) return;
     const set = (key, value) => value ? url.searchParams.set(key, value) : url.searchParams.delete(key);
-    set('busca', search.value.trim());
+    set('busca', isHome ? search.value.trim() : '');
     for (const [key, name] of Object.entries(filterParams)) set(name, filters[key] === defaultFilters[key] ? '' : filters[key]);
     set('ordem', sort.value === 'position' ? '' : sort.value);
     set('pagina', page ? String(page + 1) : '');
@@ -306,7 +307,9 @@
     const direction = field === 'discount' ? -1 : 1;
     const now = Date.now();
     if (letter) endSales(now);
-    const initialView = !term && !changed && field === 'position' && page === 0;
+    // Quem abriu a ficha por "Só os nomes" volta para a página em que o jogo está, e não para a primeira.
+    const seeking = letter && returnSlug && catalogState !== 'error' && !grid.querySelector(`[data-slug="${returnSlug}"]`);
+    const initialView = !term && !changed && field === 'position' && page === 0 && !seeking;
     if (watching ? Boolean(term) : !initialView || all.some(game => game.end <= now)) loadOffers();
     const waitingForOffers = catalogState !== 'ready' && (watching ? Boolean(term) : !initialView);
     nextExpiry = Infinity;
@@ -321,6 +324,9 @@
       : direction * (a[field] - b[field])) || a.position - b.position);
     const total = !watching && initialView && catalogState !== 'ready' ? totalOffers : games.length;
     if (!waitingForOffers) {
+      const position = seeking ? games.findIndex(game => game.slug === returnSlug) : -1;
+      if (position >= 0) page = Math.floor(position / pageSize);
+      else if (seeking) returnSlug = null;
       pageCount = Math.ceil(total / pageSize);
       page = Math.min(page, Math.max(0, pageCount - 1));
       showPage(games.slice(page * pageSize, (page + 1) * pageSize));
@@ -392,6 +398,13 @@
     }
   }
 
+  // Uma escolha nova recomeça da primeira página e desiste de voltar ao jogo da última ficha aberta.
+  function restart() {
+    page = 0;
+    returnSlug = null;
+    update();
+  }
+
   function showCollection(followOnly = false) {
     if (!isHome) {
       openHome(noFilters, followOnly ? 'seguindo' : 'ofertas');
@@ -405,8 +418,7 @@
     filters = { ...defaultFilters };
     filterDrawer.close();
     sort.value = 'position';
-    page = 0;
-    update();
+    restart();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
@@ -414,19 +426,35 @@
     if (event.target.closest('.watch-card')) watch.toggle(event.target.closest('.card').dataset.slug);
   });
 
-  sort.addEventListener('change', () => { page = 0; update(); });
+  sort.addEventListener('change', restart);
+  function applyFilter(control) {
+    filters[control.dataset.offerFilter] = control.value;
+    restart();
+  }
+  // Pelo teclado, a seta já marca a opção. Se ela abre outra página, a troca espera o Enter, para a pessoa poder chegar
+  // à opção que quer.
+  let byArrow = false;
+  sidebar.addEventListener('pointerdown', () => { byArrow = false; });
+  sidebar.addEventListener('keydown', event => {
+    const control = event.target.closest('[data-offer-filter]');
+    byArrow = Boolean(control) && event.key.startsWith('Arrow') && !event.altKey;
+    const confirms = event.key === 'Enter' || (event.key === ' ' && control?.type === 'radio');
+    if (control && confirms && control.value !== filters[control.dataset.offerFilter]) applyFilter(control);
+  });
+  sidebar.addEventListener('focusout', event => {
+    if (!event.target.closest('[data-filter-group]')?.contains(event.relatedTarget)) syncFilterControls(sidebar, filters);
+  });
   sidebar.addEventListener('change', event => {
     const control = event.target.closest('[data-offer-filter]');
     if (!control) return;
-    filters[control.dataset.offerFilter] = control.value;
-    page = 0;
-    update();
+    const key = control.dataset.offerFilter;
+    if (byArrow && !fitsPage({ ...filters, [key]: control.value })) notify(`Aperte Enter para abrir: ${filterLabels[key][control.value]}.`);
+    else applyFilter(control);
   });
   for (const tab of document.querySelectorAll('[data-console]')) {
     tab.addEventListener('click', () => {
       filters.platform = tab.dataset.console;
-      page = 0;
-      update();
+      restart();
     });
   }
   toggleFilters.addEventListener('click', () => {
@@ -458,8 +486,7 @@
   find('#apply-filters').addEventListener('click', () => {
     filters = { ...draftFilters };
     filterDrawer.close();
-    page = 0;
-    update();
+    restart();
   });
   mobileFilters.addEventListener('change', () => {
     if (!mobileFilters.matches && filterDrawer.open) filterDrawer.close();
@@ -469,16 +496,20 @@
     chip.addEventListener('click', () => {
       const key = chip.dataset.clearFilter;
       filters[key] = defaultFilters[key];
-      page = 0;
-      update();
+      restart();
       focusFilterToggle();
     });
   }
-  search.addEventListener('input', () => {
-    if (!isHome) return;
-    page = 0;
-    update();
-  });
+  // Fora da página inicial, o texto digitado só vale depois do envio, e a lista fica como está.
+  function showSearch() {
+    if (isHome) restart();
+    else find('#clear').hidden = !search.value;
+  }
+  function clearSearch() {
+    search.value = '';
+    showSearch();
+  }
+  search.addEventListener('input', showSearch);
   search.addEventListener('focus', () => {
     if (!isHome) return;
     loadOffers();
@@ -491,10 +522,8 @@
     search.blur();
   });
   find('#clear').addEventListener('click', () => {
-    search.value = '';
-    page = 0;
     search.focus();
-    update();
+    clearSearch();
   });
   function focusSearch() {
     find('#ofertas').scrollIntoView({ behavior: 'instant' });
@@ -510,9 +539,7 @@
     }
     if (event.key === 'Escape' && event.target === search) {
       event.preventDefault();
-      search.value = '';
-      page = 0;
-      update();
+      clearSearch();
     }
     if (event.key === 'Escape' && !sidebar.hidden && sidebar.contains(event.target)) {
       sidebarExpanded = false;
@@ -531,14 +558,14 @@
       showCollection(false);
     } else {
       filters = { ...defaultFilters };
-      page = 0;
-      update();
+      restart();
       focusFilterToggle();
     }
   });
   choose.addEventListener('click', () => picker.showModal());
   function changePage(target) {
     page = target;
+    returnSlug = null;
     // O foco vai para o primeiro jogo quando a página pedida aparece, o que pode depender do carregamento.
     focusGrid = true;
     update();

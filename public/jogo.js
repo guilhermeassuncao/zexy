@@ -159,20 +159,20 @@
   const others = document.querySelector('.other-stores');
   for (const item of others?.querySelectorAll('[data-end]') ?? []) item.hidden = Number(item.dataset.end) <= Date.now();
   if (others) others.hidden = !others.querySelector('li:not([hidden])');
-  // A do jogo que o DLC pede também: sem ela, vale o preço cheio.
-  for (const price of document.querySelectorAll('.needed-game [data-end]')) {
-    if (Number(price.dataset.end) > Date.now()) continue;
-    price.textContent = price.dataset.fullPrice;
-    price.classList.remove('sale');
-  }
 
   const shop = document.querySelector('[data-deal]');
   const members = [...shop.querySelectorAll('.member-price')];
   const saleEnd = Number(shop.dataset.saleExpires ?? 0);
-  // A oferta e o preço de assinante podem vencer com a página aberta.
+  const neededPrices = [...document.querySelectorAll('.needed-game [data-end]')];
+  // A oferta, o preço de assinante e a promoção do jogo que o DLC pede podem vencer com a página aberta.
   function refreshDeal() {
     const now = Date.now();
     for (const item of members) item.hidden = Number(item.dataset.memberEnd ?? Infinity) <= now;
+    for (const price of neededPrices) {
+      if (Number(price.dataset.end) > now) continue;
+      price.textContent = price.dataset.fullPrice;
+      price.classList.remove('sale');
+    }
     if (saleEnd <= now) {
       for (const element of document.querySelectorAll('[data-active-deal]')) element.hidden = true;
       for (const element of document.querySelectorAll('[data-ended-text]')) element.textContent = element.dataset.endedText;
@@ -186,7 +186,8 @@
         }
       }
     }
-    const next = Math.min(...[saleEnd, ...members.map(item => Number(item.dataset.memberEnd))].filter(end => end > now));
+    const next = Math.min(...[saleEnd, ...members.map(item => Number(item.dataset.memberEnd)), ...neededPrices.map(price => Number(price.dataset.end))]
+      .filter(end => end > now));
     if (next < Infinity) setTimeout(refreshDeal, Math.min(next - now, 2147483647));
   }
   refreshDeal();

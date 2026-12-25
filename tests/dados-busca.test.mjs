@@ -82,7 +82,7 @@ test('só o jogo de graça mostra 100% de desconto', () => {
   }
 });
 
-test('o jogo fora de promoção com ficha chega com nome, preço cheio e capa', () => {
+test('o jogo fora de promoção com ficha chega com nome, preço cheio, capa e endereço da loja', () => {
   const nintendo = 'https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000000001/capa';
   const xbox = 'https://store-images.s-microsoft.com/image/apps.1.2.abc';
   const edition = (id, cover, prices, category = 'game') => ({ id, title: `Jogo: ${id}`, cover, prices, checkedAt: 5, category });
@@ -93,8 +93,9 @@ test('o jogo fora de promoção com ficha chega com nome, preço cheio e capa', 
     'd-switch': edition('3', null, [[1, 5000, 5000]], 'dlc'),
   })), slugs));
   assert.deepEqual(games, [
-    { slug: 'a-switch', title: 'Jogo: 1', price: 389.9, regularPrice: 389.9, checkedAt: 5, category: 'game', cover: nintendo },
-    { slug: 'c-xbox', title: 'Jogo: 9NB8Z7TGS7LB', price: 50, regularPrice: 50, checkedAt: 5, category: 'game', cover: `${xbox}?w=768&h=432&q=80&mode=crop` },
+    { slug: 'a-switch', title: 'Jogo: 1', price: 389.9, regularPrice: 389.9, checkedAt: 5, category: 'game', cover: nintendo, smallCover: nintendo.replace('w_768', 'w_384') },
+    { slug: 'c-xbox', title: 'Jogo: 9NB8Z7TGS7LB', price: 50, regularPrice: 50, checkedAt: 5, category: 'game', cover: `${xbox}?w=768&h=432&q=80&mode=crop`,
+      smallCover: `${xbox}?w=384&h=216&q=80&mode=crop`, url: 'https://www.xbox.com/pt-BR/games/store/jogo/9NB8Z7TGS7LB' },
     { slug: 'd-switch', title: 'Jogo: 3', price: 50, regularPrice: 50, checkedAt: 5, category: 'dlc', cover: null },
   ]);
 });

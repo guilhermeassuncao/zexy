@@ -31,6 +31,7 @@ test('o exemplo traz uma promoção de cada loja, com capa e ainda no prazo', as
     assert.ok(game.title && game.cover && game.id);
     assert.ok(game.price > 0 && game.price < game.regularPrice && Date.parse(game.endsAt) > Date.now());
   }
+  assert.ok(games.every(({ game }) => game.category), 'sem o tipo, o aviso de um DLC sai sem dizer que precisa do jogo');
   assert.deepEqual(await exampleGames(Date.parse('2999-01-01')), [], 'depois do prazo não há o que mostrar');
 });
 
