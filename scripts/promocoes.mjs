@@ -44,17 +44,19 @@ async function storeIndex() {
   return { html, query };
 }
 
+/** Os jogos destas editoras só existem no Switch e quase não entram em promoção. Eles têm ficha mesmo a preço cheio. */
+const ownPublishers = ['Nintendo', 'The Pokémon Company', 'GAME FREAK'];
+
 export async function publishedOffers({ includeGallery = false } = {}) {
   const { html, query } = await storeIndex();
 
+  const attributesToRetrieve = ['objectID', 'nsuid', 'title', 'url', 'urlKey', 'platform', 'price',
+    'productImage', 'softwarePublisher', 'gameGenreLabels', 'eshopDetails', 'requiresLogin',
+    'requiresSubscription', 'requiresCoupon', 'topLevelFilters', 'isOnlyDlc', 'releaseDate', 'contentRating', 'playModes', 'nsoFeatures',
+    ...(includeGallery ? ['productGallery'] : [])];
+
   async function search(page, filters) {
-    const batch = await query({
-      page, hitsPerPage: pageSize, facetFilters: ['priceRangeFilter:Ofertas'], filters,
-      attributesToRetrieve: ['objectID', 'nsuid', 'title', 'url', 'urlKey', 'platform', 'price',
-        'productImage', 'softwarePublisher', 'gameGenreLabels', 'eshopDetails', 'requiresLogin',
-        'requiresSubscription', 'requiresCoupon', 'topLevelFilters', 'isOnlyDlc', 'releaseDate', 'contentRating', 'playModes', 'nsoFeatures',
-        ...(includeGallery ? ['productGallery'] : [])],
-    });
+    const batch = await query({ page, hitsPerPage: pageSize, facetFilters: ['priceRangeFilter:Ofertas'], filters, attributesToRetrieve });
     if (batch.exhaustiveNbHits !== true) throw new Error('O índice da Nintendo retornou uma contagem incompleta.');
     return batch;
   }
@@ -91,7 +93,13 @@ export async function publishedOffers({ includeGallery = false } = {}) {
   if (new Set(records.map(hit => hit.objectID)).size !== first.nbHits) {
     throw new Error('O índice devolveu produtos repetidos ou mudou durante a paginação.');
   }
-  return { html, records };
+  // Sem esta parte, só os jogos novos da Nintendo esperam a próxima leitura. As ofertas não dependem dela.
+  const own = await query({ hitsPerPage: leafSize, filters: ownPublishers.map(name => `softwarePublisher:"${name}"`).join(' OR '), attributesToRetrieve })
+    .then(({ hits }) => hits, error => {
+      console.warn(`Os jogos da própria Nintendo não foram lidos (${error.message}).`);
+      return [];
+    });
+  return { html, records, own };
 }
 
 // A busca entrega no máximo mil produtos por consulta.
@@ -184,42 +192,53 @@ export function catalogCovers(records) {
   return covers;
 }
 
+/** O que o índice diz do produto, menos o preço. Fica de fora o que não é do Switch ou pede assinatura ou cupom. */
+function describe(item) {
+  const { nsuid, title, urlKey: slug, eshopDetails, productImage } = item;
+  if (typeof slug !== 'string' || typeof title !== 'string' || !title.trim()) return null;
+  const platform = slug.endsWith('-switch-2') ? 'Switch 2' : 'Switch';
+  if (!/^7\d{13}$/.test(nsuid) || !/^[a-z0-9-]+-switch(-2)?$/.test(slug)
+    || item.platform !== `Nintendo ${platform}` || item.requiresLogin || item.requiresSubscription
+    || item.requiresCoupon || adultProduct({ title, slug, publisher: item.softwarePublisher })) return null;
+  const cover = typeof productImage === 'string' && coverPath.test(productImage)
+    && !productImage.includes('..') ? `https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/${productImage}` : null;
+  const details = {};
+  if (typeof item.releaseDate === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(item.releaseDate)
+    && Number.isFinite(Date.parse(item.releaseDate))) details.released = item.releaseDate.slice(0, 10);
+  if (item.contentRating?.system === 'CLASSIND' && typeof item.contentRating.label === 'string') details.ageRating = item.contentRating.label;
+  for (const [field, labels] of [['modes', item.playModes], ['onlineFeatures', item.nsoFeatures]]) {
+    if (Array.isArray(labels) && labels.length && labels.every(label => typeof label === 'string')) details[field] = labels;
+  }
+  return { slug, id: String(nsuid), title: title.replace(/[™®]/g, ''), platform, url: `${store}${slug}/`, cover, publisher: item.softwarePublisher || null,
+    genres: item.gameGenreLabels || [], category: offerCategory(nsuid, item.topLevelFilters, eshopDetails?.productType, item.isOnlyDlc),
+    ...(Object.keys(details).length ? { details } : {}) };
+}
+
 export function activeIndexedOffers(records, now = Date.now()) {
   const offers = new Map();
   for (const item of records) {
-    const { nsuid, title, urlKey: slug, eshopDetails, productImage } = item;
-    if (typeof slug !== 'string' || typeof title !== 'string' || !title.trim()) continue;
-    const platform = slug.endsWith('-switch-2') ? 'Switch 2' : 'Switch';
     const { currency, discountPrice: price, regularPrice, discountPriceStart: startsAt,
-      discountPriceEnd: endsAt, isPurchasable } = eshopDetails || {};
-    if (!/^7\d{13}$/.test(nsuid) || !/^[a-z0-9-]+-switch(-2)?$/.test(slug)
-        || item.platform !== `Nintendo ${platform}` || item.requiresLogin || item.requiresSubscription
-        || item.requiresCoupon || currency !== 'BRL' || isPurchasable !== true || !Number.isFinite(price)
-        || !Number.isFinite(regularPrice) || price < 0 || price >= regularPrice
-        || Date.parse(startsAt) > now || !(Date.parse(endsAt) > now)
-        || adultProduct({ title, slug, publisher: item.softwarePublisher })) continue;
-    const cover = typeof productImage === 'string' && coverPath.test(productImage)
-      && !productImage.includes('..') ? `https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/${productImage}` : null;
-    const details = {};
-    if (typeof item.releaseDate === 'string' && /^\d{4}-\d{2}-\d{2}T/.test(item.releaseDate)
-      && Number.isFinite(Date.parse(item.releaseDate))) details.released = item.releaseDate.slice(0, 10);
-    if (item.contentRating?.system === 'CLASSIND' && typeof item.contentRating.label === 'string') details.ageRating = item.contentRating.label;
-    for (const [field, labels] of [['modes', item.playModes], ['onlineFeatures', item.nsoFeatures]]) {
-      if (Array.isArray(labels) && labels.length && labels.every(label => typeof label === 'string')) details[field] = labels;
-    }
-    offers.set(slug, { id: String(nsuid), title: title.replace(/[™®]/g, ''), platform, price, regularPrice,
-      startsAt, endsAt, url: `${store}${slug}/`, cover, publisher: item.softwarePublisher || null,
-      genres: item.gameGenreLabels || [], category: offerCategory(nsuid, item.topLevelFilters, eshopDetails.productType, item.isOnlyDlc),
-      ...(Object.keys(details).length ? { details } : {}) });
+      discountPriceEnd: endsAt, isPurchasable } = item.eshopDetails || {};
+    if (currency !== 'BRL' || isPurchasable !== true || !Number.isFinite(price)
+      || !Number.isFinite(regularPrice) || price < 0 || price >= regularPrice
+      || Date.parse(startsAt) > now || !(Date.parse(endsAt) > now)) continue;
+    const product = describe(item);
+    if (!product) continue;
+    const { slug, id, title, platform, ...rest } = product;
+    offers.set(slug, { id, title, platform, price, regularPrice, startsAt, endsAt, ...rest });
   }
   return offers;
 }
+
+/** Os jogos que ainda não têm ficha, sem os conteúdos extras e os pacotes. O preço vem depois, da consulta de preços. */
+export const gamesWithoutPage = (records, history) => records.map(describe).filter(product => product?.category === 'game' && !history[product.slug]);
 
 /** `onlyExtras` é a marca da loja para o que vem sem o jogo. Um passe de temporada, por exemplo, ela chama de pacote. */
 export function offerCategory(nsuid, labels = [], productType, onlyExtras = false) {
   if (labels?.includes('Pacote de melhoria')) return 'upgrade';
   if (onlyExtras || productType === 'ADD_ON_CONTENT' || String(nsuid).startsWith('7005')) return 'dlc';
-  if (productType === 'BUNDLE' || String(nsuid).startsWith('7007')) return 'bundle';
+  // O código do pacote com Pokémon Sword e Shield é de jogo comum.
+  if (productType === 'BUNDLE' || String(nsuid).startsWith('7007') || String(nsuid) === '70010000026262') return 'bundle';
   return 'game';
 }
 

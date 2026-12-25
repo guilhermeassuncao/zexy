@@ -20,6 +20,7 @@ test('a consulta em lote confirma o preço cheio e aceita apenas promoções ati
   assert.equal(lookup([{ ...product, discount_price: { ...sale, end_datetime: '2026-12-23T11:00:00Z' } }]), undefined);
   assert.equal(lookup([{ ...product, discount_price: { ...sale, currency: 'USD' } }]), undefined);
   assert.equal(lookup([{ ...product, sales_status: 'not_found' }]), undefined);
+  assert.deepEqual(lookup([{ ...product, sales_status: 'preorder' }]), { price: 73.99, regularPrice: 73.99, checkedAt }, 'a pré-venda já tem preço');
   assert.throws(() => lookup([product, product]), /duplicado/);
   assert.throws(() => batchPrices({ ...payload([product]), country: 'US' }, ids, checkedAt), /Brasil/);
 });

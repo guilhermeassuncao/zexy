@@ -2,6 +2,8 @@ import { platformOf } from './lojas.js';
 
 // Jogos diferentes com o mesmo nome.
 const namesakes = new Set(['work from home']);
+/** O mesmo nome em outro jogo: o Resident Evil 4 de 2005, e o Repentance+, que não é o Repentance das outras lojas. */
+const apart = new Set(['resident-evil-4-switch', 'the-binding-of-isaac-repentance-plus-switch-2']);
 
 /** O nome sem o que cada loja acrescenta: marca registrada, console e edição comum. @param {string} title */
 export function gameKey(title) {
@@ -26,7 +28,7 @@ export function sameGame(editions) {
   const games = new Map();
   const keyOf = (/** @type {string} */ slug) => `${editions[slug].category}:${gameKey(editions[slug].title)}`;
   for (const slug of Object.keys(editions)) {
-    if (namesakes.has(gameKey(editions[slug].title))) continue;
+    if (apart.has(slug) || namesakes.has(gameKey(editions[slug].title))) continue;
     const key = keyOf(slug);
     const platform = platformOf(slug);
     if (!games.has(key)) games.set(key, new Map());

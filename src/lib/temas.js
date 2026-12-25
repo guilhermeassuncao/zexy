@@ -12,9 +12,11 @@ export const minimumGames = 20;
 const priceLimits = [20, 50];
 export const switchGuide = '/guias/jogos-switch-ate-50-reais/';
 const bigDiscount = 75;
+/** O que é a eShop e como ela funciona no Brasil. */
+export const eshopGuide = '/guias/nintendo-eshop/';
 
 /**
- * Cada página mostra um recorte só: um console, um gênero, um preço máximo ou um desconto mínimo.
+ * Cada página mostra um recorte só: um console, um gênero, um preço máximo ou um desconto mínimo. Sem recorte, é a loja inteira.
  * @typedef {{ slug: string, path: string, label: string, title: string, store: import('./lojas.js').Store,
  *   genre?: string, platform?: string, maxPrice?: number, minDiscount?: number, search: string }} Theme
  */
@@ -68,6 +70,8 @@ export function saleThemes(history) {
   };
   return all.filter(({ key }) => games[key] >= minimumGames).flatMap(store => [
     ...(store === stores.nintendo ? [
+      // Quem procura "promoções eshop" quer a loja, e não um dos dois consoles.
+      { slug: 'eshop', path: '/promocoes/eshop/', label: 'Toda a eShop', store, title: 'Promoções da Nintendo eShop Brasil', search: new URLSearchParams({ console: store.filter }).toString() },
       consoleTheme(store, 'Switch 2', 'Jogos de Switch 2 em promoção na eShop Brasil'),
       consoleTheme(store, 'Switch', 'Jogos de Nintendo Switch em promoção no Brasil'),
     ] : [consoleTheme(store, store.platforms[0], store.sales)]),
@@ -83,7 +87,7 @@ export const themeLinks = themes => themes.flatMap(({ path, label, store, maxPri
 
 /** Os mesmos links, em grupos com título, para o menu longo da página inicial. @param {Theme[]} themes */
 export const themeLinkGroups = themes => [
-  { title: 'Plataforma', links: themeLinks(themes.filter(theme => theme.platform)) },
+  { title: 'Plataforma', links: themeLinks(themes.filter(theme => !theme.genre && !theme.maxPrice && !theme.minDiscount)) },
   { title: 'Preço e desconto', links: themeLinks(themes.filter(theme => theme.maxPrice || theme.minDiscount)) },
   { title: 'Gênero', links: themeLinks(themes.filter(theme => theme.genre)) },
 ].filter(group => group.links.length > 0);

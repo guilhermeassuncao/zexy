@@ -6,7 +6,7 @@ import { stores } from './lojas.js';
 /**
  * `portuguese` diz só que há português (Nintendo) ou o que está em português (Xbox e Steam). Sem ele, a loja não lista idiomas.
  * `same`, `near` e `online` são quantos jogam no mesmo aparelho, com outro console por perto e pela internet; `true` é sem o número.
- * @typedef {{ id: string, readAt: string, portuguese?: boolean | string[], european?: boolean, alone?: boolean, same?: number | boolean,
+ * @typedef {{ id: string, readAt: string, portuguese?: boolean | string[], european?: boolean, alone?: boolean, corrected?: boolean, same?: number | boolean,
  *   near?: number | boolean, online?: number | boolean, group?: boolean, coop?: string[], cross?: boolean, developer?: string, size?: number, style?: string[],
  *   deck?: string, rating?: { score?: number, percent?: number, count: number }, square?: string }} Facts
  * @typedef {{ icon: 'chat' | 'pad' | 'bag' | 'star' | 'steam', question: string, answer: string, note?: string }} Card
@@ -55,9 +55,10 @@ const capital = (/** @type {string} */ text) => text.charAt(0).toUpperCase() + t
 const mostOnSofa = 12;
 
 /** @param {Facts} facts @param {import('./lojas.js').Store} store @returns {Card | null} */
-function playersCard({ alone, same, near, online, group, coop = [], cross }, store) {
+function playersCard({ alone, corrected, same, near, online, group, coop = [], cross }, store) {
   const card = { icon: /** @type {const} */ ('pad'), question: 'Dá para jogar com alguém?' };
-  if (alone) return { ...card, answer: 'Não', note: `A ${store.link} só cita o modo para um jogador.` };
+  if (alone) return { ...card, answer: 'Não', note: corrected ? `É para uma pessoa só, embora a ${store.link} cite um modo pela internet.`
+    : `A ${store.link} só cita o modo para um jogador.` };
   const device = store === stores.steam ? 'no mesmo PC' : 'no mesmo console';
   const places = [
     // Acima disso é erro de cadastro da loja: um jogo de festa do Xbox diz "2-1000".

@@ -92,7 +92,7 @@ export function listDescription(start, titles) {
   const chosen = [];
   for (const title of titles) {
     const name = title.replace(/\s+/g, ' ').trim();
-    if (chosen.length < 4 && !special.test(name) && !chosen.includes(name) && text([...chosen, name]).length <= descriptionLimit) chosen.push(name);
+    if (chosen.length < 4 && name.length > 2 && !special.test(name) && !chosen.includes(name) && text([...chosen, name]).length <= descriptionLimit) chosen.push(name);
   }
   return text(chosen);
 }
@@ -142,9 +142,9 @@ export function pickHighlights(games, id, count = 4) {
  * conferido, e também fica de fora: `checkedAt` é a última conferência dele, e `newestCheck`, a mais nova da loja.
  * @param {{ id: string, slug: string, name: string, description: string, image: string | null, square?: string | null, publisher?: string | null,
  *   genres?: string[], store: string, seller?: string, lastPrice: number, lastRegular: number, offer?: { price: number, endsAt: string },
- *   checkedAt?: number, newestCheck?: number }} game
+ *   checkedAt?: number, newestCheck?: number, preorder?: boolean }} game
  */
-export function productSchema({ id, slug, name, description, image, square, publisher, genres, store, seller = stores.nintendo.name, lastPrice, lastRegular, offer, checkedAt = 0, newestCheck = checkedAt }) {
+export function productSchema({ id, slug, name, description, image, square, publisher, genres, store, seller = stores.nintendo.name, lastPrice, lastRegular, offer, checkedAt = 0, newestCheck = checkedAt, preorder = false }) {
   if (newestCheck - checkedAt > staleAfter) return null;
   const price = offer ? offer.price : lastPrice === lastRegular ? lastPrice : null;
   if (price === null || !image) return null;
@@ -156,7 +156,7 @@ export function productSchema({ id, slug, name, description, image, square, publ
     ...(publisher && { brand: { '@type': 'Brand', name: publisher } }),
     ...(genres?.length && { category: genres.join(', ') }),
     offers: {
-      '@type': 'Offer', url: store, price: price.toFixed(2), priceCurrency: 'BRL', availability: 'https://schema.org/InStock',
+      '@type': 'Offer', url: store, price: price.toFixed(2), priceCurrency: 'BRL', availability: `https://schema.org/${preorder ? 'PreOrder' : 'InStock'}`,
       ...(offer && { priceValidUntil: new Date(offer.endsAt).toISOString() }),
       seller: { '@type': 'Organization', name: seller },
     },

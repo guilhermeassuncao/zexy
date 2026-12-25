@@ -27,3 +27,30 @@ export function busiestEnd(offers) {
   const [first] = [...days].sort(([dayA, a], [dayB, b]) => b - a || (dayA < dayB ? -1 : 1));
   return first ? { day: first[0], count: first[1] } : null;
 }
+
+/** Quando as promoções da eShop foram conferidas. Ao acrescentar uma edição, mude este dia também. */
+export const eshopCheckedAt = '2026-12-25';
+/**
+ * As promoções da eShop Brasil que já se repetiram ou que têm data comemorativa. Não achamos uma agenda da Nintendo: as datas são
+ * as da última edição, e o começo é o dia em que ela foi noticiada. Elas acabam de madrugada, então o dia de `ends` já não conta
+ * como no ar. `before` é o outro ano em que a promoção foi confirmada.
+ */
+const eshopSales = [
+  { name: 'Dia do Mario', starts: '2026-03-05', ends: '2026-03-16', before: '2024' },
+  { name: 'Jogos independentes', starts: '2026-05-28', ends: '2026-06-08' },
+  { name: 'Promoção Junina', starts: '2026-06-25', ends: '2026-07-09', before: '2025' },
+  { name: 'Jogos de Sucesso', starts: '2026-08-27', ends: '2026-09-10', before: '2025' },
+  { name: 'Halloween', starts: '2026-10-20', ends: '2026-11-01', before: '2025' },
+  { name: 'Black Friday', starts: '2026-11-19', ends: '2026-12-03', before: '2025' },
+  { name: 'Promoção de fim de ano', starts: '2026-12-21', ends: '2027-01-04', before: '2025' },
+];
+const monthName = new Intl.DateTimeFormat('pt-BR', { month: 'long', timeZone: 'UTC' });
+
+/** As promoções da eShop a partir de hoje: a que está no ar e, depois, na ordem em que costumam voltar. @param {number} now */
+export function eshopCalendar(now) {
+  const today = brasilDay.format(now);
+  const dayOfYear = today.slice(5);
+  return eshopSales.map(sale => ({ ...sale, running: sale.starts <= today && today < sale.ends, month: monthName.format(new Date(`${sale.starts}T00:00:00Z`)) }))
+    .sort((a, b) => Number(b.running) - Number(a.running)
+      || Number(a.ends.slice(5) <= dayOfYear) - Number(b.ends.slice(5) <= dayOfYear) || a.ends.slice(5).localeCompare(b.ends.slice(5)));
+}

@@ -1,6 +1,6 @@
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { isDeepStrictEqual } from 'node:util';
-import { conditions, memberOf, offerOf, record, refreshMembers, sheetOf, showcase, stillOnSale, withCategory, withStart } from './loja.mjs';
+import { conditions, memberOf, offerOf, record, refreshMembers, sheetOf, showcase, stillOnSale, withCategory, withoutTwins, withStart } from './loja.mjs';
 import { steam } from './steam.mjs';
 import { xbox } from './xbox.mjs';
 
@@ -47,34 +47,42 @@ const offers = showcase(available, previous.games, confirmed, checkedAt, { most:
 if (!offers) throw new Error(`Falha: a lista perdeu ofertas que ainda valem: ${name}. Os dados publicados foram preservados.`);
 if (offers.length < available.length) console.log(`${available.length - offers.length} ofertas menos procuradas ficaram fora da vitrine: ${name}.`);
 
-// Os descontos de assinante são procurados no catálogo inteiro uma vez por dia. Nas outras coletas, só os conhecidos são relidos.
+// Os descontos de assinante, as promoções escondidas e os jogos da própria loja são procurados no catálogo uma vez por dia. Nas
+// outras coletas, só os descontos conhecidos são relidos.
 const lastMembers = previous.members ?? { checkedAt: 0, games: [] };
-let foundMembers;
+let fromCatalog;
 if (store.findMemberDeals && checkedAt - lastMembers.checkedAt > 20 * 3600000) {
-  foundMembers = await store.findMemberDeals().catch(error => {
+  fromCatalog = await store.findMemberDeals().catch(error => {
     console.warn(`A busca dos descontos de assinante parou (${error.message}) Valem os da última leitura: ${name}.`);
   });
 }
 
+// A lista de ofertas esconde alguns jogos. O que o catálogo mostra em promoção para todos também é oferta.
+const listedOffers = new Set(offers.map(({ id }) => id));
+offers.push(...(fromCatalog ?? []).filter(({ id, endsAt, price, regularPrice }) => endsAt && price < regularPrice && !listedOffers.has(id)));
+// A página do jogo não diz em quais assinaturas ele está. A lista do catálogo diz.
+const included = new Map((fromCatalog ?? []).map(({ id, plans }) => [id, plans]));
+for (const offer of offers) if (!offer.plans && included.get(offer.id)) offer.plans = included.get(offer.id);
+
 const inOffers = new Set(offers.map(({ id }) => id));
-const slugged = store.slugged([...offers, ...(foundMembers ?? []).filter(({ id }) => !inOffers.has(id))], history);
-const newMembers = slugged.slice(offers.length);
+const slugged = store.slugged([...offers, ...withoutTwins(fromCatalog ?? [], history).filter(({ id }) => !inOffers.has(id))], history);
+const outsideOffers = slugged.slice(offers.length);
 const deals = withStart(slugged.slice(0, offers.length), previous.games, checkedAt);
 console.log(`${deals.length} promoções ativas, ${kept.length} confirmadas só na página do jogo, ${confirmed.size} de ${absent.length} jogos fora da lista relidos: ${name}.`);
 
 // As imagens de um jogo quase não mudam. Só o que ainda não tem ficha é lido.
-const missing = [...deals, ...newMembers].filter(({ slug }) => !sheets[slug]);
+const missing = [...deals, ...outsideOffers].filter(({ slug }) => !sheets[slug]);
 const found = await store.readSheets(missing.map(({ id }) => id));
 for (const { slug, id, cover } of missing) if (found.has(id)) sheets[slug] = sheetOf(id, found.get(id), cover);
 
 const records = () => JSON.stringify(Object.values(history).map(({ id, prices }) => [id, prices.length]));
 const before = records();
-record(history, [...deals, ...newMembers].map(deal => withCategory(deal, sheets[deal.slug])), confirmed, checkedAt);
+record(history, [...deals, ...outsideOffers].map(deal => withCategory(deal, sheets[deal.slug])), confirmed, checkedAt);
 
 let members;
-if (foundMembers) {
+if (fromCatalog) {
   const slugs = new Map(slugged.map(({ id, slug }) => [id, slug]));
-  members = { checkedAt, games: foundMembers.map(game => memberOf({ ...game, slug: slugs.get(game.id) })) };
+  members = { checkedAt, games: fromCatalog.filter(({ offers }) => offers.length).map(game => memberOf({ ...game, slug: slugs.get(game.id) })) };
 } else if (store.readMemberDeals) {
   const current = await store.readMemberDeals(lastMembers.games.map(({ id }) => id));
   members = { ...lastMembers, games: refreshMembers(lastMembers.games, current, checkedAt) };

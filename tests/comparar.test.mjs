@@ -27,6 +27,12 @@ test('liga a mesma edição entre as lojas, sem misturar tipos nem nomes repetid
     'trilha-switch': { title: 'Hades', category: 'dlc' },
     'inside-switch': { title: 'Inside', category: 'game' }, 'inside-1-xbox': { title: 'INSIDE', category: 'game' }, 'inside-2-xbox': { title: 'Inside', category: 'game' },
   });
+  const remake = sameGame({
+    'resident-evil-4-switch': { title: 'Resident Evil 4', category: 'game' },
+    'resident-evil-4-xbox': { title: 'Resident Evil 4', category: 'game' }, 'resident-evil-4-steam': { title: 'Resident Evil 4', category: 'game' },
+  });
+  assert.deepEqual(remake('resident-evil-4-switch'), [], 'o do Switch é o de 2005');
+  assert.deepEqual(remake('resident-evil-4-xbox'), ['resident-evil-4-steam']);
   assert.deepEqual(others('hades-switch').sort(), ['hades-switch-2', 'hades-xbox']);
   assert.deepEqual(others('work-from-home-xbox'), []);
   assert.deepEqual(others('trilha-switch'), []);

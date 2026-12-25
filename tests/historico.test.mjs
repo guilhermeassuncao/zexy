@@ -88,3 +88,20 @@ test('uma fonte com data sem hora não comprova um preço anterior no dia de in�
   const timeline = priceTimeline([[third, 3999, 7999]], third, [archive]);
   assert.equal(compareOfferPrice(timeline, 3999, second), null);
 });
+
+test('a primeira promoção de um jogo que só foi visto a preço cheio não ganha a tag de menor preço', () => {
+  const timeline = priceTimeline([[first, 32990, 32990], [second, 23093, 32990]], third);
+  assert.equal(compareOfferPrice(timeline, 23093, second), null);
+});
+
+test('quem já teve promoção ganha a tag mesmo se o preço cheio caiu até o valor dela', () => {
+  const timeline = priceTimeline([[first, 345, 1095], [second, 345, 345], [third, 241, 345]], third);
+  assert.equal(compareOfferPrice(timeline, 241, third)?.kind, 'new-low');
+});
+
+test('a marca do jogo incluído à mão continua depois de uma nova leitura', () => {
+  const history = recordPrices({}, { checkedAt: first, games: [game] }, []);
+  history[slug].chosen = true;
+  recordPrices(history, { checkedAt: second, games: [{ ...game, price: 29.99 }] }, []);
+  assert.equal(history[slug].chosen, true);
+});

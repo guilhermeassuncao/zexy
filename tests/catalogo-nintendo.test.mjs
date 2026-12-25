@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { catalogCovers, readCatalog } from '../scripts/promocoes.mjs';
+import { activeIndexedOffers, catalogCovers, gamesWithoutPage, readCatalog } from '../scripts/promocoes.mjs';
 
 // Imita a busca da Nintendo: mil produtos por consulta, contagem exata só nos grupos menores, e o produto
 // sem preço fora de qualquer filtro de preço.
@@ -98,4 +98,20 @@ test('a capa do catálogo guarda só o fim do endereço, e o jogo erótico fica 
     ['hades-switch', 'switch/70010000033131/dbc8c55a21688b44'],
     ['jogo-switch-2', 'switch2/70010000105526/4ea19bfc'],
   ]);
+});
+
+test('o jogo da própria Nintendo sem ficha é reconhecido mesmo a preço cheio', () => {
+  const zelda = { nsuid: '70010000130792', title: 'The Legend of Zelda™: Ocarina of Time™', urlKey: 'ocarina-switch-2', platform: 'Nintendo Switch 2',
+    softwarePublisher: 'Nintendo', gameGenreLabels: ['Aventura'], releaseDate: '2026-11-05T00:00:00.000Z', eshopDetails: { currency: 'BRL', regularPrice: 329.9, isPurchasable: true } };
+  const records = [zelda,
+    { ...zelda, nsuid: '70010000000002', urlKey: 'com-ficha-switch', platform: 'Nintendo Switch' },
+    { ...zelda, nsuid: '70050000000003', urlKey: 'passe-switch-2', eshopDetails: { productType: 'ADD_ON_CONTENT' } },
+    { ...zelda, nsuid: '70010000000004', urlKey: 'melhoria-switch-2', topLevelFilters: ['Pacote de melhoria'] },
+    { ...zelda, nsuid: '70010000000005', urlKey: 'so-para-quem-assina-switch-2', requiresSubscription: true }];
+  assert.deepEqual(gamesWithoutPage(records, { 'com-ficha-switch': {} }), [{
+    slug: 'ocarina-switch-2', id: '70010000130792', title: 'The Legend of Zelda: Ocarina of Time', platform: 'Switch 2',
+    url: 'https://www.nintendo.com/pt-br/store/products/ocarina-switch-2/', cover: null, publisher: 'Nintendo', genres: ['Aventura'], category: 'game',
+    details: { released: '2026-11-05' },
+  }]);
+  assert.equal(activeIndexedOffers(records).size, 0, 'sem desconto, ele não entra nas ofertas');
 });

@@ -151,6 +151,12 @@ export async function getFacts(slug) {
   return readFacts(await productPage(slug), slug);
 }
 
+/** O preço e a ficha, em uma leitura só. */
+export async function getGame(slug) {
+  const html = await productPage(slug);
+  return { ...readPrice(html, slug), details: readDetails(html, slug) };
+}
+
 export function priceApi(lookup = getPrice) {
   const allowed = new Set(readFileSync(indexPath, 'utf8').trim().split('\n'));
   const cache = new Map();

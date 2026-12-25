@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { endOf, planOrder, plansOf, productPattern, readDeal, readMemberDeal, readProductPrice, readSheet, titleOf, xbox } from '../scripts/xbox.mjs';
+import { endOf, ownGame, planOrder, plansOf, productPattern, readDeal, readMemberDeal, readProductPrice, readSheet, titleOf, xbox } from '../scripts/xbox.mjs';
 
 const now = Date.parse('2026-12-22T12:00:00Z');
 const image = name => ({ url: `https://store-images.s-microsoft.com/image/apps.1.2.${name}` });
@@ -142,4 +142,26 @@ test('o pacote só de conteúdos extras é marcado, e uma leitura que falha não
   };
   const partial = await xbox.readSheets(['SIMPLES', 'EXTRAS', 'COMPLETO'], failing);
   assert.deepEqual([...partial.keys()], ['SIMPLES'], 'o pacote sem resposta fica para a próxima coleta');
+});
+
+test('o jogo da Microsoft tem ficha mesmo sem promoção', () => {
+  const game = (publisher, category = 'game') => ownGame({ publisher, category });
+  for (const name of ['Xbox Game Studios', 'Xbox Game Studio', 'XBOX GAMES STUDIOS', 'Microsoft Studios', 'Mojang']) assert.equal(game(name), true, name);
+  for (const name of ['2K', 'Microsoftware', 'Editora do Xbox', undefined]) assert.equal(game(name), false, String(name));
+  assert.equal(game('Xbox Game Studios', 'dlc'), false);
+});
+
+test('um jogo escolhido pelo código entra com o preço e a data da loja', async t => {
+  const id = '9NB8Z7TGS7LB';
+  const data = listed => ({ Products: [{ ProductId: id, MarketProperties: [{ OriginalReleaseDate: '2026-11-19T05:00:00Z' }],
+    DisplaySkuAvailabilities: [{ Sku: { SkuType: 'full' }, Availabilities: [{ Actions: listed ? ['Purchase'] : ['Details'],
+      OrderManagementData: { Price: { ListPrice: 449.9, MSRP: 449.9, CurrencyCode: 'BRL' } },
+      Conditions: { StartDate: '2026-01-01T00:00:00Z', EndDate: '9998-12-30T00:00:00Z', ClientConditions: { AllowedPlatforms: [{ PlatformName: 'Windows.Xbox' }] } } }] }] }] });
+  const page = `<script>window.__PRELOADED_STATE__ = ${JSON.stringify({ core2: { products: { productSummaries: { [id]: product({ title: 'Grand Theft Auto VI', releaseDate: '0001-01-01T00:00:00Z' }) } } } })};</script>`;
+  let listed = true;
+  t.mock.method(globalThis, 'fetch', async url => new Response(String(url).includes('displaycatalog') ? JSON.stringify(data(listed)) : page));
+  const [{ title, price, regularPrice, endsAt, released, category }, ...others] = await xbox.readGames([id]);
+  assert.deepEqual([title, price, regularPrice, endsAt, released, category, others.length], ['Grand Theft Auto VI', 449.9, 449.9, undefined, '2026-11-19', 'game', 0]);
+  listed = false;
+  assert.deepEqual(await xbox.readGames([id]), [], 'o que não está à venda fica de fora');
 });

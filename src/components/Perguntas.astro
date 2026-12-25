@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import type { Question } from '../lib/perguntas-eshop.js';
+
+/** Perguntas curtas em cartões, com a resposta em destaque. */
+interface Props { questions: Question[]; /** Quantos cartões por linha na tela larga. */ columns?: 3 | 4 }
+const { questions, columns = 4 } = Astro.props;
+---
+<ul class="questions" style={`--columns:${columns}`}>
+  {questions.map(({ icon, question, answer, note }) => <li>
+    <h3><Icon name={icon} size={17} />{question}</h3>
+    <strong>{answer}</strong>
+    <p>{note}</p>
+  </li>)}
+</ul>
+<style>
+  .questions { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+  li { padding: 18px 20px; border: 1px solid var(--line); border-radius: 10px; background: #1c152d; box-shadow: 0 4px 0 #090510; }
+  h3 { display: flex; align-items: center; gap: 9px; margin: 0 0 10px; color: #cdb8e1; font: 600 15px/1.3 Space, sans-serif; }
+  h3 :global(.icon) { flex: none; color: var(--lime); }
+  strong { display: block; color: white; font-size: 22px; line-height: 1.2; }
+  p { margin: 8px 0 0; color: #cbbfdd; font-size: 15px; line-height: 1.5; }
+  @media (max-width: 1000px) {
+    .questions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* Com um número ímpar de cartões, o último ocupa a linha inteira. */
+    li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+  @media (max-width: 580px) { .questions { grid-template-columns: minmax(0, 1fr); gap: 11px; } li { padding: 15px 16px; } strong { font-size: 20px; } }
+</style>

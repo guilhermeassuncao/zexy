@@ -8,7 +8,7 @@ interface Props {
 }
 const { base, igdb = false, top } = Astro.props;
 const page = (path: string) => base === '/' ? `/${path}` : `${base}${path}index.html`;
-const sales = [['Promoções de Switch', 'promocoes/switch/'], ['Promoções de Switch 2', 'promocoes/switch-2/'], ['Promoções de Xbox', 'promocoes/xbox/'],
+const sales = [['Promoções da eShop', 'promocoes/eshop/'], ['Promoções de Switch', 'promocoes/switch/'], ['Promoções de Switch 2', 'promocoes/switch-2/'], ['Promoções de Xbox', 'promocoes/xbox/'],
   ['Promoções da Steam', 'promocoes/steam/']];
 const offers = top ? '#ofertas' : base === '/' ? '/#ofertas' : `${base}index.html#ofertas`;
 ---
@@ -24,6 +24,7 @@ const offers = top ? '#ofertas' : base === '/' ? '/#ofertas' : `${base}index.htm
     <a href={page('catalogo/a/')}>Jogos de A a Z</a>
     <a href={page('guias/proximas-promocoes/')}>Próximas promoções</a>
     <a href={page('guias/jogos-switch-ate-50-reais/')}>Guia até R$ 50</a>
+    <a href={page('guias/nintendo-eshop/')}>O que é a eShop</a>
     <a href={page('como-funciona/')}>Como funcionam os avisos</a>
     <a href={page('privacidade/')}>Privacidade e contato</a>
     {top && <a href={top}>Voltar ao topo <Icon name="down" size={15}/></a>}

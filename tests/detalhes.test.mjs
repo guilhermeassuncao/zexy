@@ -100,6 +100,13 @@ test('no Xbox, "um jogador" cai quando a descrição ou outro recurso fala em gr
   assert.deepEqual([generations.alone, generations.online], [undefined, true]);
 });
 
+test('o jogo que a loja do Xbox marca como em grupo por engano continua para uma pessoa', () => {
+  const id = 'C4HXGZ1X0881';
+  const page = xboxPage({ capabilities: { XblOnlineCoop: 'Cooperação online (2-4)', XblCrossPlatformCoop: 'x' } }).replaceAll('9NB8Z7TGS7LB', id);
+  const { alone, online, coop, cross } = xboxFacts(page, id);
+  assert.deepEqual([alone, online, coop, cross], [true, undefined, undefined, undefined]);
+});
+
 test('"um jogador" cai quando outra loja cita um modo em grupo no mesmo jogo', () => {
   const facts = { id: '1', readAt: '2026-12-24', alone: true, size: 5 };
   assert.equal(agreed(facts, [undefined, { id: '2', readAt: '2026-12-24', online: true }]).alone, undefined);

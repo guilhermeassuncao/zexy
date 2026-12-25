@@ -35,7 +35,7 @@ const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit'
   for (const item of document.querySelectorAll('.sale-list [data-end]')) item.hidden = Number(item.dataset.end) <= Date.now();
 </script>
 <style>
-  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+  ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
   /* A sombra, a etiqueta do console e o efeito do mouse são os do cartão da página inicial (.card, no portal.css). */
   a { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: #1c152d; box-shadow: 0 4px 0 #090510; }
   a:hover { border-color: #9653e3; }
@@ -54,6 +54,8 @@ const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit'
   strong { color: var(--lime); font-size: 19px; }
   s { color: var(--muted); font-size: 13px; }
   em { margin-left: auto; padding: 2px 7px; border-radius: 5px; color: #192900; background: var(--lime); font-size: 13px; font-style: normal; font-weight: 800; }
+  /* As listas têm 4 ou 8 jogos: com 4 ou 2 colunas, a última linha fica sempre cheia. */
+  @media (max-width: 899px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 580px) {
     ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     b { margin-inline: 10px; font-size: 14px; }

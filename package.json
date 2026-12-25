@@ -13,6 +13,7 @@
     "atualizar": "node scripts/atualizar.mjs",
     "xbox": "node scripts/atualizar-loja.mjs xbox",
     "steam": "node scripts/atualizar-loja.mjs steam",
+    "incluir": "node scripts/incluir.mjs",
     "capas": "node scripts/capas-nintendo.mjs",
     "detalhes": "node scripts/detalhes.mjs",
     "avisos": "node --env-file-if-exists=.env scripts/avisos-telegram.mjs",

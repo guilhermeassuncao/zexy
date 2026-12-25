@@ -1,4 +1,4 @@
-{"updatedAt":"2026-12-24","checkedAt":1798159236649,"games":[
+{"updatedAt":"2026-12-25","checkedAt":1798169363363,"games":[
   {"id":"9NNFX161JGRJ","slug":"edicao-standard-do-ea-sports-fc-27-xbox","price":139.6,"regularPrice":349,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9NJ6F163VF8C","slug":"ea-sports-madden-nfl-27-xbox","price":139.6,"regularPrice":349,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9P36PB4N42GW","slug":"call-of-duty-modern-warfare-4-xbox","price":244.93,"regularPrice":349.9,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
@@ -3287,7 +3287,8 @@
   {"id":"9N1V10QWCL66","slug":"boomerforge-xbox","price":12.91,"regularPrice":18.45,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2026-12-29T09:59:59.000Z"},
   {"id":"9PKZRMSJ7KZ6","slug":"manitas-kitchen-xbox","price":24.22,"regularPrice":48.45,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2026-12-29T09:59:59.000Z"},
   {"id":"9P6BXB2PK0S4","slug":"medieval-quest-slime-color-xbox-bundle-xbox","price":38.31,"regularPrice":58.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2026-12-29T09:59:59.000Z"},
-  {"id":"9NF60S0R30VD","slug":"boomerforge-series-x-xbox","price":12.91,"regularPrice":18.45,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2026-12-29T09:59:59.000Z"}
+  {"id":"9NF60S0R30VD","slug":"boomerforge-series-x-xbox","price":12.91,"regularPrice":18.45,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2026-12-29T09:59:59.000Z"},
+  {"id":"BS7LQTHJGRM7","slug":"crimson-dragon-xbox","price":7.25,"regularPrice":29,"startsAt":"2026-12-25T03:29:23.363Z","endsAt":"2027-01-07T13:00:00.000Z"}
 ],"members":{"checkedAt":1798110650494,"games":[
   {"id":"9NMGD519CK4M","slug":"brotato-abyssal-terrors-dlc-bundle-xbox","price":29.95,"regularPrice":29.95,"offers":[{"plans":["Game Pass Ultimate","PC Game Pass"],"price":23.96,"endsAt":"2027-02-01T09:59:59.000Z"}]},
   {"id":"9P5B244SRMW9","slug":"truck-world-australia-previa-do-jogo-xbox","price":145.95,"regularPrice":145.95,"offers":[{"plans":["Game Pass Ultimate","Game Pass Premium","Game Pass Essential"],"price":116.76,"endsAt":"2026-12-29T09:59:59.000Z"}]},

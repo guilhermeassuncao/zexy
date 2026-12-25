@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readDeal, readPrice, readSheet } from '../scripts/steam.mjs';
+import { readDeal, readGame, readPrice, readSheet } from '../scripts/steam.mjs';
 
 const now = Date.parse('2026-12-22T12:00:00Z');
 const end = Date.parse('2027-01-04T18:00:00Z') / 1000;
@@ -66,4 +66,13 @@ test('a ficha usa a capa grande e só as capturas da própria Steam', () => {
     screenshots: { all_ages_screenshots: [{ filename: `steam/apps/268910/${name}.jpg?t=1` }, { filename: '../fora.jpg' }] } }));
   assert.deepEqual(sheet, { id: '268910', cover: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/268910/abc/capsule_616x353_2x.jpg',
     screenshots: [`https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/268910/${name}.jpg`] });
+});
+
+test('o jogo escolhido entra sem promoção, mas continua fora se não for um jogo comum', () => {
+  const full = { final_price_in_cents: '4990', original_price_in_cents: undefined, formatted_final_price: 'R$ 49,90', formatted_original_price: undefined, active_discounts: undefined };
+  const game = readGame(item({}, full), now);
+  assert.deepEqual([game.title, game.price, game.regularPrice, game.endsAt], ['Cuphead', 49.9, 49.9, undefined]);
+  assert.equal(readDeal(item({}, full), now), null, 'sem desconto, ele não vai para a vitrine');
+  assert.equal(readGame(item({ type: 4 }, full), now), null);
+  assert.equal(readGame(item({ content_descriptorids: [3] }, full), now), null);
 });

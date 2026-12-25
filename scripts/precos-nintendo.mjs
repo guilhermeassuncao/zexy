@@ -23,7 +23,8 @@ export function batchPrices(payload, ids, checkedAt) {
     if (!allowed.has(id) || seen.has(id)) throw new Error('ID inesperado ou duplicado na consulta de preços.');
     seen.add(id);
 
-    if (product.sales_status !== 'onsale') continue;
+    // O jogo em pré-venda já tem preço e já pode ser comprado.
+    if (!['onsale', 'preorder'].includes(product.sales_status)) continue;
     const regularPrice = amount(product.regular_price);
     if (!regularPrice) continue;
     const discount = product.discount_price;

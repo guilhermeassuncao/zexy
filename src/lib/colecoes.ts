@@ -8,6 +8,7 @@ import { productUrl as steamUrl } from '../../scripts/steam.mjs';
 import { productUrl as xboxUrl } from '../../scripts/xbox.mjs';
 import type { Edition } from './edicoes';
 import type { StoreKey } from './lojas.js';
+import { wasChosen } from './teto.js';
 
 export interface StoreOffer { id: string; slug: string; price: number; regularPrice: number; startsAt: string; endsAt: string;
   /** Só no Xbox: as assinaturas que já incluem o jogo. */ plans?: string[] }
@@ -21,13 +22,15 @@ interface Collection { updatedAt: string; checkedAt: number; games: StoreOffer[]
 
 /**
  * A hospedagem aceita 20 mil arquivos, e na Steam os jogos em promoção mudam o ano inteiro. Além das ofertas ativas,
- * ficam com página os jogos que saíram de promoção por último. O histórico guarda todos, e os avisos continuam.
+ * ficam com página os incluídos à mão e os jogos que saíram de promoção por último. O histórico
+ * guarda todos, e os avisos continuam.
  */
 const mostPages = 4000;
 function withPages(history: Record<string, Edition>, games: StoreOffer[]) {
   const changedAt = (slug: string) => history[slug].prices.at(-1)![0];
   const active = new Set(games.map(({ slug }) => slug));
-  const others = Object.keys(history).filter(slug => !active.has(slug)).sort((a, b) => changedAt(b) - changedAt(a));
+  const chosen = (slug: string) => Number(wasChosen(history[slug]));
+  const others = Object.keys(history).filter(slug => !active.has(slug)).sort((a, b) => chosen(b) - chosen(a) || changedAt(b) - changedAt(a));
   const kept = new Set([...active, ...others].slice(0, mostPages));
   return Object.fromEntries(Object.entries(history).filter(([slug]) => kept.has(slug)));
 }

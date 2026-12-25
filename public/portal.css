@@ -289,6 +289,8 @@ footer .frame { padding-block: 22px; flex-wrap: wrap }
 footer a { gap: 7px; margin-left: auto; font-weight: 700 }
 footer .footer-links { max-width: 100%; margin-left: auto; gap: 0 18px; flex-wrap: wrap }
 footer .footer-links a { margin-left: 0; min-height: 44px }
+/* A partir daqui a primeira fileira cabe em uma linha e fica à direita. A segunda, quando quebra, acompanha. */
+@media (min-width:920px) { footer .footer-links { justify-content: flex-end } }
 footer a:hover, #reset:hover, .close:hover { color: white }
 footer .i-down { transform: rotate(180deg) }
 @media (hover:hover) {

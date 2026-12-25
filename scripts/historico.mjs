@@ -43,17 +43,20 @@ export function compareOfferPrice(timeline, price, offerStart) {
   let previousLow;
   let lastPriorPrice = price;
   let lowerRecorded;
+  let hadSale = false;
   for (const point of timeline) {
     if (point.price < price && (!lowerRecorded || point.price <= lowerRecorded.price)) lowerRecorded = point;
     // A fonte antiga confirma o dia, mas não a ordem de preços dentro daquele dia.
     if (point.time >= offerStart || (point.reference && point.reference.date >= startDay)) continue;
     if (!previousLow || point.price <= previousLow.price) previousLow = point;
+    hadSale ||= Boolean(point.reference) || point.price < point.regular;
     lastPriorPrice = point.price;
   }
 
   if (lowerRecorded) return { kind: 'was-lower', point: lowerRecorded };
   if (!previousLow) return null;
-  if (price < previousLow.price) return { kind: 'new-low', point: previousLow };
+  // Quem só foi visto a preço cheio não tem promoção anterior com que comparar.
+  if (price < previousLow.price) return hadSale ? { kind: 'new-low', point: previousLow } : null;
   if (lastPriorPrice > price) return { kind: 'back-to-low', point: previousLow };
   return null;
 }
@@ -99,6 +102,7 @@ export function recordPrices(history, catalogue, suggestions) {
       checkedAt,
       prices,
       ...(details ? { details } : {}),
+      ...(previous?.chosen && { chosen: true }),
     };
   }
   return history;

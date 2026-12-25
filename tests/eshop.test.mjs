@@ -77,6 +77,7 @@ test('o pacote que só tem conteúdos extras conta como DLC', () => {
   assert.equal(offerCategory('70070000027957', ['Pacote de melhoria'], 'BUNDLE', true), 'upgrade');
   assert.equal(offerCategory('70050000034820'), 'dlc');
   assert.equal(offerCategory('70010000033131', [], 'TITLE', false), 'game');
+  assert.equal(offerCategory('70010000026262', [], 'TITLE', false), 'bundle', 'o pacote com Pokémon Sword e Shield');
 });
 
 test('a prévia em arquivo pode ler o preço e a capa pela API local', async () => {

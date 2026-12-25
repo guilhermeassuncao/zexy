@@ -1,4 +1,4 @@
-{"updatedAt":"2026-12-24","checkedAt":1798137876130,"games":[
+{"updatedAt":"2026-12-25","checkedAt":1798168150815,"games":[
   {"id":"4080220","slug":"ea-sports-fc-27-steam","price":119.6,"regularPrice":299,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"1174180","slug":"red-dead-redemption-2-steam","price":74.97,"regularPrice":299.9,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"3240220","slug":"grand-theft-auto-v-enhanced-steam","price":74.95,"regularPrice":149.9,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
@@ -3031,5 +3031,16 @@
   {"id":"3575980","slug":"fantasy-maiden-wars-dream-of-the-stray-dreamer-steam","price":71.39,"regularPrice":101.99,"startsAt":"2026-12-23T09:56:41.829Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"1928870","slug":"minecraft-legends-steam","price":79.6,"regularPrice":199,"startsAt":"2026-12-23T09:56:41.829Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"605230","slug":"grey-hack-steam","price":59.99,"regularPrice":74.99,"startsAt":"2026-12-23T18:31:34.468Z","endsAt":"2027-01-04T18:00:00.000Z"},
-  {"id":"2740170","slug":"horse-racing-manager-steam","price":59.19,"regularPrice":73.99,"startsAt":"2026-12-23T18:31:34.468Z","endsAt":"2027-01-04T18:00:00.000Z"}
+  {"id":"2740170","slug":"horse-racing-manager-steam","price":59.19,"regularPrice":73.99,"startsAt":"2026-12-23T18:31:34.468Z","endsAt":"2027-01-04T18:00:00.000Z"},
+  {"id":"809230","slug":"unity-of-command-ii-steam","price":8.89,"regularPrice":88.99,"startsAt":"2026-12-25T03:09:10.815Z","endsAt":"2027-01-04T18:00:00.000Z"},
+  {"id":"200900","slug":"cave-story-steam","price":9.23,"regularPrice":27.99,"startsAt":"2026-12-25T03:09:10.815Z","endsAt":"2027-01-04T18:00:00.000Z"},
+  {"id":"571310","slug":"steamworld-dig-2-steam","price":3.79,"regularPrice":37.99,"startsAt":"2026-12-25T03:09:10.815Z","endsAt":"2027-01-04T18:00:00.000Z"},
+  {"id":"1221250","slug":"norco-steam","price":15.5,"regularPrice":46.99,"startsAt":"2026-12-25T03:09:10.815Z","endsAt":"2027-01-04T18:00:00.000Z"},
+  {"id":"3308870","slug":"and-roger-steam","price":11.89,"regularPrice":16.99,"startsAt":"2026-12-25T03:09:10.815Z","endsAt":"2027-01-04T18:00:00.000Z"},
+  {"id":"2079180","slug":"videoverse-steam","price":16.79,"regularPrice":41.99,"startsAt":"2026-12-25T03:09:10.815Z","endsAt":"2027-01-04T18:00:00.000Z"},
+  {"id":"1098770","slug":"the-crimson-diamond-steam","price":20.29,"regularPrice":28.99,"startsAt":"2026-12-25T03:09:10.815Z","endsAt":"2027-01-04T18:00:00.000Z"},
+  {"id":"2806640","slug":"the-talos-principle-reawakened-steam","price":26.99,"regularPrice":107.99,"startsAt":"2026-12-25T03:09:10.815Z","endsAt":"2027-01-04T18:00:00.000Z"},
+  {"id":"1778050","slug":"mythmatch-steam","price":40.19,"regularPrice":59.99,"startsAt":"2026-12-25T03:09:10.815Z","endsAt":"2027-01-04T18:00:00.000Z"},
+  {"id":"2781470","slug":"the-killing-stone-steam","price":57.59,"regularPrice":63.99,"startsAt":"2026-12-25T03:09:10.815Z","endsAt":"2027-01-04T18:00:00.000Z"},
+  {"id":"417880","slug":"everybody-s-gone-to-the-rapture-steam","price":18.72,"regularPrice":74.9,"startsAt":"2026-12-25T03:09:10.815Z","endsAt":"2027-01-04T18:00:00.000Z"}
 ]}

@@ -229,18 +229,27 @@ const versionWords = /\b(?:(?:xbox )?series x s|xbox one|xbox|x s|windows|pc|ver
 export const gamesIn = titles => new Set(titles.map(gameKey).filter(name => !companion.test(name))
   .map(name => name.replace(versionWords, ' ').replace(/\s+/g, ' ').trim()));
 
-/** O que só a página do produto diz: idiomas, jogadores, tamanho, estúdio e nota. */
-export function readFacts(html, id) {
+/** Os produtos que a página traz: o dela e os que ela cita. */
+function productsOf(html, id) {
   const state = /window\.__PRELOADED_STATE__\s*=\s*(\{.*?\});?\s*(?:window\.|<\/script>)/s.exec(html)?.[1];
   const products = state && JSON.parse(state).core2?.products?.productSummaries;
-  const product = products?.[id];
-  if (product?.productId !== id) throw new Error('A página do Xbox veio sem o produto.');
+  if (products?.[id]?.productId !== id) throw new Error('A página do Xbox veio sem o produto.');
+  return products;
+}
+
+/** A loja marca o State of Decay: YOSE como jogo em grupo pela internet, e ele é só para uma pessoa. */
+const wrongModes = new Set(['C4HXGZ1X0881']);
+
+/** O que só a página do produto diz: idiomas, jogadores, tamanho, estúdio e nota. */
+export function readFacts(html, id) {
+  const products = productsOf(html, id);
+  const product = products[id];
   const languages = product.languagesSupported ?? {};
   const speaks = code => { const { isInterfaceSupported: menus, areSubtitlesSupported: subtitles, isAudioSupported: voice } = languages[code] ?? {};
     return [...(menus ? ['menus'] : []), ...(subtitles ? ['legendas'] : []), ...(voice ? ['voz'] : [])]; };
   const listed = Object.keys(languages).some(code => speaks(code).length);
   const portuguese = speaks('pt-BR');
-  const abilities = product.capabilities ?? {};
+  const abilities = wrongModes.has(id) ? { SinglePlayer: '' } : product.capabilities ?? {};
   const limit = (...keys) => Math.max(0, ...keys.map(key => limitOf(abilities[key])));
   const same = limit('XblLocalCoop', 'XblLocalMultiPlayer', 'SharedSplitScreen');
   const online = limit('XblOnlineCoop', 'XblOnlineMultiPlayer') || ('XboxLiveCrossGenMP' in abilities ? 1 : 0);
@@ -257,6 +266,7 @@ export function readFacts(html, id) {
     ...(listed && { portuguese: portuguese.length ? portuguese : false }),
     ...(!portuguese.length && speaks('pt-PT').length && { european: true }),
     ...('SinglePlayer' in abilities && !several && !same && !online && !cross && !company.test(product.description ?? '') && { alone: true }),
+    ...(wrongModes.has(id) && { corrected: true }),
     ...(same && { same: same > 1 ? same : true }), ...(online && { online: online > 1 ? online : true }),
     ...(coop.length && { coop }), ...(cross && { cross }),
     ...(developer?.trim() && { developer: developer.trim() }), ...(size > 0 && !several && { size }), ...(style.length && { style }),
@@ -264,11 +274,13 @@ export function readFacts(html, id) {
   };
 }
 
-export async function getFacts(id) {
+async function productPage(id) {
   const response = await fetch(productUrl(id), { headers: { 'User-Agent': 'ZexyGames/1.0 (+https://zexy.com.br)' }, signal: AbortSignal.timeout(20000) });
   if (!response.ok) throw new Error(`A loja do Xbox respondeu HTTP ${response.status}.`);
-  return readFacts(await response.text(), id);
+  return response.text();
 }
+
+export const getFacts = async id => readFacts(await productPage(id), id);
 
 /** O código de cada item de um pacote. */
 export const bundledItems = product => [...new Set((product.DisplaySkuAvailabilities ?? []).filter(({ Sku: sku }) => sku?.SkuType === 'full')
@@ -314,16 +326,25 @@ export async function readProducts(ids, read, { pause = 200, onFailure } = {}) {
   return found;
 }
 
+/** O jogo da própria Microsoft tem ficha mesmo a preço cheio. */
+export const ownGame = ({ category, publisher }) => category === 'game' && /^(?:microsoft|mojang|xbox games? studios?)\b/i.test(publisher ?? '');
+
 /**
- * Procura, no catálogo inteiro, os jogos que saem mais baratos para quem assina. A loja não tem uma lista deles: em
- * 23/12/2026, eram 151 em 14 mil jogos de console. Leva uns 6 minutos, e por isso a coleta faz uma vez por dia.
+ * Procura, no catálogo inteiro, os jogos que saem mais baratos para quem assina, os que estão em promoção para todos e os da
+ * própria Microsoft, que podem vir sem desconto nenhum. Só os primeiros trazem algo em `offers`. A loja não tem uma lista
+ * deles: em 23/12/2026, eram 151 em 14 mil jogos de console. A lista de promoções abertas existe, mas esconde algumas. Leva
+ * uns 6 minutos, e por isso a coleta faz uma vez por dia.
  * Depois de `budget`, ela desiste, para o prazo da coleta não derrubar também as promoções abertas.
  */
 async function findMemberDeals({ budget = 9 * 60000, workers = 4 } = {}) {
   const deadline = Date.now() + budget;
   const lists = await Promise.all(priceRanges.map(id =>
     listProducts({ filters: { Price: { id: 'Price', choices: [{ id }] } }, deadline })));
-  const games = new Map(lists.flat().map(describe).filter(Boolean).map(game => [game.id, game]));
+  const games = new Map(lists.flat().flatMap(product => {
+    const game = describe(product);
+    const plans = plansOf(product.includedWithPassesProductIds);
+    return game ? [[game.id, { ...game, ...(plans.length && { plans }) }]] : [];
+  }));
   const ids = [...games.keys()];
   let read = 0;
   const found = await Promise.all(Array.from({ length: workers }, (_, worker) =>
@@ -331,11 +352,30 @@ async function findMemberDeals({ budget = 9 * 60000, workers = 4 } = {}) {
       if (checkedAt > deadline) throw new Error('A busca passou do tempo.');
       read++;
       const deal = readMemberDeal(product, checkedAt);
-      return deal?.offers.length ? deal : null;
+      return deal && (deal.offers.length || deal.endsAt || ownGame(games.get(product.ProductId))) ? deal : null;
     })));
   if (read < ids.length * 0.95) throw new Error(`Só ${read} de ${ids.length} páginas do Xbox foram lidas.`);
   console.log(`${read} jogos do catálogo do Xbox conferidos para achar os descontos de assinante.`);
   return found.flatMap(prices => [...prices]).map(([id, deal]) => ({ ...games.get(id), ...deal }));
+}
+
+/** Os jogos destes códigos, com o preço de agora. O que não está à venda no Brasil fica de fora. */
+async function readGames(ids) {
+  const prices = await readProducts(ids, (product, checkedAt) => {
+    const price = readProductPrice(product, checkedAt);
+    const released = product.MarketProperties?.[0]?.OriginalReleaseDate?.slice(0, 10);
+    return price && { ...price, released };
+  });
+  const games = [];
+  for (const [id, { released, ...price }] of prices) {
+    try {
+      const game = describe({ ...productsOf(await withRetry(() => productPage(id)), id)[id], releaseDate: released });
+      if (game) games.push({ ...game, ...price });
+    } catch (error) {
+      console.warn(`A página de ${id} não foi lida (${error.message}).`);
+    }
+  }
+  return games;
 }
 
 /** O console no fim do nome não entra no endereço. */
@@ -349,6 +389,7 @@ export const xbox = {
     return products.map(product => readDeal(product, checkedAt)).filter(Boolean);
   },
   readPrices: ids => readProducts(ids, readProductPrice),
+  readGames,
   readSheets,
   findMemberDeals,
   readMemberDeals: ids => readProducts(ids, readMemberDeal),

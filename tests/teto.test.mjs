@@ -23,6 +23,12 @@ test('acima do teto, saem primeiro os extras sem oferta e depois os jogos com pr
   assert.deepEqual(Object.keys(withinBudget(editions, active, 3)).sort(), ['extra-em-oferta', 'jogo-em-oferta', 'jogo-novo']);
 });
 
+test('o jogo incluído sem depender de oferta só sai depois dos que vieram de uma promoção', () => {
+  const sale = changedAt => ({ category: 'game', prices: [[1, 50, 100], [changedAt, 100, 100]] });
+  const editions = { 'famoso-antigo': edition('game', 1), 'pacote-escolhido': { ...edition('bundle', 1), chosen: true }, 'veio-de-oferta': sale(90), 'extra': edition('dlc', 99) };
+  assert.deepEqual(Object.keys(withinBudget(editions, new Set(), 2)), ['famoso-antigo', 'pacote-escolhido']);
+});
+
 test('uma oferta ativa tem página mesmo com mais ofertas do que o teto', () => {
   const editions = { a: edition('game', 1), b: edition('dlc', 2), c: edition('game', 3) };
   assert.deepEqual(Object.keys(withinBudget(editions, new Set(['a', 'b', 'sem-ficha']), 1)).sort(), ['a', 'b']);

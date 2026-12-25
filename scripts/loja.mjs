@@ -1,4 +1,5 @@
 import { setTimeout } from 'node:timers/promises';
+import { gameKey } from '../src/lib/comparar.js';
 
 // O que é igual em todas as lojas, menos a Nintendo: endereços, começo da promoção, travas e histórico.
 
@@ -136,4 +137,14 @@ export function record(history, deals, confirmed, checkedAt) {
     if (current && current.checkedAt > entry.checkedAt) add(entry, current.price, current.regularPrice, current.checkedAt);
   }
   return history;
+}
+
+/**
+ * O jogo sem desconto cujo nome já tem página fica de fora. A loja vende em separado a versão antiga e a nova do mesmo jogo,
+ * e com duas páginas de mesmo nome ninguém sabe em qual delas mostrar a caixa da Shopee.
+ */
+export function withoutTwins(found, history) {
+  const pages = new Map(Object.values(history).map(({ id, title }) => [gameKey(title), id]));
+  const known = new Set(Object.values(history).map(({ id }) => id));
+  return found.filter(({ id, title, offers }) => offers.length || known.has(id) || !pages.has(gameKey(title)));
 }

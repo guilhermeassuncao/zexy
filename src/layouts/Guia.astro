@@ -11,8 +11,9 @@ import type { Store } from '../lib/lojas.js';
 import { breadcrumbSchema, siteTitle } from '../lib/seo.js';
 
 interface Props { path: string; /** Título na busca. */ title: string; description: string; /** Título na página. */ heading: string;
-  /** O dia dos preços, em AAAA-MM-DD. */ updatedAt: string; /** A loja, quando o guia trata de uma só. */ store?: Store }
-const { path, title, description, heading, updatedAt, store } = Astro.props;
+  /** O dia dos preços, em AAAA-MM-DD. */ updatedAt: string; /** A loja, quando o guia trata de uma só. */ store?: Store;
+  /** Página com listas e cartões, na largura do site. Sem isso, o guia é um texto em coluna estreita. */ wide?: boolean }
+const { path, title, description, heading, updatedAt, store, wide = false } = Astro.props;
 const logo = await getImage({ src: art, width: 552, format: 'webp' });
 const local = (src: string) => src.replace(/^\//, '../../');
 ---
@@ -34,8 +35,8 @@ const local = (src: string) => src.replace(/^\//, '../../');
   <a class="skip" href="#conteudo">Ir para o conteúdo</a>
   <header><div class="frame top"><a href="../../index.html"><img src={local(logo.src)} width="165" height="55" alt="Zexy Games"/></a><a href="../../index.html#ofertas">Ver ofertas</a></div></header>
   <main id="conteudo">
-    <article>
-      <small>Guias de compra · {updatedAt.split('-').reverse().join('/')}</small>
+    <article class={wide ? 'frame' : 'text'}>
+      <small class="guide-date">Guias de compra · {updatedAt.split('-').reverse().join('/')}</small>
       <h1>{heading}</h1>
       <slot />
     </article>
@@ -46,14 +47,14 @@ const local = (src: string) => src.replace(/^\//, '../../');
 <style is:global>
   .guide header .top{gap:8px;font-weight:700;font-size:14px}
   .guide main{background:linear-gradient(#27104c,transparent 480px)}
-  .guide h1 + .primary{margin-bottom:20px}
-  .guide article{width:min(92%,810px);margin:44px auto 64px}
+  .guide article{margin:44px auto 64px}
+  .guide .text{width:min(92%,810px)}
   .guide h1{font:400 clamp(42px,7vw,74px)/.91 var(--arcade);text-transform:none;transform:none;color:white;margin:16px 0 28px;letter-spacing:0;text-shadow:none}
-  .guide h2{margin:36px 0 14px;font-size:35px}
-  .guide p{font-size:17px;color:#d9cfe8;line-height:1.65;margin:0 0 16px}
-  .guide ul{margin:0 0 16px;padding-left:22px;font-size:17px;color:#d9cfe8;line-height:1.9}
-  .guide p a,.guide .top a:last-child{color:var(--lime)}
-  .guide small{display:block;color:#c7acd9;font-size:14px}
+  .guide .text h2{margin:36px 0 14px;font-size:35px}
+  .guide .text p{font-size:17px;color:#d9cfe8;line-height:1.65;margin:0 0 16px}
+  .guide .text ul{margin:0 0 16px;padding-left:22px;font-size:17px;color:#d9cfe8;line-height:1.9}
+  .guide .text p a,.guide .top a:last-child{color:var(--lime)}
+  .guide .text small,.guide-date{display:block;color:#c7acd9;font-size:14px}
   .guide .list{display:grid;gap:8px;margin-top:24px}
   .guide .list a{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--panel);padding:14px 18px;border-radius:8px;border:1px solid var(--line)}
   .guide .list a:hover{border-color:#a363f6}

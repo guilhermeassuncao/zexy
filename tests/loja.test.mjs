@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { conditions, offerOf, record, refreshMembers, sheetOf, showcase, slugFor, stillOnSale, trustworthy, withCategory, withSlugs, withStart } from '../scripts/loja.mjs';
+import { conditions, offerOf, record, refreshMembers, sheetOf, showcase, slugFor, stillOnSale, trustworthy, withCategory, withoutTwins, withSlugs, withStart } from '../scripts/loja.mjs';
 import { gamePattern } from '../src/lib/lojas.js';
 
 const now = Date.parse('2026-12-22T12:00:00Z');
@@ -96,4 +96,13 @@ test('o histórico guarda só mudanças de preço e não troca o jogo de um ende
   record(history, [], new Map([[deal.id, { price: 349, regularPrice: 349, checkedAt: now + 2000 }]]), now + 2000);
   assert.deepEqual(history['nba-2k27-xbox'].prices.at(-1), [now + 2000, 34900, 34900]);
   assert.throws(() => record(history, [{ ...deal, id: 'ZZZZZZZZZZZZ' }], new Map(), now + 3000), /outro jogo/);
+});
+
+test('o jogo sem desconto com o nome de outra ficha da loja fica de fora', () => {
+  const history = { 'screamride-xbox': { id: 'BZQTQH0MZ90H', title: 'ScreamRide' } };
+  const found = [
+    { id: 'BQ4M1XWXFKHB', title: 'Screamride™', offers: [] }, { id: 'BZQTQH0MZ90H', title: 'ScreamRide', offers: [] },
+    { id: 'AAAAAAAAAAAA', title: 'Screamride', offers: [{ price: 10 }] }, { id: 'CCCCCCCCCCCC', title: 'Fable', offers: [] },
+  ];
+  assert.deepEqual(withoutTwins(found, history).map(({ id }) => id), ['BZQTQH0MZ90H', 'AAAAAAAAAAAA', 'CCCCCCCCCCCC']);
 });

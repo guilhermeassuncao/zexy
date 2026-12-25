@@ -26,6 +26,8 @@ test('a página de promoções cita os jogos que couberem, sem edições especia
     `${start} Tem PEAK, Minecraft e Tunic.`);
   assert.ok(listDescription(start, ['Resident Evil Requiem', 'Grand Theft Auto IV', 'Cyberpunk 2077']).length <= descriptionLimit);
   assert.equal(listDescription(start, []), start);
+  // Um jogo chamado "OU" no fim da lista parece frase cortada.
+  assert.equal(listDescription(start, ['PEAK', 'OU']), `${start} Tem PEAK.`);
   assert.equal(siteTitle('Jogos de Xbox'), 'Jogos de Xbox | Zexy Games');
   assert.equal(siteTitle('Jogos de aventura narrativa em promoção no Switch'), 'Jogos de aventura narrativa em promoção no Switch');
 });
@@ -107,6 +109,8 @@ test('o preço para os buscadores vale até o fim da oferta, e promoção vencid
   const full = productSchema({ ...game, lastPrice: 145.99 });
   assert.equal(full.offers.price, '145.99');
   assert.equal('priceValidUntil' in full.offers, false);
+  assert.equal(full.offers.availability, 'https://schema.org/InStock');
+  assert.equal(productSchema({ ...game, lastPrice: 145.99, preorder: true }).offers.availability, 'https://schema.org/PreOrder');
 });
 
 test('o jogo que a loja parou de vender perde o preço para os buscadores', () => {

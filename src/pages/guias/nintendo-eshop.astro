@@ -1,0 +1,146 @@
+---
+import Icon from '../../components/Icon.astro';
+import ListaPromocoes from '../../components/ListaPromocoes.astro';
+import Perguntas from '../../components/Perguntas.astro';
+import Guia from '../../layouts/Guia.astro';
+import { eshopCalendar, eshopCheckedAt } from '../../lib/agenda.js';
+import { stores } from '../../lib/lojas.js';
+import { eshopQuestions, eshopSources } from '../../lib/perguntas-eshop.js';
+import { eshopGuide, switchGuide, themeOffers, themeOrder } from '../../lib/temas.js';
+import { getOffers, updatedAt } from '../../lib/vitrine';
+
+const store = stores.nintendo;
+const offers = themeOffers({ store }, await getOffers()).sort(themeOrder());
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const count = offers.length.toLocaleString('pt-BR');
+const cheap = offers.filter(({ price }) => price <= 20).length.toLocaleString('pt-BR');
+const half = offers.filter(({ discount }) => discount >= 50).length.toLocaleString('pt-BR');
+const steps = [
+  { title: 'Crie uma Conta Nintendo', text: 'Escolha Brasil como país. É ele que define a loja e o preço em reais.' },
+  { title: 'Abra a eShop', text: 'Ela fica no menu HOME do Switch e do Switch 2. No celular ou no computador, use o site da Nintendo.' },
+  { title: 'Pague', text: 'Com cartão Visa ou Mastercard, ou com o saldo de um cartão-presente.' },
+  { title: 'Baixe e jogue', text: 'O jogo baixa no console e fica na sua conta. Precisa de internet e de espaço livre.' },
+];
+const short = (value: string) => value.slice(5).split('-').reverse().join('/');
+const calendar = eshopCalendar(Date.now());
+---
+<Guia wide path={eshopGuide} store={store} title="O que é a Nintendo eShop e como funciona no Brasil" updatedAt={updatedAt.nintendo}
+  heading="O que é a Nintendo eShop"
+  description="A loja digital do Switch e do Switch 2: como comprar no Brasil, se aceita Pix, se tem cupom e quando voltam as promoções da eShop. Veja as ofertas de agora.">
+  <div class="opening">
+    <div>
+      <p class="answer">A Nintendo eShop é a loja de jogos digitais do Switch e do Switch 2. Você compra pelo console ou pelo site, o jogo baixa direto no aparelho e não precisa de cartucho. No Brasil, os preços são em reais.</p>
+      <div class="actions">
+        <a class="primary" href="../../promocoes/eshop/index.html">Ver as promoções</a>
+        <a class="second" href="#calendario">Quando tem promoção?</a>
+      </div>
+    </div>
+    <dl aria-label="A eShop Brasil agora">
+      <div><dt>Em promoção agora</dt><dd>{count}</dd></div>
+      <div><dt>Por até R$ 20</dt><dd>{cheap}</dd></div>
+      <div><dt>Com 50% ou mais</dt><dd>{half}</dd></div>
+    </dl>
+  </div>
+
+  {offers.length > 0 && <section aria-labelledby="ofertas-eshop">
+    <div class="title"><h2 id="ofertas-eshop"><Icon name="fire" size={26} />Em promoção na eShop</h2><a href="../../promocoes/eshop/index.html">Ver todas</a></div>
+    <ListaPromocoes games={offers.slice(0, 8)} />
+  </section>}
+
+  <section aria-labelledby="como-comprar">
+    <h2 id="como-comprar"><Icon name="bag" size={26} />Como comprar</h2>
+    <ol class="steps">{steps.map(({ title, text }) => <li><h3>{title}</h3><p>{text}</p></li>)}</ol>
+  </section>
+
+  <section aria-labelledby="perguntas">
+    <h2 id="perguntas"><Icon name="chat" size={26} />O que todo mundo pergunta</h2>
+    <Perguntas questions={eshopQuestions} columns={3} />
+  </section>
+
+  <section id="calendario" aria-labelledby="calendario-titulo">
+    <h2 id="calendario-titulo"><Icon name="clock" size={26} />Quando a eShop faz promoção</h2>
+    <p class="lead">Não encontramos um calendário oficial, mas várias das grandes promoções voltam na mesma época do ano. Estas são as datas da última vez, e também há ofertas fora delas.</p>
+    <ol class="calendar">
+      {calendar.map(({ name, month, starts, ends, before, running }) => <li class:list={{ running }}>
+        <small>{running ? 'No ar agora' : month}</small>
+        <h3>{name}</h3>
+        <p>{short(starts)} a {short(ends)}<span>Em {before && `${before} e `}{starts.slice(0, 4)}</span></p>
+      </li>)}
+    </ol>
+    <ul class="tips">
+      <li><b>Compre na noite anterior.</b> As grandes promoções acabam de madrugada, às 3h59 ou às 4h59 de Brasília. Cada jogo tem a própria data final, que aparece no cartão dele.</li>
+      <li><b>Jogo da própria Nintendo cai menos.</b> O desconto costuma ser de 20% a 33%, e nem toda promoção inclui jogos dela. Os de 50% para cima costumam ser de outras editoras.</li>
+      <li><b>Não precisa ficar olhando.</b> <a href="../../como-funciona/index.html">Siga o jogo no Zexy</a> e receba uma mensagem no Telegram quando ele entrar em promoção.</li>
+    </ul>
+  </section>
+
+  <nav class="more" aria-label="Mais promoções da eShop">
+    <a href="../../promocoes/switch-2/index.html">Promoções de Switch 2</a>
+    <a href="../../promocoes/switch/index.html">Promoções de Switch</a>
+    <a href={`../..${switchGuide}index.html`}>Jogos até R$ 50</a>
+    <a href="../../guias/proximas-promocoes/index.html">Próximas promoções</a>
+  </nav>
+  <p class="sources">Respostas conferidas em {eshopCheckedAt.split('-').reverse().join('/')} nas páginas da Nintendo e do Procon: {eshopSources.map(({ name, url }, index) => <>{index > 0 && ', '}<a href={url} target="_blank" rel="noopener noreferrer">{name}</a></>)}. As datas e os descontos das promoções são das notícias de cada uma, e a Nintendo pode mudar as regras. O Zexy Games não é da Nintendo.</p>
+</Guia>
+<style>
+  .opening { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 56px; align-items: center; }
+  .answer { max-width: 60ch; margin: 0; color: #e6dcf3; font-size: 19px; line-height: 1.6; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 22px; }
+  .second { padding: 10px 0; color: var(--lime); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  dl { display: grid; gap: 10px; min-width: 330px; margin: 0; }
+  dl div { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 10px; background: #1c152d; }
+  dt { color: #cdb8e1; font-size: 15px; font-weight: 600; }
+  dd { margin: 0; color: var(--lime); font: 400 38px/1 var(--arcade); font-variant-numeric: tabular-nums; }
+  section { margin-top: 52px; scroll-margin-top: 20px; }
+  h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; font-size: clamp(30px, 3.4vw, 40px); }
+  h2 :global(.icon) { flex: none; }
+  h2 :global(.icon:not(.i-fire)) { color: var(--lime); }
+  .title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 20px; }
+  .title a, .tips a, .sources a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; }
+  .lead { max-width: 76ch; margin: -6px 0 18px; color: #d9cfe8; font-size: 17px; line-height: 1.6; }
+  ol, .tips { margin: 0; padding: 0; list-style: none; }
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; counter-reset: passo; }
+  .steps li { position: relative; padding: 18px 20px; border-top: 3px solid var(--lime); border-radius: 0 0 10px 10px; background: var(--panel); counter-increment: passo; }
+  .steps li::before { content: counter(passo); color: var(--lime); font: 400 44px/.9 var(--arcade); }
+  .steps h3 { margin: 6px 0; font: 700 18px/1.3 Space, sans-serif; }
+  .steps p { margin: 0; color: #cbbfdd; font-size: 15px; line-height: 1.5; }
+  .calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+  .calendar li { padding: 14px 15px; border: 1px solid var(--line); border-radius: 10px; background: #1c152d; }
+  .calendar .running { border-color: var(--lime); background: #202a12; }
+  .calendar small { display: block; color: #c7a7ff; font-size: 13px; font-weight: 700; }
+  .calendar small::first-letter { text-transform: uppercase; }
+  .calendar .running small { color: var(--lime); }
+  .calendar h3 { margin: 5px 0 8px; font: 700 17px/1.25 Space, sans-serif; }
+  .calendar p { margin: 0; color: #d9cfe8; font-size: 14px; line-height: 1.45; }
+  .calendar span { display: block; color: var(--muted); font-size: 13px; }
+  .tips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 30px; margin-top: 22px; color: #d9cfe8; font-size: 15px; line-height: 1.55; }
+  .tips b { display: block; color: white; font-size: 16px; }
+  .more { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin-top: 48px; }
+  .more a { padding: 12px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font-size: 15px; font-weight: 700; }
+  .more a:hover { border-color: #a363f6; }
+  .sources { max-width: 110ch; margin: 22px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+  @media (max-width: 1270px) {
+    .calendar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    /* Com um número ímpar de promoções, a primeira ocupa dois espaços e a última linha fica cheia. */
+    .calendar li:first-child:nth-last-child(odd) { grid-column: span 2; }
+  }
+  @media (max-width: 760px) { .calendar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 900px) {
+    .opening { grid-template-columns: minmax(0, 1fr); }
+    dl { grid-template-columns: repeat(3, minmax(0, 1fr)); min-width: 0; }
+    dl div { flex-direction: column-reverse; justify-content: flex-end; gap: 6px; padding: 12px 8px; text-align: center; }
+    dt { font-size: 13px; }
+    dd { font-size: 34px; }
+    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tips { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 580px) {
+    section { margin-top: 42px; }
+    .answer { font-size: 17px; }
+    .title a { margin: -8px 0 14px; }
+    .steps { gap: 10px; }
+    .steps li { padding: 14px; }
+    .steps p { font-size: 14px; }
+    .more a { display: grid; place-items: center; flex: 1 1 44%; text-align: center; }
+  }
+</style>

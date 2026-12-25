@@ -6,7 +6,8 @@ import { withinBudget } from './teto.js';
 
 export interface Edition { id: string; title: string; cover: string | null; category: string; publisher: string | null;
   checkedAt: number; prices: number[][]; genres?: string[]; details?: { released?: string; ageRating?: string };
-  /** Só no Xbox. */ consoles?: string[]; /** Xbox e Steam. */ released?: string; ageRating?: string }
+  /** Só no Xbox. */ consoles?: string[]; /** Xbox e Steam. */ released?: string; ageRating?: string;
+  /** Incluído com `npm run incluir`. */ chosen?: boolean }
 
 const all = Object.assign({}, nintendo, ...Object.values(collections).map(store => store.history)) as Record<string, Edition>;
 const onSale = new Set([

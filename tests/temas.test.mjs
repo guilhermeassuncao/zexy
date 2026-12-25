@@ -12,17 +12,18 @@ const offer = values => ({ platform: 'Switch', genres: [], price: 100, discount:
 
 test('cada gênero com jogos suficientes ganha uma página, com endereço sem acento', () => {
   const themes = saleThemes(Object.fromEntries([...history('', ['Quebra-cabeça']), ...history('', ['RPG']), ['raro', { genres: ['Fliperama'] }], ['sem', {}]]));
-  assert.deepEqual(paths(themes), ['switch-2', 'switch', 'switch-ate-20-reais', 'switch-maiores-descontos', 'quebra-cabeca', 'rpg']);
+  assert.deepEqual(paths(themes), ['eshop', 'switch-2', 'switch', 'switch-ate-20-reais', 'switch-maiores-descontos', 'quebra-cabeca', 'rpg']);
   assert.equal(find(themes, 'quebra-cabeca').title, 'Jogos de quebra-cabeça em promoção no Switch');
   const offers = [offer({ genres: ['RPG'] }), offer({ platform: 'Switch 2' })];
   assert.deepEqual(themeOffers(find(themes, 'rpg'), offers), [offers[0]]);
   assert.deepEqual(themeOffers(find(themes, 'switch-2'), offers), [offers[1]]);
   assert.deepEqual(themeOffers(find(themes, 'switch'), offers), [offers[0]]);
+  assert.deepEqual(themeOffers(find(themes, 'eshop'), [...offers, offer({ platform: 'Xbox' })]), offers, 'a página da eShop junta os dois consoles');
 });
 
 test('o Xbox tem as próprias páginas, e um jogo de uma loja não entra na da outra', () => {
   const themes = saleThemes(Object.fromEntries([...history('-switch', ['Ação']), ...history('-xbox', ['Ação e aventura', 'Jogos de mesa'])]));
-  assert.deepEqual(paths(themes), ['switch-2', 'switch', 'switch-ate-20-reais', 'switch-maiores-descontos', 'acao',
+  assert.deepEqual(paths(themes), ['eshop', 'switch-2', 'switch', 'switch-ate-20-reais', 'switch-maiores-descontos', 'acao',
     'xbox', 'xbox-ate-20-reais', 'xbox-ate-50-reais', 'xbox-maiores-descontos', 'xbox-acao-e-aventura', 'xbox-jogos-de-mesa']);
   assert.equal(find(themes, 'xbox-jogos-de-mesa').title, 'Jogos de mesa em promoção no Xbox');
   const offers = [offer({ genres: ['Ação', 'Aventura'] }), offer({ platform: 'Xbox', genres: filterGenres(['Ação e aventura']) })];
@@ -50,7 +51,7 @@ test('os grupos do menu trazem todos os links, uma vez cada, na mesma ordem', ()
   const groups = themeLinkGroups(themes);
   assert.deepEqual(groups.flatMap(group => group.links), themeLinks(themes));
   assert.deepEqual(groups.map(group => [group.title, group.links.map(link => link.label)]), [
-    ['Plataforma', ['Switch 2', 'Switch']], ['Preço e desconto', ['Até R$ 20', 'Até R$ 50', '75% ou mais']], ['Gênero', ['Ação', 'RPG']],
+    ['Plataforma', ['Toda a eShop', 'Switch 2', 'Switch']], ['Preço e desconto', ['Até R$ 20', 'Até R$ 50', '75% ou mais']], ['Gênero', ['Ação', 'RPG']],
   ]);
 });
 

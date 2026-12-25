@@ -64,11 +64,11 @@ export function readPrice(item, now = Date.now()) {
   return { price, regularPrice, ...(endsAt && { endsAt }) };
 }
 
-export function readDeal(item, now = Date.now()) {
+/** O jogo com o preço de agora, em promoção ou não. */
+export function readGame(item, now = Date.now()) {
   const current = readPrice(item, now);
   const tags = item?.tagids ?? [];
-  if (!current?.endsAt || item.type !== 0 || !item.name?.trim()
-    || !((item.reviews?.summary_filtered?.review_count ?? 0) >= minimumReviews)) return null;
+  if (!current || item.type !== 0 || !item.name?.trim()) return null;
   const released = day(item.release?.original_release_date || item.release?.steam_release_date);
   const { agency, rating } = item.game_rating ?? {};
   // 10 é o código da classificação indicativa brasileira.
@@ -80,6 +80,12 @@ export function readDeal(item, now = Date.now()) {
     genres: [...new Set(tags.map(id => genreOfTag[id]).filter(Boolean))].slice(0, mostGenres),
     ...(released && { released }), ...(ageRating && { ageRating }),
   };
+}
+
+/** Só a promoção com prazo, de um jogo que já tem opiniões. */
+export function readDeal(item, now = Date.now()) {
+  const game = readGame(item, now);
+  return game?.endsAt && (item.reviews?.summary_filtered?.review_count ?? 0) >= minimumReviews ? game : null;
 }
 
 /** A ficha usa a capa grande, quando existe, e as capturas liberadas para todas as idades. */
@@ -134,15 +140,17 @@ const call = (path, input, atLeast = 1) => withRetry(async () => {
   return response;
 });
 
+/** O que a loja precisa mandar para montar um jogo. */
+const gameData = { include_basic_info: true, include_release: true, include_reviews: true, include_assets: true, include_assets_without_overrides: true,
+  include_tag_count: 8, include_ratings: true, include_all_purchase_options: true };
+
 export async function publishedDeals({ pause = 500 } = {}) {
   const found = new Map();
   for (let start = 0, total = readLimit; start < Math.min(total, readLimit); start += perPage) {
     const { metadata, store_items: items } = await call('IStoreQueryService/Query', {
       query: { start, count: perPage, sort: 12, filters: { released_only: true, type_filters: { include_games: true },
         price_filters: { min_discount_percent: 1, exclude_free_items: true } } },
-      context, data_request: { include_basic_info: true, include_release: true, include_reviews: true, include_assets: true, include_assets_without_overrides: true,
-        include_tag_count: 8, include_ratings: true,
-        include_all_purchase_options: true },
+      context, data_request: gameData,
     });
     for (const item of items) found.set(item.appid, item);
     total = metadata?.total_matching_records;
@@ -185,6 +193,7 @@ export const steam = {
     return items.map(item => readDeal(item, checkedAt)).filter(Boolean).slice(0, wanted);
   },
   readPrices: (ids, options) => readItems(ids, readPrice, { include_all_purchase_options: true, include_tag_count: 8 }, options),
+  readGames: async ids => [...(await readItems(ids, readGame, gameData)).values()],
   async readFacts(ids) {
     const { response } = await withRetry(() => requestJson('A Steam', `${api}/IStoreService/GetTagList/v1/?language=brazilian`));
     const names = new Map((response?.tags ?? []).map(({ tagid, name }) => [tagid, name]));

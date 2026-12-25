@@ -1,6 +1,6 @@
 ---
 import Guia from '../../layouts/Guia.astro';
-import { agendaCheckedAt, busiestEnd, steamAgenda, steamDates } from '../../lib/agenda.js';
+import { agendaCheckedAt, busiestEnd, eshopCalendar, steamAgenda, steamDates } from '../../lib/agenda.js';
 import { stores } from '../../lib/lojas.js';
 import { getOffers, oldestUpdate } from '../../lib/vitrine';
 
@@ -18,7 +18,8 @@ const now = Object.values(stores).flatMap(store => {
 });
 const dates = steamDates(Date.now());
 const next = dates.find(sale => !sale.running);
-const salePage = { nintendo: 'switch', xbox: 'xbox', steam: 'steam' };
+const nextEshop = eshopCalendar(Date.now()).find(sale => !sale.running)!;
+const salePage = { nintendo: 'eshop', xbox: 'xbox', steam: 'steam' };
 ---
 <Guia path="/guias/proximas-promocoes/" title="Próximas promoções da Steam, da eShop e do Xbox" updatedAt={oldestUpdate}
   heading="Quando é a próxima promoção da eShop, do Xbox e da Steam?"
@@ -40,7 +41,8 @@ const salePage = { nintendo: 'switch', xbox: 'xbox', steam: 'steam' };
     <p>As datas são da <a href={steamAgenda} target="_blank" rel="noopener noreferrer">agenda oficial da Steam</a>, conferida em {short(agendaCheckedAt)}. A loja pode mudar os dias.</p>
   </>}
   <h2>E a próxima da Nintendo eShop e do Xbox?</h2>
-  <p>Não encontramos uma agenda oficial dessas duas lojas. O Zexy confere os preços quatro vezes por dia, e uma promoção nova entra na lista na conferência seguinte.</p>
+  <p>Não encontramos uma agenda oficial dessas duas lojas. Na eShop, várias das grandes promoções voltam na mesma época do ano. A próxima do nosso calendário: <strong>{nextEshop.name}</strong>. Em {nextEshop.starts.slice(0, 4)}, ela foi em {nextEshop.month}. <a href="../../guias/nintendo-eshop/index.html#calendario">Ver o calendário da eShop</a></p>
+  <p>O Zexy confere os preços quatro vezes por dia, e uma promoção nova entra na lista na conferência seguinte.</p>
   <h2>Como receber um aviso</h2>
   <p>Siga o jogo que você quer, e o Zexy manda uma mensagem no Telegram quando ele entrar em promoção. É grátis.</p>
   <a class="primary" href="../../como-funciona/index.html">Ver como funciona</a>
