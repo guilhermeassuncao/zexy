@@ -1,0 +1,114 @@
+---
+import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import '../../styles/acessorios.css';
+import scenery from '../../assets/acessorios/cenario-acessorios.webp';
+import Paginas from '../../components/acessorios/Paginas.astro';
+import Produto from '../../components/acessorios/Produto.astro';
+import Icon from '../../components/Icon.astro';
+import Icones from '../../components/Icones.astro';
+import Rodape from '../../components/Rodape.astro';
+import Seo from '../../components/Seo.astro';
+import Topo from '../../components/Topo.astro';
+import { gearCheckedOn, gearPages } from '../../lib/acessorios';
+import { gearArt, pageArt } from '../../lib/acessorios/artes';
+import type { GearPage } from '../../lib/acessorios/tipos';
+import { shownIn } from '../../lib/acessorios/vitrine';
+import { breadcrumbSchema } from '../../lib/seo.js';
+import { versioned } from '../../lib/versao.js';
+
+// Os acessórios de um console: o que serve nele, o que não serve e o preço de hoje na Shopee.
+export const getStaticPaths = () => gearPages.map(page => ({ params: { pagina: page.slug }, props: { page } }));
+interface Props { page: GearPage }
+const { page } = Astro.props;
+const path = `/acessorios/${page.slug}/`;
+const now = Date.now();
+const groups = page.groups.map(group => ({ ...group, items: shownIn(group, now) }));
+const arts = [...new Set(pageArt[page.slug])].map(key => gearArt[key]);
+const colors = ['#ffd34a', '#70dffd', '#c28bff', '#ff8fb8'];
+const checked = gearCheckedOn.split('-').reverse().join('/');
+// As fontes da página, depois as de cada produto que ela mostra.
+const sources = [...new Map([...page.sources, ...groups.flatMap(({ items }) => items.flatMap(({ product }) => product.source ? [product.source] : []))].map(([name, url]) => [url, name] as const).reverse()).entries()].reverse();
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#100b1d" />
+  <Seo path={path} image="/midia/acessorios.jpg" imageAlt="Desenho em pixel art de um headset, um volante e uma base de carregar controles" title={page.seo.title} description={page.seo.description} schema={breadcrumbSchema([['Acessórios', '/acessorios/'], [page.short, path]])} />
+  <Icones />
+  <link rel="preload" as="image" href={scenery.src} />
+  <link rel="stylesheet" href={`../../${versioned('portal.css')}`} is:inline />
+  <style is:inline set:html={`
+    @font-face{font-family:Arcade;src:url("${arcade}") format("woff2");font-display:swap}
+    @font-face{font-family:Space;src:url("${space}") format("woff2");font-weight:300 700;font-display:swap}
+  `} />
+</head>
+<body class="pagina-console pagina-controles pagina-acessorios">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <Topo><a href={`#${groups[0].id}`}>Ver acessórios</a></Topo>
+  <main id="conteudo" style={`--cenario:url("${scenery.src}")`}>
+    <section class="capa" aria-labelledby="titulo">
+      <div class="frame">
+        <div class="capa-texto">
+          <h1 id="titulo">{page.heading[0]} <em>{page.heading[1]}</em></h1>
+          <p>{page.answer}</p>
+        </div>
+        <div class="capa-arte" aria-hidden="true"><div class:list={['float', arts.length > 1 ? 'trio' : 'um-so']}>{arts.map(art => <img src={art.src} alt="" width={art.width} height={art.height} />)}<i></i><i></i><i></i><i></i></div></div>
+        <div class="capa-preco"><div class="acoes"><a class="primary" href={`#${groups[0].id}`}>Ver preços <Icon name="down" size={18} /></a><a class="botao" href="#serve">O que serve</a></div></div>
+      </div>
+      <button id="pausar" class="so-com-roteiro" type="button" aria-label="Pausar animações" title="Pausar animações"><Icon name="pause" size={16} /><Icon name="play" size={16} /></button>
+    </section>
+    <dl class="frame resumo">{page.facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+
+    {groups.map((group, index) => <div class:list={[index % 2 ? 'faixa' : 'sem-faixa']}><section id={group.id} class="frame bloco" style={`--cor: ${colors[index]}`}>
+      <h2><Icon name={group.icon} size={36} /><span>{group.title}</span></h2>
+      <p class="chamada">{group.text}</p>
+      <div class="controles" data-quantos={group.items.length}>{group.items.map(({ product, offer, text }) => <Produto product={product} offer={offer} text={text} />)}</div>
+      {group.tip && <p class="dica"><Icon name="search" /><span set:html={group.tip} /></p>}
+      {index === 0 && <p class="aviso">Preços da Shopee, sem frete. Eles mudam todo dia. Os links são de afiliado: o Zexy pode receber uma comissão, e você não paga mais por isso.</p>}
+    </section></div>)}
+
+    <div class:list={[groups.length % 2 ? 'faixa' : 'sem-faixa']}><section id="serve" class="frame bloco">
+      <h2><Icon name="check" size={34} /><span>O que serve {page.on}</span></h2>
+      <div class="duas">
+        <div class="pros"><h3>Funciona</h3><ul>{page.works.map(([title, text]) => <li><strong>{title}</strong>{text}</li>)}</ul></div>
+        <div class="contras"><h3>Não funciona</h3><ul>{page.fails.map(([title, text]) => <li><strong>{title}</strong>{text}</li>)}</ul></div>
+      </div>
+    </section></div>
+
+    {page.steps && <div class="faixa"><section id="instalar" class="frame bloco" style="--cor: #ffd34a">
+      <h2><Icon name="table" size={36} /><span>{page.steps.title}</span></h2>
+      <p class="chamada">{page.steps.text}</p>
+      <ol class="cuidados">{page.steps.list.map(([title, text]) => <li><strong>{title}</strong>{text}</li>)}</ol>
+      <p class="dica"><Icon name="search" /><span>{page.steps.tip}</span></p>
+    </section></div>}
+
+    <section id="cuidados" class="frame bloco">
+      <h2><Icon name="search" size={36} /><span>Antes de comprar</span></h2>
+      <ol class="cuidados">{page.care.map(([title, text]) => <li><strong>{title}</strong>{text}</li>)}</ol>
+    </section>
+
+    <section id="duvidas" class="frame bloco">
+      <h2><Icon name="chat" size={36} /><span>Perguntas frequentes</span></h2>
+      <div class="perguntas">{page.questions.map(([question, answer]) => <details><summary>{question}<Icon name="chevron" size={16} /></summary><p>{answer}</p></details>)}</div>
+      <details class="fontes">
+        <summary>De onde vieram as informações<Icon name="chevron" size={16} /></summary>
+        <p>Conferido em {checked}. O Zexy Games é independente e não testou os produtos.</p>
+        <ul>{sources.map(([url, name]) => <li><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></li>)}</ul>
+      </details>
+    </section>
+
+    <div class="faixa"><section id="aparelhos" class="frame bloco">
+      <h2><Icon name="tv" size={36} /><span>Acessórios para outro console</span></h2>
+      <Paginas except={page.slug} base="../" />
+      <p class="aviso mais-caixas">{page.links.map(([label, url]) => <a href={url}>{label}</a>)}</p>
+    </section></div>
+  </main>
+  <Rodape base="../../" />
+  <script>
+    import '../../scripts/controles.js';
+  </script>
+</body>
+</html>

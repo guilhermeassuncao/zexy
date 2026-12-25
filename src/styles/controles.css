@@ -124,6 +124,21 @@
   .palavras { grid-template-columns: 1fr 1fr }
   :is(.sem-faixa, .faixa) + :is(#cuidados, #duvidas) { padding-top: 46px }
 }
+/* Nenhuma linha termina com um buraco: em duas colunas, o que sobra sozinho ocupa a linha inteira, e cinco aparelhos viram três e dois. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .controles:is([data-quantos="3"], [data-quantos="5"]):not(.niveis) > :last-child { grid-column: 1 / -1 }
+  .controles:is([data-quantos="3"], [data-quantos="5"]):not(.niveis) > :last-child .foto { aspect-ratio: 2.6 }
+  .aparelhos[data-quantos="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .aparelhos[data-quantos="4"] .loja-arte { aspect-ratio: 1.9 }
+  .aparelhos[data-quantos="5"] { grid-template-columns: repeat(6, minmax(0, 1fr)) }
+  .aparelhos[data-quantos="5"] > * { grid-column: span 2 }
+  .aparelhos[data-quantos="5"] > :nth-child(n+4) { grid-column: span 3 }
+  .aparelhos[data-quantos="5"] > :nth-child(n+4) .loja-arte { aspect-ratio: 2.25 }
+}
+@media (min-width: 761px) and (max-width: 860px) {
+  .controles.niveis > :nth-child(3) { grid-column: 1 / -1 }
+  .controles.niveis > :nth-child(3) .foto { aspect-ratio: 2.6 }
+}
 @media (max-width: 860px) {
   .controles.niveis { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .versoes { grid-template-columns: minmax(0, 1fr) }
@@ -160,4 +175,8 @@
   .funciona :is(tbody th, thead td) { width: 146px; min-width: 146px }
   .rolagem.funciona :is(th, td) { padding: 10px 12px }
   :is(.sem-faixa, .faixa) + :is(#cuidados, #duvidas) { padding-top: 36px }
+}
+@media (max-width: 350px) {
+  .pequeno .com-oferta:not([hidden]) { grid-template-columns: minmax(0, 1fr) }
+  .controle.pequeno .primary { width: 100%; margin-top: 8px }
 }

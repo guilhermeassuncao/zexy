@@ -9,6 +9,7 @@ import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-
 import logoArt from '../../assets/zexy-games-pixel-v2.png';
 import Icones from '../../components/Icones.astro';
 import Icon from '../../components/Icon.astro';
+import Menu from '../../components/Menu.astro';
 import BuscaJogos from '../../components/BuscaJogos.astro';
 import Conta from '../../components/Conta.astro';
 import GameGallery from '../../components/GameGallery.astro';
@@ -323,6 +324,7 @@ const gameScript = `../../${versioned('jogo.js')}`;
         <a class="back-offers" href="../../index.html#ofertas"><Icon name="down" size={14}/> Voltar às ofertas</a>
       </div>
     </header>
+    <Menu base="../../" />
     <main>
       <section class="game-hero" aria-labelledby="game-title">
         {art && <img class="game-backdrop" src={art} alt="" />}

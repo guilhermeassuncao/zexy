@@ -1,0 +1,111 @@
+---
+import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import '../../styles/assinaturas.css';
+import '../../styles/tabela.css';
+import scenery from '../../assets/acessorios/cenario-assinaturas.webp';
+import Assinaturas from '../../components/assinaturas/Assinaturas.astro';
+import Icon from '../../components/Icon.astro';
+import Icones from '../../components/Icones.astro';
+import Rodape from '../../components/Rodape.astro';
+import Seo from '../../components/Seo.astro';
+import Topo from '../../components/Topo.astro';
+import { subsCheckedOn } from '../../lib/assinaturas';
+import { pass } from '../../lib/assinaturas/artes';
+import { glue } from '../../lib/guias/tipos';
+import { breadcrumbSchema } from '../../lib/seo.js';
+import { versioned } from '../../lib/versao.js';
+
+// A porta de entrada das assinaturas. As fontes de cada resposta estão no fim da página de cada uma.
+const columns = ['Game Pass', 'PS Plus', 'Switch Online'];
+const { rows, free, questions } = glue({
+  rows: [
+    ['Funciona no', 'Xbox e PC', 'PS5 e PS4', 'Switch 1 e Switch 2'],
+    ['Só para jogar online', 'R$ 43,90 por mês', 'R$ 49,90 por mês', 'R$ 21,90 por 30 dias'],
+    ['Um ano do mais barato', 'R$ 526,80', 'R$ 359,90', 'R$ 109,90'],
+    ['Um ano com catálogo grande', 'R$ 718,80', 'R$ 592,90', 'R$ 279,90, só de clássicos'],
+    ['Lançamento no primeiro dia', 'Sim, no Ultimate', 'Não', 'Não'],
+    ['Plano para a família', 'Não', 'Não, mas divide no mesmo console', 'Sim, até 8 contas'],
+    ['Teste grátis', 'Não anunciado', 'Não anunciado', 'Sim, 7 dias'],
+  ] as [string, ...string[]][],
+  free: [
+    ['No Xbox', 'Nenhum jogo gratuito pede assinatura: Fortnite, Roblox, Warzone, Rocket League e outros.'],
+    ['No PlayStation', 'A maioria dos gratuitos não pede, como Fortnite, Apex Legends e Warzone.'],
+    ['No Switch', 'Alguns gratuitos não pedem, como o Fortnite. A página do jogo na eShop avisa.'],
+  ] as [string, string][],
+  questions: [
+    ['Qual assinatura de videogame vale mais a pena?', 'Pela quantidade de jogos, o Game Pass. Para jogar online gastando pouco, a da Nintendo. No PlayStation, o Essential por 12 meses. Você só pode usar a do console que tem.'],
+    ['Preciso assinar para jogar sozinho?', 'Não. O jogo comprado, em disco ou digital, funciona sem assinatura.'],
+    ['No PC precisa pagar para jogar online?', 'Não. Na Steam e nas outras lojas de PC, jogar online é de graça.'],
+    ['Os jogos da assinatura são meus?', 'Não. Eles funcionam enquanto você paga. Se cancelar, perde o acesso, mas o progresso fica salvo.'],
+    ['Como assinar sem cartão de crédito?', 'Compre um gift card do seu console com Pix, resgate na conta e assine com o saldo.'],
+    ['Como não ser cobrado de novo?', 'Desligue a renovação automática logo depois de assinar. Você continua usando até o fim do tempo que pagou.'],
+  ] as [string, string][],
+}) as { rows: [string, ...string[]][]; free: [string, string][]; questions: [string, string][] };
+const checked = subsCheckedOn.split('-').reverse().join('/');
+const title = 'Game Pass, PS Plus ou Switch Online: preços | Zexy Games';
+const description = 'Compare o preço do Game Pass, do PS Plus e do Nintendo Switch Online em 2026, veja o que vem em cada um e descubra se você precisa mesmo assinar.';
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#100b1d" />
+  <Seo path="/assinaturas/" image="/midia/assinaturas.jpg" imageAlt="Desenho em pixel art de credenciais de acesso e um controle" title={title} description={description} schema={breadcrumbSchema([['Assinaturas', '/assinaturas/']])} />
+  <Icones />
+  <link rel="preload" as="image" href={scenery.src} />
+  <link rel="stylesheet" href={`../${versioned('portal.css')}`} is:inline />
+  <style is:inline set:html={`
+    @font-face{font-family:Arcade;src:url("${arcade}") format("woff2");font-display:swap}
+    @font-face{font-family:Space;src:url("${space}") format("woff2");font-weight:300 700;font-display:swap}
+  `} />
+</head>
+<body class="pagina-console pagina-controles pagina-assinaturas">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <Topo><a href="#aparelhos">Ver assinaturas</a></Topo>
+  <main id="conteudo" style={`--cenario:url("${scenery.src}")`}>
+    <section class="capa" aria-labelledby="titulo">
+      <div class="frame">
+        <div class="capa-texto">
+          <h1 id="titulo">Qual assinatura <em>vale a pena?</em></h1>
+          <p>Veja quanto custa, o que vem e se você precisa mesmo dela. Para muitos jogos gratuitos, não precisa.</p>
+        </div>
+        <div class="capa-arte" aria-hidden="true"><div class="float tres-passes"><img src={pass.src} alt="" width={pass.width} height={pass.height} /><img src={pass.src} alt="" width={pass.width} height={pass.height} /><img src={pass.src} alt="" width={pass.width} height={pass.height} /><i></i><i></i><i></i><i></i></div></div>
+        <div class="capa-preco"><div class="acoes"><a class="primary" href="#aparelhos">Ver preços <Icon name="down" size={18} /></a><a class="botao" href="#precisa">Preciso assinar?</a></div></div>
+      </div>
+      <button id="pausar" class="so-com-roteiro" type="button" aria-label="Pausar animações" title="Pausar animações"><Icon name="pause" size={16} /><Icon name="play" size={16} /></button>
+    </section>
+
+    <section id="aparelhos" class="frame bloco" style="--cor: var(--lime)">
+      <h2><Icon name="star" size={36} /><span>Escolha a sua</span></h2>
+      <Assinaturas />
+    </section>
+
+    <div class="faixa"><section id="tabela" class="frame bloco" style="--cor: #ffd34a">
+      <h2><Icon name="chart" size={36} /><span>As três lado a lado</span></h2>
+      <div class="rolagem funciona" tabindex="0" role="region" aria-label="Tabela que compara as três assinaturas"><table>
+        <thead><tr><td></td>{columns.map(name => <th scope="col">{name}</th>)}</tr></thead>
+        <tbody>{rows.map(([name, ...values]) => <tr><th scope="row">{name}</th>{values.map(value => <td class={value === 'Não' ? 'nao' : value.startsWith('Sim') ? 'sim' : 'texto'}><span>{value}</span></td>)}</tr>)}</tbody>
+      </table></div>
+      <p class="aviso">Preços das lojas oficiais em {checked}. O Game Pass só tem cobrança por mês: o valor de um ano é a soma das doze. “Catálogo grande” é o Premium, o Extra e o Pacote Adicional.</p>
+    </section></div>
+
+    <section id="precisa" class="frame bloco" style="--cor: #70dffd">
+      <h2><Icon name="search" size={36} /><span>Precisa mesmo assinar?</span></h2>
+      <p class="chamada">Só para jogar online em jogo pago. Quem joga sozinho não precisa, e quem joga os gratuitos quase nunca precisa.</p>
+      <dl class="biblioteca">{free.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+    </section>
+
+    <section id="duvidas" class="frame bloco">
+      <h2><Icon name="chat" size={36} /><span>Perguntas frequentes</span></h2>
+      <div class="perguntas">{questions.map(([question, answer]) => <details><summary>{question}<Icon name="chevron" size={16} /></summary><p>{answer}</p></details>)}</div>
+      <p class="aviso mais-caixas"><a href="../gift-cards/">Gift cards</a><a href="../consoles/">Qual console comprar</a><a href="../acessorios/">Acessórios</a></p>
+    </section>
+  </main>
+  <Rodape base="../" />
+  <script>
+    import '../../scripts/controles.js';
+  </script>
+</body>
+</html>

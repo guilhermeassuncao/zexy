@@ -33,6 +33,18 @@ export function cardsFor(price, values) {
   }
 }
 
+/**
+ * O cartão que paga uma assinatura: um valor só, até três vezes, para a pessoa fazer uma compra em vez de várias.
+ * Cada cartão a mais só compensa se tirar pelo menos R$ 10 da sobra.
+ * @param {number} price @param {number[]} values os cartões que a loja vende
+ * @returns {{ value: number, count: number, left: number } | null}
+ */
+export function oneValueFor(price, values) {
+  const options = values.map(value => ({ value, count: Math.ceil(price / value) })).filter(({ count }) => count <= 3)
+    .map(({ value, count }) => ({ value, count, left: Math.round((value * count - price) * 100) / 100 }));
+  return options.sort((a, b) => a.left + 10 * a.count - (b.left + 10 * b.count))[0] ?? null;
+}
+
 /** Os cartões de uma conta por extenso: "R$ 100 + 2 de R$ 30". @param {number[]} cards */
 export const cardsText = cards => [...new Set(cards)].map(value => {
   const count = cards.filter(card => card === value).length;

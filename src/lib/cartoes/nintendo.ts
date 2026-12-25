@@ -76,5 +76,5 @@ export const card = giftCard({
     ['Seletronic: cupons de setembro de 2026', 'https://seletronic.com.br/cupons-shopee-gift-cards-ea-sports-fc-27-25-09-2026/'],
     ['Código de Defesa do Consumidor, artigo 49', 'https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm'],
   ],
-  links: [['O que é a eShop', '/guias/nintendo-eshop/'], ['Vale a pena comprar o Switch 2?', '/consoles/switch-2/'], ['Jogos de Switch até R$ 50', '/guias/jogos-switch-ate-50-reais/']],
+  links: [['Switch Online: preço e planos', '/assinaturas/nintendo-switch-online/'], ['O que é a eShop', '/guias/nintendo-eshop/'], ['Vale a pena comprar o Switch 2?', '/consoles/switch-2/'], ['Jogos de Switch até R$ 50', '/guias/jogos-switch-ate-50-reais/']],
 });

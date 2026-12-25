@@ -1,0 +1,33 @@
+---
+import { sectionLink, sections } from '../lib/secoes.js';
+
+// O menu logo abaixo do cabeçalho, em toda página menos a inicial, que tem os cards (components/Secoes.astro). No celular ele rola para o lado.
+interface Props { /** O caminho até a raiz do site. */ base: string; /** A parte aberta, quando ela não está no endereço. */ current?: string }
+const { base, current } = Astro.props;
+const [, folder] = Astro.url.pathname.split('/');
+// As listas, as séries e as fichas também são da parte de jogos.
+const here = current ?? (['jogos', 'promocoes', 'catalogo', 'listas', 'series', 'guias'].includes(folder) ? 'jogos' : folder);
+---
+<nav class="menu" aria-label="Partes do site">
+  <ul class="frame">{sections.map(({ key, label, path }) => <li><a href={sectionLink(base, path)} aria-current={key === here ? 'true' : undefined}>{label}</a></li>)}</ul>
+</nav>
+<script is:inline>
+{
+  // No celular, o menu já abre com a parte atual à vista.
+  const list = document.querySelector('.menu ul'), here = list.querySelector('[aria-current]');
+  if (here) list.scrollLeft = here.offsetLeft - (list.clientWidth - here.offsetWidth) / 2;
+}
+</script>
+<style>
+  .menu { position: relative; display: block; background: #1a1030; border-bottom: 1px solid #35234f; }
+  ul { display: flex; gap: 6px 30px; margin-block: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+  li { flex: none; }
+  a { display: flex; align-items: center; min-height: 46px; border-block: 3px solid transparent; font: 700 15px/1 Space, system-ui, sans-serif; color: #e4d8f6; }
+  a:hover { color: var(--lime); }
+  a[aria-current] { color: white; border-bottom-color: var(--lime); }
+  a:focus-visible { outline-offset: -3px; }
+  @media (max-width: 760px) {
+    ul { gap: 22px; width: auto; margin-inline: 0; padding-inline: 16px; }
+    a { min-height: 44px; font-size: 14px; }
+  }
+</style>

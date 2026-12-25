@@ -1,0 +1,136 @@
+---
+import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import '../../styles/assinaturas.css';
+import '../../styles/tabela.css';
+import scenery from '../../assets/acessorios/cenario-assinaturas.webp';
+import Assinaturas from '../../components/assinaturas/Assinaturas.astro';
+import Plano from '../../components/assinaturas/Plano.astro';
+import Icon from '../../components/Icon.astro';
+import Icones from '../../components/Icones.astro';
+import ListaPromocoes from '../../components/ListaPromocoes.astro';
+import Rodape from '../../components/Rodape.astro';
+import Seo from '../../components/Seo.astro';
+import Topo from '../../components/Topo.astro';
+import { subsCheckedOn, subscriptions } from '../../lib/assinaturas';
+import { pass, subArt } from '../../lib/assinaturas/artes';
+import type { Subscription } from '../../lib/assinaturas/tipos';
+import { giftCards } from '../../lib/cartoes';
+import { summaryKey } from '../../lib/detalhes.js';
+import { breadcrumbSchema } from '../../lib/seo.js';
+import { versioned } from '../../lib/versao.js';
+import { getOffers } from '../../lib/vitrine';
+
+// A página de uma assinatura: quanto custa, o que vem, para quem vale e o gift card que paga cada plano.
+export const getStaticPaths = () => subscriptions.map(sub => ({ params: { plano: sub.slug }, props: { sub } }));
+interface Props { sub: Subscription }
+const { sub } = Astro.props;
+const path = `/assinaturas/${sub.slug}/`;
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const shops = giftCards.find(({ slug }) => slug === sub.card)!.shops.list.filter(shop => shop.affiliate);
+const art = subArt[sub.slug];
+const checked = subsCheckedOn.split('-').reverse().join('/');
+// Só o Game Pass diz, jogo a jogo, o que já vem nele: os outros não estão na coleta.
+const games = sub.slug === 'game-pass' ? [...Map.groupBy((await getOffers()).filter(game => game.plans.includes('Game Pass Ultimate') && game.category === 'game'), game => summaryKey(game.title)).values()]
+  .map(([first]) => ({ ...first, note: first.plans.includes('Game Pass Essential') ? 'Vem em todos os de console' : first.plans.includes('Game Pass Premium') ? 'Vem no Premium e no Ultimate' : 'Vem no Ultimate' }))
+  .sort((a, b) => b.regularPrice - a.regularPrice).slice(0, 8) : [];
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#100b1d" />
+  <Seo path={path} image="/midia/assinaturas.jpg" imageAlt="Desenho em pixel art de credenciais de acesso e um controle" title={sub.seo.title} description={sub.seo.description} schema={breadcrumbSchema([['Assinaturas', '/assinaturas/'], [sub.name, path]])} />
+  <Icones />
+  <link rel="preload" as="image" href={scenery.src} />
+  <link rel="stylesheet" href={`../../${versioned('portal.css')}`} is:inline />
+  <style is:inline set:html={`
+    @font-face{font-family:Arcade;src:url("${arcade}") format("woff2");font-display:swap}
+    @font-face{font-family:Space;src:url("${space}") format("woff2");font-weight:300 700;font-display:swap}
+  `} />
+</head>
+<body class="pagina-console pagina-controles pagina-assinaturas">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <Topo><a href="#planos">Ver planos</a></Topo>
+  <main id="conteudo" style={`--cenario:url("${scenery.src}")`}>
+    <section class="capa" aria-labelledby="titulo">
+      <div class="frame">
+        <div class="capa-texto">
+          <h1 id="titulo">{sub.heading[0]} <em>{sub.heading[1]}</em></h1>
+          <p>{sub.answer}</p>
+        </div>
+        <div class="capa-arte" aria-hidden="true"><div class="float credencial"><img class="passe" src={pass.src} alt="" width={pass.width} height={pass.height} /><img class="controle-arte" src={art.src} alt="" width={art.width} height={art.height} /><i></i><i></i><i></i><i></i></div></div>
+        <div class="capa-preco">
+          <p>A partir de <strong>{money.format(sub.from[0])} {sub.from[1]}</strong><small>{sub.from[2]}</small></p>
+          <div class="acoes"><a class="primary" href="#planos">Ver planos <Icon name="down" size={18} /></a><a class="botao" href="#vale">Para quem vale</a></div>
+        </div>
+      </div>
+      <button id="pausar" class="so-com-roteiro" type="button" aria-label="Pausar animações" title="Pausar animações"><Icon name="pause" size={16} /><Icon name="play" size={16} /></button>
+    </section>
+    <dl class="frame resumo">{sub.facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+
+    <section id="planos" class="frame bloco" style="--cor: var(--lime)">
+      <h2><Icon name="bag" size={36} /><span>Quanto custa cada plano</span></h2>
+      <p class="chamada">{sub.plans.text}</p>
+      <ul class="planos" data-quantos={sub.plans.list.length}>{sub.plans.list.map(plan => <Plano plan={plan} sub={sub} shops={shops} />)}</ul>
+      <p class="dica"><Icon name="search" /><span>{sub.plans.note}</span></p>
+      <p class="aviso">Preços da loja oficial em {checked}. Os botões abrem o gift card na loja, com link de afiliado: o Zexy pode receber uma comissão, e você não paga mais por isso. Confira o valor antes de pagar.</p>
+    </section>
+
+    <div class="faixa"><section id="tabela" class="frame bloco" style="--cor: #ffd34a">
+      <h2><Icon name="chart" size={36} /><span>O que muda entre eles</span></h2>
+      <div class="rolagem funciona" tabindex="0" role="region" aria-label={`Tabela dos planos: ${sub.name}`}><table>
+        <thead><tr><td></td>{sub.table.columns.map(name => <th scope="col">{name}</th>)}</tr></thead>
+        <tbody>{sub.table.rows.map(([name, ...values]) => <tr><th scope="row">{name}</th>{values.map(value => <td class={value === 'Não' ? 'nao' : value === 'Sim' ? 'sim' : 'texto'}><span>{value}</span></td>)}</tr>)}</tbody>
+      </table></div>
+    </section></div>
+
+    <section id="vale" class="frame bloco" style="--cor: var(--lime)">
+      <h2><Icon name="check" size={34} /><span>Para quem vale a pena</span></h2>
+      <div class="duas">
+        <div class="pros"><h3>Assine se</h3><ul>{sub.yes.map(text => <li>{text}</li>)}</ul></div>
+        <div class="contras"><h3>Não assine se</h3><ul>{sub.no.map(text => <li>{text}</li>)}</ul></div>
+      </div>
+    </section>
+
+    {games.length >= 4 && <div class="faixa"><section id="jogos" class="frame bloco" style="--cor: #7ce05c">
+      <h2><Icon name="pad" size={36} /><span>Antes de comprar, veja se já vem</span></h2>
+      <p class="chamada">Estes jogos estão em promoção no Xbox hoje e já fazem parte do Game Pass. Assinando, você não precisa comprar.</p>
+      <ListaPromocoes games={games} />
+      <p class="aviso mais-caixas"><a href="/promocoes/xbox/">Todas as promoções de Xbox</a></p>
+    </section></div>}
+
+    {sub.library && <div class="faixa"><section id="jogos" class="frame bloco" style="--cor: #70dffd">
+      <h2><Icon name="pad" size={36} /><span>{sub.library.title}</span></h2>
+      <p class="chamada">{sub.library.text}</p>
+      <dl class="biblioteca">{sub.library.list.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+    </section></div>}
+
+    <section id="cuidados" class="frame bloco">
+      <h2><Icon name="search" size={36} /><span>Antes de assinar</span></h2>
+      <ol class="cuidados">{sub.care.map(([title, text]) => <li><strong>{title}</strong>{text}</li>)}</ol>
+    </section>
+
+    <section id="duvidas" class="frame bloco">
+      <h2><Icon name="chat" size={36} /><span>Perguntas frequentes</span></h2>
+      <div class="perguntas">{sub.questions.map(([question, answer]) => <details><summary>{question}<Icon name="chevron" size={16} /></summary><p>{answer}</p></details>)}</div>
+      <details class="fontes">
+        <summary>De onde vieram as informações<Icon name="chevron" size={16} /></summary>
+        <p>Conferido em {checked}. Preços e jogos mudam: confirme na loja antes de assinar. O Zexy Games é independente.</p>
+        <ul>{sub.sources.map(([name, url]) => <li><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></li>)}</ul>
+      </details>
+    </section>
+
+    <div class="faixa"><section id="aparelhos" class="frame bloco">
+      <h2><Icon name="tv" size={36} /><span>As outras assinaturas</span></h2>
+      <Assinaturas except={sub.slug} base="../" />
+      <p class="aviso mais-caixas">{sub.links.map(([label, url]) => <a href={url}>{label}</a>)}</p>
+    </section></div>
+  </main>
+  <Rodape base="../../" />
+  <script>
+    import '../../scripts/controles.js';
+  </script>
+</body>
+</html>

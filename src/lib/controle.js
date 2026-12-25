@@ -1,30 +1,42 @@
 import { shopeePhoto, valid } from './consoles.js';
 
-// As ofertas dos controles, que o Zexy Engine procura todo dia (engine/controles.py), para as páginas de /controles/.
+// As ofertas dos controles e dos acessórios, que o Zexy Engine procura todo dia (engine/controles.py e engine/acessorios.py).
 
 /**
- * A oferta que um controle mostra. Vale primeiro a de loja no Brasil, com a de fora ao lado quando ela custa menos.
- * @param {any} data o arquivo src/data/controles.json
- * @param {string} key a chave do controle em src/lib/controles/modelos.ts
+ * A oferta que um produto mostra. Vale primeiro a de loja no Brasil, com a de fora ao lado quando ela custa menos.
+ * Num tipo de produto, como a base ou a película, cada anúncio é um produto diferente. O Engine os manda com o número de vendas, do mais
+ * vendido para o menos vendido: a página mostra o primeiro e, ao lado, o mais em conta.
+ * @param {unknown} list as ofertas do produto, como o Zexy Engine mandou
  * @param {number} now
  */
-export function padOffer(data, key, now) {
-  const list = data?.controles?.[key];
+export function shopOffer(list, now) {
   if (!Array.isArray(list)) return null;
   const offers = list.flatMap(offer => {
     const checked = valid(offer, now);
-    return checked ? [{ ...checked, abroad: offer.de_fora === true, photo: shopeePhoto(offer.foto) }] : [];
-  }).sort((a, b) => a.price - b.price);
-  const home = offers.find(({ abroad }) => !abroad);
-  const abroad = offers.find(({ abroad }) => abroad);
-  const main = home ?? abroad;
+    return checked ? [{ ...checked, abroad: offer.de_fora === true, photo: shopeePhoto(offer.foto), from: offer.varios_precos === true,
+      sold: Number.isSafeInteger(offer.vendas) ? /** @type {number} */ (offer.vendas) : null }] : [];
+  });
+  const kind = offers.some(({ sold }) => sold !== null);
+  const cheapest = [...offers].sort((a, b) => a.price - b.price);
+  const home = (kind ? offers : cheapest).find(({ abroad }) => !abroad);
+  const away = (kind ? offers : cheapest).find(({ abroad }) => abroad);
+  const main = home ?? away;
   if (!main) return null;
+  if (kind) {
+    const cheaper = cheapest.find(({ abroad }) => abroad === main.abroad);
+    return { ...main, other: cheaper && cheaper.price < main.price ? cheaper : null };
+  }
   // O Engine põe em primeiro lugar o anúncio com a foto mais limpa.
-  const photo = shopeePhoto(list[0]?.foto) ?? main.photo;
-  return { ...main, photo, other: home && abroad && abroad.price < home.price ? abroad : null };
+  return { ...main, photo: shopeePhoto(list[0]?.foto) ?? main.photo, other: home && away && away.price < home.price ? away : null };
 }
 
-/** @typedef {NonNullable<ReturnType<typeof padOffer>>} PadOffer */
+/** A oferta de um controle. @param {any} data o arquivo src/data/controles.json @param {string} key a chave em src/lib/controles/modelos.ts @param {number} now */
+export const padOffer = (data, key, now) => shopOffer(data?.controles?.[key], now);
+/** A oferta de um acessório. @param {any} data o arquivo src/data/acessorios.json @param {string} key a chave em src/lib/acessorios/produtos.ts @param {number} now */
+export const gearOffer = (data, key, now) => shopOffer(data?.acessorios?.[key], now);
+
+/** @typedef {NonNullable<ReturnType<typeof shopOffer>>} ShopOffer */
+/** @typedef {ShopOffer} PadOffer */
 
 /**
  * O controle de um nível: o primeiro da lista que tem oferta de loja no Brasil, depois o que tem alguma oferta e, sem nenhuma, o primeiro.

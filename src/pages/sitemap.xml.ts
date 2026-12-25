@@ -1,5 +1,7 @@
 import type { APIRoute } from 'astro';
 import catalogue from '../data/offers.json';
+import { gearPages } from '../lib/acessorios';
+import { subscriptions } from '../lib/assinaturas';
 import { giftCards } from '../lib/cartoes';
 import { collections } from '../lib/colecoes';
 import { editions } from '../lib/edicoes';
@@ -19,6 +21,8 @@ export const GET: APIRoute = async ({ site }) => {
     ['/', checkedAt], [switchGuide, collected.nintendo], ['/guias/proximas-promocoes/', checkedAt], [eshopGuide], ['/como-funciona/'], ['/privacidade/'],
     ['/consoles/'], ...guides.map((guide): [string] => [`/consoles/${guide.slug}/`]),
     ['/controles/'], ...devices.map((device): [string] => [`/controles/${device.slug}/`]),
+    ['/acessorios/'], ...gearPages.map((page): [string] => [`/acessorios/${page.slug}/`]),
+    ['/assinaturas/'], ...subscriptions.map((sub): [string] => [`/assinaturas/${sub.slug}/`]),
     ['/listas/', checkedAt], ...lists.map(({ path, store }): [string, number] => [path, store ? collected[store.key] : checkedAt]),
     ...(await getSeries()).map(({ path, store }): [string, number] => [path, store ? collected[store.key] : checkedAt]),
     ['/gift-cards/'], ...giftCards.map((card): [string] => [`/gift-cards/${card.slug}/`]),

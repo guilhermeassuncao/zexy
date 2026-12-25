@@ -1,0 +1,59 @@
+---
+import cards from '../assets/secoes/gift-cards.webp';
+import consoles from '../assets/consoles/lista/familia.webp';
+import controls from '../assets/controles/controle-pro.webp';
+import games from '../assets/secoes/jogos.webp';
+import gear from '../assets/acessorios/headset.webp';
+import passes from '../assets/secoes/assinaturas.webp';
+import { getImage } from 'astro:assets';
+import { assetLink } from '../lib/enderecos.js';
+import { sectionLink, sections } from '../lib/secoes.js';
+
+// Os cards logo abaixo do destaque da página inicial: um para cada parte do site.
+interface Props { base?: string }
+const { base = './' } = Astro.props;
+const art: Record<string, ImageMetadata> = { jogos: games, consoles, controles: controls, 'gift-cards': cards, acessorios: gear, assinaturas: passes };
+const tiles = await Promise.all(sections.map(async section => {
+  const src = art[section.key];
+  const image = await getImage({ src, height: 190, format: 'webp', quality: 86 });
+  return { ...section, src: assetLink(base, image.src), width: image.attributes.width, height: image.attributes.height };
+}));
+---
+<nav class="secoes" aria-label="Partes do site">
+  <ul class="frame">{tiles.map(({ key, label, path, text, src, width, height }) => <li class={`secao-${key}`}>
+    <a href={sectionLink(base, path)}><img src={src} alt="" width={width} height={height} decoding="async" /><b>{label}</b><small>{text}</small></a>
+  </li>)}</ul>
+</nav>
+<style>
+  .secoes { display: block; background: linear-gradient(#1f0f45, #140c26); border-bottom: 1px solid #35234f; font-weight: 500; }
+  ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-block: 0; padding: 20px 0 22px; list-style: none; }
+  .secao-jogos { --tom: #7f35e8; }
+  .secao-consoles { --tom: #3a63e0; }
+  .secao-controles { --tom: #c0338d; }
+  .secao-gift-cards { --tom: #1f9a63; }
+  .secao-acessorios { --tom: #a33be0; }
+  .secao-assinaturas { --tom: #c9811c; }
+  a { display: flex; flex-direction: column; align-items: center; height: 100%; padding: 12px 8px 13px; border: 1px solid color-mix(in srgb, var(--tom), #fff 18%); border-radius: 12px; background: radial-gradient(ellipse at 50% 22%, color-mix(in srgb, var(--tom), #fff 6%), color-mix(in srgb, var(--tom), #120a22 72%) 78%); box-shadow: 0 4px 0 #090510; text-align: center; }
+  a:hover { border-color: var(--lime); }
+  a:hover b { color: var(--lime); }
+  img { width: auto; max-width: 92%; height: 84px; object-fit: contain; filter: drop-shadow(0 5px 0 #0a041799); }
+  b { margin-top: 9px; font: 400 30px/1 var(--arcade); text-shadow: 0 2px #150829; }
+  small { margin-top: 3px; font-size: 14px; line-height: 1.25; color: #e4d8f6; }
+  @media (prefers-reduced-motion: no-preference) {
+    img { transition: transform .18s; }
+    a:hover img { transform: translateY(-4px) scale(1.05); }
+  }
+  @media (max-width: 1120px) {
+    ul { gap: 10px; }
+    img { height: 66px; }
+    b { font-size: 25px; }
+    small { display: none; }
+  }
+  @media (max-width: 760px) {
+    ul { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 14px 17px; }
+    a { padding: 9px 4px 10px; border-radius: 10px; }
+    img { height: 52px; }
+    b { margin-top: 6px; font-size: 24px; }
+  }
+  @media (max-width: 349px) { b { font-size: 21px; } }
+</style>

@@ -1,0 +1,17 @@
+---
+import { subscriptions } from '../../lib/assinaturas';
+import { pass, subArt } from '../../lib/assinaturas/artes';
+import type { SubSlug } from '../../lib/assinaturas/tipos';
+
+// Os cartões que levam à página de cada assinatura, com o menor preço dela.
+interface Props { except?: SubSlug; base?: string }
+const { except, base = '' } = Astro.props;
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const list = subscriptions.filter(({ slug }) => slug !== except);
+---
+<ul class="aparelhos" data-quantos={list.length}>{list.map(sub => <li><a href={`${base}${sub.slug}/`}>
+  <span class="loja-arte par"><img src={pass.src} alt="" width={pass.width} height={pass.height} loading="lazy" /><img src={subArt[sub.slug].src} alt="" width={subArt[sub.slug].width} height={subArt[sub.slug].height} loading="lazy" /></span>
+  <span class="nome">{sub.name}</span>
+  <span class="para">{sub.summary}</span>
+  <span class="preco"><small>A partir de</small><strong>{money.format(sub.from[0])} <i>{sub.from[1]}</i></strong></span>
+</a></li>)}</ul>

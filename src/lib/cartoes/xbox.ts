@@ -77,5 +77,5 @@ export const card = giftCard({
     ['Seletronic: cupons de setembro de 2026', 'https://seletronic.com.br/cupons-shopee-gift-cards-ea-sports-fc-27-25-09-2026/'],
     ['Código de Defesa do Consumidor, artigo 49', 'https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm'],
   ],
-  links: [['Vale a pena comprar o Series S?', '/consoles/xbox-series-s/'], ['Vale a pena comprar o Series X?', '/consoles/xbox-series-x/'], ['Jogos de Xbox até R$ 50', '/promocoes/xbox-ate-50-reais/']],
+  links: [['Game Pass: preço e planos', '/assinaturas/game-pass/'], ['Vale a pena comprar o Series S?', '/consoles/xbox-series-s/'], ['Vale a pena comprar o Series X?', '/consoles/xbox-series-x/'], ['Jogos de Xbox até R$ 50', '/promocoes/xbox-ate-50-reais/']],
 });

@@ -1,0 +1,119 @@
+---
+import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import '../../styles/acessorios.css';
+import '../../styles/tabela.css';
+import scenery from '../../assets/acessorios/cenario-acessorios.webp';
+import Paginas from '../../components/acessorios/Paginas.astro';
+import Icon from '../../components/Icon.astro';
+import Icones from '../../components/Icones.astro';
+import Rodape from '../../components/Rodape.astro';
+import Seo from '../../components/Seo.astro';
+import Topo from '../../components/Topo.astro';
+import { gearCheckedOn } from '../../lib/acessorios';
+import { gearArt } from '../../lib/acessorios/artes';
+import { breadcrumbSchema } from '../../lib/seo.js';
+import { versioned } from '../../lib/versao.js';
+
+// A porta de entrada dos acessórios. As fontes de cada resposta estão no fim da página de cada console.
+const columns = ['PS5', 'PS4', 'Xbox Series', 'Xbox One', 'Switch 2', 'Switch 1'];
+const yes = 'Sim', no = 'Não';
+const table: [string, string, ...string[]][] = [
+  ['Fones', 'Com cabo P2', yes, yes, yes, 'No controle com entrada P2', yes, yes],
+  ['Fones', 'Bluetooth comum', no, no, no, no, 'Só para ouvir', 'Só para ouvir'],
+  ['Espaço', 'HD externo USB', 'Só jogo de PS4', yes, 'Só jogo até o Xbox One', yes, no, no],
+  ['Espaço', 'SSD M.2 NVMe, dentro do console', yes, no, no, no, no, no],
+  ['Espaço', 'SSD SATA, dentro do console', no, yes, no, no, no, no],
+  ['Espaço', 'microSD comum', no, no, no, no, 'Só para copiar fotos', yes],
+  ['Espaço', 'microSD Express', no, no, no, no, yes, 'Na velocidade comum'],
+  ['Volantes', 'Logitech G29 e Hori Apex', yes, yes, no, no, no, no],
+  ['Volantes', 'Logitech G920 e Hori DLX', no, no, yes, yes, no, no],
+  ['Volantes', 'Hori Mario Kart Pro Mini', no, no, no, no, yes, yes],
+  ['Bases', 'De carregar DualSense', yes, no, no, no, no, no],
+  ['Bases', 'De carregar DualShock 4', no, yes, no, no, no, no],
+];
+const words: [string, string][] = [
+  ['P2', 'O plugue redondo e fino dos fones antigos. Nos consoles, ele liga no controle.'],
+  ['NVMe Gen4', 'O tipo de SSD que vai dentro do PS5. Também aparece como PCIe 4.0.'],
+  ['SATA', 'O tipo de SSD mais antigo e mais barato. Serve no PS4 e não serve no PS5.'],
+  ['Dissipador', 'A peça de metal que esfria o SSD. O PS5 exige uma.'],
+  ['microSD Express', 'O cartão rápido do Switch 2. O nome Express precisa estar escrito nele.'],
+  ['Força no volante', 'O volante puxa a sua mão nas curvas. Nos anúncios, chama force feedback.'],
+];
+const questions: [string, string][] = [
+  ['Qual acessório comprar primeiro?', 'No PS5, o SSD. No Xbox, a bateria do controle. No Switch 1 e no 2, a película e o estojo. No PS4, o HD externo.'],
+  ['Qual headset funciona em todos os consoles?', 'Os com cabo P2, como o JBL Quantum 100 M2 e o Logitech G335. O cabo liga no controle ou, no Switch, no próprio console.'],
+  ['Fone Bluetooth de celular serve no videogame?', 'Só no Switch 1 e no Switch 2, e só para ouvir. PlayStation e Xbox não aceitam.'],
+  ['Um HD externo serve em mais de um console?', 'Serve em um de cada vez. Cada console formata o HD do jeito dele, e isso apaga o que estava lá.'],
+  ['Acessório de outra marca estraga o console?', 'Base de controle, estojo e película, não. O cuidado maior é com base de TV e carregador do Switch: prefira os originais.'],
+  ['Como o Zexy escolhe as ofertas?', 'Mostramos loja oficial, loja com selo da Shopee e anúncio com muitas vendas e nota alta. SSD, HD e cartão de memória só entram de loja de confiança, porque há muita falsificação.'],
+];
+const checked = gearCheckedOn.split('-').reverse().join('/');
+const title = 'Acessórios para PS5, PS4, Xbox e Switch | Zexy Games';
+const description = 'SSD, HD externo, headset, volante, base e cartão de memória: veja o que serve em cada console, o que não serve e o preço de hoje na Shopee.';
+const arts = [gearArt.headset, gearArt.volante, gearArt['hd-externo']];
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#100b1d" />
+  <Seo path="/acessorios/" image="/midia/acessorios.jpg" imageAlt="Desenho em pixel art de um headset, um volante e uma base de carregar controles" title={title} description={description} schema={breadcrumbSchema([['Acessórios', '/acessorios/']])} />
+  <Icones />
+  <link rel="preload" as="image" href={scenery.src} />
+  <link rel="stylesheet" href={`../${versioned('portal.css')}`} is:inline />
+  <style is:inline set:html={`
+    @font-face{font-family:Arcade;src:url("${arcade}") format("woff2");font-display:swap}
+    @font-face{font-family:Space;src:url("${space}") format("woff2");font-weight:300 700;font-display:swap}
+  `} />
+</head>
+<body class="pagina-console pagina-controles pagina-acessorios">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <Topo><a href="#aparelhos">Escolher console</a></Topo>
+  <main id="conteudo" style={`--cenario:url("${scenery.src}")`}>
+    <section class="capa" aria-labelledby="titulo">
+      <div class="frame">
+        <div class="capa-texto">
+          <h1 id="titulo">Acessórios para <em>o seu console</em></h1>
+          <p>Escolha o console. Você vê só o que funciona nele, com o preço de hoje na Shopee.</p>
+        </div>
+        <div class="capa-arte" aria-hidden="true"><div class="float trio">{arts.map(art => <img src={art.src} alt="" width={art.width} height={art.height} />)}<i></i><i></i><i></i><i></i></div></div>
+        <div class="capa-preco"><div class="acoes"><a class="primary" href="#aparelhos">Ver consoles <Icon name="down" size={18} /></a><a class="botao" href="#tabela">Ver o que funciona</a></div></div>
+      </div>
+      <button id="pausar" class="so-com-roteiro" type="button" aria-label="Pausar animações" title="Pausar animações"><Icon name="pause" size={16} /><Icon name="play" size={16} /></button>
+    </section>
+
+    <section id="aparelhos" class="frame bloco" style="--cor: var(--lime)">
+      <h2><Icon name="tv" size={36} /><span>Qual é o seu console?</span></h2>
+      <Paginas />
+      <p class="aviso">Preços da Shopee, sem frete. Eles mudam todo dia. Os links são de afiliado: o Zexy pode receber uma comissão, e você não paga mais por isso.</p>
+    </section>
+
+    <div class="faixa"><section id="tabela" class="frame bloco" style="--cor: #ffd34a">
+      <h2><Icon name="chart" size={36} /><span>O que serve onde</span></h2>
+      <p class="chamada">Muita gente compra o acessório certo para o console errado. Confira aqui antes.</p>
+      <div class="rolagem funciona" tabindex="0" role="region" aria-label="Tabela de acessórios e consoles"><table>
+        <thead><tr><td></td>{columns.map(name => <th scope="col">{name}</th>)}</tr></thead>
+        <tbody>{table.map(([kind, name, ...values], index) => <tr class:list={{ 'muda-marca': index > 0 && table[index - 1][0] !== kind }}><th scope="row"><small>{kind}</small>{name}</th>{values.map(value => <td class={value === no ? 'nao' : value === yes ? 'sim' : 'limite'}><span>{value}</span></td>)}</tr>)}</tbody>
+      </table></div>
+      <p class="aviso">Conferido em {checked}. “Não” também vale para o que a fabricante não promete. As fontes estão no fim da página de cada console.</p>
+    </section></div>
+
+    <section id="palavras" class="frame bloco" style="--cor: #70dffd">
+      <h2><Icon name="copy" size={34} /><span>As palavras do anúncio</span></h2>
+      <dl class="palavras">{words.map(([word, text]) => <div><dt>{word}</dt><dd>{text}</dd></div>)}</dl>
+    </section>
+
+    <section id="duvidas" class="frame bloco">
+      <h2><Icon name="chat" size={36} /><span>Perguntas frequentes</span></h2>
+      <div class="perguntas">{questions.map(([question, answer]) => <details><summary>{question}<Icon name="chevron" size={16} /></summary><p>{answer}</p></details>)}</div>
+      <p class="aviso mais-caixas"><a href="../controles/">Qual controle comprar</a><a href="../consoles/">Qual console comprar</a><a href="../gift-cards/">Gift cards</a></p>
+    </section>
+  </main>
+  <Rodape base="../" />
+  <script>
+    import '../../scripts/controles.js';
+  </script>
+</body>
+</html>

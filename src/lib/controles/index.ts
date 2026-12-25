@@ -73,7 +73,7 @@ export const devices: Device[] = [
       drift,
       ['Preciso do sensor de movimento?', 'Ele serve para mirar mexendo o controle, como em Zelda e Splatoon, e para alguns jogos de dança e esporte. Para o resto, não faz falta.'],
     ],
-    links: [['Vale a pena comprar o Switch 2?', '/consoles/switch-2/'], ['Promoções de Switch 2', '/promocoes/switch-2/']],
+    links: [['Vale a pena comprar o Switch 2?', '/consoles/switch-2/'], ['Acessórios para Switch 2', '/acessorios/switch-2/'], ['Promoções de Switch 2', '/promocoes/switch-2/']],
     sources: [
       ['Nintendo: controle Pro do Switch 2', 'https://www.nintendo.com/au/support/articles/nintendo-switch-2-pro-controller-faq/'], ['Nintendo: acessórios antigos no Switch 2', nintendoOld],
       ['Nintendo: como reconhecer produto falso', 'https://www.nintendo.com/en-gb/Legal-information/Nintendo-s-Intellectual-Property-Enforcement-Program/Hardware-Piracy/Counterfeit-Hardware-including-Controllers/Counterfeit-Hardware-including-Controllers-732249.html'],
@@ -137,7 +137,7 @@ export const devices: Device[] = [
       drift,
       ['Controle de Xbox One funciona no Xbox Series?', 'Sim, e o contrário também. O controle original de um serve no outro.'],
     ],
-    links: [['Vale a pena comprar o Xbox Series S?', '/consoles/xbox-series-s/'], ['Promoções de Xbox', '/promocoes/xbox/']],
+    links: [['Vale a pena comprar o Xbox Series S?', '/consoles/xbox-series-s/'], ['Acessórios para Xbox', '/acessorios/xbox/'], ['Promoções de Xbox', '/promocoes/xbox/']],
     sources: [
       ['Xbox: controle sem fio', 'https://www.xbox.com/pt-BR/accessories/controllers/xbox-wireless-controller'], ['Xbox: controle Nano', 'https://news.xbox.com/pt-br/2026/10/14/conheca-o-controle-xbox-nano/'],
       ['PlayStation: controles que servem no PS5', 'https://www.playstation.com/en-us/support/games/ps5-backward-compatibility-games/'],
@@ -185,7 +185,7 @@ export const devices: Device[] = [
       ['Existe controle da 8BitDo para PlayStation?', 'Não. Os adaptadores da 8BitDo fazem o contrário: ligam o controle do PlayStation no Switch e no PC.'],
       ['O DualSense tem hall effect?', 'Não. Nem o DualSense nem o Edge usam ímã nas alavancas. A vantagem do Edge é poder trocar só a alavanca gasta.'],
     ],
-    links: [['Vale a pena comprar o PS5?', '/consoles/ps5/'], ['Gift card PlayStation', '/gift-cards/playstation/']],
+    links: [['Vale a pena comprar o PS5?', '/consoles/ps5/'], ['Acessórios para PS5', '/acessorios/ps5/'], ['Gift card PlayStation', '/gift-cards/playstation/']],
     sources: [
       ['PlayStation: DualSense', 'https://www.playstation.com/pt-br/accessories/dualsense-wireless-controller/'], ['PlayStation: Edge em outros aparelhos', 'https://www.playstation.com/en-us/support/hardware/dualsense-edge-other-devices/'],
       ['PlayStation: controles e jogos de PS4 no PS5', 'https://www.playstation.com/en-us/support/games/ps5-backward-compatibility-games/'], ['PlayStation: Access', 'https://www.playstation.com/pt-br/accessories/access-controller/'],

@@ -3,6 +3,7 @@ import { getImage } from 'astro:assets';
 import scene from '../assets/bau-de-ofertas.png';
 import Icon from '../components/Icon.astro';
 import Listas from '../components/Listas.astro';
+import Secoes from '../components/Secoes.astro';
 import Temas from '../components/Temas.astro';
 import Vitrine from '../components/Vitrine.astro';
 import Portal from '../layouts/Portal.astro';
@@ -40,6 +41,7 @@ const seo = {
       <p class="hero-alert">Siga um jogo e receba aviso no Telegram quando o preço cair. <a href="./como-funciona/index.html">Como funciona</a></p>
     </div>
   </section>
+  <Secoes />
   <Vitrine title="Jogos em oferta" games={offers} filtersFrom={[...offers, ...memberOffers]} />
   <Listas />
   <Temas />

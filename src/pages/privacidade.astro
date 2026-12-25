@@ -7,6 +7,7 @@ import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-
 import brand from '../assets/zexy-games-pixel-v2.png';
 import Icones from '../components/Icones.astro';
 import Icon from '../components/Icon.astro';
+import Menu from '../components/Menu.astro';
 import Seo from '../components/Seo.astro';
 
 const logo = await getImage({ src: brand, width: 450, format: 'webp' });
@@ -39,6 +40,7 @@ const telegramAvailable = /^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(import.meta.env.PU
         <a class="back-link" href="../index.html#ofertas"><Icon name="chevron" size={14} />Voltar às ofertas</a>
       </div>
     </header>
+    <Menu base="../" />
     <main id="privacidade" class="frame privacy-page">
       <h1>Privacidade e contato</h1>
       <article aria-label="Aviso de privacidade">

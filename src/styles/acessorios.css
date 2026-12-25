@@ -1,0 +1,38 @@
+@import './controles.css';
+/* As páginas de acessórios (src/pages/acessorios/). O cartão, os aparelhos e a tabela são os mesmos dos controles. */
+.aparelhos[data-quantos="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.pagina-acessorios .aparelhos .loja-arte { aspect-ratio: 1.75 }
+.pagina-acessorios .aparelhos .loja-arte img { width: 64%; height: 74%; object-fit: contain }
+
+/* As artes da capa: a maior no meio e as outras duas atrás. */
+.trio { width: 96%; margin-inline: auto; aspect-ratio: 1.75 }
+.trio img { position: absolute; width: 47%; height: 60%; object-fit: contain }
+.trio img:nth-of-type(1) { left: 24%; bottom: 0; z-index: 1; width: 54%; height: 66% }
+.trio img:nth-of-type(2) { left: 0; top: 0 }
+.trio img:nth-of-type(3) { right: 0; top: 2% }
+.um-so img { display: block; width: 100%; height: auto }
+
+/* Cinco cartões: três em cima e dois maiores embaixo, sem buraco no fim da linha. */
+@media (min-width: 1101px) {
+  .pagina-acessorios .aparelhos[data-quantos="5"] .loja-arte { aspect-ratio: 1.5 }
+  .pagina-acessorios .controles[data-quantos="5"] { grid-template-columns: repeat(6, minmax(0, 1fr)) }
+  .controles[data-quantos="5"] > * { grid-column: span 2 }
+  .controles[data-quantos="5"] > :nth-child(n+4) { grid-column: span 3 }
+  .controles[data-quantos="5"] > :nth-child(n+4) .foto { aspect-ratio: 2.1 }
+}
+.pagina-acessorios .controle dl div { grid-template-columns: minmax(94px, auto) minmax(0, 1fr) }
+.pagina-acessorios .controle dt { white-space: normal }
+.pagina-acessorios .controle dd { text-align: right }
+.dica a { color: var(--lime); font-weight: 700; text-decoration: underline; text-underline-offset: 3px }
+.pagina-acessorios #serve { --cor: var(--lime) }
+#serve :is(.pros, .contras) li { padding-block: 11px }
+#serve :is(.pros, .contras) li::before { top: 19px }
+
+@media (max-width: 1100px) {
+  .aparelhos[data-quantos="6"] { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 760px) {
+  .aparelhos[data-quantos="6"] { grid-template-columns: minmax(0, 1fr) }
+  .pagina-acessorios .aparelhos[data-quantos] .loja-arte { aspect-ratio: auto }
+  .pagina-acessorios .aparelhos .loja-arte img { width: 80% }
+}

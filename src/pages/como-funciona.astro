@@ -8,6 +8,7 @@ import brand from '../assets/zexy-games-pixel-v2.png';
 import Icones from '../components/Icones.astro';
 import Conta from '../components/Conta.astro';
 import Icon from '../components/Icon.astro';
+import Menu from '../components/Menu.astro';
 import Seo from '../components/Seo.astro';
 
 const logo = await getImage({ src: brand, width: 450, format: 'webp' });
@@ -40,6 +41,7 @@ const steps = [
         <a href="/#ofertas" class="guide-back" data-guide-return>Voltar às ofertas</a>
       </div>
     </header>
+    <Menu base="/" />
     <main class="frame" id="alerts-guide">
       <section class="guide-intro" aria-labelledby="guide-title">
         <div class="guide-heading">

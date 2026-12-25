@@ -77,5 +77,5 @@ export const card = giftCard({
     ['Seletronic: cupons de setembro de 2026', 'https://seletronic.com.br/cupons-shopee-gift-cards-ea-sports-fc-27-25-09-2026/'],
     ['Canaltech: golpes com gift card', 'https://canaltech.com.br/games/promocoes-e-gift-cards-como-economizar-no-playstation-sem-cair-em-golpe/'],
   ],
-  links: [['Vale a pena comprar o PS5?', '/consoles/ps5/'], ['Qual console comprar?', '/consoles/']],
+  links: [['PS Plus: preço e planos', '/assinaturas/ps-plus/'], ['Vale a pena comprar o PS5?', '/consoles/ps5/'], ['Qual console comprar?', '/consoles/']],
 });

@@ -8,6 +8,7 @@ on:
       - src/data/capas-nintendo.txt
       - src/data/consoles.json
       - src/data/controles.json
+      - src/data/acessorios.json
       - src/data/detalhes-nintendo.json
       - src/data/detalhes-steam.json
       - src/data/detalhes-xbox.json

@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import brand from '../assets/zexy-games-pixel-v2.png';
 import BuscaJogos from './BuscaJogos.astro';
+import Menu from './Menu.astro';
 // O cabeçalho das páginas que não têm a vitrine nem a ficha. Os links partem da raiz.
 const logo = await getImage({ src: brand, width: 600, format: 'webp', quality: 95 });
 ---
@@ -12,6 +13,7 @@ const logo = await getImage({ src: brand, width: 600, format: 'webp', quality: 9
     <slot />
   </div>
 </header>
+<Menu base="/" />
 <style>
   .top { gap: 12px 20px; }
   .topo-busca { flex: 0 1 380px; margin-left: auto; }

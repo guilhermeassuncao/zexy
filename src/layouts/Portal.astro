@@ -7,6 +7,7 @@ import brand from '../assets/zexy-games-pixel-v2.png';
 import Conta from '../components/Conta.astro';
 import Icon from '../components/Icon.astro';
 import Icones from '../components/Icones.astro';
+import Menu from '../components/Menu.astro';
 import Rodape from '../components/Rodape.astro';
 import Seo from '../components/Seo.astro';
 import { assetLink, pageLink } from '../lib/enderecos.js';
@@ -64,6 +65,7 @@ const platforms = [
       </nav>
     </div>
   </header>
+  {!home && <Menu base={base} />}
   <main>
     <div class="frame login-recovery" id="login-recovery" hidden>
       <p id="login-recovery-message" role="alert"></p>
