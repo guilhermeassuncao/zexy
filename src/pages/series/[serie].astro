@@ -17,22 +17,27 @@ const { series } = Astro.props;
 const { path, heading, title, description, store, games, packs, start, answer, missing, questions, sources, groups } = series;
 // Os pacotes fecham a lista, e assim não abrem uma linha quase vazia só para eles.
 const all = [...games, ...packs];
-const hasStory = games.some(({ story }) => story !== null);
+const inStory = games.filter(({ story }) => story !== null).sort((a, b) => a.story! - b.story! || a.year - b.year);
+// Com até três jogos, todos já aparecem na primeira tela: a parte de por onde começar só repetiria os cartões.
+const short = all.length <= 3;
+const hasStory = inStory.length > 0 && !short;
+// A troca de ordem só aparece quando ela muda alguma coisa.
+const reordered = hasStory && inStory.some((game, index) => game !== games.filter(({ story }) => story !== null)[index]);
 const checkedOn = checked.conferidoEm.split('-').reverse().join('/');
 ---
 <Guia wide path={path} store={store} title={title} description={description} heading={heading} kicker="Séries de jogos" updatedAt={store ? updatedAt[store.key] : oldestUpdate}
   parents={[['Listas de jogos', '/listas/']]} schema={listSchema(games.map(({ name, slug }) => ({ title: name, slug })))}>
   <p class="answer">{answer}</p>
 
-  <section aria-labelledby="comecar">
+  {!short && <section aria-labelledby="comecar">
     <h2 id="comecar"><Icon name="star" size={26} />Por onde começar</h2>
     <ul class="cards three">{start.map(({ game, why, text }) => <li><CartaoSerie game={game} why={why} text={text} eager /></li>)}</ul>
-  </section>
+  </section>}
 
   <section aria-labelledby="todos">
     <div class="title">
       <h2 id="todos"><Icon name="pad" size={26} />{groups ? 'Todos os jogos, do mais novo ao mais antigo' : 'Todos os jogos, em ordem'}</h2>
-      {hasStory && <div class="list-tabs" role="group" aria-label="Ordem dos jogos" data-order>
+      {reordered && <div class="list-tabs" role="group" aria-label="Ordem dos jogos" data-order>
         <button type="button" value="release" aria-pressed="true">Pelo lançamento</button>
         <button type="button" value="story" aria-pressed="false">Pela história</button>
       </div>}
@@ -41,14 +46,13 @@ const checkedOn = checked.conferidoEm.split('-').reverse().join('/');
       <button type="button" value="" aria-pressed="true">Todos</button>
       {groups.map(name => <button type="button" value={name} aria-pressed="false">{name}</button>)}
     </div>}
-    <ol class="cards" data-games>
-      {all.map((game, position) => <li data-release={position} data-story={game.story ?? undefined} data-group={game.group ?? undefined}><CartaoSerie game={game} arrival={Boolean(groups)} /></li>)}
+    <ol class:list={['cards', short && (all.length === 2 ? 'two' : 'three')]} data-games>
+      {all.map((game, position) => <li data-release={position} data-story={game.story ?? undefined} data-group={game.group ?? undefined}><CartaoSerie game={game} arrival={Boolean(groups)} eager={short} /></li>)}
     </ol>
   </section>
   {hasStory && <section aria-labelledby="historia">
     <h2 id="historia"><Icon name="clock" size={26} />A ordem da história, em resumo</h2>
-    <ol class="story">{games.filter(({ story }) => story !== null).sort((a, b) => a.story! - b.story! || a.year - b.year)
-      .map(({ name, slug, when, year }) => <li><a href={`../../jogos/${slug}/index.html`}>{name}</a> <small>{when ? `se passa em ${when}` : `lançado em ${year}`}</small></li>)}</ol>
+    <ol class="story">{inStory.map(({ name, slug, when, year }) => <li><a href={`../../jogos/${slug}/index.html`}>{name}</a> <small>{when ? `se passa em ${when}` : `lançado em ${year}`}</small></li>)}</ol>
   </section>}
   {missing.length > 0 && <p class="missing">Também fazem parte da série, mas não estão à venda nas lojas que o Zexy acompanha: {new Intl.ListFormat('pt-BR').format(missing)}.</p>}
 
@@ -123,6 +127,7 @@ const checkedOn = checked.conferidoEm.split('-').reverse().join('/');
   .groups { margin: -4px 0 18px; }
   .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 16px; margin: 0; padding: 0; list-style: none; }
   .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .story { columns: 3 280px; column-gap: 32px; margin: 0; padding: 0 0 0 26px; }
   .story li { break-inside: avoid; border-bottom: 1px solid var(--rule); line-height: 1.4; }
   .story li::marker { color: var(--lime); font-weight: 700; }
@@ -132,8 +137,8 @@ const checkedOn = checked.conferidoEm.split('-').reverse().join('/');
   .missing { max-width: 90ch; margin: 26px 0 0; color: #cbbfdd; font-size: 15px; line-height: 1.6; }
   .sources { max-width: 110ch; margin: 28px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
   .sources a { text-decoration: underline; text-underline-offset: 3px; }
-  @media (max-width: 1280px) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 920px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .three li:last-child { grid-column: 1 / -1; } }
-  @media (max-width: 600px) { .cards { grid-template-columns: minmax(0, 1fr); gap: 16px; } section { margin-top: 36px; } .answer { font-size: 17px; } .list-tabs { margin-inline: 0; padding-inline: 0; } }
+  @media (max-width: 1280px) { .cards:not(.two) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 920px) { .cards:not(.two) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .three li:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 600px) { .cards:is(*, .two) { grid-template-columns: minmax(0, 1fr); gap: 16px; } section { margin-top: 36px; } .answer { font-size: 17px; } .list-tabs { margin-inline: 0; padding-inline: 0; } }
   :global(.guide article .game-lists) { width: auto; margin-top: 44px; padding: 0; }
 </style>

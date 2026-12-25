@@ -137,7 +137,7 @@ test('cada série tem tudo o que a página mostra, sem jogo repetido', () => {
     for (const { titulo, ano, ano_versao: version, tipo, texto } of jogos) {
       assert.ok(kinds.includes(tipo) && texto && ano >= 1981 && (version === null || version >= ano), `${name}: ${titulo}`);
     }
-    assert.ok(resposta && comecar.length === 3 && perguntas.length === 4 && fontes.length, name);
+    assert.ok(resposta && comecar.length === Math.min(3, jogos.length) && perguntas.length === 4 && fontes.length, name);
     for (const { slug } of comecar) assert.ok(jogos.some(({ slugs }) => slugs.includes(slug)), `${name}: ${slug}`);
   }
 });
