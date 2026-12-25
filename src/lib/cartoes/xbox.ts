@@ -7,11 +7,11 @@ export const card = giftCard({
   slug: 'xbox', name: 'Xbox', short: 'Xbox', platforms: ['Xbox'],
   seo: {
     title: 'Gift card Xbox: valores e onde comprar | Zexy Games',
-    description: 'Gift card Xbox de R$ 30 a R$ 200: onde comprar, como resgatar, quanto precisa para o Game Pass e quais jogos cabem hoje em um cartão de R$ 50 ou R$ 100.',
+    description: 'Gift card Xbox de R$ 10 a R$ 200: onde comprar, como resgatar, quanto precisa para o Game Pass e quais jogos cabem hoje em um cartão de R$ 50 ou R$ 100.',
   },
   checkedOn: '2026-12-25',
   answer: 'Ele vira saldo em reais na loja do Xbox. Paga jogos, DLC e o Game Pass, no console e no PC, e o saldo não vence.',
-  price: ['Cartões de', 'R$ 30 a R$ 200', 'Você paga o valor do cartão, sem taxa'],
+  price: ['Cartões de', 'R$ 10 a R$ 200', 'Você paga o valor do cartão, sem taxa'],
   faces: [100, 50, 200, 60],
   facts: [['Vira', 'Saldo na loja Xbox'], ['Funciona no', 'Console e no PC'], ['Conta', 'Só do Brasil'], ['O saldo vence?', 'Não'], ['Paga o Game Pass?', 'Sim']],
   spend: {
@@ -24,7 +24,7 @@ export const card = giftCard({
     list: [
       { name: 'Microsoft', url: 'https://www.microsoft.com/pt-br/p/cartao-presente-do-xbox-codigo-digital/cfq7ttc0k63g', trust: 'Loja da própria Microsoft', official: true, values: [30, 50, 100],
         code: 'Por e-mail', refund: 'Só se a lei obrigar' },
-      shopee({ 40: null, 50: null, 60: null, 100: null, 200: null }),
+      shopee({ 10: 'https://s.shopee.com.br/30qbtbiS3t', 15: 'https://s.shopee.com.br/115XVw37v0', 20: 'https://s.shopee.com.br/4fypsfy6Z6', 25: 'https://s.shopee.com.br/W9Gv1R65W', 40: 'https://s.shopee.com.br/5Av6TAblji', 50: 'https://s.shopee.com.br/6fjuFveVvq', 60: 'https://s.shopee.com.br/2Lav60L59P', 70: 'https://s.shopee.com.br/7pvreV832T', 100: 'https://s.shopee.com.br/907p2G8phD', 200: 'https://s.shopee.com.br/70MkeaPB4E' }),
     ],
     note: 'Confira se o anúncio diz “Brasil” e se não é um código do Game Pass. Esse código é outro produto: vira tempo de assinatura, e não saldo.',
   },
@@ -49,7 +49,7 @@ export const card = giftCard({
     ['Compre só cartão do Brasil', 'O cartão em reais só entra em conta do Brasil. O de outro país dá erro, e o saldo não é convertido.'],
     ['Não mostre o código', 'Quem tem o código gasta o saldo. Não mande foto dele e não poste em rede social.'],
     ['Ninguém cobra com gift card', 'Dívida, frete, imposto ou prêmio que se paga com cartão-presente é golpe. A Microsoft diz que nunca cobra suporte assim.'],
-    ['Pense antes de abrir o código', 'Depois que o código aparece, as lojas costumam não devolver o dinheiro.'],
+    ['Pense antes de pagar', 'Depois do pagamento, a Shopee não devolve o dinheiro, nem do cartão que você não usou. A Microsoft só devolve se a lei obrigar.'],
     ['Guarde o comprovante', 'Se o código não funcionar em 24 horas, quem resolve é a loja que vendeu.'],
   ],
   questions: [

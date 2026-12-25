@@ -40,12 +40,15 @@ const shopeeShop = 'https://s.shopee.com.br/5Av6S4gtVr';
 
 /**
  * Os cartões com selo oficial na Shopee. O preço é o valor do cartão.
- * @param links o link de afiliado de cada valor. Sem ele (null), o botão abre a loja, também com o link de afiliado.
+ * @param links o link de afiliado de cada valor, que abre direto o anúncio dele.
  */
-export const shopee = (links: Record<number, string | null>): CardShop => ({ name: 'Shopee', url: shopeeShop, trust: 'Loja com selo Oficial na Shopee',
-  values: Object.keys(links).map(Number), links: Object.fromEntries(Object.entries(links).map(([value, link]) => [value, link ?? shopeeShop])), affiliate: true,
+export const shopee = (links: Record<number, string>): CardShop => ({ name: 'Shopee', url: shopeeShop, trust: 'Loja com selo Oficial na Shopee',
+  values: Object.keys(links).map(Number), links, affiliate: true,
   pay: 'Pix ou cartão de crédito', code: 'No app, em até 24 horas', refund: 'Não aceita' });
 export const shopeeSources: GiftCard['sources'] = [
+  ['Shopee: preço sem taxa', 'https://help.shopee.com.br/portal/4/article/136275-%5BProdutos-Digitais%5D-Existe-alguma-taxa-adicional-nas-compras-de-Vale-Presente-Shopee-ou-Gift-Cards-Parceiros'],
+  ['Shopee: formas de pagamento', 'https://help.shopee.com.br/portal/4/article/130029-%5BProdutos-Digitais%5D-O-que-s%C3%A3o-Vale-Presente-Shopee-e-Gift-Card-Parceiros'],
+  ['Shopee: entrega do código', 'https://help.shopee.com.br/portal/4/article/130582-%5BProdutos-Digitais%5D-Como-resgato-o-meu-Gift-Card-Parceiros'],
   ['Shopee: devolução de gift card', 'https://help.shopee.com.br/portal/4/article/130031-%5BProdutos-Digitais%5D-Posso-cancelar-a-compra-de-um-gift-card/cart%C3%A3o-presente'],
   ['Shopee: prazo de 180 dias', 'https://help.shopee.com.br/portal/4/article/128446-%5BPol%C3%ADtica%5D%20Termos%20e%20Condi%C3%A7%C3%B5es%20de%20Compra%20de%20Cart%C3%B5es%20Presente'],
 ];

@@ -27,7 +27,7 @@ export const card = giftCard({
       { name: 'Vale para um amigo', url: `${store}digitalgiftcards/?l=brazilian`, trust: 'Na própria Steam', official: true, forFriend: true, values: [10, 20, 50, 100, 150, 200],
         pay: 'Não dá para usar o seu saldo', code: 'Pela Steam ou por e-mail', refund: 'Se o amigo não aceitar', button: 'Dar um vale da Steam' },
     ],
-    note: 'Cuidado com código vendido por outras lojas: ele pode custar mais que o saldo que dá. A Valve, dona da Steam, tirou do ar a lista de lojas que revendiam o cartão.',
+    note: 'Achou um código em outra loja? Compare o preço com o saldo que ele dá. A Valve, dona da Steam, tirou do ar a lista de lojas que revendiam o cartão.',
   },
   sum: {
     title: 'Quanto pôr de saldo',

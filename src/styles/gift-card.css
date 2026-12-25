@@ -45,8 +45,17 @@
 #lojas { --cor: #ffd34a }
 .depois-do-resumo { margin-top: 44px }
 .valores { --cenario-cartao: var(--cenario); display: grid; grid-template-columns: repeat(var(--colunas, 4), minmax(0, 1fr)); gap: 20px }
-.valores[data-quantos="5"] { --colunas: 5 }
+.valores:is([data-quantos="5"], [data-quantos="10"]) { --colunas: 5 }
 .valores:is([data-quantos="6"], [data-quantos="3"]) { --colunas: 3 }
+@media (min-width: 1001px) {
+  /* Sete e nove valores não fecham duas linhas iguais: a de cima leva um cartão a menos, um pouco mais largo. */
+  .valores[data-quantos="7"] { --colunas: 12 }
+  .valores[data-quantos="7"] li { grid-column: span 3 }
+  .valores[data-quantos="7"] li:nth-child(-n+3) { grid-column: span 4 }
+  .valores[data-quantos="9"] { --colunas: 20 }
+  .valores[data-quantos="9"] li { grid-column: span 4 }
+  .valores[data-quantos="9"] li:nth-child(-n+4) { grid-column: span 5 }
+}
 .valores li { container-type: inline-size; display: flex; flex-direction: column; border: 1px solid var(--lime); border-radius: 11px; background: var(--panel); box-shadow: 0 4px #080511 }
 .valores .loja-arte { aspect-ratio: 1.75; border-radius: 10px 10px 0 0 }
 .valores .gift { width: 66%; filter: drop-shadow(0 6px #1a053ca3) }
@@ -60,6 +69,7 @@
 }
 @container (max-width: 190px) {
   .valores h3 { font-size: 23px }
+  .valores .primary { font-size: 14px }
 }
 @container (max-width: 160px) {
   .valores h3 { padding-inline: 8px; font-size: 20px }
@@ -94,10 +104,6 @@
   /* O valor fica na esquerda do cartão: o de trás vai para a esquerda, para os dois valores aparecerem. */
   .lojas .loja-arte .gift:nth-child(1) { right: auto; left: 7%; transform: rotate(-5deg) }
   .lojas .loja-arte .gift + .gift { left: auto; right: 6% }
-}
-/* Três lojas numa linha deixariam a quarta sozinha embaixo. */
-@media (min-width: 761px) and (max-width: 1159px) {
-  .pagina-cartao .lojas[data-quantas="4"] { grid-template-columns: 1fr 1fr }
 }
 .loja-texto h3 { font: 400 30px/1 var(--arcade) }
 .loja-texto .confianca { display: flex; align-items: center; gap: 8px; margin: 7px 0 12px; color: #e0d3f3 }

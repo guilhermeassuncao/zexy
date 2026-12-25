@@ -137,10 +137,10 @@ export const guide = consoleGuide({
     list: [
       { name: 'PS5 com leitor', text: 'Preço sugerido de R$ 5.099,90. Tem 1 TB e é o único que já roda disco ao sair da caixa.' },
       { name: 'PS5 Digital', text: 'Preço sugerido de R$ 4.599,90. A força é a mesma, mas são 825 GB e nenhum leitor. Serve para quem só compra jogo baixado.' },
-      { name: 'PS5 Digital com o leitor avulso', text: 'O leitor custava R$ 579,90 na Amazon em 23/12/2026. Somado ao preço sugerido do Digital, dá R$ 5.179,80: mais que o modelo com leitor.' },
+      { name: 'PS5 Digital com o leitor avulso', text: 'O leitor avulso custava R$ 579,90 em 23/12/2026. Somado ao preço sugerido do Digital, dá R$ 5.179,80: mais que o modelo com leitor.' },
       { name: 'PS5 Pro', text: 'Preço sugerido de R$ 7.499,90. Tem 2 TB e imagem melhor nos jogos adaptados, mas vem sem leitor. Faz mais sentido em TV 4K de 120 Hz, que mostra movimento mais suave.' },
     ],
-    tip: 'Compare os pacotes com jogo. Em 25/12/2026, uma loja brasileira vendia o PS5 com leitor por R$ 4.799,00 no Pix, com Wolverine em disco e códigos de Astro Bot e Gran Turismo 7.',
+    tip: 'Compare os pacotes com jogo. Às vezes, eles custam menos que o console sozinho mais o jogo.',
   },
   care: [
     ['A caixa de GTA VI não traz disco', 'Vem só um código para baixar o jogo. Depois de usado, ele não serve para outra pessoa: não dá para emprestar nem revender.'],

@@ -14,7 +14,7 @@ export const guide = consoleGuide({
   // Os últimos preços sugeridos que a imprensa registrou: OLED em 09/2022 e Lite em 2021. Em 08/2026 a Nintendo disse que o preço do primeiro Switch não mudava.
   suggested: { 'Switch OLED': 2699, 'Switch Lite': 1899 },
   suggestedNote: '“A menos” compara com o último preço sugerido que achamos: R$ 2.699 no OLED, de 2022, e R$ 1.899 no Lite, de 2021.',
-  fairPrice: 'Em 25/12/2026, o Switch OLED novo saía por R$ 1.999 em loja de confiança. Se achar muito abaixo disso, desconfie.',
+  fairPrice: 'Em 25/12/2026, o Switch OLED novo saía por R$ 1.999 na Shopee, em loja de confiança. Se achar muito abaixo disso, desconfie.',
   checkedOn: '2026-12-25',
   facts: [['Tela', 'De 5,5″ a 7″'], ['Na TV', 'Só OLED e padrão'], ['Memória', '32 ou 64 GB'], ['Bateria', '3 a 9 horas'], ['Garantia', '12 meses']],
   pros: [
@@ -116,7 +116,7 @@ export const guide = consoleGuide({
       { name: 'Switch OLED', text: 'A melhor tela e 64 GB. O último preço sugerido é de R$ 2.699, de setembro de 2022.' },
       { name: 'Switch padrão', text: 'Tela LCD menor e 32 GB. Só compensa se custar bem menos que o OLED. Não achamos um preço sugerido atual.' },
       { name: 'Switch Lite', text: 'O menor, só portátil. Em 23/12/2026, ia de R$ 1.444,92 a R$ 1.995 nas lojas. Perto de R$ 2 mil, o OLED é melhor compra. Para jogar em dupla no Lite, some o preço de outros controles.' },
-      { name: 'OLED com Super Mario Bros. Wonder', text: 'Traz o jogo digital, para baixar, e 3 meses de online. Em 25/12/2026, custava R$ 1.999 em uma loja brasileira.', cover: 'super-mario-bros-wonder-switch' },
+      { name: 'OLED com Super Mario Bros. Wonder', text: 'Traz o jogo digital, para baixar, e 3 meses de online. Em 25/12/2026, custava R$ 1.999 na Shopee.', cover: 'super-mario-bros-wonder-switch' },
     ],
     tip: 'A Nintendo não mostra o preço destes consoles no site brasileiro. Em agosto de 2026, ela disse que o preço sugerido do primeiro Switch não mudaria. Nas lojas que vimos em dezembro, o OLED custava menos que o sugerido.',
   },

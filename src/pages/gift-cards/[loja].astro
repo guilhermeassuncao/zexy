@@ -105,6 +105,7 @@ const list = new Intl.ListFormat('pt-BR');
           <h3>Cartão de {money.format(value).replace(',00', '')}</h3>
           <a class="primary" href={partner.links?.[value] ?? partner.url} target="_blank" rel="sponsored noopener" aria-label={`Comprar na ${partner.name} o cartão de ${money.format(value).replace(',00', '')}`}>Comprar na {partner.name} <Icon name="link" size={17} /></a>
         </li>)}</ul>
+        <p class="aviso">Os links da {partner.name} são de afiliado: o Zexy pode receber uma comissão se você comprar por eles, e você não paga mais por isso.</p>
         <dl class="condicoes">
           <div><dt>Quem vende</dt><dd>{partner.trust}</dd></div>
           {terms(partner).map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
@@ -118,7 +119,7 @@ const list = new Intl.ListFormat('pt-BR');
             <h3>{partner && 'Direto na '}{shop.name}</h3>
             <p class="confianca"><Icon name="star" size={15} />{shop.trust}</p>
             <dl>
-              <div><dt>Valores</dt><dd>{shop.links ? <span class="escolhas">{shop.values.map(value => <a href={shop.links![value]} target="_blank" rel="noopener noreferrer">{money.format(value).replace(',00', '')}</a>)}</span>
+              <div><dt>Valores</dt><dd>{shop.links ? <span class="escolhas">{shop.values.map(value => <a href={shop.links![value]} target="_blank" rel="noopener noreferrer" aria-label={`Comprar na ${shop.name} o cartão de ${money.format(value).replace(',00', '')}`}>{money.format(value).replace(',00', '')}</a>)}</span>
                 : <>R$&nbsp;{list.format(shop.values.map(value => value.toLocaleString('pt-BR')))}</>}</dd></div>
               {terms(shop).map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
             </dl>
@@ -127,7 +128,7 @@ const list = new Intl.ListFormat('pt-BR');
         </li>)}
       </ul>}
       <p class="dica"><Icon name="search" /><span>{card.shops.note}</span></p>
-      <p class="aviso">Valores e regras vistos em {checked}. O estoque muda: confira na loja. O Zexy não vende cartão. {partner && `Os links da ${partner.name} são de afiliado: o Zexy pode receber uma comissão se você comprar por eles, e você não paga mais por isso.`}</p>
+      <p class="aviso">Valores e regras vistos em {checked}. O estoque muda: confira na loja. O Zexy não vende cartão.</p>
     </section></div>
 
     {choices.length > 0 && <section id="compras" class="frame bloco">

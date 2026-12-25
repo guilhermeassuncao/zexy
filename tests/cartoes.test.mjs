@@ -25,6 +25,7 @@ for (const card of giftCards) {
       assert.ok(official || affiliate, `${name}: só entra a loja da própria marca ou a que dá comissão ao Zexy`);
       if (links) assert.deepEqual(Object.keys(links).map(Number), values, `${name}: um link por valor`);
       if (affiliate) for (const link of [url, ...Object.values(links)]) assert.ok(shopeeLink(link), `${link} não é um link de afiliado da Shopee`);
+      if (affiliate) assert.equal(new Set([url, ...Object.values(links)]).size, values.length + 1, `${name}: cada valor abre o seu anúncio, e não a loja`);
       assert.ok(url.startsWith('https://'), name);
       assert.deepEqual(values, [...new Set(values)].sort((a, b) => a - b), `${name}: do menor para o maior, sem repetir`);
       for (const value of values) assert.equal(value % 5, 0, `${name}: a conta anda de R$ 5 em R$ 5`);

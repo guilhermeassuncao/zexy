@@ -25,7 +25,7 @@ export const card = giftCard({
         links: Object.fromEntries([[30, 'nintendo-eshop-r30'], [50, '50-brazilian-ecash'], [100, 'nintendo-eshop-r-100'], [200, 'nintendo-eshop-r200'], [250, 'nintendo-eshop-r-250'], [300, 'nintendo-eshop-r300'], [400, 'nintendo-eshop-r400'], [500, 'nintendo-eshop-r500']]
           .map(([value, page]) => [value, `https://store.nintendo.com.br/${page}`])),
         pay: 'Pix ou boleto', code: 'No e-mail da Conta Nintendo', refund: 'Só se a lei obrigar' },
-      shopee({ 50: null, 100: null, 150: null, 300: 'https://s.shopee.com.br/2qXBg02XMv', 400: 'https://s.shopee.com.br/7Kzb2GuCph', 500: 'https://s.shopee.com.br/3LTSGvMDh2' }),
+      shopee({ 50: 'https://s.shopee.com.br/9KkfQo9716', 100: 'https://s.shopee.com.br/9pgw1jKXnH', 150: 'https://s.shopee.com.br/AAJmQLRar3', 250: 'https://s.shopee.com.br/6q3KSdUC29', 300: 'https://s.shopee.com.br/2qXBg02XMv', 400: 'https://s.shopee.com.br/7Kzb2GuCph', 500: 'https://s.shopee.com.br/3LTSGvMDh2' }),
     ],
     note: 'O boleto leva de 2 a 3 dias para liberar o código. Se a promoção acaba logo, pague com Pix.',
   },
@@ -49,7 +49,7 @@ export const card = giftCard({
     ['Compre só cartão do Brasil', 'O cartão de outro país não entra na conta brasileira, e a Nintendo não troca nem devolve o dinheiro.'],
     ['Não mostre o código', 'Quem tem o código gasta o saldo. Não mande foto dele e não poste em rede social.'],
     ['Ninguém cobra com gift card', 'Dívida, frete, imposto ou prêmio que se paga com cartão-presente é golpe. A Nintendo também nunca pede a sua senha por telefone, e-mail ou mensagem.'],
-    ['Pense antes de abrir o código', 'Depois que o código aparece, as lojas costumam não devolver o dinheiro.'],
+    ['Pense antes de pagar', 'Depois do pagamento, a Shopee não devolve o dinheiro, nem do cartão que você não usou. A Nintendo só devolve se a lei obrigar.'],
     ['Guarde o comprovante', 'Se o código não funcionar, quem resolve é a loja que vendeu.'],
   ],
   questions: [

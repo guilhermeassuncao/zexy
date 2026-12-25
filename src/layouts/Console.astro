@@ -80,7 +80,7 @@ const versus = [{ name: guide.compare.ours, prices: currentOffers(oursModel ? of
 const names = new Intl.ListFormat('pt-BR');
 /** Em reais inteiros e sempre para baixo, para não anunciar desconto maior que o de verdade. */
 const saving = (offer: { model: string; price: number }) => Math.floor((guide.suggested[offer.model] ?? 0) - offer.price + .005);
-const detail = (offer: typeof offers[number]) => `na ${offer.seller}${saving(offer) >= 10 ? `, ${round.format(saving(offer))} abaixo do preço sugerido` : ''}`;
+const detail = (offer: typeof offers[number]) => `na ${offer.seller}, pela Shopee${saving(offer) >= 10 ? `, ${round.format(saving(offer))} abaixo do preço sugerido` : ''}`;
 /** Os modelos com a etiqueta "a menos", para o aviso dizer com que preço ela compara. */
 const compared = Object.entries(guide.suggested).filter(([name]) => offers.some(offer => offer.model === name && saving(offer) >= 100));
 const comparison = guide.suggestedNote ?? (Object.keys(guide.suggested).length > 1
@@ -261,7 +261,7 @@ const covers = new Map(games.flatMap(({ list }) => list).map(game => [game.title
       <div class="perguntas">{guide.questions.map(([question, answer]) => <details><summary>{question}<Icon name="chevron" size={16} /></summary><p>{answer}</p></details>)}</div>
       <details class="fontes">
         <summary>De onde vieram as informações<Icon name="chevron" size={16} /></summary>
-        <p>Tudo foi conferido em {checked}.</p>
+        <p>Tudo foi conferido em {checked}. Os preços de acessórios são de lojas brasileiras.</p>
         <ul>{guide.sources.map(([name, url]) => <li><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></li>)}</ul>
         <p>{guide.art}</p>
       </details>
