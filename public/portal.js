@@ -44,7 +44,7 @@
   let account = null;
   const prepare = games => games.map((game, position) => ({
     ...game, position, normalizedTitle: searchText(game.title),
-    alias: searchText(game.slug.replace(platformSuffix, '')), end: game.endsAt ? Date.parse(game.endsAt) : Infinity,
+    alias: searchSlug(game.slug), end: game.endsAt ? Date.parse(game.endsAt) : Infinity,
   }));
   let all = prepare(offers);
   // A página pequena já traz todos os jogos dela. Com um recorte, só a gaveta de filtros precisa dos outros, para contar.
@@ -163,6 +163,19 @@
     if (window.zexyLists.requestLogin) window.zexyLists.requestLogin(slug, title);
     else notify('O login está indisponível. Recarregue a página para tentar novamente.');
   }
+  const hints = [...document.querySelectorAll('#atalhos a')].map(link => ({ link, names: link.dataset.busca.split('|').map(name => fullName(searchText(name))) }));
+  // As páginas que combinam com a busca, no máximo três. Devolve quantas apareceram.
+  function showHints(term) {
+    const phrase = fullName(searchText(term));
+    const fits = name => ` ${phrase} `.includes(` ${name} `) || (phrase.length > 3 && ` ${name}`.includes(` ${phrase}`));
+    let shown = 0;
+    for (const { link, names } of hints) {
+      link.hidden = !phrase || shown === 3 || !names.some(fits);
+      if (!link.hidden) shown += 1;
+    }
+    if (hints.length) find('#atalhos').hidden = !shown;
+    return shown;
+  }
   const watch = createWatchlist({ find, notify, update, requireLogin, coverAt, release, root, knownGames: [
     ...examples, ...offers.map(game => ({ ...game, checkedAt })),
   ] });
@@ -247,7 +260,7 @@
 
   function matchingGames(selection, now = Date.now()) {
     const term = search.value.trim();
-    const score = isHome && term ? gameQuery(term) : null;
+    const score = isHome && term ? watch.query(term) : null;
     return all.filter(game => game.end > now && !watching
       && onPlatform(game.platform, selection.platform)
       && (!selection.mode || game.modes?.includes(selection.mode))
@@ -397,7 +410,9 @@
       : term && watching ? 'Buscando no catálogo' : summary;
     retryOffers.hidden = !waitingForOffers || catalogState !== 'error';
     empty.hidden = waitingForOffers || total > 0 || (watching && !term);
-    empty.querySelector('p').textContent = filters.mode === 'tela-4' && platform === 'Steam'
+    const hinted = showHints(watching ? '' : term);
+    empty.querySelector('h3').textContent = hinted ? 'Nenhum jogo das lojas digitais' : 'Nenhum jogo encontrado';
+    empty.querySelector('p').textContent = hinted ? 'Mas o Zexy tem uma página sobre isso. O link está logo acima.' : filters.mode === 'tela-4' && platform === 'Steam'
       ? 'A Steam não informa quantas pessoas jogam no mesmo PC. Escolha “Na mesma tela” para ver os jogos dela.' : 'Tente outro nome ou altere os filtros.';
     if (waitingForOffers) {
       find('.watch-results').hidden = find('#watch-intro').hidden = true;

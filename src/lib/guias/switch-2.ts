@@ -119,7 +119,7 @@ export const guide = consoleGuide({
     ['Quanto dura a bateria?', 'A Nintendo informa de 2 a 6,5 horas, conforme o jogo. Em jogos pesados, conte com 2 a 3 horas. A recarga completa leva cerca de 3 horas, com o console em descanso.'],
     ['Posso usar o cartão de memória do meu Switch antigo?', 'Não para guardar jogos. O Switch 2 só instala jogos em cartão microSD Express. O comum serve apenas para copiar fotos e vídeos da tela.'],
     ['O que é cartão-chave?', 'É um cartucho sem o jogo dentro. A Nintendo chama de “cartão de acesso de jogo”. Ele libera o download pela internet e precisa ficar no console para jogar. Depois de baixado, o jogo abre sem internet, e o cartão pode ser emprestado ou vendido.'],
-    ['Tenho que pagar para melhorar os jogos que já tenho?', 'Depende do jogo. Alguns recebem atualização grátis. Outros têm um pacote de melhoria pago, de R$ 29,90 a R$ 109,90 nos exemplos que conferimos. Sem o pacote, o jogo compatível roda na versão normal.'],
+    ['Tenho que pagar para melhorar os jogos que já tenho?', 'Depende do jogo. Alguns recebem atualização grátis. Outros têm um pacote de melhoria pago, de R$ 29,90 a R$ 109,90 nos exemplos que conferimos. O dos dois Zelda sai de graça para quem assina o Switch Online com Pacote Adicional. Sem o pacote, o jogo compatível roda na versão normal.'],
     ['O console tem português?', 'Sim, os menus têm português. Nos jogos, depende: Mario Kart World e Donkey Kong Bananza têm português do Brasil, e Pokémon Pokopia não tem.'],
   ],
   sources: [

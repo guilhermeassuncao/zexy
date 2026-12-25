@@ -5,6 +5,7 @@ import '../../styles/assinaturas.css';
 import '../../styles/tabela.css';
 import scenery from '../../assets/acessorios/cenario-assinaturas.webp';
 import Assinaturas from '../../components/assinaturas/Assinaturas.astro';
+import Extras from '../../components/assinaturas/Extras.astro';
 import Plano from '../../components/assinaturas/Plano.astro';
 import Icon from '../../components/Icon.astro';
 import Icones from '../../components/Icones.astro';
@@ -106,6 +107,8 @@ const games = sub.slug === 'game-pass' ? [...Map.groupBy((await getOffers()).fil
       <p class="chamada">{sub.library.text}</p>
       <dl class="biblioteca">{sub.library.list.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
     </section></div>}
+
+    {sub.extras && <Extras extras={sub.extras} plans={sub.plans.list} />}
 
     <section id="cuidados" class="frame bloco">
       <h2><Icon name="search" size={36} /><span>Antes de assinar</span></h2>

@@ -2,32 +2,122 @@ function eShopProductSlug(term) {
   return term.match(/^https:\/\/www\.nintendo\.com\/pt-br\/store\/products\/([a-z0-9-]+)\/?(?:[?#].*)?$/)?.[1];
 }
 
-// A mesma consulta alimenta a grade, a contagem da gaveta e a busca no catálogo.
-function searchText(value) {
-  return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-}
-
-function gameQuery(term) {
-  const slug = eShopProductSlug(term.toLowerCase());
-  const phrase = searchText(term);
-  const words = phrase.split(' ');
-  return (id, title, alias) => {
-    if (slug) return id === slug ? 0 : -1;
-    if (!phrase) return -1;
-    if (title === phrase || alias === phrase) return 0;
-    if (title.startsWith(phrase + ' ') || alias.startsWith(phrase + ' ')) return 1;
-    if (title.includes(phrase) || alias.includes(phrase)) return 2;
-    return words.every(word => title.includes(word) || alias.includes(word)) ? 3 : -1;
-  };
-}
-
 const gameSlug = /^[a-z0-9-]+-(?:switch(?:-2)?|xbox|steam)$/;
 const platformSuffix = /-(?:switch(?:-2)?|xbox|steam)$/;
 const platformOf = slug => slug.endsWith('-steam') ? 'Steam' : slug.endsWith('-xbox') ? 'Xbox' : slug.endsWith('-switch-2') ? 'Switch 2' : 'Switch';
 // O filtro Nintendo reúne os dois consoles.
 const onPlatform = (platform, choice) => choice === 'all' || platform === choice || (choice === 'Nintendo' && platform.startsWith('Switch'));
 const onNintendo = slug => platformOf(slug).startsWith('Switch');
+
+// A mesma consulta alimenta a grade, a contagem da gaveta e a busca no catálogo. O nome do jogo e o que a pessoa
+// digita passam pela mesma conta: "GTA V" e "gta 5" viram o mesmo texto, com ou sem acento, apóstrofo e hífen.
+const sameWord = new Map([...'ii iii iv v vi vii viii ix x xi xii xiii xiv xv xvi'.split(' ').map((roman, i) => [roman, String(i + 2)]),
+  ['edicao', 'edition'], ['parte', 'part']]);
+const plainText = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/['’‘´`]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const searchText = value => plainText(value).split(' ').map(word => sameWord.get(word) ?? word).join(' ');
+// No endereço, o apóstrofo virou um hífen: "assassin-s-creed" volta a ser "assassins creed".
+const searchSlug = slug => searchText(slug.replace(platformSuffix, '').replace(/([a-z]{2})-([st])(?=-|$)/g, '$1$2'));
+
+// Os apelidos que as pessoas digitam. Os da segunda lista só valem com o número: "re4", "ff7".
+const nicknames = new Map(Object.entries({ gta: 'grand theft auto', tlou: 'the last of us', rdr: 'red dead redemption', cod: 'call of duty', gow: 'god of war', nfs: 'need for speed',
+  botw: 'breath of the wild', totk: 'tears of the kingdom', mgs: 'metal gear solid', dmc: 'devil may cry', dbz: 'dragon ball z', kof: 'the king of fighters', acnh: 'animal crossing new horizons',
+  dbd: 'dead by daylight', fnaf: 'five nights at freddys', lol: 'league of legends', ets: 'euro truck simulator', l4d: 'left 4 dead', csgo: 'counter strike', tmnt: 'teenage mutant ninja turtles', poe: 'path of exile', smtv: 'shin megami tensei 5',
+  fifa: 'ea sports fc', pes: 'efootball', 'homem aranha': 'spider man', 'tartarugas ninja': 'teenage mutant ninja turtles', 'bob esponja': 'spongebob', 'guerra nas estrelas': 'star wars',
+  'senhor dos aneis': 'lord of the rings', 'guardioes da galaxia': 'guardians of the galaxy', 'liga da justica': 'justice league', 'esquadrao suicida': 'suicide squad' }));
+const numbered = new Map(Object.entries({ re: 'resident evil', ff: 'final fantasy', mk: 'mortal kombat', sf: 'street fighter', kh: 'kingdom hearts', bf: 'battlefield', bo: 'black ops', mw: 'modern warfare', ds: 'dark souls', bg: 'baldurs gate', cs: 'counter strike', hl: 'half life', p: 'persona' }));
+const nickname = new RegExp(`(^| )(?:(${[...nicknames.keys()].join('|')}) ?(\\d*)|(${[...numbered.keys()].join('|')}) ?(\\d+))(?= |$)`, 'g');
+const fullName = phrase => phrase.replace(nickname, (_, space, name, number, short, shortNumber) =>
+  [`${space}${nicknames.get(name) ?? numbered.get(short)}`, number || shortNumber].filter(Boolean).join(' '));
+
+// "elden ring xbox" procura Elden Ring no Xbox. O PlayStation não tem loja aqui: vale o jogo em qualquer uma, que mostra a caixa.
+const devices = [[/(^| )(?:nintendo )?switch 2(?= |$)/, 'Switch 2'], [/(^| )(?:nintendo switch|switch|nintendo)(?= |$)/, 'Nintendo'],
+  [/(^| )xbox(?: series| one)?(?: [xs]| 10| 360)?(?= |$)/, 'Xbox'], [/(^| )(?:steam|pc)(?= |$)/, 'Steam'], [/(^| )(?:play ?station|ps|play)(?: ?[45])(?= |$)|(^| )playstation(?= |$)/, 'all']];
+const filler = /(^| )(?:jogos?|games?|promoc(?:ao|oes)|ofertas?|precos?|comprar|baratos?|para|pra|do|da|de|no|na|em)(?= |$)/g;
+
+function wanted(phrase) {
+  const words = phrase.split(' ');
+  const joined = phrase.replaceAll(' ', '');
+  // São 37 mil nomes por letra digitada: a maior palavra descarta quase todos antes da conta completa.
+  return { phrase, words, joined, longest: words.reduce((a, b) => b.length > a.length ? b : a), start: joined.slice(0, 3) };
+}
+
+/** 0 é o nome exato, e quanto maior, mais longe. -1 não serve. */
+function nameRank(text, { phrase, words, joined, longest, start }) {
+  if (!text || !phrase) return -1;
+  const glued = () => joined.length > 5 && text.includes(start) && text.replaceAll(' ', '').includes(joined) ? 5 : -1;
+  if (!text.includes(longest)) return glued();
+  if (text === phrase) return 0;
+  if (text.startsWith(phrase + ' ')) return 1;
+  const spaced = ` ${text} `;
+  if (spaced.includes(` ${phrase} `)) return 2;
+  if (words.every(word => spaced.includes(` ${word} `))) return 3;
+  // Uma palavra curta no meio de outra não conta: "gta" não é "IGTAP".
+  if (words.every(word => word.length > 3 ? text.includes(word) : spaced.includes(` ${word}`))) return 4;
+  return glued();
+}
+
+/** Se dá para trocar uma palavra pela outra com poucas letras: a mais, a menos, erradas ou fora de lugar. */
+function nearly(a, b, limit) {
+  if (Math.abs(a.length - b.length) > limit) return false;
+  let older = [], old = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) {
+      row[j] = Math.min(old[j] + 1, row[j - 1] + 1, old[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) row[j] = Math.min(row[j], older[j - 2] + 1);
+    }
+    if (Math.min(...row) > limit) return false;
+    [older, old] = [old, row];
+  }
+  return old[b.length] <= limit;
+}
+
+/** Aceita o nome com erro de digitação. As palavras se repetem muito entre os jogos, e cada uma é comparada uma vez só. */
+function misspelling({ phrase, words }) {
+  if (phrase.length < 5) return () => false;
+  const tests = words.map(word => {
+    const seen = new Map([[word, true]]);
+    const strict = !/^\p{L}+$/u.test(word) || word.length < (phrase.length > 7 ? 3 : 5);
+    return name => {
+      if (!seen.has(name)) seen.set(name, !strict && name.length > 2 && nearly(word, name, word.length > 7 ? 2 : 1));
+      return seen.get(name);
+    };
+  });
+  return text => {
+    const names = text.split(' ');
+    return tests.every(test => names.some(test));
+  };
+}
+
+/** Diz o quanto cada jogo combina com a busca. Com `loose`, aceita erro de digitação. */
+function gameQuery(term, loose = false) {
+  const slug = eShopProductSlug(term.toLowerCase());
+  const phrase = searchText(term);
+  const complete = fullName(phrase);
+  // Quem digita "v" pode querer "GTA V" ou estar começando "Vice City".
+  const typed = [...new Set([complete, phrase, plainText(term)])].map(wanted);
+  const [device, platform] = devices.find(([pattern]) => pattern.test(complete)) ?? [null, 'all'];
+  const rest = wanted((device ? complete.replace(device, ' ') : complete).replace(filler, ' ').replace(/ +/g, ' ').trim());
+  const misspelled = loose && misspelling(rest);
+  return (id, title, alias) => {
+    if (slug) return id === slug ? 0 : -1;
+    if (!phrase) return -1;
+    let best = Infinity;
+    for (const query of typed) for (const text of alias === title ? [title] : [title, alias]) {
+      const rank = nameRank(text, query);
+      if (rank >= 0 && rank < best) best = rank;
+    }
+    if (best < Infinity) return best;
+    if (platform !== 'all' && !onPlatform(platformOf(id), platform)) return -1;
+    if (!rest.phrase) return platform === 'all' ? -1 : 12;
+    if (rest.phrase !== complete) {
+      const rank = Math.max(nameRank(title, rest), nameRank(alias, rest));
+      if (rank >= 0) return 6 + rank;
+    }
+    return misspelled && (misspelled(title) || misspelled(alias)) ? 13 : -1;
+  };
+}
+
 // O mesmo limite de src/lib/busca.js: só o que é de graça chega a 100%.
 const discountOf = (price, regularPrice) => Math.min(price > 0 ? 99 : 100, Math.round(100 * (1 - price / regularPrice)));
 // `root` é o caminho da página até a raiz do site: "./" na inicial e "../../" nas listas.
@@ -227,6 +317,7 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
   let tracked = new Map();
   let index;
   let searchable = [];
+  let asked = {};
   const aliases = new Map();
   const titles = new Map();
   let loading = false;
@@ -287,19 +378,37 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
     document.head.append(script);
   }
 
-  function matches(term, platform) {
-    const score = gameQuery(term);
-    const results = [];
+  function aliasText(slug) {
+    if (!aliases.has(slug)) aliases.set(slug, searchSlug(slug));
+    return aliases.get(slug);
+  }
+
+  function titleText(slug) {
+    const title = known.get(slug)?.title ?? '';
+    if (!titles.has(title)) titles.set(title, searchText(title));
+    return titles.get(title);
+  }
+
+  // O erro de digitação só entra quando nada tem o nome escrito como a pessoa digitou, nem em promoção nem no catálogo.
+  function query(term) {
     // O índice traz só os jogos fora da vitrine. As ofertas entram pela lista conhecida.
     if (searchable.known !== known.size || searchable.index !== index) {
       searchable = Object.assign([...new Set([...known.keys(), ...index || []])], { known: known.size, index });
     }
+    if (asked.term !== term || asked.searchable !== searchable) {
+      const exact = gameQuery(term);
+      const found = !index || searchable.some(slug => exact(slug, titleText(slug), aliasText(slug)) >= 0);
+      asked = { term, searchable, score: found ? exact : gameQuery(term, true) };
+    }
+    return asked.score;
+  }
+
+  function matches(term, platform) {
+    const score = query(term);
+    const results = [];
     for (const slug of searchable) {
       if (!onPlatform(platformOf(slug), platform)) continue;
-      if (!aliases.has(slug)) aliases.set(slug, searchText(slug.replace(platformSuffix, '')));
-      const title = known.get(slug)?.title ?? '';
-      if (!titles.has(title)) titles.set(title, searchText(title));
-      const rank = score(slug, titles.get(title), aliases.get(slug));
+      const rank = score(slug, titleText(slug), aliasText(slug));
       if (rank >= 0) results.push({ slug, rank });
     }
     return results.sort((a,b) => a.rank - b.rank || withDetails.has(b.slug) - withDetails.has(a.slug) || a.slug.length - b.slug.length).map(result => result.slug);
@@ -579,5 +688,5 @@ function createWatchlist({ find, notify, update, knownGames, requireLogin, cover
   });
   more.addEventListener('click', () => { limit += 12; update(); });
   setInterval(refresh, 3600000);
-  return { render, toggle, setAccount, addGames, has: slug => tracked.has(slug), size: () => tracked.size };
+  return { render, query, toggle, setAccount, addGames, has: slug => tracked.has(slug), size: () => tracked.size };
 }

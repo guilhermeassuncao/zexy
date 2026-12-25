@@ -18,7 +18,7 @@ import { checkedAt } from '../lib/vitrine';
 export const GET: APIRoute = async ({ site }) => {
   const collected = { nintendo: catalogue.checkedAt, xbox: collections.xbox.checkedAt, steam: collections.steam.checkedAt };
   const pages: [path: string, changedAt?: number][] = [
-    ['/', checkedAt], [switchGuide, collected.nintendo], ['/guias/proximas-promocoes/', checkedAt], [eshopGuide], ['/como-funciona/'], ['/privacidade/'],
+    ['/', checkedAt], ['/jogos/', checkedAt], [switchGuide, collected.nintendo], ['/guias/proximas-promocoes/', checkedAt], [eshopGuide], ['/como-funciona/'], ['/privacidade/'],
     ['/consoles/'], ...guides.map((guide): [string] => [`/consoles/${guide.slug}/`]),
     ['/controles/'], ...devices.map((device): [string] => [`/controles/${device.slug}/`]),
     ['/acessorios/'], ...gearPages.map((page): [string] => [`/acessorios/${page.slug}/`]),

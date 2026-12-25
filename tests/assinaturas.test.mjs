@@ -56,4 +56,16 @@ test('as contas escritas nas páginas batem com os preços', () => {
   }
 });
 
+// O texto diz que um extra sozinho, ou os dois Zelda, sai mais barato que o Pacote. Mudou um preço, confira se continua verdade.
+test('a conta dos extras do Switch Online continua verdadeira', () => {
+  const { extras, plans } = subscriptions.find(({ slug }) => slug === 'nintendo-switch-online');
+  const priceOf = name => plans.list.find(plan => plan.name === name).price;
+  const more = priceOf(extras.plan) - priceOf(extras.than);
+  const zelda = extras.list.filter(({ kind }) => kind === 'Melhoria');
+  assert.equal(zelda.length, 2);
+  assert.ok(zelda.reduce((sum, { price }) => sum + price, 0) < more);
+  for (const { title, price } of extras.list) assert.ok(price < more, title);
+  assert.ok(extras.list.reduce((sum, { price }) => sum + price, 0) > more, 'com todos, o Pacote compensa');
+});
+
 test('as páginas de assinaturas têm a imagem de compartilhamento', () => assert.ok(existsSync('public/midia/assinaturas.jpg')));

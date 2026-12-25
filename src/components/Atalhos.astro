@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { pageLink } from '../lib/enderecos.js';
+import { guides } from '../lib/guias';
+import { definitions } from '../lib/series';
+
+// As páginas do site que combinam com a busca. Sem elas, quem procura "ps5", "gift card" ou "astro bot" lê que não existe.
+// Quem mostra é public/portal.js, pelas palavras de data-busca, separadas por "|".
+interface Props { base?: string }
+const { base = './' } = Astro.props;
+const boxes = (guides.find(({ slug }) => slug === 'ps5')?.boxes ?? []).flatMap(({ list }) => list).map(({ title }) => title);
+const extra: Record<string, string[]> = { 'dark-souls': ['Elden Ring', 'Sekiro', 'Bloodborne'], 'red-dead': ['RDR'], 'the-witcher': ['Witcher'] };
+const pages = [
+  { path: 'consoles/ps5/#jogos', icon: 'bag', label: 'Jogos de PS5 em caixa', words: ['ps5', 'playstation', 'playstation 5', ...boxes] },
+  { path: 'acessorios/ps4/', icon: 'bag', label: 'Acessórios de PS4', words: ['ps4', 'playstation 4'] },
+  { path: 'gift-cards/', icon: 'bag', label: 'Gift cards', words: ['gift card', 'giftcard', 'cartao presente', 'vale presente', 'saldo', 'credito'] },
+  { path: 'controles/', icon: 'pad', label: 'Controles', words: ['controle', 'joy con', 'joycon', 'dualsense', 'dualshock', '8bitdo', 'gamesir', 'gamepad', 'joystick', 'pro controller'] },
+  { path: 'assinaturas/', icon: 'star', label: 'Assinaturas', words: ['assinatura', 'game pass', 'gamepass', 'ps plus', 'psn', 'switch online', 'nintendo online', 'ea play'] },
+  { path: 'acessorios/', icon: 'pad', label: 'Acessórios', words: ['acessorio', 'headset', 'fone', 'ssd', 'hd externo', 'microsd', 'micro sd', 'cartao de memoria', 'carregador', 'volante', 'capinha'] },
+  { path: 'consoles/', icon: 'pad', label: 'Qual console comprar', words: ['console', 'videogame', 'video game', 'switch oled', 'switch lite', 'xbox series', 'ps5 slim'] },
+  { path: 'listas/jogos-coop/', icon: 'star', label: 'Jogos coop', words: ['coop', 'cooperativo', 'multiplayer', 'tela dividida'] },
+  { path: 'listas/jogos-dublados/', icon: 'star', label: 'Jogos dublados', words: ['dublado', 'dublados'] },
+  { path: 'listas/jogos-em-portugues/', icon: 'star', label: 'Jogos em português', words: ['portugues', 'pt br', 'legendado'] },
+  ...definitions.map(({ slug, path, label }) => ({ path: path.slice(1), icon: 'star', label, words: [slug.replaceAll('-', ' '), ...extra[slug] ?? []] })),
+] as const;
+---
+<nav id="atalhos" class="atalhos" aria-label="Páginas sobre a sua busca" hidden>
+  <span>Veja também:</span>
+  {pages.map(({ path, icon, label, words }) => <a href={pageLink(base, path)} data-busca={words.join('|')} hidden><Icon name={icon} size={16} />{label}</a>)}
+</nav>

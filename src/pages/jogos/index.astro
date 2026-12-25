@@ -1,0 +1,152 @@
+---
+import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import '../../styles/jogos.css';
+import computer from '../../assets/controles/computador.webp';
+import ps5 from '../../assets/consoles/lista/cartao-ps5.webp';
+import switch1 from '../../assets/consoles/lista/cartao-switch.webp';
+import switch2 from '../../assets/consoles/lista/cartao-switch-2.webp';
+import xbox from '../../assets/consoles/lista/cartao-xbox-series-x.webp';
+import box from '../../assets/jogos/caixa.webp';
+import card from '../../assets/jogos/cartucho.webp';
+import scenery from '../../assets/jogos/cenario.webp';
+import disc from '../../assets/jogos/disco.webp';
+import Icon from '../../components/Icon.astro';
+import Icones from '../../components/Icones.astro';
+import Listas from '../../components/Listas.astro';
+import ListaPromocoes from '../../components/ListaPromocoes.astro';
+import Rodape from '../../components/Rodape.astro';
+import Seo from '../../components/Seo.astro';
+import Temas from '../../components/Temas.astro';
+import Topo from '../../components/Topo.astro';
+import offerData from '../../data/consoles.json';
+import { boxOffer } from '../../lib/consoles.js';
+import { summaryKey } from '../../lib/detalhes.js';
+import { guides } from '../../lib/guias';
+import { getListCards } from '../../lib/montar-listas';
+import { breadcrumbSchema } from '../../lib/seo.js';
+import { versioned } from '../../lib/versao.js';
+import { getOffers, type Offer } from '../../lib/vitrine';
+
+// A porta de entrada dos jogos: escolher pelo aparelho, pelo preço ou por uma lista. A lista de ofertas inteira fica na página inicial.
+const number = (value: number) => value.toLocaleString('pt-BR');
+const offers = await getOffers();
+const now = Date.now();
+
+// O DLC não entra na conta de quem procura um jogo.
+const complete = offers.filter(({ category }) => category === 'game');
+const deviceOf = (platform: string, name: string, art: ImageMetadata, path: string, text: string) =>
+  ({ name, art, path, text, label: 'Em promoção hoje', total: complete.filter(game => game.platform === platform).length });
+const boxes = (guides.find(({ slug }) => slug === 'ps5')?.boxes ?? []).flatMap(({ list }) => list)
+  .flatMap(({ key }) => boxOffer(offerData, 'ps5', key, now) ?? []);
+const devices = [
+  deviceOf('Switch 2', 'Switch 2', switch2, '/promocoes/switch-2/', 'Os descontos da eShop. Ele também roda a maioria dos jogos do Switch.'),
+  deviceOf('Switch', 'Switch', switch1, '/promocoes/switch/', 'Os descontos da eShop, a loja da Nintendo.'),
+  deviceOf('Xbox', 'Xbox', xbox, '/promocoes/xbox/', 'Os descontos da loja do Xbox.'),
+  deviceOf('Steam', 'PC', computer, '/promocoes/steam/', 'Os descontos da Steam.'),
+  // O PS5 só tem jogo em caixa, e só entra enquanto houver oferta de pé.
+  { name: 'PS5', art: ps5, path: '/consoles/ps5/#jogos', text: 'Jogos em caixa, de lojas de confiança na Shopee.', label: 'Com oferta hoje', total: boxes.length },
+].filter(({ total }) => total > 0);
+
+// O mesmo jogo pode estar em promoção em mais de uma loja. Aqui ele aparece uma vez.
+const once = (games: Offer[]) => [...new Map(games.map(game => [summaryKey(game.title), game])).values()];
+const today = once(complete).slice(0, 8);
+const used = new Set(today.map(({ slug }) => slug));
+const priceCard = (label: string, query: string, games: Offer[]) => {
+  const covers = once(games).filter(({ slug }) => !used.has(slug)).slice(0, 3);
+  for (const { slug } of covers) used.add(slug);
+  return { path: `/?${query}#ofertas`, label, total: games.length, covers: covers.map(({ smallCover }) => smallCover) };
+};
+const prices = [
+  priceCard('Até R$\u00a020', 'preco=20', offers.filter(({ price }) => price <= 20)),
+  priceCard('Até R$\u00a050', 'preco=50', offers.filter(({ price }) => price <= 50)),
+  priceCard('Até R$\u00a0100', 'preco=100', offers.filter(({ price }) => price <= 100)),
+  priceCard('75% ou mais', 'desconto=75', offers.filter(({ discount }) => discount >= 75)),
+];
+const cards = await getListCards();
+const lists = cards.filter(({ path }) => path.startsWith('/listas/')), series = cards.filter(({ path }) => path.startsWith('/series/'));
+
+const questions: [string, string][] = [
+  ['Digital ou em caixa: qual comprar?', 'O digital baixa na hora e entra mais em promoção. O de caixa você pode emprestar, trocar ou vender depois. Na página de cada jogo, mostramos os dois quando existem.'],
+  ['Como sei se o preço está bom mesmo?', 'Abra a página do jogo. Ela mostra o histórico de preço e diz se já esteve mais barato.'],
+  ['DLC é o jogo completo?', 'Não. DLC é um conteúdo extra, e só funciona para quem já tem o jogo. No Zexy, todo DLC tem uma etiqueta roxa na foto.'],
+  ['Um jogo de Switch roda no Switch 2?', 'A maioria roda. O contrário não: jogo feito só para o Switch 2 não abre no primeiro Switch.'],
+  ['O jogo que eu quero está caro. E agora?', 'Entre na sua conta e toque em Seguir na página dele. Quando o preço cair, o aviso chega no seu Telegram.'],
+  ['Preciso de assinatura para jogar?', 'Para jogar sozinho, não. Para jogar online no console, muitos jogos pagos pedem uma. No PC, não.'],
+];
+const title = 'Jogos em promoção para Switch, Xbox, PC e PS5 | Zexy Games';
+const description = `Escolha pelo seu console: ${number(offers.length)} ofertas de Nintendo Switch, Xbox e Steam com preço em reais, jogos de PS5 em caixa, listas e séries.`;
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#100b1d" />
+  <Seo path="/jogos/" image="/midia/jogos.jpg" imageAlt="Desenho em pixel art de uma caixa de jogo, um cartucho e um disco" title={title} description={description} schema={breadcrumbSchema([['Jogos', '/jogos/']])} />
+  <Icones />
+  <link rel="preload" as="image" href={scenery.src} />
+  <link rel="stylesheet" href={`../${versioned('portal.css')}`} is:inline />
+  <style is:inline set:html={`
+    @font-face{font-family:Arcade;src:url("${arcade}") format("woff2");font-display:swap}
+    @font-face{font-family:Space;src:url("${space}") format("woff2");font-weight:300 700;font-display:swap}
+  `} />
+</head>
+<body class="pagina-console pagina-controles pagina-jogos">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <Topo><a href="/#ofertas">Todas as ofertas</a></Topo>
+  <main id="conteudo" style={`--cenario:url("${scenery.src}")`}>
+    <section class="capa" aria-labelledby="titulo">
+      <div class="frame">
+        <div class="capa-texto">
+          <h1 id="titulo">Qual vai ser o <em>próximo jogo?</em></h1>
+          <p>{number(offers.length)} ofertas de Switch, Xbox e PC, conferidas todo dia. Escolha pelo seu console, pelo preço ou por uma lista pronta.</p>
+        </div>
+        <div class="capa-arte" aria-hidden="true"><div class="float trio"><img class="disco" src={disc.src} alt="" width={disc.width} height={disc.height} /><img class="caixa-jogo" src={box.src} alt="" width={box.width} height={box.height} /><img class="cartucho" src={card.src} alt="" width={card.width} height={card.height} /><i></i><i></i><i></i><i></i></div></div>
+        <div class="capa-preco"><div class="acoes"><a class="primary" href="#aparelhos">Ver por console <Icon name="down" size={18} /></a><a class="botao" href="/?preco=50#ofertas">Jogos até R$&nbsp;50</a></div></div>
+      </div>
+      <button id="pausar" class="so-com-roteiro" type="button" aria-label="Pausar animações" title="Pausar animações"><Icon name="pause" size={16} /><Icon name="play" size={16} /></button>
+    </section>
+
+    <section id="aparelhos" class="frame bloco" style="--cor: var(--lime)">
+      <h2><Icon name="pad" size={36} /><span>Onde você joga?</span></h2>
+      <p class="chamada">Toque no seu aparelho para ver os jogos dele.</p>
+      <ul class="aparelhos" data-quantos={devices.length}>{devices.map(({ name, art, path, text, label, total }) => <li><a href={path}>
+        <span class="loja-arte"><img src={art.src} alt="" width={art.width} height={art.height} class:list={{ cheia: art !== computer }} /></span>
+        <span class="nome">{name}</span>
+        <span class="para">{text}</span>
+        <span class="preco"><small>{label}</small><strong>{number(total)} {total === 1 ? 'jogo' : 'jogos'}</strong></span>
+      </a></li>)}</ul>
+    </section>
+
+    <div class="faixa"><section id="destaques" class="frame bloco" style="--cor: #ffd34a">
+      <div class="cabeca"><h2><Icon name="fire" size={36} /><span>Destaques de hoje</span></h2><a class="botao" href="/#ofertas">Ver as {number(offers.length)} ofertas</a></div>
+      <ListaPromocoes games={today} base="../" />
+    </section></div>
+
+    <section id="precos" class="bloco" style="--cor: #70dffd">
+      <div class="frame"><h2><Icon name="bag" size={36} /><span>Quanto você quer gastar?</span></h2></div>
+      <Listas base="../" only="series" chosen={prices} unit="ofertas" />
+    </section>
+
+    <div class="faixa"><section id="listas" class="bloco" style="--cor: #ff73a4">
+      <div class="frame"><h2><Icon name="star" size={36} /><span>Não sabe o que jogar?</span></h2><p class="chamada">Listas prontas, com o preço de hoje de cada jogo.</p></div>
+      <Listas base="../" only="listas" />
+      <div class="frame cabeca"><h2><Icon name="fire" size={34} /><span>Séries famosas</span></h2><a class="botao" href="/listas/">Ver as {series.length} séries</a></div>
+      <Listas base="../" only="series" chosen={series.slice(0, 8)} />
+    </section></div>
+
+    <Temas base="../" />
+
+    <section id="duvidas" class="frame bloco">
+      <h2><Icon name="chat" size={36} /><span>Perguntas frequentes</span></h2>
+      <div class="perguntas">{questions.map(([question, answer]) => <details><summary>{question}<Icon name="chevron" size={16} /></summary><p>{answer}</p></details>)}</div>
+      <p class="aviso mais-caixas"><a href="/guias/proximas-promocoes/">Quando é a próxima promoção?</a><a href="/catalogo/a/">Todos os jogos de A a Z</a><a href="/consoles/">Qual console comprar</a><a href="/gift-cards/">Gift cards</a></p>
+    </section>
+  </main>
+  <Rodape base="../" />
+  <script>
+    import '../../scripts/controles.js';
+  </script>
+</body>
+</html>

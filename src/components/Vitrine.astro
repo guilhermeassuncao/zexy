@@ -1,4 +1,5 @@
 ---
+import Atalhos from './Atalhos.astro';
 import Icon from './Icon.astro';
 import OfferCard from './OfferCard.astro';
 import OfferFilters from './OfferFilters.astro';
@@ -106,6 +107,7 @@ const tabs = !onlyStore ? everyTab : onlyStore === 'Nintendo' ? [['Nintendo', 'T
         {groups.map(({ key }) => <button data-clear-filter={key} type="button" hidden><span></span><Icon name="close" size={12} /></button>)}
         <button id="reset" type="button" hidden>Limpar filtros</button>
       </div>
+      {home && <Atalhos base={base} />}
       <div id="watch-intro" hidden>
         <h3>Avisos no Telegram</h3>
         <p id="watch-telegram-status" role="status">Entre com Google e conecte o Telegram para receber mensagens privadas quando seus jogos seguidos estiverem em promoção.</p>

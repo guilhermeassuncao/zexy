@@ -1,0 +1,25 @@
+@import './controles.css';
+/* A porta de entrada dos jogos (src/pages/jogos/index.astro). */
+/* A caixa na frente, com o disco saindo por trás e o cartucho ao lado. */
+.trio { position: relative; width: 92%; margin-inline: auto; aspect-ratio: 1.35 }
+.trio img { position: absolute; width: auto; object-fit: contain }
+.trio .caixa-jogo { left: 24%; top: 0; height: 100% }
+.trio .disco { right: 2%; top: 6%; height: 62% }
+.trio .cartucho { left: 2%; bottom: 0; height: 52% }
+/* O console já vem com o cenário dele. O computador fica sobre o da capa. */
+.pagina-jogos .aparelhos .cheia { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: none }
+.pagina-jogos .aparelhos a:hover .cheia { transform: scale(1.05) }
+.pagina-jogos .aparelhos .loja-arte { aspect-ratio: 16/9 }
+.pagina-jogos .aparelhos .loja-arte img:not(.cheia) { width: 82% }
+.pagina-jogos .game-lists { padding-block: 0 }
+.pagina-jogos .cabeca { flex-wrap: wrap }
+#listas .cabeca { margin-top: 48px }
+#precos .frame > h2 { margin-bottom: 20px }
+.pagina-jogos .sale-themes { padding-block: 60px 0 }
+.pagina-jogos #duvidas { padding-top: 48px }
+@media (max-width: 760px) {
+  .trio { width: 100% }
+  .pagina-jogos .aparelhos .loja-arte { aspect-ratio: auto }
+  #listas .cabeca { margin-top: 36px }
+  .pagina-jogos .sale-themes { padding-top: 36px }
+}

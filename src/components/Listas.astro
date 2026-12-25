@@ -6,24 +6,25 @@ import { getListCards } from '../lib/montar-listas';
 // Os cartões que levam às listas de jogos e às séries, com três capas cada um. Fora da página que reúne tudo são dez, duas linhas
 // cheias na tela larga: as listas e quatro séries.
 interface Props { base?: string; /** O endereço da página aberta, como "/listas/jogos-coop/". */ current?: string;
-  /** Só um dos tipos, em cartões maiores, na página que reúne as listas. */ only?: 'listas' | 'series' }
-const { base = './', current, only } = Astro.props;
+  /** Só um dos tipos, em cartões maiores, na página que reúne as listas. */ only?: 'listas' | 'series';
+  /** Cartões já escolhidos, no lugar de todos os do tipo. */ chosen?: { path: string; label: string; total: number; covers: string[] }[]; /** O que o número conta. */ unit?: string }
+const { base = './', current, only, chosen, unit = 'jogos' } = Astro.props;
 const all = await getListCards();
 const lists = all.filter(({ path }) => path.startsWith('/listas/'));
 const series = all.filter(({ path }) => path.startsWith('/series/'));
 // Cada página mostra quatro séries diferentes, a partir de onde ela está na fila. Assim, toda série ganha link de várias páginas.
 const here = series.findIndex(({ path }) => path === current);
 const from = here >= 0 ? here + 1 : Math.max(0, lists.findIndex(({ path }) => path === current)) * 4;
-const cards = only ? { listas: lists, series }[only] : [...lists, ...[0, 1, 2, 3].map(index => series[(from + index) % series.length])];
+const cards = chosen ?? (only ? { listas: lists, series }[only] : [...lists, ...[0, 1, 2, 3].map(index => series[(from + index) % series.length])]);
 ---
 <section class:list={['frame', 'game-lists', only]} aria-labelledby={only ? undefined : 'listas-titulo'}>
   {!only && <div class="lists-title"><h2 id="listas-titulo">Listas de jogos</h2><a href={pageLink(base, 'listas/')}>Ver todas as {all.length}</a></div>}
   <ul>
     {cards.map(({ path, label, total, covers }) => <li>
-      <a href={pageLink(base, path.slice(1))} aria-current={path === current ? 'page' : undefined}>
+      <a href={path.includes('?') ? path : pageLink(base, path.slice(1))} aria-current={path === current ? 'page' : undefined}>
         <span class="covers">{covers.map(cover => <img src={assetLink(base, cover)} alt="" width="384" height="216" loading="lazy" decoding="async" />)}</span>
         <b>{label}</b>
-        <small>{total.toLocaleString('pt-BR')} jogos<Icon name="chevron" size={12} /></small>
+        <small>{total.toLocaleString('pt-BR')} {unit}<Icon name="chevron" size={12} /></small>
       </a>
     </li>)}
   </ul>

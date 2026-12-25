@@ -1,5 +1,6 @@
 ---
-import { sectionLink, sections } from '../lib/secoes.js';
+import { pageLink } from '../lib/enderecos.js';
+import { sections } from '../lib/secoes.js';
 
 // O menu logo abaixo do cabeçalho, em toda página menos a inicial, que tem os cards (components/Secoes.astro). No celular ele rola para o lado.
 interface Props { /** O caminho até a raiz do site. */ base: string; /** A parte aberta, quando ela não está no endereço. */ current?: string }
@@ -9,7 +10,7 @@ const [, folder] = Astro.url.pathname.split('/');
 const here = current ?? (['jogos', 'promocoes', 'catalogo', 'listas', 'series', 'guias'].includes(folder) ? 'jogos' : folder);
 ---
 <nav class="menu" aria-label="Partes do site">
-  <ul class="frame">{sections.map(({ key, label, path }) => <li><a href={sectionLink(base, path)} aria-current={key === here ? 'true' : undefined}>{label}</a></li>)}</ul>
+  <ul class="frame">{sections.map(({ key, label, path }) => <li><a href={pageLink(base, path)} aria-current={key === here ? 'true' : undefined}>{label}</a></li>)}</ul>
 </nav>
 <script is:inline>
 {

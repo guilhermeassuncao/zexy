@@ -46,6 +46,7 @@
 .pagar p { font-size: 14px; line-height: 1.4; color: var(--muted) }
 .pagar b { display: block; margin-top: 2px; font-size: 17px; line-height: 1.3; color: white }
 .pagar small { display: block; font-size: 13px }
+.pagar .atencao { margin-top: 7px; padding: 7px 10px; border-left: 3px solid #ffd34a; background: #ffd34a1a; color: #ffe9a8 }
 .pagar a { width: 100%; min-height: 46px; padding-inline: 10px; font-size: 15px }
 .pagar .primary { background: var(--lime); color: #1c2610 }
 .pagar .primary:hover { background: #d2ff48 }

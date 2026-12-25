@@ -23,7 +23,7 @@ const brand = { xbox: 'do Xbox', playstation: 'da PlayStation', nintendo: 'da Ni
   <ul class="vem">{plan.has.map(item => <li class:list={{ sem: item.startsWith('Não ') }}>{item}</li>)}</ul>
   <div class="tempos">{plan.other && <dl>{plan.other.map(([time, price]) => <div><dt>{time}</dt><dd>{money.format(price)}</dd></div>)}</dl>}</div>
   {card && <div class="pagar">
-    <p>Para pagar {plan.pays}<b>{card.count > 1 ? `${card.count} gift cards` : 'Gift card'} de {round(card.value)}</b><small>{card.left < 1 ? 'Quase não sobra nada' : `Sobram ${money.format(card.left)} de saldo`}</small></p>
+    <p>Para pagar {plan.pays}<b>{card.count > 1 ? `${card.count} gift cards` : 'Gift card'} de {round(card.value)}</b><small>{card.left < 1 ? 'Quase não sobra nada' : `Sobram ${money.format(card.left)} de saldo`}</small>{plan.warn && <small class="atencao">{plan.warn}</small>}</p>
     {shops.map((shop, index) => <a class={index ? 'botao' : 'primary'} href={shop.links![card.value]} target="_blank" rel="sponsored noopener" aria-label={`Gift card ${brand} de ${round(card.value)} n${shop.article ?? 'a'} ${shop.name}, para o ${plan.name}`}>{shop.name} <Icon name="link" size={16} /></a>)}
   </div>}
 </li>

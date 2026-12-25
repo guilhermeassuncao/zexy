@@ -23,7 +23,7 @@ export interface SeriesGame { name: string; slug: string; cover: string; smallCo
 export type FullSeries = Series & { games: SeriesGame[]; packs: SeriesGame[]; start: { game: SeriesGame; why: string; text: string }[]; answer: string; missing: string[];
   questions: Question[]; sources: { name: string; url: string }[] };
 
-const definitions: Series[] = [
+export const definitions: Series[] = [
   { slug: 'gta', path: '/series/gta/', label: 'Jogos de GTA', heading: 'Todos os jogos de GTA e por onde começar',
     title: 'Jogos de GTA: ordem da história e por onde começar',
     description: 'Veja os jogos de GTA para Switch, Xbox e PC, em que ano cada história se passa, qual jogar primeiro e o que já se sabe sobre GTA VI no PC e online.' },
