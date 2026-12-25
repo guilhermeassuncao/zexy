@@ -1,4 +1,4 @@
-import { giftCard, shopee, shopeeSources } from './tipos.ts';
+import { giftCard, mercadoLivre, mercadoLivreSources, shopee, shopeeSources } from './tipos.ts';
 
 const support = 'https://support.xbox.com/pt-BR/help/subscriptions-billing/';
 const microsoft = 'https://support.microsoft.com/pt-br/';
@@ -11,7 +11,7 @@ export const card = giftCard({
   },
   checkedOn: '2026-12-25',
   answer: 'Ele vira saldo em reais na loja do Xbox. Paga jogos, DLC e o Game Pass, no console e no PC, e o saldo não vence.',
-  price: ['Cartões de', 'R$ 10 a R$ 200', 'Você paga o valor do cartão, sem taxa'],
+  price: ['Cartões de', 'R$ 10 a R$ 200', 'O preço normal é o valor do cartão'],
   faces: [100, 50, 200, 60],
   facts: [['Vira', 'Saldo na loja Xbox'], ['Funciona no', 'Console e no PC'], ['Conta', 'Só do Brasil'], ['O saldo vence?', 'Não'], ['Paga o Game Pass?', 'Sim']],
   spend: {
@@ -20,11 +20,12 @@ export const card = giftCard({
     note: 'Preços da loja Xbox Brasil. Confira o preço na loja antes de pagar.', link: ['Ver todas as promoções de Xbox', '/promocoes/xbox/'],
   },
   shops: {
-    text: 'Escolha o valor e compre direto. O preço é o mesmo nas duas lojas: o valor do cartão.',
+    text: 'Escolha o valor e a loja. O preço normal é o mesmo em todas: o valor do cartão.',
     list: [
       { name: 'Microsoft', url: 'https://www.microsoft.com/pt-br/p/cartao-presente-do-xbox-codigo-digital/cfq7ttc0k63g', trust: 'Loja da própria Microsoft', official: true, values: [30, 50, 100],
         code: 'Por e-mail', refund: 'Só se a lei obrigar' },
       shopee({ 10: 'https://s.shopee.com.br/30qbtbiS3t', 15: 'https://s.shopee.com.br/115XVw37v0', 20: 'https://s.shopee.com.br/4fypsfy6Z6', 25: 'https://s.shopee.com.br/W9Gv1R65W', 40: 'https://s.shopee.com.br/5Av6TAblji', 50: 'https://s.shopee.com.br/6fjuFveVvq', 60: 'https://s.shopee.com.br/2Lav60L59P', 70: 'https://s.shopee.com.br/7pvreV832T', 100: 'https://s.shopee.com.br/907p2G8phD', 200: 'https://s.shopee.com.br/70MkeaPB4E' }),
+      mercadoLivre({ 40: 'https://meli.la/2ovSxTs', 100: 'https://meli.la/1yhQHHS', 200: 'https://meli.la/2KZfttp' }),
     ],
     note: 'Confira se o anúncio diz “Brasil” e se não é um código do Game Pass. Esse código é outro produto: vira tempo de assinatura, e não saldo.',
   },
@@ -49,7 +50,7 @@ export const card = giftCard({
     ['Compre só cartão do Brasil', 'O cartão em reais só entra em conta do Brasil. O de outro país dá erro, e o saldo não é convertido.'],
     ['Não mostre o código', 'Quem tem o código gasta o saldo. Não mande foto dele e não poste em rede social.'],
     ['Ninguém cobra com gift card', 'Dívida, frete, imposto ou prêmio que se paga com cartão-presente é golpe. A Microsoft diz que nunca cobra suporte assim.'],
-    ['Pense antes de pagar', 'Depois do pagamento, a Shopee não devolve o dinheiro, nem do cartão que você não usou. A Microsoft só devolve se a lei obrigar.'],
+    ['Pense antes de pagar', 'Depois do pagamento, a Shopee e o Mercado Livre não devolvem o dinheiro, nem do cartão que você não usou. A Microsoft só devolve se a lei obrigar.'],
     ['Guarde o comprovante', 'Se o código não funcionar em 24 horas, quem resolve é a loja que vendeu.'],
   ],
   questions: [
@@ -59,7 +60,7 @@ export const card = giftCard({
     ['Posso juntar o saldo com o cartão de crédito?', 'Sim. A loja usa o saldo primeiro e cobra o resto na outra forma de pagamento da conta.'],
     ['Serve para comprar na pré-venda?', 'Sim. Com saldo, o dinheiro sai na hora. Com cartão de crédito, a cobrança vem cerca de 10 dias antes do lançamento.'],
     ['Dá para pagar menos no cartão?', 'Às vezes. O desconto vem de cupom com poucas unidades. Em setembro de 2026, por exemplo, a Shopee teve 10% em cartões do Xbox.'],
-    ['Comprei o cartão errado. Dá para devolver?', 'Na Shopee, não. Na loja da Microsoft, só se a lei obrigar. A lei dá 7 dias para desistir de compra pela internet, mas não fala de código que já apareceu.'],
+    ['Comprei o cartão errado. Dá para devolver?', 'Na Shopee e no Mercado Livre, não. Na loja da Microsoft, só se a lei obrigar. A lei dá 7 dias para desistir de compra pela internet, mas não fala de código que já apareceu.'],
     ['Vou mudar de país. O que acontece com o saldo?', 'Gaste antes. Quem muda o país da conta Microsoft não leva o saldo junto.'],
     ['Funciona no Xbox 360?', 'A loja do Xbox 360 fechou em julho de 2024. O saldo vale para comprar no Xbox One, no Series X, no Series S, no PC e no site.'],
   ],
@@ -72,7 +73,7 @@ export const card = giftCard({
     ['Xbox: conversão do Game Pass', `${support}manage-subscriptions/xbox-game-pass-conversions`], ['Xbox: preços do Game Pass', 'https://www.xbox.com/pt-br/games/store/xbox-game-pass-ultimate/cfq7ttc0khs0'],
     ['Microsoft Rewards: prazo de 90 dias', 'https://rewards.bing.com/redeem/000409000023'], ['Microsoft: como evitar golpes', `${microsoft}support/protect-yourself-from-online-scams-and-attacks`],
     ['Xbox: fim da loja do Xbox 360', 'https://support.xbox.com/pt-BR/help/xbox-360/store/xbox-360-marketplace-update'],
-    ...shopeeSources,
+    ...shopeeSources, ...mercadoLivreSources,
     ['Seletronic: cupons de setembro de 2026', 'https://seletronic.com.br/cupons-shopee-gift-cards-ea-sports-fc-27-25-09-2026/'],
     ['Código de Defesa do Consumidor, artigo 49', 'https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm'],
   ],

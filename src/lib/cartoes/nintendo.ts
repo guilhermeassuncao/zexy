@@ -1,4 +1,4 @@
-import { giftCard, shopee, shopeeSources } from './tipos.ts';
+import { giftCard, mercadoLivre, mercadoLivreSources, shopee, shopeeSources } from './tipos.ts';
 
 const help = (id: number) => `https://pt-americas-support.nintendo.com/app/answers/detail/a_id/${id}`;
 
@@ -10,7 +10,7 @@ export const card = giftCard({
   },
   checkedOn: '2026-12-25',
   answer: 'Ele vira saldo em reais na eShop do Switch e do Switch 2. É o caminho para pagar com Pix, e o saldo não vence.',
-  price: ['Cartões de', 'R$ 30 a R$ 500', 'Você paga o valor do cartão, sem taxa'],
+  price: ['Cartões de', 'R$ 30 a R$ 500', 'O preço normal é o valor do cartão'],
   faces: [100, 50, 200, 300],
   facts: [['Vira', 'Saldo na eShop'], ['Funciona no', 'Switch e Switch 2'], ['Conta', 'Só do Brasil'], ['O saldo vence?', 'Não'], ['Máximo na conta', 'R$ 1.500']],
   spend: {
@@ -19,13 +19,14 @@ export const card = giftCard({
     note: 'Preços da Nintendo eShop Brasil. Confira o preço no console antes de pagar.', link: ['Ver todas as promoções da eShop', '/promocoes/eshop/'],
   },
   shops: {
-    text: 'Escolha o valor e compre direto. O preço é o mesmo nas duas lojas: o valor do cartão.',
+    text: 'Escolha o valor e a loja. O preço normal é o mesmo em todas: o valor do cartão.',
     list: [
       { name: 'Nintendo', url: 'https://store.nintendo.com.br/games', trust: 'Loja da própria Nintendo', official: true, values: [30, 50, 100, 200, 250, 300, 400, 500],
         links: Object.fromEntries([[30, 'nintendo-eshop-r30'], [50, '50-brazilian-ecash'], [100, 'nintendo-eshop-r-100'], [200, 'nintendo-eshop-r200'], [250, 'nintendo-eshop-r-250'], [300, 'nintendo-eshop-r300'], [400, 'nintendo-eshop-r400'], [500, 'nintendo-eshop-r500']]
           .map(([value, page]) => [value, `https://store.nintendo.com.br/${page}`])),
         pay: 'Pix ou boleto', code: 'No e-mail da Conta Nintendo', refund: 'Só se a lei obrigar' },
       shopee({ 50: 'https://s.shopee.com.br/9KkfQo9716', 100: 'https://s.shopee.com.br/9pgw1jKXnH', 150: 'https://s.shopee.com.br/AAJmQLRar3', 250: 'https://s.shopee.com.br/6q3KSdUC29', 300: 'https://s.shopee.com.br/2qXBg02XMv', 400: 'https://s.shopee.com.br/7Kzb2GuCph', 500: 'https://s.shopee.com.br/3LTSGvMDh2' }),
+      mercadoLivre({ 50: 'https://meli.la/1tH8LgB', 100: 'https://meli.la/2kxrdCu', 250: 'https://meli.la/1ANqcJN', 300: 'https://meli.la/1yTmRv2', 400: 'https://meli.la/1mRHhyB', 500: 'https://meli.la/1yVHoGH' }),
     ],
     note: 'O boleto leva de 2 a 3 dias para liberar o código. Se a promoção acaba logo, pague com Pix.',
   },
@@ -49,7 +50,7 @@ export const card = giftCard({
     ['Compre só cartão do Brasil', 'O cartão de outro país não entra na conta brasileira, e a Nintendo não troca nem devolve o dinheiro.'],
     ['Não mostre o código', 'Quem tem o código gasta o saldo. Não mande foto dele e não poste em rede social.'],
     ['Ninguém cobra com gift card', 'Dívida, frete, imposto ou prêmio que se paga com cartão-presente é golpe. A Nintendo também nunca pede a sua senha por telefone, e-mail ou mensagem.'],
-    ['Pense antes de pagar', 'Depois do pagamento, a Shopee não devolve o dinheiro, nem do cartão que você não usou. A Nintendo só devolve se a lei obrigar.'],
+    ['Pense antes de pagar', 'Depois do pagamento, a Shopee e o Mercado Livre não devolvem o dinheiro, nem do cartão que você não usou. A Nintendo só devolve se a lei obrigar.'],
     ['Guarde o comprovante', 'Se o código não funcionar, quem resolve é a loja que vendeu.'],
   ],
   questions: [
@@ -59,7 +60,7 @@ export const card = giftCard({
     ['Serve para pagar o Nintendo Switch Online?', 'Sim. O plano individual custa R$ 21,90 por 30 dias ou R$ 109,90 por ano. Um cartão de R$ 100 não cobre o ano inteiro. A renovação automática fica ligada: desligue até 48 horas antes se não quiser continuar.'],
     ['Serve para comprar na pré-venda?', 'Sim, mas a Nintendo só cobra na semana antes do lançamento. Se o saldo não bastar nesse dia, o pedido é cancelado.'],
     ['Dá para pagar menos no cartão?', 'Às vezes. O desconto vem de cupom com poucas unidades. Em setembro de 2026, por exemplo, a Shopee teve 12% em cartões da Nintendo.'],
-    ['Comprei o cartão errado. Dá para devolver?', 'Na Shopee, não. Na loja da Nintendo, só se a lei obrigar. A lei dá 7 dias para desistir de compra pela internet, mas não fala de código que já apareceu.'],
+    ['Comprei o cartão errado. Dá para devolver?', 'Na Shopee e no Mercado Livre, não. Na loja da Nintendo, só se a lei obrigar. A lei dá 7 dias para desistir de compra pela internet, mas não fala de código que já apareceu.'],
     ['Vou mudar de país. O que acontece com o saldo?', 'Gaste antes. A Nintendo não deixa trocar o país da conta enquanto houver saldo.'],
     ['O cartão ainda dá Pontos de Ouro?', 'Não, desde março de 2025. Alguns anúncios antigos ainda prometem.'],
   ],
@@ -71,7 +72,7 @@ export const card = giftCard({
     ['Nintendo: erro no site de resgate', 'https://en-americas-support.nintendo.com/app/answers/detail/a_id/17409'], ['Nintendo: Switch Online por 30 dias', 'https://ec.nintendo.com/BR/pt/membership'],
     ['Nintendo: planos do Switch Online', 'https://www.nintendo.com/pt-br/online/compare-memberships/'], ['Nintendo: renovação automática', 'https://ec.nintendo.com/BR/pt/support/subscription'], ['Nintendo: plano família', help(45871)],
     ['Nintendo: pré-venda cancelada', 'https://en-americas-support.nintendo.com/app/answers/detail/a_id/50286'], ['Nintendo: fim dos Pontos de Ouro', help(67663)], ['Nintendo: 3DS e Wii U', help(57919)],
-    ...shopeeSources,
+    ...shopeeSources, ...mercadoLivreSources,
     ['Seletronic: cupons de setembro de 2026', 'https://seletronic.com.br/cupons-shopee-gift-cards-ea-sports-fc-27-25-09-2026/'],
     ['Código de Defesa do Consumidor, artigo 49', 'https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm'],
   ],

@@ -1,4 +1,4 @@
-import { giftCard, shopee, shopeeSources } from './tipos.ts';
+import { giftCard, mercadoLivre, mercadoLivreSources, shopee, shopeeSources } from './tipos.ts';
 
 const support = 'https://www.playstation.com/pt-br/support/store/';
 
@@ -10,7 +10,7 @@ export const card = giftCard({
   },
   checkedOn: '2026-12-25',
   answer: 'Ele vira saldo em reais na PlayStation Store. Paga jogos digitais, expansões, moedas de jogo e o PS Plus, no PS5 e no PS4.',
-  price: ['Cartões de', 'R$ 60 a R$ 1.000', 'Você paga o valor do cartão, sem taxa'],
+  price: ['Cartões de', 'R$ 60 a R$ 1.000', 'O preço normal é o valor do cartão'],
   faces: [100, 60, 450, 150],
   facts: [['Vira', 'Saldo na PS Store'], ['Funciona no', 'PS5 e PS4'], ['Conta', 'Só do Brasil'], ['Compra jogo em disco?', 'Não'], ['Paga o PS Plus?', 'Sim']],
   spend: {
@@ -20,11 +20,12 @@ export const card = giftCard({
     note: 'Preços publicados em maio de 2026. A Sony só mostra o preço de hoje para quem entra na conta: confira antes.', link: ['Ver jogos de PS5 em caixa', '/consoles/ps5/'],
   },
   shops: {
-    text: 'Escolha o valor e compre direto. Você paga o valor do cartão, sem taxa.',
+    text: 'Escolha o valor e a loja. O preço normal é o mesmo nas duas: o valor do cartão.',
     list: [
       shopee({ 60: 'https://s.shopee.com.br/8fUydagRp1', 100: 'https://s.shopee.com.br/6fjuFv0urT', 150: 'https://s.shopee.com.br/7pvre45ge4', 300: 'https://s.shopee.com.br/4fypsepZVA', 360: 'https://s.shopee.com.br/20y4hl8f1F', 450: 'https://s.shopee.com.br/1gLEIjbxlK', 550: 'https://s.shopee.com.br/3g6IgpB2ve', 700: 'https://s.shopee.com.br/2VuLIgSkus', 1000: 'https://s.shopee.com.br/9V45dYAlk8' }),
+      mercadoLivre({ 100: 'https://meli.la/1ZM79ro', 150: 'https://meli.la/2EJzx3c', 300: 'https://meli.la/1HYvMtu', 360: 'https://meli.la/12vC6qa', 450: 'https://meli.la/2fAQbow' }),
     ],
-    note: 'A loja tem o selo Oficial da Shopee, mas a Shopee não está na lista de lojas que a Sony indica.',
+    note: 'A Shopee e o Mercado Livre não estão na lista de lojas que a Sony indica.',
   },
   sum: {
     title: 'Para sobrar menos',
@@ -58,8 +59,8 @@ export const card = giftCard({
     ['O saldo compra jogo para maiores de 18 anos?', 'Sim, mas a Sony pede antes uma prova de idade, uma única vez, na conta brasileira de adulto. Vale para jogos como GTA VI. Faça isso antes de comprar o cartão.'],
     ['A PlayStation Store aceita Pix?', 'Em novembro de 2026, sites de jogos mostraram o Pix aparecendo aos poucos, só no navegador. A ajuda da Sony ainda não fala nele. Se não aparecer para você, compre o cartão com Pix.'],
     ['Posso dar o cartão para uma criança?', 'Sim. O responsável usa o código na conta dele e depois libera um limite de gasto por mês para a criança. Esse limite começa em zero.'],
-    ['Dá para pagar menos no cartão?', 'Às vezes. O desconto vem de cupom com poucas unidades. Em setembro de 2026, por exemplo, a Shopee teve 7% em cartões da PlayStation.'],
-    ['Comprei o cartão errado. Dá para devolver?', 'A Shopee não aceita devolução de gift card. A Sony não devolve cartão comprado em outra loja nem o dinheiro que já virou saldo.'],
+    ['Dá para pagar menos no cartão?', 'Às vezes. O desconto vem de cupom com poucas unidades. Em setembro de 2026, por exemplo, a Shopee teve 7% em cartões da PlayStation. Em dezembro de 2025, o Mercado Livre teve o de R$ 300 por R$ 240.'],
+    ['Comprei o cartão errado. Dá para devolver?', 'A Shopee e o Mercado Livre não aceitam devolução de gift card. A Sony não devolve cartão comprado em outra loja nem o dinheiro que já virou saldo.'],
     ['Existe um saldo máximo?', 'Sim, mas a Sony não diz o valor em reais. Se o cartão passar do limite, ele só entra depois que você gastar uma parte do saldo.'],
     ['O saldo vence?', 'Não achamos prazo para o saldo nas regras da Sony. Quem encerra a conta perde o que sobrou.'],
   ],
@@ -71,7 +72,8 @@ export const card = giftCard({
     ['PlayStation: reembolso', `${support}ps-store-refund-request/`], ['Exame: preços do PS Plus em maio de 2026', 'https://exame.com/pop/playstation-plus-veja-quanto-os-planos-vao-custar-no-brasil-apos-aumentos-da-sony/'],
     ['PlayStation: planos do PS Plus', 'https://www.playstation.com/pt-br/ps-plus/'], ['PlayStation: prova de idade no Brasil', 'https://www.playstation.com/pt-br/support/account/age-verification-faq/'],
     ['Canaltech: Pix na PlayStation Store', 'https://canaltech.com.br/games/playstation-store-ganha-opcao-de-pagamento-via-pix/'],
-    ...shopeeSources,
+    ...shopeeSources, ...mercadoLivreSources,
+    ['Canaltech: cartão de R$ 300 por R$ 240', 'https://canaltech.com.br/games/gift-card-da-playstation-store-saindo-por-r240-no-mercado-livre-com-cupom/'],
     ['Seletronic: cupons de setembro de 2026', 'https://seletronic.com.br/cupons-shopee-gift-cards-ea-sports-fc-27-25-09-2026/'],
     ['Canaltech: golpes com gift card', 'https://canaltech.com.br/games/promocoes-e-gift-cards-como-economizar-no-playstation-sem-cair-em-golpe/'],
   ],

@@ -41,7 +41,7 @@
 .cesta { margin-top: 30px }
 .cesta h3 { margin-bottom: 14px; font-size: 21px }
 
-/* Onde comprar: um cartão por valor, com o botão que vai direto a ele, e as condições da loja embaixo. */
+/* Onde comprar: um cartão por valor, com um botão por loja, e as condições de cada loja embaixo. */
 #lojas { --cor: #ffd34a }
 .depois-do-resumo { margin-top: 44px }
 .valores { --cenario-cartao: var(--cenario); display: grid; grid-template-columns: repeat(var(--colunas, 4), minmax(0, 1fr)); gap: 20px }
@@ -55,25 +55,35 @@
   .valores[data-quantos="9"] { --colunas: 20 }
   .valores[data-quantos="9"] li { grid-column: span 4 }
   .valores[data-quantos="9"] li:nth-child(-n+4) { grid-column: span 5 }
+  /* A linha de baixo só tem lugar para o nome da loja: a de cima acompanha. */
+  .valores[data-quantos="9"] .verbo { display: none }
+}
+/* Com sete valores, a mesma coisa, só até perto de 1320px: dali para cima, o texto inteiro cabe nas duas. */
+@media (min-width: 1001px) and (max-width: 1320px) {
+  .valores[data-quantos="7"] .verbo { display: none }
 }
 .valores li { container-type: inline-size; display: flex; flex-direction: column; border: 1px solid var(--lime); border-radius: 11px; background: var(--panel); box-shadow: 0 4px #080511 }
-.valores .loja-arte { aspect-ratio: 1.75; border-radius: 10px 10px 0 0 }
+/* O cartão que só uma loja vende tem um botão a menos: o desenho cresce e cobre o lugar dele. */
+.valores .loja-arte { flex: 1 0 auto; aspect-ratio: 1.75; border-radius: 10px 10px 0 0 }
 .valores .gift { width: 66%; filter: drop-shadow(0 6px #1a053ca3) }
 .valores h3 { padding: 16px 18px 0; font: 400 30px/1 var(--arcade) }
-.valores .primary { margin: 14px 18px 18px; padding-inline: 12px; justify-content: center; white-space: nowrap }
-/* No cartão estreito, "Comprar na Shopee" só cabe em uma linha sem a seta. */
-@container (max-width: 250px) {
+.comprar { display: grid; gap: 10px; margin: 0 18px 18px; padding-top: 14px }
+.comprar a { gap: 8px; min-height: 48px; padding-inline: 10px; justify-content: center; white-space: nowrap }
+.comprar .icon { flex: none }
+/* No cartão estreito, o botão fica só com o nome da loja. */
+@container (max-width: 270px) {
   .valores h3 { padding: 12px 12px 0; font-size: 26px }
-  .valores .primary { margin: 10px 10px 12px; padding-inline: 6px }
-  .valores .primary .icon { display: none }
+  .comprar { gap: 8px; margin: 0 10px 12px; padding-top: 10px }
+  .verbo { display: none }
 }
 @container (max-width: 190px) {
   .valores h3 { font-size: 23px }
-  .valores .primary { font-size: 14px }
+  .comprar a { font-size: 14px }
 }
 @container (max-width: 160px) {
   .valores h3 { padding-inline: 8px; font-size: 20px }
-  .valores .primary { margin-inline: 6px; padding-inline: 2px; font-size: 13px }
+  .comprar { margin-inline: 6px }
+  .comprar a { gap: 5px; padding-inline: 2px; font-size: 13px }
 }
 @media (max-width: 1000px) {
   .valores { --colunas: 2 !important }
@@ -82,12 +92,14 @@
   .valores li:last-child:nth-child(odd) .loja-arte { aspect-ratio: 3.4 }
   .valores li:last-child:nth-child(odd) .gift { width: 38% }
 }
-.condicoes { display: grid; grid-template-columns: repeat(4, auto); margin-top: 20px; border: 1px solid var(--card-line); border-radius: 11px; background: var(--panel) }
+.condicoes { display: grid; grid-template-columns: .8fr 1.35fr 1.35fr 1.4fr .7fr; margin-top: 20px; border: 1px solid var(--card-line); border-radius: 11px; background: var(--panel) }
 .condicoes div { padding: 13px 20px }
 .condicoes div + div { border-left: 1px solid var(--rule) }
 .condicoes dt { font-size: 14px; color: var(--muted) }
 .condicoes dd { font-weight: 700; font-size: 16px; line-height: 1.35 }
-.condicoes + .lojas { margin-top: 28px }
+.condicoes + .condicoes { margin-top: 12px }
+.condicoes .qual-loja dd { color: var(--lime) }
+:is(.condicoes, .dica) + .lojas { margin-top: 28px }
 .escolhas { display: flex; flex-wrap: wrap; gap: 8px }
 .escolhas a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 15px; border: 1px solid #8a63bb; border-radius: 7px; background: #25123e; font-weight: 700; white-space: nowrap }
 .escolhas a:hover { background: #41245e; border-color: #d3b1ff }
@@ -186,6 +198,7 @@
   .valores li:not(:last-child:nth-child(odd)) .gift { width: 78% }
   .condicoes { grid-template-columns: 1fr 1fr }
   .condicoes div { padding: 11px 14px; border: 0 !important }
+  .condicoes .qual-loja { grid-column: 1/-1 }
   .condicoes dd { font-size: 15px }
   .pagina-cartao .lojas > li { flex-direction: column }
   .pagina-cartao .lojas > li .loja-arte { flex: none; aspect-ratio: 2.7; border-radius: 10px 10px 0 0 }

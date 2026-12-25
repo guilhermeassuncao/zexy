@@ -36,14 +36,15 @@ const checked = card.checkedOn.split('-').reverse().join('/');
 const soon = Date.now() + 30 * 3600_000;
 const pool = [...Map.groupBy((await getOffers()).filter(game => card.platforms.includes(game.platform) && game.category === 'game'
   && game.price >= 5 && Date.parse(game.endsAt) > soon), game => summaryKey(game.title)).values()].map(([first]) => first);
+const round = (value: number) => money.format(value).replace(',00', '');
 const choices = card.spend.plans ? card.spend.plans.map((plan, index) => {
   const value = card.spend.values[index];
-  return { value, plan, games: null, ends: null, name: `${plan.time} de PS Plus por ${money.format(plan.price)}`, text: `Cartão de ${money.format(value).replace(',00', '')}. Sobram ${money.format(value - plan.price)}` };
+  return { value, plan, games: null, ends: null, name: `${plan.time} de PS Plus por ${money.format(plan.price)}`, text: `Cartão de ${round(value)}. Sobram ${money.format(value - plan.price)}` };
 }) : card.spend.values.flatMap(value => {
   const games = basket(pool, value);
   if (!games) return [];
   const spent = games.reduce((sum, game) => sum + game.price, 0);
-  return [{ value, plan: null, games, ends: Math.min(...games.map(game => Date.parse(game.endsAt))), name: `${card.spend.unit ?? 'Cartão'} de ${money.format(value).replace(',00', '')}`,
+  return [{ value, plan: null, games, ends: Math.min(...games.map(game => Date.parse(game.endsAt))), name: `${card.spend.unit ?? 'Cartão'} de ${round(value)}`,
     text: `Quatro jogos por ${money.format(spent)}. Sobram ${money.format(value - spent)}` }];
 });
 const picks = card.sum.picks?.map(([name, price]) => ({ name, price, ends: null })) ?? pool.filter(game => game.price >= 20).slice(0, 4).map(game => ({ name: game.title, price: game.price, ends: Date.parse(game.endsAt) }));
@@ -52,9 +53,10 @@ const counted = card.shops.list.filter(shop => !shop.forFriend);
 const answers = bestShops(firstPrice, counted);
 const others = await Promise.all(giftCards.filter(other => other !== card).map(async other => ({ ...other, scenery: await smallScenery(other.slug) })));
 const range = (values: number[]) => [values[0], values.at(-1)!];
-// A loja que dá comissão abre a seção, com um botão por valor. As da própria marca vêm depois.
-const partner = card.shops.list.find(shop => shop.affiliate);
-const direct = card.shops.list.filter(shop => shop !== partner);
+// As lojas que dão comissão abrem a seção, com um botão por valor em cada uma. A da própria marca vem depois.
+const partners = card.shops.list.filter(shop => shop.affiliate);
+const direct = card.shops.list.filter(shop => !shop.affiliate);
+const values = [...new Set(partners.flatMap(shop => shop.values))].sort((a, b) => a - b);
 const terms = (shop: CardShop) => [['Pagamento', shop.pay], ['Entrega', shop.code], ['Devolução', shop.refund]].filter(([, text]) => text);
 const list = new Intl.ListFormat('pt-BR');
 ---
@@ -99,36 +101,38 @@ const list = new Intl.ListFormat('pt-BR');
     <div class="faixa vitrine-console depois-do-resumo"><section id="lojas" class="frame bloco">
       <h2><Icon name="star" size={36} /><span>Onde comprar</span></h2>
       <p class="chamada">{card.shops.text}</p>
-      {partner && <>
-        <ul class="valores" data-quantos={partner.values.length}>{partner.values.map(value => <li>
+      {partners.length > 0 && <>
+        <ul class="valores" data-quantos={values.length}>{values.map(value => <li>
           <div class="loja-arte" aria-hidden="true"><Cartao slug={card.slug} name={card.name} value={value} /></div>
-          <h3>Cartão de {money.format(value).replace(',00', '')}</h3>
-          <a class="primary" href={partner.links?.[value] ?? partner.url} target="_blank" rel="sponsored noopener" aria-label={`Comprar na ${partner.name} o cartão de ${money.format(value).replace(',00', '')}`}>Comprar na {partner.name} <Icon name="link" size={17} /></a>
+          <h3>Cartão de {round(value)}</h3>
+          <div class="comprar">{partners.filter(shop => shop.links![value]).map((shop, index) => <a class={index ? 'botao' : 'primary'} href={shop.links![value]} target="_blank" rel="sponsored noopener" aria-label={`Comprar n${shop.article ?? 'a'} ${shop.name} o cartão de ${round(value)}`}><span><span class="verbo">Comprar n{shop.article ?? 'a'} </span>{shop.name}</span><Icon name="link" size={17} /></a>)}</div>
         </li>)}</ul>
-        <p class="aviso">Os links da {partner.name} são de afiliado: o Zexy pode receber uma comissão se você comprar por eles, e você não paga mais por isso.</p>
-        <dl class="condicoes">
-          <div><dt>Quem vende</dt><dd>{partner.trust}</dd></div>
-          {terms(partner).map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
-        </dl>
+        <p class="aviso">Os links {list.format(partners.map(shop => `d${shop.article ?? 'a'} ${shop.name}`))} são de afiliado: o Zexy pode receber uma comissão se você comprar por eles, e você não paga mais por isso.</p>
+        {partners.map(shop => <dl class="condicoes">
+          <div class="qual-loja"><dt>Loja</dt><dd>{shop.name}</dd></div>
+          <div><dt>Quem vende</dt><dd>{shop.trust}</dd></div>
+          {terms(shop).map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
+        </dl>)}
+        {partners.map(shop => shop.watch && <p class="dica"><Icon name="search" /><span>{shop.watch}</span></p>)}
       </>}
       {direct.length > 0 && <ul class="lojas" data-quantas={direct.length}>
         {direct.map(shop => <li class:list={{ oficial: shop.official }}>
           <div class="loja-arte" aria-hidden="true">{shop.forFriend ? <><img src={bag.src} alt="" width={bag.width} height={bag.height} loading="lazy" /><Cartao slug={card.slug} name={card.name} value={shop.values.at(-1)!} /></>
             : range(shop.values).reverse().map(value => <Cartao slug={card.slug} name={card.name} value={value} />)}</div>
           <div class="loja-texto">
-            <h3>{partner && 'Direto na '}{shop.name}</h3>
+            <h3>{partners.length > 0 && 'Direto na '}{shop.name}</h3>
             <p class="confianca"><Icon name="star" size={15} />{shop.trust}</p>
             <dl>
-              <div><dt>Valores</dt><dd>{shop.links ? <span class="escolhas">{shop.values.map(value => <a href={shop.links![value]} target="_blank" rel="noopener noreferrer" aria-label={`Comprar na ${shop.name} o cartão de ${money.format(value).replace(',00', '')}`}>{money.format(value).replace(',00', '')}</a>)}</span>
+              <div><dt>Valores</dt><dd>{shop.links ? <span class="escolhas">{shop.values.map(value => <a href={shop.links![value]} target="_blank" rel="noopener noreferrer" aria-label={`Comprar na ${shop.name} o cartão de ${round(value)}`}>{round(value)}</a>)}</span>
                 : <>R$&nbsp;{list.format(shop.values.map(value => value.toLocaleString('pt-BR')))}</>}</dd></div>
               {terms(shop).map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}
             </dl>
-            {!shop.links && <a class:list={partner ? 'botao' : 'primary'} href={shop.url} target="_blank" rel="noopener noreferrer">{shop.button ?? `Ver na ${shop.name}`} <Icon name="link" size={17} /></a>}
+            {!shop.links && <a class:list={partners.length ? 'botao' : 'primary'} href={shop.url} target="_blank" rel="noopener noreferrer">{shop.button ?? `Ver na ${shop.name}`} <Icon name="link" size={17} /></a>}
           </div>
         </li>)}
       </ul>}
       <p class="dica"><Icon name="search" /><span>{card.shops.note}</span></p>
-      <p class="aviso">Valores e regras vistos em {checked}. O estoque muda: confira na loja. O Zexy não vende cartão.</p>
+      <p class="aviso">Informações de {checked}. O preço e o estoque mudam: confira na loja. O Zexy não vende cartão.</p>
     </section></div>
 
     {choices.length > 0 && <section id="compras" class="frame bloco">
@@ -207,7 +211,7 @@ const list = new Intl.ListFormat('pt-BR');
       <div class="perguntas">{card.questions.map(([question, answer]) => <details><summary>{question}<Icon name="chevron" size={16} /></summary><p>{answer}</p></details>)}</div>
       <details class="fontes">
         <summary>De onde vieram as informações<Icon name="chevron" size={16} /></summary>
-        <p>Tudo foi conferido em {checked}. O Zexy Games é independente e não é {of} {card.short}. Os desenhos são nossos e não copiam o cartão de verdade.</p>
+        <p>{card.shops.list.some(shop => shop.watch) ? `Conferido em ${checked}. No Mercado Livre, não vimos o preço de cada anúncio.` : `Tudo foi conferido em ${checked}.`} O Zexy Games é independente e não é {of} {card.short}. Os desenhos são nossos e não copiam o cartão de verdade.</p>
         <ul>{card.sources.map(([name, url]) => <li><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></li>)}</ul>
       </details>
     </section>

@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { giftCards } from '../src/lib/cartoes/index.ts';
-import { shopeeLink } from '../src/lib/shopee.js';
 import { basket, bestShops, cardsFor, cardsText, highestPrice } from '../src/lib/troco.js';
 
+// O link de afiliado de cada loja: um endereço comum não dá comissão.
+const affiliateLink = { Shopee: link => /^https:\/\/s\.shopee\.com\.br\/\w+$/.test(link), 'Mercado Livre': link => /^https:\/\/meli\.la\/\w{7}$/.test(link) };
 const texts = value => typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(texts) : [];
 
 for (const card of giftCards) {
@@ -24,9 +25,9 @@ for (const card of giftCards) {
     for (const { name, url, values, links, official, affiliate } of card.shops.list) {
       assert.ok(official || affiliate, `${name}: só entra a loja da própria marca ou a que dá comissão ao Zexy`);
       if (links) assert.deepEqual(Object.keys(links).map(Number), values, `${name}: um link por valor`);
-      if (affiliate) for (const link of [url, ...Object.values(links)]) assert.ok(shopeeLink(link), `${link} não é um link de afiliado da Shopee`);
-      if (affiliate) assert.equal(new Set([url, ...Object.values(links)]).size, values.length + 1, `${name}: cada valor abre o seu anúncio, e não a loja`);
-      assert.ok(url.startsWith('https://'), name);
+      if (affiliate) for (const link of Object.values(links)) assert.ok(affiliateLink[name](link), `${link} não é um link de afiliado: ${name}`);
+      else assert.ok(url.startsWith('https://'), name);
+      if (affiliate) assert.equal(new Set(Object.values(links)).size, values.length, `${name}: cada valor abre o seu anúncio`);
       assert.deepEqual(values, [...new Set(values)].sort((a, b) => a - b), `${name}: do menor para o maior, sem repetir`);
       for (const value of values) assert.equal(value % 5, 0, `${name}: a conta anda de R$ 5 em R$ 5`);
     }
@@ -66,4 +67,12 @@ test('os jogos da cesta cabem no cartão, e a lista curta demais não vira cesta
   assert.ok(picks.reduce((sum, { price }) => sum + price, 0) <= 50);
   assert.equal(basket(games.slice(0, 3), 200), null);
   assert.equal(basket(games, 20), null);
+});
+
+test('nenhum link de afiliado e nenhum valor se repetem', () => {
+  const links = giftCards.flatMap(card => card.shops.list.filter(shop => shop.affiliate).flatMap(shop => Object.values(shop.links)));
+  assert.deepEqual(links.filter((link, index) => links.indexOf(link) !== index), []);
+  // No objeto, o valor escrito duas vezes some sem erro: por isso a conta sai do texto do arquivo.
+  const written = giftCards.flatMap(({ slug }) => readFileSync(`src/lib/cartoes/${slug}.ts`, 'utf8').match(/https:\/\/(?:meli\.la|s\.shopee\.com\.br)\/\w+/g) ?? []);
+  assert.equal(written.length, links.length, 'há um valor repetido na mesma loja');
 });
