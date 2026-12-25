@@ -6,6 +6,7 @@ import '../../styles/tabela.css';
 import scenery from '../../assets/acessorios/cenario-assinaturas.webp';
 import Assinaturas from '../../components/assinaturas/Assinaturas.astro';
 import Extras from '../../components/assinaturas/Extras.astro';
+import JogosDoMes from '../../components/assinaturas/JogosDoMes.astro';
 import Plano from '../../components/assinaturas/Plano.astro';
 import Icon from '../../components/Icon.astro';
 import Icones from '../../components/Icones.astro';
@@ -15,6 +16,7 @@ import Seo from '../../components/Seo.astro';
 import Topo from '../../components/Topo.astro';
 import { subsCheckedOn, subscriptions } from '../../lib/assinaturas';
 import { pass, subArt } from '../../lib/assinaturas/artes';
+import { monthly } from '../../lib/assinaturas/jogos-do-mes';
 import type { Subscription } from '../../lib/assinaturas/tipos';
 import { giftCards } from '../../lib/cartoes';
 import { summaryKey } from '../../lib/detalhes.js';
@@ -30,6 +32,13 @@ const path = `/assinaturas/${sub.slug}/`;
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const shops = giftCards.find(({ slug }) => slug === sub.card)!.shops.list.filter(shop => shop.affiliate);
 const art = subArt[sub.slug];
+// Muita gente procura "jogos da PS Plus de dezembro": o título e a descrição do Google acompanham o mês sozinhos.
+const list = new Intl.ListFormat('pt-BR').format((monthly?.games ?? []).map(game => game.title));
+const seo = sub.slug === 'ps-plus' && monthly ? {
+  title: `Jogos da PS Plus de ${monthly.name} de ${monthly.year} e preços | Zexy Games`,
+  description: [`Os jogos da PS Plus de ${monthly.name} são ${list}.`, 'Veja até quando resgatar e quanto custa cada plano.', 'Preço do Essential, do Extra e do Deluxe.']
+    .reduce((text, part) => text.length + part.length < 160 ? `${text} ${part}`.trim() : text, '') || sub.seo.description,
+} : sub.seo;
 const checked = subsCheckedOn.split('-').reverse().join('/');
 // Só o Game Pass diz, jogo a jogo, o que já vem nele: os outros não estão na coleta.
 const games = sub.slug === 'game-pass' ? [...Map.groupBy((await getOffers()).filter(game => game.plans.includes('Game Pass Ultimate') && game.category === 'game'), game => summaryKey(game.title)).values()]
@@ -42,7 +51,7 @@ const games = sub.slug === 'game-pass' ? [...Map.groupBy((await getOffers()).fil
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#100b1d" />
-  <Seo path={path} image="/midia/assinaturas.jpg" imageAlt="Desenho em pixel art de credenciais de acesso e um controle" title={sub.seo.title} description={sub.seo.description} schema={breadcrumbSchema([['Assinaturas', '/assinaturas/'], [sub.name, path]])} />
+  <Seo path={path} image="/midia/assinaturas.jpg" imageAlt="Desenho em pixel art de credenciais de acesso e um controle" title={seo.title} description={seo.description} schema={breadcrumbSchema([['Assinaturas', '/assinaturas/'], [sub.name, path]])} />
   <Icones />
   <link rel="preload" as="image" href={scenery.src} />
   <link rel="stylesheet" href={`../../${versioned('portal.css')}`} is:inline />
@@ -71,6 +80,8 @@ const games = sub.slug === 'game-pass' ? [...Map.groupBy((await getOffers()).fil
     </section>
     <dl class="frame resumo">{sub.facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
 
+    {sub.slug === 'ps-plus' && <JogosDoMes price={sub.from[0]} />}
+
     <section id="planos" class="frame bloco" style="--cor: var(--lime)">
       <h2><Icon name="bag" size={36} /><span>Quanto custa cada plano</span></h2>
       <p class="chamada">{sub.plans.text}</p>
@@ -81,7 +92,7 @@ const games = sub.slug === 'game-pass' ? [...Map.groupBy((await getOffers()).fil
 
     <div class="faixa"><section id="tabela" class="frame bloco" style="--cor: #ffd34a">
       <h2><Icon name="chart" size={36} /><span>O que muda entre eles</span></h2>
-      <div class="rolagem funciona" tabindex="0" role="region" aria-label={`Tabela dos planos: ${sub.name}`}><table>
+      <div class="rolagem funciona" style={`--colunas:${sub.table.columns.length}`} tabindex="0" role="region" aria-label={`Tabela dos planos: ${sub.name}`}><table>
         <thead><tr><td></td>{sub.table.columns.map(name => <th scope="col">{name}</th>)}</tr></thead>
         <tbody>{sub.table.rows.map(([name, ...values]) => <tr><th scope="row">{name}</th>{values.map(value => <td class={value === 'Não' ? 'nao' : value === 'Sim' ? 'sim' : 'texto'}><span>{value}</span></td>)}</tr>)}</tbody>
       </table></div>
@@ -99,7 +110,7 @@ const games = sub.slug === 'game-pass' ? [...Map.groupBy((await getOffers()).fil
       <h2><Icon name="pad" size={36} /><span>Antes de comprar, veja se já vem</span></h2>
       <p class="chamada">Estes jogos estão em promoção no Xbox hoje e já fazem parte do Game Pass. Assinando, você não precisa comprar.</p>
       <ListaPromocoes games={games} />
-      <p class="aviso mais-caixas"><a href="/promocoes/xbox/">Todas as promoções de Xbox</a></p>
+      <p class="aviso mais-caixas"><a href="/?assinatura=Game+Pass+Ultimate#ofertas">Ver as ofertas de quem assina</a><a href="/promocoes/xbox/">Todas as promoções de Xbox</a></p>
     </section></div>}
 
     {sub.library && <div class="faixa"><section id="jogos" class="frame bloco" style="--cor: #70dffd">

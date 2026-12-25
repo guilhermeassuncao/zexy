@@ -1,0 +1,121 @@
+---
+import base from '../../assets/assinaturas/presente-base.webp';
+import lid from '../../assets/assinaturas/presente-tampa.webp';
+import { announced, earlier, monthly } from '../../lib/assinaturas/jogos-do-mes';
+import Icon from '../Icon.astro';
+
+// Os jogos que o PS Plus libera por mês, em geral três. Cada um sai de um presente, e o placar conta e soma (src/scripts/jogos-do-mes.js).
+interface Props { /** Quanto custa um mês do plano mais barato. */ price: number }
+const { price } = Astro.props;
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const date = (day: string) => new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(day)).replace(/^1 /, '1º ');
+const games = monthly?.games ?? [];
+const words = ['', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis'];
+/** Sem o preço de um dos jogos, a soma seria falsa. */
+const total = games.every(game => game.price) ? games.reduce((sum, game) => sum + game.price!, 0) : 0;
+const stores = [...new Set(games.filter(game => game.price).map(game => game.store))];
+const others = [...(announced ? [{ ...announced, title: `Em ${announced.name} vêm, a partir de ${date(announced.from)}` }] : []),
+  ...earlier.map(month => ({ ...month, title: `Em ${month.name} foram` }))];
+---
+{monthly && <div class="faixa"><section id="jogos-do-mes" class="frame bloco" style="--cor: var(--lime)">
+  <h2><Icon name="star" size={36} /><span>Os {games.length} jogos do PS Plus em {monthly.name}</span></h2>
+  <p class="chamada">Todo mês, quem assina qualquer plano ganha jogos sem pagar a mais. O normal são 3, e às vezes vêm mais.</p>
+  <div class="mes" data-precos={JSON.stringify(games.map(game => game.price ?? 0))}>
+    <ol class="presentes" style={`--colunas: ${games.length === 4 || games.length === 2 ? games.length : 3}`}>{games.map((game, index) => <li>
+      <div class="sai">
+        {game.cover ? <img class="capa-jogo" src={game.cover} alt="" width="384" height="216" loading="lazy" decoding="async" /> : <span class="capa-jogo"><Icon name="pad" size={56} /></span>}
+        <span class="presente" aria-hidden="true"><img src={base.src} alt="" width={base.width} height={base.height} loading="lazy" /><img class="tampa" src={lid.src} alt="" width={lid.width} height={lid.height} loading="lazy" /></span>
+        <b class="numero" aria-hidden="true">{index + 1}</b>
+      </div>
+      <div class="diz">
+        <h3>{game.slug ? <a href={`/jogos/${game.slug}/`}>{game.title}</a> : game.title}</h3>
+        <p>{game.runs}</p>
+        <p class="valor">{game.price && <small>Custa <s>{money.format(game.price)}</s></small>} <strong>Vem no PS Plus</strong></p>
+      </div>
+    </li>)}</ol>
+    <div class="placar">
+      <p class="ganhou"><b data-conta>{games.length}</b> <span>jogos em {monthly.name}</span></p>
+      {total > 0 && <p><span>Comprar os {words[games.length] ?? games.length} separados</span><strong data-soma>{money.format(total)}</strong></p>}
+      <p><span>Um mês de PS Plus Essential</span><strong class="menor">{money.format(price)}</strong></p>
+      <button class="rever so-com-roteiro" type="button"><Icon name="play" size={14} /> Ver de novo</button>
+    </div>
+  </div>
+  <div class="regras">
+    <ul>
+      {Date.now() < monthly.ends && <li data-some={monthly.ends}><Icon name="clock" size={22} /><span><b>Resgate até {date(monthly.until)}.</b> Depois entram outros jogos.</span></li>}
+      <li><Icon name="check" size={22} /><span><b>Toque em “Adicionar à biblioteca”.</b> Não precisa baixar na hora.</span></li>
+      <li><Icon name="pad" size={22} /><span><b>Os jogos abrem enquanto você assina.</b> Parou de pagar, eles travam. Voltou, eles voltam.</span></li>
+    </ul>
+    <div class="antes">{others.map(({ title, games }) => <div>
+      <h3>{title}</h3>
+      <ul>{games.map(({ cover, title }) => <li>{cover ? <img src={cover} alt="" width="384" height="216" loading="lazy" decoding="async" /> : <i><Icon name="pad" size={30} /></i>}<span>{title}</span></li>)}</ul>
+    </div>)}</div>
+  </div>
+  <p class="aviso">A lista vem do <a href={monthly.source} target="_blank" rel="noopener noreferrer">anúncio oficial da PlayStation</a>. {stores.length > 0 && <>O valor de cada jogo é o preço cheio dele {new Intl.ListFormat('pt-BR', { type: 'disjunction' }).format(stores)}. Em promoção, ele custa menos.</>}</p>
+</section></div>}
+<script>
+  import '../../scripts/jogos-do-mes.js';
+</script>
+<style>
+  .mes { padding: 22px; border: 1px solid #6d4c98; border-radius: 13px; background: linear-gradient(#22133b, #170d29); box-shadow: 0 5px #080511; }
+  .presentes { display: grid; grid-template-columns: repeat(var(--colunas), minmax(0, 1fr)); gap: 20px; }
+  .presentes li { display: flex; flex-direction: column; }
+  .sai { position: relative; aspect-ratio: 16/9; border-radius: 10px; background: radial-gradient(#51308a, #2a1650 62%, #20103d); }
+  .capa-jogo { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; height: 100%; border: 2px solid var(--lime); border-radius: 10px; background: #291943; object-fit: cover; }
+  /* Sem movimento, a página mostra os jogos já fora dos presentes. */
+  .presente { display: none; position: absolute; inset: -4% 0 1%; margin: auto; height: 100%; aspect-ratio: 1; }
+  .presente img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .numero { position: absolute; left: -9px; top: -11px; display: grid; place-items: center; width: 46px; height: 46px; border: 3px solid #100b1d; border-radius: 9px; background: var(--lime); color: #17230a; font: 400 34px/1 var(--arcade); }
+  .diz { flex: 1; display: flex; flex-direction: column; padding: 14px 2px 0; }
+  .diz h3 { font-size: 18px; line-height: 1.25; }
+  .diz h3 a:hover { color: #e3caff; }
+  .diz p { margin-top: 5px; color: var(--muted); font-size: 14px; }
+  .diz .valor { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; margin-top: auto; padding-top: 10px; }
+  .valor small { font-size: 14px; }
+  .valor strong { color: var(--lime); font: 400 25px/1.1 var(--arcade); }
+  .placar { display: flex; align-items: center; gap: 14px 38px; margin-top: 20px; padding-top: 18px; border-top: 1px dashed #6d4c98; }
+  .placar p { display: flex; flex-direction: column; gap: 3px; }
+  .placar span { color: #d3c7e4; font-size: 14px; }
+  .placar strong { font-size: 24px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .placar .menor { color: var(--lime); }
+  .placar .ganhou { flex-direction: row; align-items: center; gap: 12px; }
+  .ganhou b { min-width: 1ch; color: var(--lime); font: 400 62px/.8 var(--arcade); }
+  .ganhou span { color: white; font: 400 28px/1 var(--arcade); }
+  .placar .rever { margin-left: auto; }
+  .regras { display: grid; gap: 28px; margin-top: 26px; }
+  .regras > ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px 28px; }
+  .regras > ul li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; font-size: 16px; line-height: 1.45; }
+  .regras > ul li[hidden] { display: none; }
+  .regras > ul .icon { margin-top: 1px; color: #ffd34a; }
+  .antes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 36px; }
+  .antes h3 { margin-bottom: 9px; color: #d3c7e4; font-size: 15px; }
+  .antes ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .antes :is(img, i) { display: grid; place-items: center; width: 100%; height: auto; aspect-ratio: 16/9; border: 1px solid var(--card-line); border-radius: 7px; background: #291943; object-fit: cover; }
+  .antes span { display: block; margin-top: 5px; color: var(--muted); font-size: 13px; line-height: 1.3; }
+  .aviso a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.com-roteiro) .presente { display: block; }
+    :global(.com-roteiro) .mes:not(.pronto) :is(.capa-jogo, .numero, .diz) { opacity: 0; }
+    .mes.quieto .presente { display: none !important; }
+  }
+  @media (max-width: 900px) {
+    .antes { grid-template-columns: minmax(0, 1fr); }
+    .placar { flex-wrap: wrap; }
+  }
+  @media (max-width: 760px) {
+    .mes { padding: 18px 14px 16px; }
+    .presentes { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .presentes li { display: grid; grid-template-columns: 44% minmax(0, 1fr); gap: 13px; }
+    .sai { align-self: start; }
+    .diz { padding: 0; }
+    .diz h3 { font-size: 16px; }
+    .diz .valor { flex-flow: column; align-items: flex-start; padding-top: 6px; }
+    .valor strong { font-size: 22px; }
+    .numero { width: 36px; height: 36px; font-size: 27px; }
+    .placar { display: grid; gap: 12px; }
+    .placar p:not(.ganhou) { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 14px; }
+    .placar strong { font-size: 20px; white-space: nowrap; }
+    .placar .rever { margin-left: 0; }
+    .antes ul { gap: 9px; }
+  }
+</style>

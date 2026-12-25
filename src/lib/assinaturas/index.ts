@@ -54,7 +54,7 @@ const list: Subscription[] = [
       ['Preciso do Game Pass para jogar online?', 'No Xbox, só em jogo pago: o Essential já resolve. Jogo gratuito, como Fortnite, Roblox e EA Sports FC 27 Lite, não pede assinatura. No PC, também não precisa.'],
       ['Existe plano anual?', 'A loja brasileira só mostra a cobrança por mês nos quatro planos.'],
       ['Perco os jogos se cancelar?', 'Perde o acesso, mas o progresso continua salvo. Se assinar de novo ou comprar o jogo, você continua de onde parou.'],
-      ['Dá para pagar com Pix?', 'Compre um gift card do Xbox com Pix e resgate na sua conta. O saldo paga a assinatura.'],
+      ['Dá para pagar com Pix?', 'Compre um gift card do Xbox com Pix e resgate na sua conta. O saldo paga a assinatura, mas a loja pode pedir uma forma de pagamento cadastrada.'],
       ['Tem reembolso?', 'Sim. A Microsoft aceita o pedido em até 30 dias depois da primeira compra.'],
     ],
     links: [['Gift card Xbox', '/gift-cards/xbox/'], ['Promoções de Xbox', '/promocoes/xbox/'], ['Vale a pena comprar o Series S?', '/consoles/xbox-series-s/']],
@@ -66,7 +66,7 @@ const list: Subscription[] = [
     ],
   },
   {
-    slug: 'ps-plus', name: 'PS Plus', card: 'playstation', heading: ['Vale assinar o', 'PS Plus?'], summary: 'Online e jogos todo mês no PS5 e no PS4.',
+    slug: 'ps-plus', name: 'PS Plus', card: 'playstation', heading: ['Vale assinar o', 'PS Plus?'], summary: 'Online e 3 jogos por mês no PS5 e no PS4.',
     seo: {
       title: 'PS Plus: preço do Essential, Extra e Deluxe | Zexy Games',
       description: 'Quanto custa o PS Plus em 2026, o que muda do Essential para o Extra e o Deluxe, quanto o plano anual economiza e qual gift card paga cada um.',
@@ -78,18 +78,18 @@ const list: Subscription[] = [
       text: 'O preço grande é o de um ano, que é o que compensa. O Essential por mês, durante um ano, custaria R$ 598,80.',
       list: [
         { name: 'Essential', tag: 'Para a maioria', who: 'Para quem quer jogar online e ganhar jogos todo mês.', price: 359.9, per: 'por 12 meses', other: [['1 mês', 49.9], ['3 meses', 129.9]], pays: '12 meses',
-          has: ['Partidas online', 'Jogos novos todo mês', 'Jogo salvo na nuvem', 'Descontos na loja'] },
+          has: ['Partidas online', '3 jogos por mês, às vezes mais', 'Jogo salvo na nuvem', 'Descontos na loja'] },
         { name: 'Extra', who: 'Para quem quer uma biblioteca grande para escolher.', price: 592.9, per: 'por 12 meses', other: [['1 mês', 74.9], ['3 meses', 209.9]], pays: '12 meses',
           has: ['Tudo do Essential', 'Catálogo com centenas de jogos', 'Ubisoft+ Classics'] },
         { name: 'Deluxe', who: 'Para quem gosta de clássicos e de testar antes de comprar.', price: 691.9, per: 'por 12 meses', other: [['1 mês', 86.9], ['3 meses', 249.9]], pays: '12 meses',
           has: ['Tudo do Extra', 'Clássicos dos PlayStation antigos', 'Teste de jogos por algumas horas'] },
       ],
-      note: 'A assinatura renova sozinha. Se o saldo não der, a Sony cobra na forma de pagamento da conta. Se não quiser, desligue a renovação antes.',
+      note: 'Mesmo com saldo, a loja pode pedir uma forma de pagamento cadastrada. A assinatura renova sozinha: se o saldo não der, a Sony cobra nessa forma de pagamento. Se não quiser, desligue a renovação antes.',
     },
     table: {
       columns: ['Essential', 'Extra', 'Deluxe'],
       rows: [
-        ['Jogar online', yes, yes, yes], ['Jogos novos todo mês', yes, yes, yes], ['Jogo salvo na nuvem', yes, yes, yes],
+        ['Jogar online', yes, yes, yes], ['Jogos do mês', yes, yes, yes], ['Jogo salvo na nuvem', yes, yes, yes],
         ['Catálogo de jogos', no, 'Centenas', 'Centenas'], ['Ubisoft+ Classics', no, yes, yes], ['Clássicos antigos', no, no, yes], ['Testes de jogos', no, no, yes],
         ['12 meses, por mês', 'R$ 29,99', 'R$ 49,41', 'R$ 57,66'], ['Economia no plano de 12 meses', 'R$ 238,90', 'R$ 305,90', 'R$ 350,90'],
       ],
@@ -97,7 +97,6 @@ const list: Subscription[] = [
     library: {
       title: 'O que tem para jogar', text: 'Alguns exemplos de dezembro de 2026. A lista muda todo mês.',
       list: [
-        ['Todos os planos', 'Tony Hawk’s Pro Skater 3 + 4, Dragon Ball Xenoverse 2 e Amnesia: The Bunker. Resgate até 4 de janeiro de 2027.'],
         ['Extra e Deluxe', 'Astro Bot, God of War Ragnarök, Cyberpunk 2077, Hogwarts Legacy e Mass Effect Legendary Edition.'],
         ['Só no Deluxe', 'Clássicos dos PlayStation antigos e algumas horas de teste em jogos novos.'],
       ],
@@ -185,7 +184,7 @@ const list: Subscription[] = [
     yes: ['Você joga Mario Kart, Splatoon ou Smash Bros. contra outras pessoas pela internet.', 'Tem mais de um Switch em casa. No plano família, dois já pagam a diferença.', 'Você quer o jogo salvo na nuvem, para o caso de perder o console.', 'Você usa o GameChat no Switch 2. Desde março de 2026, ele pede assinatura.'],
     no: ['Você só joga sozinho ou com gente no mesmo sofá.', 'Você só joga Fortnite, que não pede assinatura.', 'Você quer jogos novos. Aqui vêm clássicos, e não lançamentos.', 'Você assinaria o Pacote só por uma expansão ou pela melhoria dos Zelda. Comprado sozinho, sai mais barato.'],
     care: [
-      ['O teste grátis vira cobrança', 'Depois dos 7 dias, a Nintendo cobra R$ 21,90 a cada 30 dias. Desligue a renovação se não quiser continuar.'],
+      ['O teste grátis vira cobrança', 'Quem tem 18 anos ou mais precisa cadastrar um cartão de crédito. Depois dos 7 dias, a Nintendo cobra R$ 21,90 a cada 30 dias. Se não quiser continuar, desligue a renovação.'],
       ['Nem todo jogo salva na nuvem', 'Alguns jogos não deixam. A página de cada jogo na eShop diz se ele aceita.'],
       ['Os extras param com o Pacote', 'As expansões e a melhoria dos Zelda só funcionam com a assinatura ativa. E o jogo principal é vendido à parte.'],
     ],
