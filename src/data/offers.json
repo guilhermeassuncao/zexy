@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-25",
-  "checkedAt": 1798197018498,
+  "checkedAt": 1798224039877,
   "games": [
     {
       "id": "70010000105851",
@@ -64537,7 +64537,8 @@
       "publisher": "Sabec",
       "genres": [
         "Aplicativo",
-        "Educativo"
+        "Educativo",
+        "Esporte"
       ],
       "category": "bundle"
     },
@@ -78632,6 +78633,20 @@
       "category": "bundle"
     },
     {
+      "id": "70070000042602",
+      "title": "Hole io: Complete Edition",
+      "platform": "Switch",
+      "price": 23.99,
+      "regularPrice": 90,
+      "startsAt": "2026-12-25T09:00:00Z",
+      "endsAt": "2027-02-23T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/hole-io-complete-edition-70070000042602-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000042602/1f00f56d7ffd68f46860af648fef5a2785c5baaa8f6f732261c6c5a2f81bda6f",
+      "publisher": "QubicGames",
+      "genres": [],
+      "category": "bundle"
+    },
+    {
       "id": "70070000042196",
       "title": "Life Bubble: Winter Edition",
       "platform": "Switch",
@@ -88750,6 +88765,20 @@
         "Aventura"
       ],
       "category": "game"
+    },
+    {
+      "id": "70070000042197",
+      "title": "Cynthia: Hidden in the Moonshadow - Winterfest Edition",
+      "platform": "Switch",
+      "price": 29.99,
+      "regularPrice": 59.99,
+      "startsAt": "2026-12-25T09:00:00Z",
+      "endsAt": "2027-01-15T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/cynthia-hidden-in-the-moonshadow-winterfest-edition-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000042197/5d4efd5026e496f22848ce32b049989881289bea75cd98f0ec6ec02bd45d0d49",
+      "publisher": "Catthia Games",
+      "genres": [],
+      "category": "bundle"
     },
     {
       "id": "70070000042669",
