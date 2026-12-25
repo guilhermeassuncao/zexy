@@ -117,7 +117,8 @@ const steps = [
   const summary = find('#account-followed-summary');
   const grid = find('#followed-grid');
   const more = find('#followed-more');
-  const suggested = [...document.querySelectorAll<HTMLElement>('#account-suggestions .card')];
+  const suggestions = find('#account-suggestions');
+  const suggested = [...suggestions.querySelectorAll<HTMLElement>('.card')];
   const template = find<HTMLTemplateElement>('#offer-card');
   const toast = find('.toast');
   const release = page.dataset.release!;
@@ -183,16 +184,16 @@ const steps = [
   }
 
   function render() {
+    markSuggestions();
     const title = (slug: string) => games.get(slug)?.title ?? titleFrom(slug);
     const order = [...followed].sort((a, b) => Number(live(games.get(b))) - Number(live(games.get(a))) || title(a).localeCompare(title(b), 'pt-BR'));
     const onSale = order.filter(slug => live(games.get(slug))).length;
-    summary.textContent = !order.length ? 'Você ainda não segue nenhum jogo. Escolha um abaixo para começar.'
+    summary.textContent = !order.length ? `Você ainda não segue nenhum jogo.${suggestions.hidden ? '' : ' Escolha um abaixo para começar.'}`
       : `${order.length === 1 ? '1 jogo' : `${order.length} jogos`} · ${onSale === 0 ? 'nenhum em promoção agora' : `${onSale} em promoção agora`}`;
     const shown = new Map(([...grid.children] as HTMLElement[]).filter(card => !card.dataset.unknown || !games.has(card.dataset.slug!))
       .map(card => [card.dataset.slug, card]));
     grid.replaceChildren(...order.slice(0, limit).map(slug => shown.get(slug) ?? cardFor(slug)));
     more.hidden = order.length <= limit;
-    markSuggestions();
   }
 
   // Quem já segue muitos jogos não precisa de sugestão. Para os outros, sai da lista o que já é seguido e a promoção
@@ -203,7 +204,7 @@ const steps = [
       const ended = Date.parse(card.querySelector('time')!.dateTime) <= Date.now();
       card.hidden = ended || followed.has(card.dataset.slug!) || (visible += 1) > 8;
     }
-    find('#account-suggestions').hidden = followed.size >= 12;
+    suggestions.hidden = followed.size >= 12 || !visible;
   }
   markSuggestions();
 

@@ -45,8 +45,9 @@
     alias: searchText(game.slug.replace(platformSuffix, '')), end: game.endsAt ? Date.parse(game.endsAt) : Infinity,
   }));
   let all = prepare(offers);
-  // Com um recorte, a página não basta para contar nem mostrar o que fica fora dele.
-  let catalogState = all.length < totalOffers || Object.keys(start).length ? 'idle' : 'ready';
+  // A página pequena já traz todos os jogos dela. Com um recorte, só a gaveta de filtros precisa dos outros, para contar.
+  const complete = all.length >= totalOffers;
+  let catalogState = complete && !Object.keys(start).length ? 'ready' : 'idle';
   const initialCovers = new Map(offers.map(({ slug, cover, smallCover, url }) => [slug, { cover, smallCover, url }]));
   const coverAt = createCoverLoader({ release, size: pageSize, root });
   const number = new Intl.NumberFormat('pt-BR');
@@ -308,10 +309,12 @@
     const now = Date.now();
     if (letter) endSales(now);
     // Quem abriu a ficha por "Só os nomes" volta para a página em que o jogo está, e não para a primeira.
-    const seeking = letter && returnSlug && catalogState !== 'error' && !grid.querySelector(`[data-slug="${returnSlug}"]`);
-    const initialView = !term && !changed && field === 'position' && page === 0 && !seeking;
-    if (watching ? Boolean(term) : !initialView || all.some(game => game.end <= now)) loadOffers();
-    const waitingForOffers = catalogState !== 'ready' && (watching ? Boolean(term) : !initialView);
+    const plain = !term && !changed && field === 'position' && page === 0;
+    const seeking = letter && returnSlug && catalogState !== 'error' && !(plain && grid.querySelector(`[data-slug="${returnSlug}"]`));
+    const initialView = plain && !seeking;
+    const partial = catalogState !== 'ready' && !complete;
+    if (partial && (watching ? Boolean(term) : !initialView || all.some(game => game.end <= now))) loadOffers();
+    const waitingForOffers = partial && (watching ? Boolean(term) : !initialView);
     nextExpiry = Infinity;
     for (const game of all) {
       if (game.end <= now) continue;
@@ -322,7 +325,7 @@
     const games = matchingGames(filters, now).sort((a, b) => (field === 'position'
       ? (term ? a.rank - b.rank : 0) || Boolean(b.memberOnly) - Boolean(a.memberOnly) || themed(a, b)
       : direction * (a[field] - b[field])) || a.position - b.position);
-    const total = !watching && initialView && catalogState !== 'ready' ? totalOffers : games.length;
+    const total = !watching && initialView && partial ? totalOffers : games.length;
     if (!waitingForOffers) {
       const position = seeking ? games.findIndex(game => game.slug === returnSlug) : -1;
       if (position >= 0) page = Math.floor(position / pageSize);
@@ -434,10 +437,11 @@
   // Pelo teclado, a seta já marca a opção. Se ela abre outra página, a troca espera o Enter, para a pessoa poder chegar
   // à opção que quer.
   let byArrow = false;
-  sidebar.addEventListener('pointerdown', () => { byArrow = false; });
   sidebar.addEventListener('keydown', event => {
     const control = event.target.closest('[data-offer-filter]');
     byArrow = Boolean(control) && event.key.startsWith('Arrow') && !event.altKey;
+    // No Mac, a seta abre o menu da caixa, e a escolha feita nele vale na hora.
+    setTimeout(() => { byArrow = false; });
     const confirms = event.key === 'Enter' || (event.key === ' ' && control?.type === 'radio');
     if (control && confirms && control.value !== filters[control.dataset.offerFilter]) applyFilter(control);
   });
