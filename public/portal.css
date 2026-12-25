@@ -189,6 +189,7 @@ h2 .icon { filter: drop-shadow(0 3px #34133d) }
 }
 .cover { position: relative; aspect-ratio: 16/9; background: #291943; border-radius: 9px 9px 0 0; overflow: hidden }
 .cover img { width: 100%; height: 100%; object-fit: cover }
+.cover img:not([src]) { visibility: hidden }
 .system-flag {
   --symbol: 24px;
   position: absolute; top: 0; left: 0; display: inline-flex; align-items: center;
