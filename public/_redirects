@@ -9,5 +9,5 @@
 /guias/ /guias/proximas-promocoes/ 302
 /series /listas/ 302
 /series/ /listas/ 302
-# O nome antigo da pasta de imagens, fontes e estilos (veja o astro.config.mjs).
+# O nome antigo da pasta de estilos, scripts e fontes (veja o astro.config.mjs).
 /_astro/* /_site/:splat 301
