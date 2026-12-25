@@ -1,4 +1,4 @@
-{"updatedAt":"2026-12-24","checkedAt":1798137643226,"games":[
+{"updatedAt":"2026-12-24","checkedAt":1798159236649,"games":[
   {"id":"9NNFX161JGRJ","slug":"edicao-standard-do-ea-sports-fc-27-xbox","price":139.6,"regularPrice":349,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9NJ6F163VF8C","slug":"ea-sports-madden-nfl-27-xbox","price":139.6,"regularPrice":349,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9P36PB4N42GW","slug":"call-of-duty-modern-warfare-4-xbox","price":244.93,"regularPrice":349.9,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
@@ -2143,7 +2143,6 @@
   {"id":"9PP8B6WW7KZQ","slug":"valiant-hearts-the-collection-xbox","price":49.98,"regularPrice":124.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"BPLC6SK5B4B3","slug":"raskulls-xbox","price":6.6,"regularPrice":20,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"BZGT1PLMRBKX","slug":"the-adventure-pals-xbox","price":11.49,"regularPrice":57.45,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
-  {"id":"9NXL3MM9X198","slug":"gold-edition-6-in-1-xbox","price":144.76,"regularPrice":180.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2026-12-24T23:59:59.000Z"},
   {"id":"9NSF46C91XMT","slug":"disorder-xbox","price":106.47,"regularPrice":177.45,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9PFGKW6CBNTH","slug":"open-country-xbox","price":25,"regularPrice":62.5,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9N8HNB1BSNJH","slug":"star-ocean-the-divine-force-edicao-digital-de-luxo-xbox","price":112.35,"regularPrice":374.5,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
@@ -2265,6 +2264,7 @@
   {"id":"9MZK7PDD342K","slug":"warp-drive-xbox","price":9.24,"regularPrice":92.45,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9N03C57S0B42","slug":"hardwired-ghost-in-the-reset-xbox","price":43.77,"regularPrice":72.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9P1KLWD92LFW","slug":"mr-toilet-xbox","price":39.16,"regularPrice":48.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
+  {"id":"9PJHH3C3ZCLS","slug":"security-51-xbox","price":44.05,"regularPrice":48.95,"startsAt":"2026-12-25T00:40:36.649Z","endsAt":"2027-01-01T09:59:59.000Z"},
   {"id":"9N86T5C7QR5J","slug":"driving-is-hard-xbox","price":39.16,"regularPrice":48.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9PDXQFG5TFJ0","slug":"realm-of-ink-xbox","price":91.46,"regularPrice":121.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"BPLQD16T5ZTV","slug":"cartoon-network-battle-crashers-xbox","price":19.5,"regularPrice":39,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
@@ -2641,6 +2641,7 @@
   {"id":"9N5PQQQ34BSR","slug":"transiruby-xbox","price":34.47,"regularPrice":57.45,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9P86LLDCL5CC","slug":"starsand-island-xbox","price":154.36,"regularPrice":192.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z","plans":["Game Pass Ultimate","Game Pass Premium","PC Game Pass"]},
   {"id":"9NTZV27BDFCP","slug":"new-tales-from-the-borderlands-xbox","price":99.75,"regularPrice":199.5,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
+  {"id":"9PN2922RQ5VR","slug":"treinamento-mental-conhecimento-geral-o-quiz-xbox","price":14.59,"regularPrice":72.95,"startsAt":"2026-12-25T00:40:36.649Z","endsAt":"2027-01-08T09:59:59.000Z"},
   {"id":"9N1M7XPZBQ26","slug":"yuppie-psycho-xbox","price":21.85,"regularPrice":62.45,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9NHSQLC84G6B","slug":"little-goody-two-shoes-xbox","price":52.45,"regularPrice":104.9,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9P6KXCFCGB4T","slug":"rico-london-xbox","price":61.86,"regularPrice":247.45,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
@@ -2902,6 +2903,7 @@
   {"id":"9MXC5P3NTXZ7","slug":"merge-match-march-xbox","price":39.16,"regularPrice":48.95,"startsAt":"2026-12-23T06:29:31.692Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9NZ4HJML97RS","slug":"hatsune-miku-the-planet-of-wonder-and-fragments-of-wishes-xbox","price":127.96,"regularPrice":159.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9NWDPFPPK30V","slug":"final-fantasy-iii-xbox","price":56.94,"regularPrice":94.9,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z","plans":["Game Pass Ultimate","Game Pass Premium","PC Game Pass"]},
+  {"id":"9PCCJ927XMKF","slug":"will-follow-the-light-xbox","price":60.97,"regularPrice":121.95,"startsAt":"2026-12-25T00:40:36.649Z","endsAt":"2027-01-12T09:59:59.000Z"},
   {"id":"9MZ01WJM4MK1","slug":"humankind-xbox","price":149.7,"regularPrice":299.4,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9P0QCV147X0B","slug":"meet-your-maker-deluxe-edition-xbox","price":26.98,"regularPrice":89.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9N5JC9CS2592","slug":"acorn-avengers-xbox","price":36.71,"regularPrice":48.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
