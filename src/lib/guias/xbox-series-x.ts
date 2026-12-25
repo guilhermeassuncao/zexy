@@ -101,8 +101,8 @@ export const guide = consoleGuide({
     { name: 'Um lançamento da Microsoft', note: 'Gears of War: E-Day, preço cheio na loja Xbox', price: 299, chosen: true },
     { name: 'Um ano de Game Pass Essential', note: 'Pagando mês a mês, R$ 43,90. É o plano mais barato para jogar online', price: 526.8, chosen: true },
     { name: 'GTA VI', note: 'Versão digital, na loja Xbox', price: 449.9 },
-    { name: 'Mais um controle', note: 'Oficial, verde, vendido pela Magalu na KaBuM!, no Pix. A garantia dele é de 90 dias', price: 349 },
-    { name: 'Bateria recarregável para o controle', note: 'Ele vem só com pilhas. De outra marca, com cabo, na KaBuM!, no Pix', price: 58, chosen: true },
+    { name: 'Mais um controle', note: 'Oficial, verde, em loja brasileira, no Pix. A garantia dele é de 90 dias', price: 349 },
+    { name: 'Bateria recarregável para o controle', note: 'Ele vem só com pilhas. De outra marca, com cabo, em loja brasileira, no Pix', price: 58, chosen: true },
   ],
   compare: {
     title: 'Xbox Series X ou PS5?', ours: 'Series X', other: 'PS5', otherOffer: { page: 'ps5', model: 'PS5 com leitor de disco' },

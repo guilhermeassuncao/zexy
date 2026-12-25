@@ -112,9 +112,9 @@ export const guide = consoleGuide({
   costs: [
     { name: 'Um jogo novo da Sony', note: 'Marvel’s Wolverine, preço cheio na loja digital', price: 399.9, chosen: true },
     { name: 'Um ano de jogo online', note: 'PS Plus Essential, o plano mais barato', price: 359.9, chosen: true },
-    { name: 'Mais um controle DualSense', note: 'A caixa do console traz só um. Preço na KaBuM!, no Pix', price: 464.07 },
-    { name: 'SSD de 1 TB com dissipador', note: 'Para aumentar o espaço. SanDisk Optimus GX PRO 850X na KaBuM!, no Pix. Há modelos mais baratos', price: 2299.99 },
-    { name: 'Base que carrega dois controles', note: 'Da Sony, na KaBuM!, no Pix', price: 179 },
+    { name: 'Mais um controle DualSense', note: 'A caixa do console traz só um. Preço em loja brasileira, no Pix', price: 464.07 },
+    { name: 'SSD de 1 TB com dissipador', note: 'Para aumentar o espaço. SanDisk Optimus GX PRO 850X, em loja brasileira, no Pix. Há modelos mais baratos', price: 2299.99 },
+    { name: 'Base que carrega dois controles', note: 'Da Sony, em loja brasileira, no Pix', price: 179 },
   ],
   compare: {
     title: 'PS5 ou Xbox Series X?', ours: 'PS5', oursModel: 'PS5 com leitor de disco', other: 'Xbox Series X', otherOffer: { page: 'xbox-series-x', model: 'Xbox Series X' },
@@ -137,10 +137,10 @@ export const guide = consoleGuide({
     list: [
       { name: 'PS5 com leitor', text: 'Preço sugerido de R$ 5.099,90. Tem 1 TB e é o único que já roda disco ao sair da caixa.' },
       { name: 'PS5 Digital', text: 'Preço sugerido de R$ 4.599,90. A força é a mesma, mas são 825 GB e nenhum leitor. Serve para quem só compra jogo baixado.' },
-      { name: 'PS5 Digital com o leitor avulso', text: 'O leitor custava R$ 579,90 na Amazon em 23/12/2026. Somado ao preço sugerido do Digital, dá R$ 5.179,80: mais que o modelo com leitor.' },
+      { name: 'PS5 Digital com o leitor avulso', text: 'O leitor avulso custava R$ 579,90 em 23/12/2026. Somado ao preço sugerido do Digital, dá R$ 5.179,80: mais que o modelo com leitor.' },
       { name: 'PS5 Pro', text: 'Preço sugerido de R$ 7.499,90. Tem 2 TB e imagem melhor nos jogos adaptados, mas vem sem leitor. Faz mais sentido em TV 4K de 120 Hz, que mostra movimento mais suave.' },
     ],
-    tip: 'Compare os pacotes com jogo. Em 25/12/2026, a KaBuM! vendia o PS5 com leitor por R$ 4.799,00 no Pix, com Wolverine em disco e códigos de Astro Bot e Gran Turismo 7.',
+    tip: 'Compare os pacotes com jogo. Às vezes, eles custam menos que o console sozinho mais o jogo.',
   },
   care: [
     ['A caixa de GTA VI não traz disco', 'Vem só um código para baixar o jogo. Depois de usado, ele não serve para outra pessoa: não dá para emprestar nem revender.'],
@@ -175,7 +175,6 @@ export const guide = consoleGuide({
     ['Tecnoblog: a caixa de GTA VI', 'https://tecnoblog.net/noticias/preco-de-gta-6-no-brasil-e-revelado-r-449/'],
     ['gHacks: espaço livre no PS5', 'https://www.ghacks.net/2025/10/01/sony-has-launched-a-new-ps5-slim-with-less-storage-but-it-costs-the-same-as-the-old-ps5-slim/'],
     ['Xbox: ficha técnica do Series X', 'https://www.xbox.com/pt-BR/consoles/xbox-series-x'],
-    ['KaBuM!: preços do pacote e dos acessórios', 'https://www.kabum.com.br/produto/1095506'],
   ],
   art: 'Desenhos feitos para o Zexy com ajuda de inteligência artificial, a partir de fotos de Howardcorn33 e Sonson2 (CC0), Toukai1017 (CC BY 4.0) e BeatEmUps (CC BY 3.0), no Wikimedia Commons.',
 });

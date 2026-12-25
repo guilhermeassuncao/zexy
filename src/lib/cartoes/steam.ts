@@ -27,7 +27,7 @@ export const card = giftCard({
       { name: 'Vale para um amigo', url: `${store}digitalgiftcards/?l=brazilian`, trust: 'Na própria Steam', official: true, forFriend: true, values: [10, 20, 50, 100, 150, 200],
         pay: 'Não dá para usar o seu saldo', code: 'Pela Steam ou por e-mail', refund: 'Se o amigo não aceitar', button: 'Dar um vale da Steam' },
     ],
-    note: 'Cuidado com código vendido por outras lojas: em 25/12/2026, um de R$ 200 custava R$ 210,99. A Valve, dona da Steam, tirou do ar a lista de lojas que revendiam o cartão.',
+    note: 'Achou um código em outra loja? Compare o preço com o saldo que ele dá. A Valve, dona da Steam, tirou do ar a lista de lojas que revendiam o cartão.',
   },
   sum: {
     title: 'Quanto pôr de saldo',
@@ -69,7 +69,6 @@ export const card = giftCard({
     ['Steam: formas de pagamento e devolução', `${store}steam_refunds_methods?l=brazilian&cc=br`], ['Steam: contas novas', help('71D3-35C2-AD96-AA3A')],
     ['Steam: golpes com vale', help('09A1-E754-1D86-DDC9')], ['Steam: ativar um código', `${store}account/redeemwalletcode?l=brazilian&cc=br`],
     ['Steam: lista antiga de lojas, que já saiu do ar (cópia de 17/05/2026)', 'https://web.archive.org/web/20260517222349/https://help.steampowered.com/en/faqs/view/5BB2-E986-A733-CF0E'],
-    ['GCM Games: preço de um código de R$ 200', 'https://www.gcmgames.com.br/steam-cartao-pre-pago-r-200-reais-p89518/'],
   ],
   links: [['Jogos da Steam até R$ 20', '/promocoes/steam-ate-20-reais/'], ['Próximas promoções', '/guias/proximas-promocoes/']],
 });

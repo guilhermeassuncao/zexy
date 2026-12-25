@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import test from 'node:test';
 import { giftCards } from '../src/lib/cartoes/index.ts';
+import { shopeeLink } from '../src/lib/shopee.js';
 import { basket, bestShops, cardsFor, cardsText, highestPrice } from '../src/lib/troco.js';
 
 const texts = value => typeof value === 'string' ? [value] : value && typeof value === 'object' ? Object.values(value).flatMap(texts) : [];
@@ -20,7 +21,11 @@ for (const card of giftCards) {
 
   test(`os valores do gift card ${card.name} fecham com o que as lojas vendem`, () => {
     const sold = card.shops.list.flatMap(({ values }) => values);
-    for (const { name, url, values } of card.shops.list) {
+    for (const { name, url, values, links, official, affiliate } of card.shops.list) {
+      assert.ok(official || affiliate, `${name}: só entra a loja da própria marca ou a que dá comissão ao Zexy`);
+      if (links) assert.deepEqual(Object.keys(links).map(Number), values, `${name}: um link por valor`);
+      if (affiliate) for (const link of [url, ...Object.values(links)]) assert.ok(shopeeLink(link), `${link} não é um link de afiliado da Shopee`);
+      if (affiliate) assert.equal(new Set([url, ...Object.values(links)]).size, values.length + 1, `${name}: cada valor abre o seu anúncio, e não a loja`);
       assert.ok(url.startsWith('https://'), name);
       assert.deepEqual(values, [...new Set(values)].sort((a, b) => a - b), `${name}: do menor para o maior, sem repetir`);
       for (const value of values) assert.equal(value % 5, 0, `${name}: a conta anda de R$ 5 em R$ 5`);
