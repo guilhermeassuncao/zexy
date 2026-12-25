@@ -16,6 +16,8 @@ import GameDetails from '../../components/GameDetails.astro';
 import SobreJogo from '../../components/SobreJogo.astro';
 import ListaPromocoes from '../../components/ListaPromocoes.astro';
 import OutrasLojas from '../../components/OutrasLojas.astro';
+import Requisitos from '../../components/Requisitos.astro';
+import ValeAPena from '../../components/ValeAPena.astro';
 import JogoNecessario from '../../components/JogoNecessario.astro';
 import PriceHistory from '../../components/PriceHistory.astro';
 import PhysicalOffer from '../../components/PhysicalOffer.astro';
@@ -28,18 +30,23 @@ import summaries from '../../data/resumos.json';
 import editorialData from '../../data/curadoria-jogos.json';
 import catalogue from '../../data/offers.json';
 import shopee from '../../data/shopee.json';
+import publicTags from '../../data/marcas.json';
+import requirements from '../../data/requisitos-steam.json';
 import { collections, type MemberDeal } from '../../lib/colecoes';
 import { gameKey, sameGame } from '../../lib/comparar.js';
-import { agreed, gameCards, plainKey, portugueseNote, styleLabels, summaryKey, type Facts } from '../../lib/detalhes.js';
+import { agreed, gameCards, plainKey, portugueseNote, styleLabels, type Facts } from '../../lib/detalhes.js';
 import { editions, type Edition } from '../../lib/edicoes';
 import type { GameEditorial, PriceObservation } from '../../lib/editorial';
 import { deviceOf, platformOf, shareImage, squareImage, storeOf, stores, storePicture } from '../../lib/lojas.js';
 import { needsGame, typeLabels } from '../../lib/tipos.js';
+import { ageOf, commonLabel, own, similarIn, suits, usefulTags } from '../../lib/parecidos.js';
+import { requirementRows, type Requirements } from '../../lib/requisitos.js';
+import { headingName, plainName, publicOf, summaryName, worthOf, type Public } from '../../lib/vale-a-pena.js';
 import { breadcrumbSchema, gameSeo, pickHighlights, priceAnswer, productSchema } from '../../lib/seo.js';
 import { physicalOffers } from '../../lib/shopee.js';
 import { filterGenres, saleThemes } from '../../lib/temas.js';
 import { seriesOf } from '../../lib/series';
-import { getOffers } from '../../lib/vitrine';
+import { getGames, getOffers } from '../../lib/vitrine';
 import { relatedGames } from '../../../scripts/relacionados.mjs';
 import { store } from '../../../scripts/eshop.mjs';
 import { assetLink } from '../../lib/enderecos.js';
@@ -117,6 +124,54 @@ export async function getStaticPaths() {
     const now = priceNow(other);
     return now ? [{ slug: other, platform: platformOf(other), ...now }] : [];
   }).sort((a, b) => a.price - b.price);
+  // O "+" do fim é outro jogo, e não uma edição: PICROSS S e PICROSS S+.
+  const editionGroup = (slug: string) => {
+    const { title, publisher } = editions[slug];
+    return `${platformOf(slug)}:${publisher}:${plainName(title, slug)}${title.trim().endsWith('+') ? '+' : ''}`;
+  };
+  const editionsOf = Map.groupBy(Object.keys(editions).filter(slug => ['game', 'bundle'].includes(editions[slug].category)),
+    editionGroup);
+  const otherEditions = (slug: string) => (editionsOf.get(editionGroup(slug)) ?? []).flatMap(other => {
+    const now = other !== slug && priceNow(other);
+    if (!now) return [];
+    // A loja Xbox às vezes vende o mesmo nome duas vezes. Sem dizer o que muda, a pessoa veria o próprio jogo repetido.
+    const consoles = editions[other].consoles?.join(' e ');
+    const twin = editions[other].title.toLowerCase() === editions[slug].title.toLowerCase();
+    if (twin && (!consoles || consoles === editions[slug].consoles?.join(' e '))) return [];
+    return [{ slug: other, platform: platformOf(other), title: editions[other].title, note: twin ? `Para ${consoles}` : undefined, ...now }];
+  }).sort((a, b) => a.price - b.price);
+  // Os parecidos são da mesma plataforma, com ou sem promoção. O Switch 2 também roda os jogos do Switch.
+  const allGames = await getGames();
+  const tagNames: Record<string, string> = publicTags.nomes;
+  const publicData = (slug: string) => publicOf(publicTags.jogos as Record<string, Public>, { slug, title: editions[slug].title, makers: [editions[slug].publisher, known[slug]?.developer] });
+  const ages = new Map(pages.map(({ slug, fields }) => [slug, ageOf(fields['Classificação indicativa'])]));
+  const withRaw = Object.keys(editions).filter(slug => ['game', 'bundle'].includes(editions[slug].category) && allGames.has(slug)).map(slug => {
+    const { title, category } = editions[slug];
+    const [found, worth] = [publicData(slug), worthOf(title, slug)];
+    // O jogo que não está na Steam e tem texto próprio é dos mais conhecidos.
+    return { slug, name: plainName(title, slug), title, category, age: ages.get(slug), raw: found?.marcas.map(id => tagNames[id]) ?? worth?.marcas ?? [],
+      count: found?.analises ?? (worth ? 200_000 : 0), percent: found?.gostaram };
+  });
+  // A Steam não classifica uns jogos antigos, como o GTA IV. Vale a idade que outra loja deu ao mesmo jogo, a maior delas.
+  const agesByName = Map.groupBy(withRaw.filter(({ age }) => age !== undefined), ({ name }) => name);
+  for (const entry of withRaw) entry.age ??= agesByName.get(entry.name)?.reduce((oldest, { age }) => Math.max(oldest, age!), 0);
+  // As marcas são do jogo, em todas as lojas, e cada loja pode ter dado uma idade a ele. Vale a menor.
+  const tagsByName = new Map([...Map.groupBy(withRaw.filter(({ raw }) => raw.length), ({ name }) => name)]
+    .map(([name, same]) => [name, usefulTags(same[0].raw, Math.min(...same.map(({ age }) => age ?? 99)))]));
+  const tagsOf = (name: string) => tagsByName.get(name) ?? [];
+  const candidates = withRaw.filter(({ raw, name }) => raw.length && tagsOf(name).length);
+  const withTags = new Set(candidates.map(({ slug }) => slug));
+  const alike = Object.fromEntries(['Switch', 'Switch 2', 'Xbox', 'Steam'].map(platform => [platform,
+    similarIn(candidates.filter(({ slug }) => platformOf(slug) === platform || (platform === 'Switch 2' && platformOf(slug) === 'Switch')),
+    // A realidade virtual é da versão de PC.
+    platform === 'Steam' ? tagsOf : name => tagsOf(name).filter(tag => tag !== 'RV'))]));
+  const similarTo = (slug: string) => (withTags.has(slug) ? alike[platformOf(slug)](plainName(editions[slug].title, slug), slug) : [])
+    .map(({ slug: other, common }) => ({ ...allGames.get(other)!, note: commonLabel(common) }));
+  const entryOf = new Map(withRaw.map(entry => [entry.slug, entry]));
+  const fits = (slug: string) => {
+    const from = entryOf.get(slug) ?? { slug, name: '', title: editions[slug].title, category: editions[slug].category, age: ages.get(slug) };
+    return ({ slug: other }: { slug: string }) => !entryOf.has(other) || suits(from, entryOf.get(other)!);
+  };
   const smallCovers = new Map(offers.map(game => [game.slug, assetLink('../../', game.smallCover)]));
   const needed = (games: { slug: string; title: string }[]) => games.map(({ slug, title }) => ({
     slug, title, platform: platformOf(slug), page: Boolean(editions[slug]),
@@ -125,7 +180,13 @@ export async function getStaticPaths() {
   return pages.map(({ slug, edition, extra, fields, official, preorder, offer }) => {
     const platform = platformOf(slug);
     const genres = filterGenres(edition.genres ?? []);
-    const similar = related(platform, genres, edition.id, edition.title);
+    const isGame = ['game', 'bundle'].includes(edition.category);
+    // São oito ou quatro, para a última linha ficar cheia. Com menos, e nos conteúdos extras, entram as promoções do mesmo gênero.
+    const close = isGame ? similarTo(slug) : [];
+    close.length -= close.length % 4;
+    const similar = close.length ? close : related(platform, genres, edition.id, edition.title, fits(slug));
+    const played = isGame && !extra?.rating ? publicData(slug) : undefined;
+    const needs = (requirements as Record<string, Requirements>)[slug];
     const art = official?.cover || edition.cover;
     // A capa 2x da Steam pesa até quatro vezes mais. Ela só entra em tela grande, e a de tamanho normal vale para o resto.
     const steam = storeOf(slug) === stores.steam;
@@ -134,15 +195,20 @@ export async function getStaticPaths() {
     return {
     params: { slug },
     props: {
-      edition, extra: agreed(extra, [...others(slug), ...plainEditions(slug)].map(other => known[other])),
+      edition, extra: agreed(extra && played?.confere && played.analises >= 50 ? { ...extra, rating: { percent: played.gostaram, count: played.analises, pc: true } } : extra,
+        [...others(slug), ...plainEditions(slug)].map(other => known[other])),
+      worth: isGame ? worthOf(edition.title, slug) : undefined,
+      needs: needs?.id === edition.id && requirementRows(needs).length ? needs : undefined,
       // O resumo conta o que é o jogo, e um conteúdo extra com o mesmo nome é outra coisa. O pacote só acha texto quando o
       // nome dele é o de uma edição do jogo ou quando tem um texto próprio.
-      summary: ['game', 'bundle'].includes(edition.category) ? texts[summaryKey(edition.title)] : undefined,
+      summary: ['game', 'bundle'].includes(edition.category) ? own(texts, summaryName(edition.title, slug)) : undefined,
       themes: themes.filter(theme => theme.genre && theme.store === storeOf(slug) && edition.genres?.includes(theme.genre)),
       elsewhere: elsewhere(slug),
+      otherEditions: isGame ? otherEditions(slug) : [],
       // Boa parte dos conteúdos extras vem sem gênero. Nesse caso entram os destaques do console.
-      similar: similar.length === 4 ? similar : pickHighlights(highlights[platform] ?? [], edition.id),
-      byGenre: similar.length === 4,
+      similar: similar.length >= 4 ? similar : pickHighlights((highlights[platform] ?? []).filter(fits(slug)), edition.id),
+      // `close` são parecidos de verdade, com ou sem promoção; `genre`, promoções do mesmo gênero.
+      alikeBy: close.length ? 'close' : similar.length === 4 ? 'genre' : null,
       screenshots: official?.screenshots ?? [],
       offer,
       preorder,
@@ -162,7 +228,7 @@ export async function getStaticPaths() {
   }; });
 }
 
-const { edition, base, extra, summary, facts, details, cover, largeCover, newestCheck, picture, screenshots, logo, igdb, offer, preorder, themes, similar, byGenre, elsewhere, members } = Astro.props;
+const { edition, base, extra, worth, needs, summary, facts, details, cover, largeCover, newestCheck, picture, screenshots, logo, igdb, offer, preorder, themes, similar, alikeBy, elsewhere, otherEditions, members } = Astro.props;
 const { slug } = Astro.params;
 const physical = physicalOffers((shopee.ofertas as Record<string, unknown>)[slug!], Date.now());
 const shop = storeOf(slug!);
@@ -198,16 +264,21 @@ const displayName = edition.title.replace(/: ([AaOo]) /, ': $1\u00a0');
 // No resultado da busca e no link compartilhado não há etiqueta. O nome é que diz.
 const name = edition.category === 'dlc' && !/\bDLC\b/i.test(edition.title) ? `${edition.title} (DLC)` : edition.title;
 const seoGame = { name, platform: shop === stores.nintendo ? platform : shop.console, store: shop, offer };
-const seo = gameSeo({ ...seoGame, lastPrice: latest[1] / 100, record: comparison?.kind === 'new-low', note: portugueseNote(extra) });
+const seo = gameSeo({ ...seoGame, lastPrice: latest[1] / 100, record: comparison?.kind === 'new-low', note: portugueseNote(extra), requirements: Boolean(needs) });
 const about = (entry?.id === edition.id && entry.summary) || summary;
 // Antes do lançamento, a loja informa o tamanho de um arquivo provisório.
 const cards = gameCards(edition.category, preorder && extra ? { ...extra, size: undefined } : extra, shop, consoleName);
+// Com o quadro "Vale a pena jogar?", a opinião de quem jogou vai para lá.
+const rating = worth && cards.find(card => card.icon === 'star');
 const answered = (icon: string) => cards.some(card => card.icon === icon);
 // O que já foi respondido no alto não se repete na tabela.
 const rest = { ...details, ...(answered('pad') && { players: undefined }), ...(answered('chat') && { portugueseBR: undefined }) };
 const square = squareImage(extra?.square);
 const answer = priceAnswer({ ...seoGame, checkedAt: edition.checkedAt, points: timeline, latest: { price: latest[1], regular: latest[2] } });
-const theme = byGenre ? themes[0] : undefined;
+const theme = alikeBy ? themes[0] : undefined;
+const heading = headingName(edition.title, slug);
+const similarTitle = alikeBy === 'close' ? heading ? `Jogos parecidos com ${heading}` : 'Jogos parecidos' : theme ? 'Parecidos em promoção' : `Mais promoções de ${platform}`;
+const series = seriesOf.get(slug!);
 const schema = [
   productSchema({ id: edition.id, slug: slug!, name: edition.title, description: about ?? seo.description, image: picture, square, publisher: edition.publisher,
     genres: edition.genres, store: product, seller: shop.name, lastPrice: latest[1] / 100, lastRegular: latest[2] / 100, offer,
@@ -246,6 +317,8 @@ const gameScript = `../../${versioned('jogo.js')}`;
         <nav class="detail-nav" aria-label="Nesta ficha">
           <a href="#historico">Preços</a>
           <a href="#informacoes">Ficha do jogo</a>
+          {needs && <a href="#requisitos">Requisitos</a>}
+          {alikeBy === 'close' && <a href="#outros-jogos">Parecidos</a>}
         </nav>
         <a class="back-offers" href="../../index.html#ofertas"><Icon name="down" size={14}/> Voltar às ofertas</a>
       </div>
@@ -321,19 +394,22 @@ const gameScript = `../../${versioned('jogo.js')}`;
             </div>
           </div>
           {physical.length > 0 && <PhysicalOffer offers={physical} own={shop === stores.steam ? null : platform} />}
-          {elsewhere.length > 0 && <OutrasLojas current={slug} games={elsewhere} />}
+          {(elsewhere.length > 0 || otherEditions.length > 0) && <OutrasLojas current={slug} games={elsewhere} editions={otherEditions} />}
         </div>
       </section>
       <div class="frame game-main">
-        <SobreJogo summary={about} cards={cards} />
+        <SobreJogo summary={about} cards={cards.filter(card => card !== rating)} />
+        {worth && <ValeAPena game={worth} rating={rating} series={series} />}
         <PriceHistory points={timeline} checkedAt={edition.checkedAt} corrections={corrections} store={shop} answer={answer} />
-        <GameDetails product={product} store={shop} platform={edition.consoles?.join(', ') ?? consoleName} productType={productType} facts={facts} themes={themes} series={seriesOf.get(slug!)} igdb={igdb} details={rest} />
+        <GameDetails product={product} store={shop} platform={edition.consoles?.join(', ') ?? consoleName} productType={productType} facts={facts} themes={themes} series={series} igdb={igdb} details={rest} />
+        {needs && <Requisitos game={needs} name={heading} product={product} />}
         {similar.length > 0 && <section class="game-section" id="outros-jogos" aria-labelledby="similar-title">
           <div class="similar-heading">
-            <h2 id="similar-title"><Icon name="pad" size={26} />{theme ? 'Parecidos em promoção' : `Mais promoções de ${platform}`}</h2>
+            <h2 id="similar-title"><Icon name="pad" size={26} />{similarTitle}</h2>
             <a href={theme ? `../../promocoes/${theme.slug}/index.html` : '../../index.html#ofertas'}>{theme ? theme.title : 'Ver todas as ofertas'}</a>
           </div>
-          <ListaPromocoes games={similar} />
+          {alikeBy === 'close' && <p class="similar-why">Embaixo de cada nome está o que ele tem em comum com {heading ?? 'este jogo'}.</p>}
+          <ListaPromocoes games={similar} keep={alikeBy === 'close'} />
         </section>}
       </div>
     </main>

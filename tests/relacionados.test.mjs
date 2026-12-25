@@ -15,6 +15,8 @@ test('relacionados priorizam gêneros em comum sem repetir o jogo, misturar cons
   assert.deepEqual(find('Switch', ['Aventura', 'RPG'], '1', 'A').map(g => g.id), ['3', '2']);
   assert.deepEqual(find('Switch', ['Aventura', 'RPG'], '3', 'C').map(g => g.id), ['1', '2']);
   assert.deepEqual(find('Switch', [], '2', 'B'), []);
+  // A ficha de um jogo infantil recusa os de adulto.
+  assert.deepEqual(find('Switch', ['Aventura', 'RPG'], '1', 'A', other => other.title !== 'C').map(g => g.id), ['2']);
 });
 
 test('cada ficha mostra um destaque fixo e jogos diferentes, sempre os mesmos no próximo build', () => {

@@ -18,7 +18,9 @@ on:
       - src/data/historico.json
       - src/data/historico-steam.json
       - src/data/historico-xbox.json
+      - src/data/marcas.json
       - src/data/offers.json
+      - src/data/requisitos-steam.json
       - src/data/shopee.json
       - src/data/sugestoes.json
       - src/data/steam.json

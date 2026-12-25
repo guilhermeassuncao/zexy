@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { requirementRows, requirementText, type Requirements } from '../lib/requisitos.js';
+
+/** O que o PC precisa ter. Só nas fichas da Steam. */
+interface Props { game: Requirements; /** Sem ele, o título não cita o jogo. */ name?: string | null; product: string }
+const { game, name, product } = Astro.props;
+const rows = requirementRows(game);
+const answer = requirementText(game);
+const minimum = rows.some(({ min }) => min);
+const recommended = rows.some(({ rec }) => rec);
+---
+<section class="game-section" id="requisitos" aria-labelledby="requirements-title">
+  <h2 id="requirements-title"><Icon name="tv" size={26} />{name ? `Requisitos de ${name} no PC` : 'Requisitos no PC'}</h2>
+  <div class="fact-panel">
+    {answer && <p class="requirements-text">{answer}</p>}
+    <table class:list={['requirements', { single: !minimum || !recommended }]}>
+      <thead><tr><td></td>{minimum && <th scope="col">Mínimo</th>}{recommended && <th scope="col">Recomendado</th>}</tr></thead>
+      <tbody>
+        {rows.map(({ label, min, rec }) => <tr>
+          <th scope="row">{label}</th>
+          {minimum && <td>{min ?? 'Não informado'}</td>}
+          {recommended && <td>{rec ?? 'Não informado'}</td>}
+        </tr>)}
+      </tbody>
+    </table>
+    <p class="requirements-help"><strong>Não sabe o que o seu PC tem?</strong> Aperte a tecla Windows junto com a letra R, digite <kbd>dxdiag</kbd> e aperte Enter. A primeira aba mostra o processador e a memória, e a seguinte, a placa de vídeo.</p>
+    <a class="detail-source" href={product} target="_blank" rel="noopener noreferrer">Dados da Steam <Icon name="link" size={13} /></a>
+  </div>
+</section>

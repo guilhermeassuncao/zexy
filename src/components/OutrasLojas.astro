@@ -3,8 +3,9 @@ import { discountOf } from '../lib/busca.js';
 import Icon from './Icon.astro';
 import { storeOf } from '../lib/lojas.js';
 
-interface Props { current: string; games: { slug: string; platform: string; price: number; deal?: { regularPrice: number; price: number; endsAt: string } }[] }
-const { current, games } = Astro.props;
+interface Game { slug: string; platform: string; title: string; /** O que muda, quando o nome é igual. */ note?: string; price: number; deal?: { regularPrice: number; price: number; endsAt: string } }
+interface Props { current: string; /** O mesmo jogo em outras lojas ou versões. */ games: Game[]; /** As outras edições dele na mesma loja. */ editions: Game[] }
+const { current, games, editions } = Astro.props;
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 // O Switch e o Switch 2 são da mesma loja. Entre eles muda a versão do jogo, e não a loja.
 const sameStore = (slug: string) => storeOf(slug) === storeOf(current);
@@ -12,9 +13,9 @@ const versions = games.filter(game => sameStore(game.slug)).length;
 // "Digital" separa estes preços dos da caixa na Shopee, que vêm logo acima.
 const heading = `Mídia digital em ${versions === games.length ? 'outra versão' : versions ? 'outra versão e outras lojas' : 'outras lojas'}`;
 ---
-<section class="other-stores" aria-labelledby="other-stores-title">
-  <h2 id="other-stores-title"><Icon name="download" size={19} /> {heading}</h2>
-  <ul>
+<section class="other-stores" aria-label="Outras opções em mídia digital">
+  {games.length > 0 && <h2><Icon name="download" size={19} /> {heading}</h2>}
+  {games.length > 0 && <ul>
     {games.map(({ slug, platform, price, deal }) => <li data-end={deal && Date.parse(deal.endsAt)}>
       <a href={`../../jogos/${slug}/index.html`}>
         <span class:list={['store-mark', storeOf(slug).key]}><Icon name={storeOf(slug).icon} size={17} /></span>
@@ -23,14 +24,25 @@ const heading = `Mídia digital em ${versions === games.length ? 'outra versão'
         <strong>{money.format(price)}</strong>
       </a>
     </li>)}
-  </ul>
+  </ul>}
+  {editions.length > 0 && <h2><Icon name="bag" size={18} /> {editions.length > 1 ? 'Outras edições' : 'Outra edição'} deste jogo na {storeOf(current).link}</h2>}
+  {editions.length > 0 && <ul>
+    {editions.map(({ slug, title, note, price, deal }) => <li data-end={deal && Date.parse(deal.endsAt)}>
+      <a href={`../../jogos/${slug}/index.html`}>
+        <span class="other-platform">{title}{note && <small>{note}</small>}</span>
+        {deal && <em>−{discountOf(deal.price, deal.regularPrice)}%</em>}
+        <strong>{money.format(price)}</strong>
+      </a>
+    </li>)}
+  </ul>}
 </section>
 <style>
   /* Fica embaixo da galeria e do preço, na largura toda, para a coluna da galeria não terminar em um vazio. */
   .other-stores { grid-column: 1 / -1; margin-top: 10px; }
   h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; font: 700 15px/1.3 Space, sans-serif; }
   /* O ícone é de outro componente: sem o :global, a regra não chega nele. */
-  h2 :global(.i-download) { color: #c7a7ff; }
+  h2 :global(.icon) { color: #c7a7ff; }
+  ul + h2 { margin-top: 20px; }
   /* Os cartões dividem a linha inteira: um cartão sozinho ocupa tudo, em vez de deixar dois terços da linha vazios. */
   ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
   li { flex: 1 1 290px; min-width: 0; }

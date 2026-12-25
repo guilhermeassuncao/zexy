@@ -158,6 +158,10 @@
   // A promoção de outra loja pode vencer antes da próxima publicação do site.
   const others = document.querySelector('.other-stores');
   for (const item of others?.querySelectorAll('[data-end]') ?? []) item.hidden = Number(item.dataset.end) <= Date.now();
+  for (const list of others?.querySelectorAll('ul') ?? []) {
+    list.hidden = !list.querySelector('li:not([hidden])');
+    list.previousElementSibling.hidden = list.hidden;
+  }
   if (others) others.hidden = !others.querySelector('li:not([hidden])');
 
   const shop = document.querySelector('[data-deal]');

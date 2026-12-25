@@ -173,6 +173,8 @@ test('as respostas da ficha dizem o que a loja informa', () => {
   assert.equal(card({ cross: true }, 'Dá para jogar'), undefined);
   assert.equal(card({ rating: { percent: 92, count: 894500 } }, 'O que acha', stores.steam).note, 'De 894 mil análises na Steam.');
   assert.equal(card({ rating: { score: 4.8, count: 21 } }, 'O que acha', stores.xbox).answer, 'Nota 4,8 de 5');
+  // A eShop não publica avaliações, e a nota emprestada diz de onde vem.
+  assert.equal(card({ rating: { percent: 92, count: 894500, pc: true } }, 'O que acha', stores.nintendo).note, 'De 894 mil análises da versão de PC, na Steam.');
 });
 
 test('o tamanho segue o que a loja mostra', () => {

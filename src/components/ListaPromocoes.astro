@@ -6,17 +6,19 @@ import { storeOf } from '../lib/lojas.js';
 import { needsGame } from '../lib/tipos.js';
 
 interface Props {
-  games: { slug: string; title: string; platform: string; price: number; regularPrice: number; discount: number; endsAt: string; smallCover: string; category: string }[];
+  games: { slug: string; title: string; platform: string; price: number; regularPrice: number; discount: number; endsAt: string | null; smallCover: string; category: string;
+    /** Por que o jogo está na lista. */ note?: string }[];
   /** O caminho até a raiz do site. */ base?: string;
+  /** Mantém o jogo na lista quando a promoção acaba, com o preço normal. */ keep?: boolean;
   /** Quantas capas já aparecem na primeira tela. */
   eager?: number;
 }
-const { games, base = '../../', eager = 0 } = Astro.props;
+const { games, base = '../../', keep = false, eager = 0 } = Astro.props;
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'America/Sao_Paulo' });
 ---
 <ul class="sale-list">
-  {games.map((game, index) => <li data-end={Date.parse(game.endsAt)}>
+  {games.map((game, index) => <li data-end={game.endsAt ? Date.parse(game.endsAt) : undefined} data-regular={keep && game.endsAt ? money.format(game.regularPrice) : undefined}>
     {/* O data-platform escolhe o símbolo e a cor da etiqueta, como no cartão da página inicial (portal.css). */}
     <a href={pageLink(base, `jogos/${game.slug}/`)} data-platform={game.platform}>
       <span class="sale-cover">
@@ -24,15 +26,30 @@ const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit'
         <PlatformBadge />
         {needsGame[game.category] && <span class="needs-game">{needsGame[game.category]}</span>}
       </span>
-      <small><span><Icon name={storeOf(game.slug).icon} size={14} />{game.platform}</span><span><Icon name="clock" size={13} />Até {date.format(new Date(game.endsAt))}</span></small>
+      <small><span><Icon name={storeOf(game.slug).icon} size={14} />{game.platform}</span>{game.endsAt ? <span><Icon name="clock" size={13} />Até {date.format(new Date(game.endsAt))}</span> : <span>Sem promoção</span>}</small>
       <b>{game.title}</b>
-      <span class="sale-price"><strong>{money.format(game.price)}</strong><s>{money.format(game.regularPrice)}</s><em>-{game.discount}%</em></span>
+      {game.note && <span class="sale-note">{game.note}</span>}
+      <span class="sale-price"><strong>{money.format(game.price)}</strong>{game.price < game.regularPrice && <Fragment><s>{money.format(game.regularPrice)}</s><em>-{game.discount}%</em></Fragment>}</span>
     </a>
   </li>)}
 </ul>
 <script is:inline>
+{
+  // As chaves deixam a mesma página usar a lista mais de uma vez, como nos gift cards.
   // A página pode ficar aberta ou guardada depois que a promoção acaba.
-  for (const item of document.querySelectorAll('.sale-list [data-end]')) item.hidden = Number(item.dataset.end) <= Date.now();
+  for (const item of document.querySelectorAll('.sale-list [data-end]')) {
+    if (Number(item.dataset.end) > Date.now()) continue;
+    if (item.dataset.regular) {
+      item.querySelector('small').lastElementChild.textContent = 'Sem promoção';
+      const price = item.querySelector('.sale-price');
+      price.querySelector('strong').textContent = item.dataset.regular;
+      for (const old of price.querySelectorAll('s, em')) old.remove();
+    } else item.hidden = true;
+  }
+  // Na ficha do jogo, o título não pode ficar sem nenhum cartão embaixo.
+  const similar = document.querySelector('#outros-jogos');
+  if (similar && !similar.querySelector('li:not([hidden])')) similar.hidden = true;
+}
 </script>
 <style>
   ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
@@ -50,6 +67,7 @@ const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit'
   small span { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
   small span:first-child { color: #c7a7ff; font-weight: 700; }
   b { margin: 6px 14px 12px; line-height: 1.25; overflow-wrap: anywhere; }
+  .sale-note { margin: -7px 14px 12px; color: #c8bbdb; font-size: 13px; line-height: 1.35; }
   .sale-price { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: auto 14px 14px; }
   strong { color: var(--lime); font-size: 19px; }
   s { color: var(--muted); font-size: 13px; }
@@ -59,7 +77,7 @@ const date = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit'
   @media (max-width: 580px) {
     ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     b { margin-inline: 10px; font-size: 14px; }
-    small, .sale-price { margin-inline: 10px; }
+    small, .sale-price, .sale-note { margin-inline: 10px; }
     /* Com dois cartões por linha, o relógio não cabe ao lado do console. */
     small span:last-child :global(.icon) { display: none; }
     strong { font-size: 17px; }
