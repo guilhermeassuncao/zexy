@@ -7,6 +7,15 @@ const hosts = ['shopee.com.br', 'www.shopee.com.br', 's.shopee.com.br', 'shope.e
 const consoles = ['Switch', 'Switch 2', 'Xbox', 'PS4', 'PS5'];
 
 /**
+ * O link de afiliado, quando ele é mesmo da Shopee.
+ * @param {unknown} link
+ */
+export function shopeeLink(link) {
+  const url = typeof link === 'string' && URL.canParse(link) ? new URL(link) : null;
+  return url?.protocol === 'https:' && hosts.includes(url.host) ? url.href : null;
+}
+
+/**
  * Oferta aprovada no Zexy Engine, pronta para a ficha. Um campo fora do combinado esconde a oferta.
  * @param {any} offer
  * @param {number} now
@@ -17,10 +26,10 @@ export function physicalOffer(offer, now) {
   const seenAt = Date.parse(offer.visto_em);
   const expiresAt = Date.parse(offer.vence_em);
   if (!(seenAt <= now) || !(expiresAt > now)) return null;
-  const url = URL.canParse(offer.afiliado) ? new URL(offer.afiliado) : null;
-  if (url?.protocol !== 'https:' || !hosts.includes(url.host)) return null;
+  const url = shopeeLink(offer.afiliado);
+  if (!url) return null;
   return {
-    format: offer.formato, seller: offer.loja.trim(), price: offer.preco_centavos / 100, url: url.href,
+    format: offer.formato, seller: offer.loja.trim(), price: offer.preco_centavos / 100, url,
     notes: Array.isArray(offer.avisos) ? offer.avisos.filter(note => typeof note === 'string') : [], seenAt, expiresAt,
     console: consoles.includes(offer.console) ? /** @type {string} */ (offer.console) : null,
   };

@@ -1,0 +1,10 @@
+---
+// O console de mesa em pé, com o controle na frente. As medidas de cada um vêm do estilo da página.
+interface Props { console: ImageMetadata; pad: ImageMetadata; lazy?: boolean }
+const { console: machine, pad, lazy = false } = Astro.props;
+const loading = lazy ? 'lazy' : undefined;
+---
+<div class="dupla">
+  <img class="aparelho" src={machine.src} alt="" width={machine.width} height={machine.height} loading={loading} draggable="false" />
+  <img class="controle" src={pad.src} alt="" width={pad.width} height={pad.height} loading={loading} draggable="false" />
+</div>

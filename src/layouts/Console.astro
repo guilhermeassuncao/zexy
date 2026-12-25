@@ -1,0 +1,274 @@
+---
+import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import CartaoCaixa from '../components/consoles/CartaoCaixa.astro';
+import CartaoJogo from '../components/consoles/CartaoJogo.astro';
+import Icon from '../components/Icon.astro';
+import Icones from '../components/Icones.astro';
+import Rodape from '../components/Rodape.astro';
+import Seo from '../components/Seo.astro';
+import Topo from '../components/Topo.astro';
+import offerData from '../data/consoles.json';
+import shopee from '../data/shopee.json';
+import { editionCover, gameCover } from '../lib/capas';
+import { boxOffer, consoleOffers, currentOffers, kebab, priceWithoutOffer } from '../lib/consoles.js';
+import { editions } from '../lib/edicoes';
+import { guides } from '../lib/guias';
+import type { ConsoleGuide } from '../lib/guias/tipos';
+import { summaryKey } from '../lib/detalhes.js';
+import { breadcrumbSchema } from '../lib/seo.js';
+import { versioned } from '../lib/versao.js';
+import { physicalOffers } from '../lib/shopee.js';
+import { getOffers } from '../lib/vitrine';
+
+// A página de um console. O texto vem do guia (src/lib/guias/). O desenho do aparelho e as cenas animadas vêm da página:
+// `capa` é a arte do topo, `cenas-1` e `cenas-2` são as demonstrações e `produto` é a arte dos cartões de oferta.
+// Um modelo com desenho próprio usa `produto-` e o nome dele, como `produto-switch-lite`.
+interface Props { guide: ConsoleGuide; /** O cenário do topo. */ scenery: string }
+const { guide, scenery } = Astro.props;
+const path = `/consoles/${guide.slug}/`;
+const now = Date.now();
+const offers = consoleOffers(offerData, guide.slug, now);
+const cheapest = offers.at(0);
+const products = new Map(await Promise.all(['', ...offers.map(({ model }) => model), ...guide.versions.list.map(({ name }) => name)].map(async name =>
+  [name, await Astro.slots.render(Astro.slots.has(`produto-${kebab(name)}`) ? `produto-${kebab(name)}` : 'produto')] as const)));
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const round = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+const seen = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo' });
+const checked = guide.checkedOn.split('-').reverse().join('/');
+const day = guide.seen?.on.split('-').reverse().slice(0, 2).join('/');
+const suggested = Object.values(guide.suggested)[0];
+const fallback = priceWithoutOffer(guide);
+const base = cheapest?.price ?? fallback.price;
+const chosen = guide.costs.filter(cost => cost.chosen).reduce((sum, cost) => sum + cost.price, 0);
+// O PlayStation não tem loja digital no site: a lista de promoções dele é a dos jogos em caixa que têm página.
+const digital = Boolean(guide.store);
+const onSale = (await getOffers()).filter(game => game.platform === guide.platform);
+// Na ordem de destaque da loja: o maior desconto costuma ser de jogo que ninguém conhece. De cada jogo, só uma edição.
+const bestSales = [...Map.groupBy(onSale.filter(game => game.category === 'game' && game.discount >= 50), game => summaryKey(game.title)).values()]
+  .map(([first]) => first).slice(0, 5);
+const boxed = digital ? [] : [...Map.groupBy(Object.entries(shopee.ofertas).flatMap(([slug, entry]) => {
+  const offer = physicalOffers(entry, now).find(offer => offer.console === guide.platform);
+  return offer && editions[slug] ? [{ slug, ...offer }] : [];
+}), offer => offer.url).values()].map(([first, ...others]) => ({ ...first, pages: others.length + 1 })).sort((a, b) => a.price - b.price);
+// Quem sai para mais de uma loja costuma ser o jogo mais conhecido.
+const cheapBoxes = boxed.filter(({ pages, slug }) => pages > 1 && editions[slug].cover).slice(0, 5);
+/** O quadro tem quatro colunas no computador e duas no celular: a linha que sobraria pela metade fica de fora. */
+const fullRows = <Item,>(list: Item[]) => list.length > 4 ? list.slice(0, list.length - list.length % 4) : list;
+const boxes = (guide.boxes ?? []).map(group => ({ ...group, list: group.list.flatMap(game => {
+  const offer = boxOffer(offerData, guide.slug, game.key, now);
+  return offer ? [{ game, offer }] : [];
+}) })).map(({ list, ...group }, index) => {
+  const shown = fullRows(list);
+  // Quem ficou sem cartão continua citado pelo nome: o visitante precisa saber que o jogo existe.
+  const without = guide.boxes![index].list.filter(({ key }) => !list.some(({ game }) => game.key === key)).map(({ title }) => title);
+  return { ...group, list: shown, more: list.slice(shown.length), without };
+}).filter(({ list }) => list.length);
+// A loja pode tirar um jogo do ar: sem capa, ele sai da página.
+const games = guide.games.map(group => ({ ...group, list: group.list.filter(({ slug }) => {
+  if (!gameCover(slug, 384)) console.warn(`${guide.name}: ${slug} ficou sem capa e saiu da página.`);
+  return gameCover(slug, 384);
+}) })).filter(({ list }) => list.length);
+const boxesEnd = Math.max(...boxes.flatMap(({ list }) => list.map(({ offer }) => offer.expiresAt)));
+const { oursModel, otherOffer } = guide.compare;
+const rivalPage = otherOffer && guides.find(({ slug }) => slug === otherOffer.page);
+/** Os preços dos dois lados da comparação, cada um só com as ofertas do modelo que ela compara. */
+const versus = [{ name: guide.compare.ours, prices: currentOffers(oursModel ? offers.filter(({ model }) => model === oursModel) : offers,
+  oursModel ? { ...fallback, label: 'Preço sugerido', price: guide.suggested[oursModel] } : fallback) },
+...(rivalPage ? [{ name: guide.compare.other, prices: currentOffers(
+  consoleOffers(offerData, rivalPage.slug, now).filter(({ model }) => model === otherOffer!.model), priceWithoutOffer(rivalPage)) }] : [])];
+const names = new Intl.ListFormat('pt-BR');
+/** Em reais inteiros e sempre para baixo, para não anunciar desconto maior que o de verdade. */
+const saving = (offer: { model: string; price: number }) => Math.floor((guide.suggested[offer.model] ?? 0) - offer.price + .005);
+const detail = (offer: typeof offers[number]) => `na ${offer.seller}${saving(offer) >= 10 ? `, ${round.format(saving(offer))} abaixo do preço sugerido` : ''}`;
+/** Os modelos com a etiqueta "a menos", para o aviso dizer com que preço ela compara. */
+const compared = Object.entries(guide.suggested).filter(([name]) => offers.some(offer => offer.model === name && saving(offer) >= 100));
+const comparison = guide.suggestedNote ?? (Object.keys(guide.suggested).length > 1
+  ? `“A menos” compara com o preço sugerido: ${names.format(compared.map(([name, price]) => `${money.format(price)} no ${name}`))}.`
+  : `“A menos” compara com o preço sugerido de ${money.format(suggested)}.`);
+const covers = new Map(games.flatMap(({ list }) => list).map(game => [game.title, game.slug]));
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#100b1d" />
+  <Seo path={path} store={guide.store ?? undefined} image={`/midia/console-${guide.slug}.jpg`} imageAlt={`Desenho do ${guide.name} em pixel art`} title={guide.seo.title} description={guide.seo.description} schema={breadcrumbSchema([['Consoles', '/consoles/'], [guide.name, path]])} />
+  <Icones />
+  <link rel="preload" as="image" href={scenery} />
+  <link rel="stylesheet" href={`../../${versioned('portal.css')}`} is:inline />
+  <style is:inline set:html={`
+    @font-face{font-family:Arcade;src:url("${arcade}") format("woff2");font-display:swap}
+    @font-face{font-family:Space;src:url("${space}") format("woff2");font-weight:300 700;font-display:swap}
+  `} />
+</head>
+<body class={`pagina-console pagina-${guide.slug}`} data-preco={fallback.price} data-rotulo={fallback.label} data-detalhe={fallback.detail}>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <Topo>{cheapest && <a href="#ofertas" data-com-oferta>Ver ofertas</a>}<a href="../" data-sem-oferta hidden={Boolean(cheapest)}>Ver consoles</a></Topo>
+  <main id="conteudo">
+    <section class="capa" style={`--cenario:url("${scenery}")`} aria-labelledby="titulo">
+      <div class="frame">
+        <div class="capa-texto">
+          <h1 id="titulo">Vale a pena comprar o <em>{guide.name}?</em></h1>
+          <p>{guide.answer}</p>
+        </div>
+        <div class="capa-arte" aria-hidden="true"><slot name="capa" /></div>
+        <div class="capa-preco">
+          <p><span data-menor-rotulo>{cheapest ? 'A partir de' : fallback.label}</span> <strong data-menor>{money.format(base)}</strong>
+            <small data-menor-loja>{cheapest ? detail(cheapest) : fallback.detail}</small></p>
+          {cheapest && <div class="acoes" data-com-oferta><a class="primary" href="#ofertas">Ver ofertas <Icon name="down" size={18} /></a><a class="botao" href="#balanco">Prós e contras</a></div>}
+          <div class="acoes" data-sem-oferta hidden={Boolean(cheapest)}><a class="primary" href="#balanco">Prós e contras <Icon name="down" size={18} /></a><a class="botao" href="#custos">Quanto custa</a></div>
+        </div>
+      </div>
+      <button id="pausar" class="so-com-roteiro" type="button" aria-label="Pausar animações" title="Pausar animações"><Icon name="pause" size={16} /><Icon name="play" size={16} /></button>
+    </section>
+    <dl class="frame resumo">{guide.facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+
+    <slot name="cenas-1" />
+
+    {games.length + boxes.length > 0 && <div class="faixa" data-some={games.length ? undefined : boxesEnd}><section id="jogos" class="frame bloco">
+      {games.map(({ title, text, list, plain }) => <>
+        <h2><Icon name="star" size={36} /><span>{title}</span></h2>
+        <p class="chamada">{text}</p>
+        <div class="grid">{list.map(game => <CartaoJogo game={game} plain={plain} />)}</div>
+      </>)}
+      {boxes.map(({ title, text, list, more, without }) => <div data-some={Math.max(...list.map(({ offer }) => offer.expiresAt))}>
+        <h2><Icon name="star" size={36} /><span>{title}</span></h2>
+        <p class="chamada">{text}</p>
+        <div class="grid">{list.map(({ game, offer }) => <CartaoCaixa game={game} offer={offer} />)}</div>
+        {more.length + without.length > 0 && <p class="aviso mais-caixas">
+          {more.map(({ game, offer }) => <a href={offer.url} target="_blank" rel="sponsored noopener" data-some={offer.expiresAt}>{[`${game.title} por ${money.format(offer.price)}`, ...offer.notes].join(' · ')}</a>)}
+          {without.length > 0 && <span>Hoje sem boa oferta: {names.format(without)}.</span>}
+        </p>}
+      </div>)}
+      {boxes.length > 0 && <p class="aviso" data-some={boxesEnd}>Preços sem frete, vistos em {seen.format(Math.min(...boxes.flatMap(({ list }) => list.map(({ offer }) => offer.seenAt))))}, só de lojas de confiança ou com o selo de loja indicada da Shopee. Links de afiliado: o Zexy pode receber uma comissão se você comprar por eles.</p>}
+    </section></div>}
+
+    <slot name="cenas-2" />
+
+    <section id="balanco" class="frame bloco">
+      <h2><Icon name="chart" size={36} /><span>Prós e contras</span></h2>
+      <div class="duas">
+        {[{ kind: 'pros', icon: 'plus', title: 'Por que comprar', list: guide.pros }, { kind: 'contras', icon: 'minus', title: 'O que pode incomodar', list: guide.cons }].map(side =>
+          <article class={side.kind}>
+            <h3><Icon name={side.icon as 'plus' | 'minus'} size={22} />{side.title}</h3>
+            <ul>{side.list.map(([title, text]) => <li><strong>{title}</strong>{text}</li>)}</ul>
+          </article>)}
+      </div>
+      <div class="duas perfis">
+        <div class="sim"><h3>É para você se…</h3><ul>{guide.yes.map(text => <li>{text}</li>)}</ul></div>
+        <div class="nao"><h3>Melhor esperar se…</h3><ul>{guide.no.map(text => <li>{text}</li>)}</ul></div>
+      </div>
+    </section>
+
+    <div class="faixa vitrine-console"><section id="ofertas" class="frame bloco">
+      <h2><Icon name="bag" size={36} /><span>Ofertas do {guide.name}</span></h2>
+      <p class="chamada" data-com-oferta hidden={!cheapest}>Só entra console novo e de loja de confiança na Shopee. O mais barato vem primeiro.</p>
+      <p class="chamada" data-sem-oferta hidden={Boolean(cheapest)}>Só entra console novo e de loja de confiança na Shopee. A gente procura de novo todo dia.</p>
+      <ul class="lojas" data-sem-oferta hidden={Boolean(cheapest)}><li class="sem-oferta">
+        <div class="loja-arte" aria-hidden="true"><Fragment set:html={products.get('')} /></div>
+        <div class="loja-texto">
+          <h3>Sem oferta de confiança agora</h3>
+          <p>{suggested ? guide.fairPrice ?? `O preço sugerido do ${Object.keys(guide.suggested)[0]} é ${money.format(suggested)}. Se achar muito abaixo disso, desconfie.` : `Em ${day}, o ${guide.seen!.model} novo custava ${money.format(guide.seen!.price)} ${guide.seen!.where}.`}</p>
+          <a class="botao" href="../">Comparar com os outros consoles</a>
+        </div>
+      </li></ul>
+      <ul class="lojas" data-com-oferta hidden={!cheapest}>
+        {offers.map(offer => <li data-vence={offer.expiresAt} data-preco={offer.price} data-detalhe={detail(offer)}>
+          <div class="loja-arte" aria-hidden="true">
+            <Fragment set:html={products.get(offer.model)} />
+            {offer.game && covers.has(offer.game) && <img class="brinde" src={gameCover(covers.get(offer.game)!, 384)!} alt="" width="384" height="216" loading="lazy" />}
+            {saving(offer) >= 100 && <span class="deal">{round.format(saving(offer))} a menos</span>}
+          </div>
+          <div class="loja-texto">
+            <h3>{offer.seller}</h3>
+            <p>{offer.model}{offer.bundle && ` ${offer.bundle}`}{offer.notes.length > 0 && <small>{offer.notes.join(' · ')}</small>}</p>
+            <strong>{money.format(offer.price)}</strong>
+            <a class="primary" href={offer.url} target="_blank" rel="sponsored noopener">Ver na Shopee <Icon name="link" size={17} /></a>
+          </div>
+        </li>)}
+      </ul>
+      {cheapest && <p class="aviso" data-com-oferta>Preços sem frete, vistos em {seen.format(Math.min(...offers.map(offer => offer.seenAt)))}. {compared.length > 0 && `${comparison} `}Links de afiliado: o Zexy pode receber uma comissão se você comprar por eles.</p>}
+    </section></div>
+
+    <section id="custos" class="frame bloco lado-a-lado">
+      <div>
+        <h2><Icon name="copy" size={34} /><span>Quanto custa de verdade</span></h2>
+        <p class="chamada">O console é só o começo. <span class="so-com-roteiro">Marque o que você vai querer e veja a conta fechar.</span></p>
+        {/* Sem o roteiro, não há o que marcar: a lista mostra só o que entra no total. */}
+        <form id="conta">
+          <div class="gasto"><span><b>{guide.name}</b><small><span data-menor-rotulo>{cheapest ? 'A partir de' : fallback.label}</span></small></span><b data-menor>{money.format(base)}</b></div>
+          {guide.costs.map(cost => <label class:list={['gasto', { 'so-com-roteiro': !cost.chosen }]}><input type="checkbox" class="so-com-roteiro" data-preco={cost.price} checked={cost.chosen} /><span><b>{cost.name}</b><small>{cost.note}</small></span><b>{money.format(cost.price)}</b></label>)}
+          <div class="total">
+            <p>Para começar<strong data-total>{money.format(base + chosen)}</strong><small data-extra>{money.format(chosen)} além do console</small></p>
+            <div class="parte" aria-hidden="true"><i data-parte style={`width:${100 * base / (base + chosen)}%`}></i></div>
+          </div>
+        </form>
+        <p class="aviso">Preços dos jogos e acessórios vistos em {checked}. Eles mudam: confira antes de comprar.</p>
+      </div>
+      {digital ? <div class="promocoes">
+        <h3>Para gastar menos com jogos</h3>
+        <p>O Zexy avisa no Telegram quando o jogo que você quer entra em promoção. Agora há {onSale.length.toLocaleString('pt-BR')} ofertas de {guide.platform}.</p>
+        <ul>{bestSales.map(game => <li data-some={Date.parse(game.endsAt)}><a href={`/jogos/${game.slug}/`}><img src={game.smallCover.replace(/^\.\//, '/')} alt="" width="384" height="216" loading="lazy" /><span>{game.title}<small><s>{money.format(game.regularPrice)}</s> <b>{money.format(game.price)}</b></small></span><em>-{game.discount}%</em></a></li>)}</ul>
+        <a class="botao" href={`/promocoes/${kebab(guide.platform)}/`}>Ver todas as promoções de {guide.platform}</a>
+      </div> : cheapBoxes.length > 0 && <div class="promocoes" data-some={Math.max(...cheapBoxes.map(game => game.expiresAt))}>
+        <h3>Jogos em caixa para gastar menos</h3>
+        <p>O Zexy procura a caixa mais barata todo dia. Agora há {boxed.length} jogos de {guide.platform} com preço na página deles.</p>
+        <ul>{cheapBoxes.map(game => <li data-some={game.expiresAt}><a href={`/jogos/${game.slug}/`}><img src={editionCover(game.slug)} alt="" width="384" height="216" loading="lazy" /><span>{editions[game.slug].title}<small><b>{money.format(game.price)}</b></small></span></a></li>)}</ul>
+        <p>Quer outro? Procure o nome do jogo na busca, no alto da página.</p>
+      </div>}
+    </section>
+
+    <div class="faixa"><section id="versoes" class="frame bloco">
+      <h2><Icon name="bag" size={36} /><span>{guide.versions.list.filter(({ cover }) => cover).length > 1 ? 'Qual pacote escolher' : 'Qual modelo escolher'}</span></h2>
+      <p class="chamada">{guide.versions.intro}</p>
+      <div class="grid pacotes">
+        {guide.versions.list.map(version => <article class="card">
+          <div class="cover">{version.cover && gameCover(version.cover, 384) ? <img src={gameCover(version.cover, 384)!} alt="" width="384" height="216" loading="lazy" /> : <div class="loja-arte" aria-hidden="true"><Fragment set:html={products.get(version.name)} /></div>}</div>
+          <div class="card-body"><h3>{version.name}</h3><p>{version.text}</p></div>
+        </article>)}
+      </div>
+      <p class="dica"><Icon name="star" /><span>{guide.versions.tip}</span></p>
+      <div class="caixa"><h3>O que vem na caixa</h3><ul>{guide.box.map(item => <li>{item}</li>)}</ul></div>
+    </section></div>
+
+    <section id="comparacao" class="frame bloco lado-a-lado">
+      <div>
+        <h2><Icon name="chart" size={36} /><span>{guide.compare.title}</span></h2>
+        {guide.compare.text.map(text => <p class="chamada">{text}</p>)}
+        <dl class="confronto">
+          {versus.map(({ name, prices }) => <div data-ofertas={JSON.stringify(prices)}><dt>{name} <span data-texto>{prices[0][1]}</span></dt><dd data-texto>{prices[0][2]}</dd></div>)}
+        </dl>
+        {rivalPage && <a class="botao" href={`/consoles/${rivalPage.slug}/`}>Conhecer o {rivalPage.name}</a>}
+      </div>
+      <div class="barras">
+        {guide.compare.rows.map(row => <div class="medida">
+          <h3>{row.label}</h3>
+          {(['ours', 'other'] as const).map(side => <p class:list={{ ganha: row.best === side }}><span>{guide.compare[side]}</span><span class="barra" aria-hidden="true"><i style={`width:${row[side][1] * 100}%`}></i></span><b>{row[side][0]}</b></p>)}
+        </div>)}
+      </div>
+    </section>
+
+    <section id="cuidados" class="frame bloco">
+      <h2><Icon name="search" size={36} /><span>Antes de comprar, confira</span></h2>
+      <ol class="cuidados">{guide.care.map(([title, text]) => <li><strong>{title}</strong>{text}</li>)}</ol>
+    </section>
+
+    <section id="duvidas" class="frame bloco">
+      <h2><Icon name="chat" size={36} /><span>Perguntas frequentes</span></h2>
+      <div class="perguntas">{guide.questions.map(([question, answer]) => <details><summary>{question}<Icon name="chevron" size={16} /></summary><p>{answer}</p></details>)}</div>
+      <details class="fontes">
+        <summary>De onde vieram as informações<Icon name="chevron" size={16} /></summary>
+        <p>Tudo foi conferido em {checked}.</p>
+        <ul>{guide.sources.map(([name, url]) => <li><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></li>)}</ul>
+        <p>{guide.art}</p>
+      </details>
+    </section>
+  </main>
+  <Rodape base="../../" />
+  <script>
+    import '../scripts/console.js';
+  </script>
+</body>
+</html>

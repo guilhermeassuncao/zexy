@@ -1,0 +1,32 @@
+---
+import game from '../../../assets/consoles/switch/jogo-noite.webp';
+import screen from '../../../assets/consoles/switch/tela-oled.webp';
+import type { GuideScene } from '../../../lib/guias/tipos';
+import Icon from '../../Icon.astro';
+
+// O mesmo jogo nas duas telas. A da direita imita a luz que fica acesa atrás do LCD. Quem move a divisória é src/scripts/console-switch.js.
+interface Props { scene: GuideScene }
+const { scene } = Astro.props;
+---
+<section id="tela" class="frame bloco lado-a-lado">
+  <div>
+    <h2><Icon name="tv" size={36} /><span>{scene.title}</span></h2>
+    <p class="chamada">{scene.text}</p>
+    <div class="controles so-com-roteiro">
+      <label for="divisoria">Arraste para comparar as duas telas</label>
+      <input type="range" id="divisoria" value="50" min="0" max="100" />
+    </div>
+    <p class="aviso">{scene.tip}</p>
+  </div>
+  <div class="quadro telas" aria-hidden="true">
+    <div class="tablet">
+      <img class="tela" src={screen.src} alt="" width="695" height="400" loading="lazy" draggable="false" />
+      <div class="screen">
+        <img class="game" src={game.src} alt="" width="1200" height="675" loading="lazy" draggable="false" />
+        <div class="lcd"><img class="game" src={game.src} alt="" width="1200" height="675" loading="lazy" draggable="false" /></div>
+        <b class="divisa"></b>
+      </div>
+    </div>
+    <p class="nomes"><b>OLED</b><b>LCD</b></p>
+  </div>
+</section>

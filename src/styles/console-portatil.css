@@ -1,0 +1,46 @@
+@import './console-cenas.css';
+/* O console portátil desenhado em peças: o corpo com a tela e os dois controles. Serve ao Switch e ao Switch 2.
+   As posições em porcentagem acompanham o tamanho da cena, e src/scripts/cena-modos.js usa as mesmas. */
+.device { position: relative }
+.tablet { position: absolute }
+.device { width: 100%; aspect-ratio: 2.38 }
+.tablet { width: 75.64%; aspect-ratio: 1.8 }
+.device .tablet { left: 12.18%; top: 0 }
+.device > :is(.left, .right) { position: absolute; top: 0; width: 13.45%; height: 100% }
+.left { left: 0 }
+.right { right: 0 }
+.tela { width: 100%; height: auto }
+.screen { position: absolute; inset: 6.6% 3.5%; overflow: hidden; background: #06030c }
+.game { width: 100%; height: 100% }
+.loja-arte .device { width: 74%; transform: rotate(-6deg); filter: drop-shadow(0 6px #1a053ca3) }
+
+/* Topo: os controles chegam pelos lados, a faísca marca o encaixe e a tela acende. */
+.showcase { transform: rotate(-7deg); padding: 3% 0 3% 7% }
+.faisca { opacity: 0; top: 22%; left: 5%; width: 16%; background: #ffff8e }
+.faisca:last-child { left: 79%; top: 45% }
+@media (prefers-reduced-motion: no-preference) {
+  .showcase :is(.left, .right) { animation: encaixe .8s .15s ease-in-out both }
+  .showcase .left { --de: -170%; --perto: -106%; --quase: -55% }
+  .showcase .right { --de: 170%; --perto: 106%; --quase: 55% }
+  .showcase .game { animation: acende .32s 1.05s steps(5, end) both }
+  .faisca { animation: faisca .34s .81s steps(9) both }
+}
+@keyframes encaixe {
+  0% { transform: translateX(var(--de)); opacity: 0 }
+  32% { transform: translateX(var(--perto)); opacity: 1 }
+  72% { transform: translateX(var(--quase)) }
+  95%, 100% { transform: none }
+}
+
+/* Três jeitos de jogar */
+#modos { --cor: var(--lime) }
+.room .tablet { width: 46%; left: 27%; top: 28%; transform: translate(-41%,44%) scale(.51) }
+.room .tablet .game { opacity: 0 }
+.room .dock { width: 23.6%; height: auto; left: 19.6%; bottom: 5.2% }
+.room .stand { width: 35%; left: 39%; top: 53%; height: 30%; transform-origin: top; transform: skewX(20deg) scaleY(0); opacity: 0; background: #291738; border: 4px solid #130b20; box-shadow: inset -4px 0 #ab6bcb, inset 0 -5px #634582 }
+.room > :is(.left, .right) { width: 8.2%; height: auto; top: 28% }
+.room > .left { left: 19.5%; transform: translate(366%,52%) scale(.64) rotate(-12deg) }
+.room > .right { right: 19.5%; transform: translate(-111%,52%) scale(.64) rotate(12deg) }
+@media (max-width: 760px) {
+  .showcase { padding: 0 }
+}

@@ -1,0 +1,19 @@
+---
+import type { GuideScene } from '../../lib/guias/tipos';
+import Escolhas from './Escolhas.astro';
+
+// Os três jeitos de jogar do Switch e do Switch 2: na TV, na mesa e na mão. Quem anima é src/scripts/cena-modos.js.
+interface Art { src: string }
+interface Props { scene: GuideScene; art: { base: ImageMetadata; game: Art; left: Art; right: Art; tv: Art } }
+const { scene, art } = Astro.props;
+---
+<Escolhas id="modos" icon="pad" icons={['tv', 'table', 'handheld']} scene={scene}>
+  <div class="room" aria-hidden="true">
+    <div class="tele"><img class="tv" src={art.tv.src} alt="" width="900" height="558" loading="lazy" draggable="false" /><img class="game" src={art.game.src} alt="" width="1000" height="563" loading="lazy" draggable="false" /></div>
+    <div class="stand"></div>
+    <slot />
+    <img class="dock" src={art.base.src} alt="" width={art.base.width} height={art.base.height} loading="lazy" draggable="false" />
+    <img class="left" src={art.left.src} alt="" width="128" height="400" draggable="false" />
+    <img class="right" src={art.right.src} alt="" width="128" height="400" draggable="false" />
+  </div>
+</Escolhas>

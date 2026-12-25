@@ -1,0 +1,26 @@
+---
+// Este arquivo puxa o estilo comum antes das regras da página. Se o layout puxasse, a montagem inverteria a ordem.
+import '../../styles/console-switch-2.css';
+import base from '../../assets/consoles/switch-2/base.webp';
+import game from '../../assets/consoles/switch-2/jogo.webp';
+import left from '../../assets/consoles/switch-2/controle-esquerdo.webp';
+import right from '../../assets/consoles/switch-2/controle-direito.webp';
+import scenery from '../../assets/consoles/switch-2/cenario.webp';
+import tv from '../../assets/consoles/switch-2/tv.webp';
+import Modos from '../../components/consoles/Modos.astro';
+import Aparelho from '../../components/consoles/switch-2/Aparelho.astro';
+import Midia from '../../components/consoles/switch-2/Midia.astro';
+import Mouse from '../../components/consoles/switch-2/Mouse.astro';
+import Tela from '../../components/consoles/switch-2/Tela.astro';
+import Console from '../../layouts/Console.astro';
+import { guide } from '../../lib/guias/switch-2';
+---
+<Console guide={guide} scenery={scenery.src}>
+  <div class="showcase" slot="capa"><div class="float"><Aparelho /><i></i><i></i><i></i><i></i><b class="faisca"></b><b class="faisca"></b></div></div>
+  <Aparelho slot="produto" />
+  <Modos slot="cenas-1" scene={guide.scenes!.modos} art={{ base, game, left, right, tv }}><Tela /></Modos>
+  <Fragment slot="cenas-2"><Mouse /><Midia /></Fragment>
+</Console>
+<script>
+  import '../../scripts/console-switch-2.js';
+</script>

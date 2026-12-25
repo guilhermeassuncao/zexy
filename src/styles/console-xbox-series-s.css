@@ -1,0 +1,5 @@
+@import './console-xbox.css';
+.pagina-console { --cenario-cartao: url('../assets/consoles/xbox/cenario-s.webp') }
+.dupla { --lado: 22% }
+.torre .dupla .aparelho, .loja-arte .dupla .aparelho { height: 92% }
+#retomada .corpo { left: 13%; height: 56%; aspect-ratio: .5487 }

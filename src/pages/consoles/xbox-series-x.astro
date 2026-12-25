@@ -1,0 +1,25 @@
+---
+// Este arquivo puxa o estilo comum antes das regras da página. Se o layout puxasse, a montagem inverteria a ordem.
+import '../../styles/console-xbox-series-x.css';
+import machine from '../../assets/consoles/xbox/series-x.webp';
+import white from '../../assets/consoles/xbox/series-x-branco.webp';
+import whitePad from '../../assets/consoles/xbox/controle-branco.webp';
+import pad from '../../assets/consoles/xbox/controle-preto.webp';
+import scenery from '../../assets/consoles/xbox/cenario-x.webp';
+import Dupla from '../../components/consoles/Dupla.astro';
+import Espaco from '../../components/consoles/Espaco.astro';
+import Disco from '../../components/consoles/xbox/Disco.astro';
+import Retomada from '../../components/consoles/xbox/Retomada.astro';
+import Console from '../../layouts/Console.astro';
+import { guide } from '../../lib/guias/xbox-series-x';
+---
+<Console guide={guide} scenery={scenery.src}>
+  <div class="torre" slot="capa"><div class="float"><Dupla console={machine} pad={pad} /><i></i><i></i><i></i><i></i><b class="faisca"></b></div></div>
+  <Dupla slot="produto" console={machine} pad={pad} lazy />
+  <Dupla slot="produto-branco-1-tb-sem-leitor" console={white} pad={whitePad} lazy />
+  <Retomada slot="cenas-1" scene={guide.scenes!.retomada} machine={machine} pad={pad} />
+  <Fragment slot="cenas-2"><Disco scene={guide.scenes!.disco} /><Espaco space={guide.space!} /></Fragment>
+</Console>
+<script>
+  import '../../scripts/console-xbox-series-x.js';
+</script>

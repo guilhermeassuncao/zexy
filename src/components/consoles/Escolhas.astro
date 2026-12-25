@@ -1,0 +1,24 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Icon from '../Icon.astro';
+import type { GuideScene } from '../../lib/guias/tipos';
+
+// Uma cena com escolhas: os botões de um lado e o desenho do outro. Quem anima é src/scripts/cena-palco.js.
+// Sem ele, o desenho fica parado na primeira escolha, e o texto de todas continua à vista.
+type Name = ComponentProps<typeof Icon>['name'];
+interface Props { id: string; icon: Name; /** Um símbolo por escolha. */ icons: Name[]; scene: GuideScene; /** Desenho à esquerda. */ flip?: boolean }
+const { id, icon, icons, scene, flip = false } = Astro.props;
+---
+<section id={id} class:list={['frame', 'bloco', 'lado-a-lado', { 'arte-primeiro': flip }]}>
+  <div>
+    <h2><Icon name={icon} size={36} /><span>{scene.title}</span></h2>
+    <p class="chamada">{scene.text}</p>
+    <div class="modos" role="group" aria-label={scene.title}>
+      {scene.items?.map(([name, text], index) => <button type="button" aria-pressed={index === 0 ? 'true' : 'false'} disabled>
+        <Icon name={icons[index]} size={28} /><span><strong>{name}</strong>{text}</span>
+      </button>)}
+    </div>
+    {scene.tip && <p class="aviso">{scene.tip}</p>}
+  </div>
+  <slot />
+</section>

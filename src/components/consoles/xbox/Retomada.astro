@@ -1,0 +1,21 @@
+---
+import castle from '../../../assets/consoles/xbox/jogo-castelo.webp';
+import race from '../../../assets/consoles/xbox/jogo-corrida.webp';
+import ship from '../../../assets/consoles/xbox/jogo-espaco.webp';
+import type { GuideScene } from '../../../lib/guias/tipos';
+import Icon from '../../Icon.astro';
+import Escolhas from '../Escolhas.astro';
+import Tv from '../Tv.astro';
+
+// Três jogos abertos ao mesmo tempo. Trocar de jogo mostra um aviso curto e volta ao ponto em que ele parou.
+interface Props { scene: GuideScene; machine: ImageMetadata; pad: ImageMetadata; flip?: boolean }
+const { scene, machine, pad, flip } = Astro.props;
+---
+<Escolhas id="retomada" icon="again" icons={['car', 'castle', 'rocket']} scene={scene} flip={flip}>
+  <div class="palco sala" data-passo="0" aria-hidden="true">
+    <Tv games={[race, castle, ship].map(({ src }, index) => ({ src, steps: String(index) }))} />
+    <p class="retomando"><Icon name="again" size={18} />Voltando ao jogo</p>
+    <div class="corpo"><img src={machine.src} alt="" width={machine.width} height={machine.height} loading="lazy" draggable="false" /></div>
+    <img class="controle" src={pad.src} alt="" width={pad.width} height={pad.height} loading="lazy" draggable="false" />
+  </div>
+</Escolhas>

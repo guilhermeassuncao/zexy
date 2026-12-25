@@ -1,0 +1,13 @@
+---
+import tv from '../../assets/consoles/switch-2/tv.webp';
+import Icon from '../Icon.astro';
+
+// A TV das salas. Cada jogo pode dizer em que passos da cena aparece, e a tela de espera cobre o jogo só durante a animação.
+interface Props { games: { src: string; steps?: string }[]; wait?: { text: string; steps?: string }; width?: number }
+const { games, wait } = Astro.props;
+---
+<div class="tele">
+  <img class="tv" src={tv.src} alt="" width="900" height="558" loading="lazy" draggable="false" />
+  {games.map(({ src, steps }) => <img class="game" src={src} alt="" width="960" height="540" loading="lazy" draggable="false" data-so={steps} />)}
+  {wait && <div class="espera" data-so={wait.steps}><Icon name="download" />{wait.text}<div><i></i></div></div>}
+</div>

@@ -1,0 +1,49 @@
+---
+import Icon from '../Icon.astro';
+import PlatformBadge from '../PlatformBadge.astro';
+import { store as eshop } from '../../../scripts/eshop.mjs';
+import { gameCover } from '../../lib/capas';
+import { editions } from '../../lib/edicoes';
+import type { GuideGame } from '../../lib/guias/tipos';
+import { platformOf } from '../../lib/lojas.js';
+import { getOffers } from '../../lib/vitrine';
+
+// O cartão da vitrine, para jogos que a página do console recomenda. Quem não tem ficha no site leva para a loja.
+interface Props { game: GuideGame; /** Não mostra o preço. */ plain?: boolean }
+const { game, plain = false } = Astro.props;
+const platform = platformOf(game.slug);
+const offer = (await getOffers()).find(({ slug }) => slug === game.slug);
+const known = game.slug in editions;
+const full = known ? (editions[game.slug].prices.at(-1)![2] || editions[game.slug].prices.at(-1)![1]) / 100 : game.price;
+const price = plain ? undefined : offer?.price ?? full;
+// Quando a promoção acaba, o cartão volta ao preço cheio sozinho (src/scripts/console.js).
+const ends = price && offer ? { 'data-acaba': Date.parse(offer.endsAt), 'data-cheio': offer.regularPrice } : {};
+const page = known ? { href: `/jogos/${game.slug}/` } : { href: `${eshop}${game.slug}/`, target: '_blank', rel: 'noopener noreferrer' };
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+---
+<article class="card" data-platform={platform} {...ends}>
+  <div class="cover">
+    <img src={gameCover(game.slug, 768)!} srcset={`${gameCover(game.slug, 384)} 384w, ${gameCover(game.slug, 768)} 768w`}
+      sizes="(max-width: 349px) 92vw, (max-width: 760px) 48vw, 290px" alt="" width="768" height="432" loading="lazy" />
+    <PlatformBadge />
+    {price && offer && <span class="deal">-{offer.discount}%</span>}
+  </div>
+  <div class="card-body">
+    <h3><a class="card-game" {...page}>{game.title}</a></h3>
+    <p>{game.note}</p>
+    <div class="buy">
+      {price && <div class="prices">{offer && <s>{money.format(offer.regularPrice)}</s>}<strong>{money.format(price)}</strong></div>}
+      <span class="card-open">{known ? 'Ver o preço' : 'Ver na eShop'} <Icon name="link" size={16} /></span>
+    </div>
+  </div>
+</article>
+<style>
+  h3 { margin: 0 0 6px; }
+  p { margin-bottom: 14px; color: #c9bddb; font-size: 14px; line-height: 1.4; }
+  .buy { grid-template-columns: 1fr; }
+  .prices strong { color: #fcfaff; }
+  .card:has(.deal) .prices strong { color: var(--lime); }
+  .card-open { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border-radius: 7px; background: #372153; color: #e3caff; font-size: 14px; font-weight: 700; }
+  .card:hover .card-open { background: #8130e9; color: white; }
+  @media (max-width: 760px) { h3 { margin-bottom: 4px; } p { font-size: 13px; margin-bottom: 10px; } }
+</style>

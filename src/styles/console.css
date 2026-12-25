@@ -1,0 +1,248 @@
+/* As páginas de console (src/layouts/Console.astro). As cores e as fontes vêm de public/portal.css. */
+:where(.pagina-console main) :is(ul, ol, dl, dd) { margin: 0; padding: 0; list-style: none }
+:where(.pagina-console main) p { font-size: 17px; line-height: 1.55; color: #ded5ee; text-wrap: pretty }
+.pagina-console h2 { align-items: center; margin-bottom: 14px; text-wrap: balance; text-shadow: 0 3px #391953 }
+.pagina-console h2 .icon { color: var(--cor, #c28bff) }
+.pagina-console h3 { font-size: 20px; line-height: 1.25 }
+.pagina-console .chamada { max-width: 68ch; margin-bottom: 24px; font-size: 18px }
+.pagina-console .chamada + .chamada { margin-top: -10px }
+.pagina-console .aviso { margin-top: 18px; font-size: 14px; color: var(--muted) }
+.pagina-console .mais-caixas { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px }
+.mais-caixas a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid #6d4b93; border-radius: 7px; color: #e3caff; font-weight: 700; text-decoration: none }
+.mais-caixas a:hover { background: #372153; color: white }
+.bloco { padding-block: 60px }
+.bloco > .grid + h2, #jogos > [data-some] + [data-some] { margin-top: 48px }
+.faixa { background: linear-gradient(#1c1032, #160d27); border-block: 1px solid #35234f }
+.lado-a-lado, .duas { display: grid; gap: 28px 5%; align-items: center }
+.lado-a-lado { grid-template-columns: 42% 53% }
+.lado-a-lado.arte-primeiro { grid-template-columns: 53% 42% }
+/* Sem a lista ao lado, a conta fica no meio, e não numa página meio vazia. */
+#custos:not(:has(> .promocoes:not([hidden]))) { grid-template-columns: min(100%, 720px); justify-content: center }
+.duas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch }
+.quadro { position: relative; overflow: hidden; isolation: isolate; border: 1px solid var(--card-line); border-radius: 13px; box-shadow: 0 5px #090514;
+  background: #221337 radial-gradient(#70419988 1px, transparent 1.5px) 0 0/16px 16px }
+.botao, .rever, #pausar { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 20px; border: 1px solid #a779db; border-radius: 7px; background: #25123ed9; font-weight: 700; font-size: 15px }
+.botao:hover, .rever:not(:disabled):hover, #pausar:hover { background: #41245e; border-color: #d3b1ff }
+.rever { flex: none; min-height: 44px; padding: 0 15px; font-size: 14px; color: #ebdafe }
+.rever:disabled { opacity: .6 }
+html:not(.com-roteiro) .so-com-roteiro { display: none !important }
+.dica { display: flex; align-items: center; gap: 13px; margin-top: 26px; padding: 14px 20px; background: #231732; border-left: 4px solid #9e56f5 }
+.dica .icon { color: #ffd34a }
+.dica strong { color: white }
+
+/* Capa: o cenário ocupa a largura toda, e o console flutua do lado direito. */
+.capa { position: relative; overflow: clip; border-bottom: 2px solid #672b93; background: linear-gradient(90deg, #180932b8, #19073578 36%, transparent 61%), var(--cenario) center 59%/cover #200953 }
+.capa > .frame { display: grid; grid-template-columns: 50% 50%; align-items: center; min-height: clamp(400px, 29vw, 560px); padding-block: 44px }
+.capa-texto { align-self: end }
+.pagina-console h1 { font-size: clamp(50px, 4.6vw, 76px); line-height: .9; -webkit-text-stroke: 0; transform: none; letter-spacing: 0; text-wrap: balance }
+.pagina-console h1 em { display: block; font-size: 1.16em }
+.capa-texto p { max-width: 30em; margin-top: 18px; font-size: clamp(17px, 1.25vw, 20px); line-height: 1.42; color: #faf3ff; text-shadow: 0 2px 3px #180530 }
+.capa-arte { grid-column: 2; grid-row: 1/3 }
+.capa-preco { align-self: start }
+.capa-preco p { margin: 18px 0 16px; line-height: 1.3; color: #f5edff; text-shadow: 0 2px 3px #180530 }
+.capa-preco strong { margin-left: 4px; font-size: 32px; letter-spacing: -.03em; color: var(--lime) }
+.capa-preco small { display: block; font-size: 15px }
+.acoes { display: flex; flex-wrap: wrap; gap: 14px }
+.acoes .botao { min-height: 52px }
+#pausar { position: absolute; right: 18px; bottom: 16px; width: 44px; min-height: 44px; padding: 0 }
+html:not(.parado) #pausar .i-play, .parado #pausar .i-pause { display: none }
+.resumo { display: grid; grid-template-columns: repeat(5, 1fr); margin-block: 26px 0; border: 1px solid var(--card-line); border-radius: 11px; background: var(--panel); box-shadow: 0 4px #080511 }
+.resumo div { display: grid; gap: 3px; padding: 16px 20px }
+.resumo div + div { border-left: 1px solid var(--rule) }
+.resumo dt { font-size: 14px; color: var(--muted) }
+.resumo dd { font: 400 29px/1 var(--arcade) }
+
+/* Prós, contras e perfis */
+.pros { --tom: var(--lime) }
+.contras { --tom: #ff73a4 }
+.pros, .contras { padding: 24px 26px; border: 1px solid var(--card-line); border-top: 4px solid var(--tom); border-radius: 11px; background: var(--panel); box-shadow: 0 4px #080511 }
+#balanco { --cor: #ffd34a }
+:is(.pros, .contras) h3 { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; color: var(--tom); font: 400 34px/1.1 var(--arcade) }
+:is(.pros, .contras) li { position: relative; padding: 14px 0 14px 22px; line-height: 1.5; color: #d6cbe8 }
+:is(.pros, .contras) li + li { border-top: 1px solid var(--rule) }
+:is(.pros, .contras) li:last-child { padding-bottom: 0 }
+:is(.pros, .contras) li::before { content: ""; position: absolute; left: 0; top: 22px; width: 8px; height: 8px; background: var(--tom) }
+:is(.pros, .contras) strong { display: block; font-size: 18px; color: white }
+.perfis { margin-top: 34px }
+.perfis div { padding: 0 26px }
+.perfis h3 { margin-bottom: 12px; font: 400 32px/1 var(--arcade) }
+.perfis .sim { --tom: var(--lime) }
+.perfis .nao { --tom: #ff8fb8 }
+.perfis h3 { color: var(--tom) }
+.perfis li { position: relative; padding: 7px 0 7px 24px; font-size: 17px; line-height: 1.45; color: #e6ddf4 }
+.perfis li::before { content: ""; position: absolute; left: 0; top: 13px; width: 11px; height: 11px; clip-path: polygon(0 45%, 18% 28%, 38% 50%, 82% 4%, 100% 22%, 38% 88%); background: var(--tom) }
+.perfis .nao li::before { height: 4px; top: 17px; clip-path: none }
+
+/* Ofertas */
+#ofertas { --cor: #ffab40 }
+.vitrine-console { background: radial-gradient(ellipse at 50% 0, #46207a, transparent 70%), #180e2b }
+.lojas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px }
+.lojas > li { display: flex; flex-direction: column; max-width: 420px; border: 1px solid #6d4c98; border-radius: 11px; background: var(--panel); box-shadow: 0 4px #080511 }
+.lojas > li:first-child { border-color: var(--lime) }
+.loja-arte { position: relative; display: grid; place-items: center; aspect-ratio: 1.8; overflow: hidden; border-radius: 10px 10px 0 0; background: var(--cenario-cartao) right center/cover #2a1152 }
+.loja-arte .brinde { position: absolute; right: 10px; bottom: 10px; width: 42%; height: auto; border: 3px solid white; border-radius: 6px; box-shadow: 0 4px 12px #0009 }
+.loja-arte .deal { font-size: 22px; line-height: 28px }
+/* Uma oferta só, ou nenhuma, ocupa a linha inteira, com a arte ao lado. */
+.lojas > li:only-child { flex-direction: row; max-width: none }
+.lojas > li:only-child .loja-arte { flex: 0 0 46%; aspect-ratio: 2.1; border-radius: 10px 0 0 10px }
+.lojas > li:only-child .loja-texto { justify-content: center; padding: 28px 36px }
+.lojas > li:only-child .loja-texto > :is(strong, .primary) { margin-top: 0 }
+.lojas > li:only-child .loja-texto .primary { align-self: start; margin-top: 18px; padding-inline: 30px }
+.lojas > li:only-child h3 { font-size: 24px }
+.lojas > li:only-child p { font-size: 17px }
+.lojas .sem-oferta { border-color: #6d4c98 !important }
+.lojas .sem-oferta p { max-width: 34em }
+.lojas .sem-oferta .botao { align-self: start }
+.loja-texto { flex: 1; display: flex; flex-direction: column; padding: 16px 18px 18px }
+.loja-texto p { margin: 4px 0 12px; font-size: 15px; line-height: 1.4 }
+.loja-texto small { display: block; color: var(--muted) }
+.loja-texto strong { margin-top: auto; font-size: 28px; letter-spacing: -.04em; line-height: 1.1; color: var(--lime) }
+.loja-texto .primary { margin-top: 14px }
+
+/* A conta */
+#custos { --cor: #70dffd; align-items: start }
+.gasto { display: flex; align-items: center; gap: 13px; min-height: 60px; padding: 9px 0; border-bottom: 1px solid var(--rule) }
+label.gasto { cursor: pointer }
+label.gasto:hover b { color: var(--lime) }
+.gasto input { appearance: auto; flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--lime) }
+.gasto > span { flex: 1; min-width: 0; line-height: 1.35 }
+.gasto small { display: block; font-size: 14px; color: var(--muted) }
+.gasto > b { white-space: nowrap }
+.total { margin-top: 18px; padding: 18px 20px; border: 1px solid #7b55ab; border-radius: 11px; background: linear-gradient(120deg, #36195b, #211435) }
+.total p { display: grid; grid-template-columns: 1fr auto; align-items: center; font-weight: 700; color: white }
+.total strong { grid-row: span 2; font-size: 34px; letter-spacing: -.04em; color: var(--lime) }
+.total small { font-size: 14px; font-weight: 500; color: #d3c4e7 }
+.parte { height: 12px; margin-top: 14px; background: #ff73a4 }
+.parte i { display: block; height: 100%; background: var(--violet); border-right: 3px solid #211435 }
+.promocoes { padding: 24px 26px 26px; border: 1px solid var(--card-line); border-radius: 13px; background: var(--panel); box-shadow: 0 4px #080511 }
+.promocoes h3 { margin-bottom: 8px; font: 400 32px/1.1 var(--arcade) }
+.promocoes li a { display: flex; align-items: center; gap: 14px; padding: 11px 0; border-top: 1px solid var(--rule) }
+.promocoes ul { margin: 16px 0 18px }
+.promocoes li a:hover { color: var(--lime) }
+.promocoes img { width: 116px; height: auto; border-radius: 6px }
+.promocoes span { flex: 1; min-width: 0; font-weight: 700; line-height: 1.3 }
+.promocoes small { display: block; margin-top: 3px; font-size: 14px; font-weight: 500; color: var(--muted) }
+.promocoes small b { font-size: 17px; color: var(--lime) }
+.promocoes em { padding: 2px 9px 3px; background: var(--lime); color: #20112e; font: 400 23px/1 var(--arcade) }
+.promocoes .botao { display: flex }
+
+/* Pacotes, comparação e cuidados */
+.pacotes .card { box-shadow: 0 4px #090510 }
+.pacotes .cover .loja-arte { height: 100%; aspect-ratio: auto; border-radius: 0 }
+.pacotes h3 { margin: 0 0 6px }
+.pacotes p { font-size: 15px; line-height: 1.45 }
+.caixa { display: flex; align-items: baseline; gap: 14px 28px; margin-top: 30px }
+.caixa h3 { flex: none; font: 400 29px/1 var(--arcade) }
+.caixa ul { display: flex; flex-wrap: wrap; gap: 6px 0; color: #ded5ee }
+.caixa li:not(:last-child)::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 14px 3px; background: #9e56f5 }
+#comparacao { --cor: #ffd34a }
+.confronto { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px }
+.confronto div { padding: 15px 18px; border: 1px solid var(--card-line); border-radius: 11px; background: var(--panel); box-shadow: 0 4px #080511 }
+.confronto + .botao { margin-top: 18px }
+.confronto dt { font-weight: 700 }
+.confronto dt span { display: block; margin-top: 2px; font-size: 14px; font-weight: 500; color: var(--muted) }
+.confronto dd { font-size: 25px; font-weight: 700; letter-spacing: -.04em; color: var(--lime) }
+.barras { display: grid; gap: 18px; padding: 24px 26px; border: 1px solid var(--card-line); border-radius: 13px; background: var(--panel); box-shadow: 0 4px #080511 }
+.barras h3 { margin-bottom: 7px; font-size: 16px }
+.medida p { display: grid; grid-template-columns: 104px 1fr 96px; align-items: center; gap: 12px; font-size: 15px; color: #c9bddb }
+.medida p + p { margin-top: 3px }
+.medida b { text-align: right; white-space: nowrap }
+.barra { height: 13px; background: #332549 }
+.barra i { display: block; height: 100%; background: #8f6cbf; transform-origin: left }
+.ganha b { color: var(--lime) }
+.ganha .barra i { background: var(--lime) }
+#cuidados { padding-top: 0; --cor: #70dffd }
+.cuidados { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 20px; margin-top: 22px; counter-reset: passo }
+.cuidados li { position: relative; padding: 18px 20px 20px 62px; border: 1px solid var(--card-line); border-radius: 11px; background: var(--panel); line-height: 1.45; color: #cfc4e0; counter-increment: passo }
+.cuidados li::before { content: counter(passo); position: absolute; left: 20px; top: 14px; font: 400 42px/1 var(--arcade); color: #70dffd }
+.cuidados strong { display: block; margin-bottom: 4px; font-size: 17px; line-height: 1.3; color: white }
+#duvidas { padding-top: 0 }
+.perguntas { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; align-items: start }
+.pagina-console summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 60px; padding-block: 14px; font-size: 18px; font-weight: 700; line-height: 1.3; list-style: none; cursor: pointer }
+.pagina-console summary::-webkit-details-marker { display: none }
+.pagina-console summary:hover { color: var(--lime) }
+.pagina-console summary .icon { color: #c699ff }
+.pagina-console details[open] summary .icon { transform: rotate(180deg) }
+.pagina-console details { border-top: 1px solid var(--rule) }
+.pagina-console details p { padding-bottom: 20px }
+.pagina-console .fontes { margin-top: 26px }
+.pagina-console .fontes :is(summary, p, li) { font-size: 15px }
+.fontes ul { columns: 2; gap: 40px; padding-bottom: 14px }
+.fontes a { display: inline-flex; align-items: center; min-height: 34px; color: #d9bdff; text-decoration: underline; text-underline-offset: 3px }
+.cabeca { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px }
+.pagina-console .cabeca h2 { margin: 0 }
+
+@media (max-width: 1100px) {
+  .lado-a-lado, .lado-a-lado.arte-primeiro { grid-template-columns: 1fr 1fr; gap: 24px }
+  .bloco { padding-block: 46px }
+  .resumo div { padding: 14px }
+  .resumo dd { font-size: 25px }
+  .cuidados { grid-template-columns: 1fr 1fr }
+}
+@media (max-width: 860px) {
+  .lado-a-lado, .lado-a-lado.arte-primeiro, .perguntas { grid-template-columns: minmax(0, 1fr) }
+  .fontes ul { columns: 1 }
+}
+@media (max-width: 760px) {
+  :where(.pagina-console main) p { font-size: 16px }
+  .pagina-console .chamada { font-size: 16px; margin-bottom: 18px }
+  .bloco { padding-block: 36px }
+  .capa { background: linear-gradient(#1b0848, #1b0848ce 31%, transparent 56%, #14072e44 66%, #14082deb 80%, #14082d 92%), var(--cenario) 81% 87%/auto 77% no-repeat #190941 }
+  .capa > .frame { grid-template-columns: minmax(0, 1fr); justify-items: center; padding-block: 24px 28px; text-align: center }
+  .pagina-console h1 { font-size: min(11.6vw, 60px) }
+  .capa-texto p { margin-top: 14px; font-size: 16px }
+  .capa-arte { grid-column: 1; grid-row: auto; width: min(86%, 380px); margin-block: 34px 26px }
+  .capa-preco { width: 100% }
+  .capa-preco p { margin: 0 0 14px }
+  .acoes { gap: 10px }
+  .acoes > * { flex: 1; padding-inline: 8px !important; font-size: 15px }
+  #pausar { right: 10px; bottom: auto; top: 10px }
+  .resumo { grid-template-columns: repeat(6, 1fr); margin-top: 18px }
+  .resumo div { grid-column: span 2; padding: 12px; border: 0 !important; text-align: center }
+  .resumo div:nth-child(n+4) { grid-column: span 3; border-top: 1px solid var(--rule) !important }
+  .resumo dd { font-size: 23px }
+  .duas { grid-template-columns: minmax(0, 1fr); gap: 20px }
+  .pros, .contras { padding: 18px }
+  :is(.pros, .contras) strong { font-size: 17px }
+  .perfis div { padding: 0 }
+  .perfis li { font-size: 16px }
+  /* No celular, a arte vai para o lado: quatro cartões altos escondiam o resto da página. */
+  .lojas { grid-template-columns: minmax(0, 1fr); gap: 14px }
+  .lojas > li { flex-direction: row; max-width: none }
+  .lojas .loja-arte { flex: 0 0 38%; aspect-ratio: auto; border-radius: 10px 0 0 10px }
+  .lojas .loja-arte .device { width: 88% }
+  .lojas .brinde { left: 12%; right: auto; width: 76%; border-width: 2px }
+  .lojas .loja-arte:has(.brinde) { place-items: start center; padding-top: 22px }
+  .lojas .loja-arte .deal { bottom: 10px; font-size: 18px; line-height: 23px }
+  .lojas > li:only-child .loja-arte { flex-basis: 38%; aspect-ratio: auto }
+  .lojas > li:only-child .loja-texto { padding: 16px 14px }
+  .lojas > li:only-child .loja-texto .primary { align-self: stretch; margin-top: 12px; padding-inline: 10px }
+  .lojas > li:only-child h3 { font-size: 20px }
+  .lojas > li:only-child p { font-size: 15px }
+  .loja-texto { padding: 13px 14px 15px }
+  .loja-texto p { margin: 2px 0 6px }
+  .loja-texto strong { font-size: 24px }
+  .loja-texto .primary { min-height: 46px; margin-top: 10px; padding-inline: 10px }
+  .pacotes { grid-template-columns: minmax(0, 1fr); gap: 12px }
+  .pacotes .card { flex-direction: row }
+  .pacotes .cover { flex: 0 0 38%; aspect-ratio: auto; border-radius: 9px 0 0 9px }
+  .pacotes .cover > img { position: absolute; inset: 0 }
+  .pacotes .cover .device { width: 88% }
+  .pacotes p { font-size: 14px }
+  .confronto { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+  .confronto div { padding: 13px }
+  .confronto dd { font-size: clamp(19px, 6vw, 25px) }
+  .promocoes, .barras { padding: 18px }
+  .promocoes img { width: 92px }
+  .promocoes li a { gap: 11px }
+  .total strong { font-size: 29px }
+  .caixa { display: block }
+  .caixa h3 { margin-bottom: 10px }
+  .medida p { grid-template-columns: 92px 1fr 84px; gap: 9px; font-size: 14px }
+  .cuidados { grid-template-columns: minmax(0, 1fr); gap: 12px }
+  .cuidados li { padding: 14px 16px 16px 52px }
+  .cuidados li::before { left: 16px; top: 10px; font-size: 36px }
+  .pagina-console summary { font-size: 16px }
+  .cabeca { flex-direction: column; align-items: start }
+  .dica { align-items: start; padding: 14px }
+}

@@ -1,0 +1,11 @@
+---
+import left from '../../../assets/consoles/switch-2/controle-esquerdo.webp';
+import right from '../../../assets/consoles/switch-2/controle-direito.webp';
+import Tela from './Tela.astro';
+// O console montado, com os dois Joy-Con 2.
+---
+<div class="device">
+  <Tela />
+  <img class="left" src={left.src} alt="" width="128" height="400" draggable="false" />
+  <img class="right" src={right.src} alt="" width="128" height="400" draggable="false" />
+</div>

@@ -1,0 +1,20 @@
+---
+import disc from '../../../assets/consoles/xbox/disco.webp';
+import game from '../../../assets/consoles/xbox/jogo-castelo.webp';
+import machine from '../../../assets/consoles/xbox/series-x.webp';
+import type { GuideScene } from '../../../lib/guias/tipos';
+import Escolhas from '../Escolhas.astro';
+import Tv from '../Tv.astro';
+
+// O caminho do disco no modelo preto: entra, instala e joga.
+interface Props { scene: GuideScene }
+---
+<Escolhas id="disco" icon="disc" icons={['disc', 'download', 'play']} scene={Astro.props.scene} flip>
+  <div class="palco sala" data-passo="0" aria-hidden="true">
+    <Tv games={[{ src: game.src, steps: '2' }]} wait={{ text: 'Instalando', steps: '1' }} />
+    <div class="corpo">
+      <img src={machine.src} alt="" width="551" height="900" loading="lazy" draggable="false" />
+      <div class="fenda" data-so="0"><img class="disco" src={disc.src} alt="" width="240" height="240" loading="lazy" draggable="false" /></div>
+    </div>
+  </div>
+</Escolhas>

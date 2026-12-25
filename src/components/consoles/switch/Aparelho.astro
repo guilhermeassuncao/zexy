@@ -1,0 +1,11 @@
+---
+import left from '../../../assets/consoles/switch/joycon-azul.webp';
+import right from '../../../assets/consoles/switch/joycon-vermelho.webp';
+import Tela from './Tela.astro';
+// O Switch OLED montado, com os dois Joy-Con.
+---
+<div class="device">
+  <Tela />
+  <img class="left" src={left.src} alt="" width="127" height="400" draggable="false" />
+  <img class="right" src={right.src} alt="" width="127" height="400" draggable="false" />
+</div>

@@ -1,0 +1,26 @@
+---
+// Este arquivo puxa o estilo comum antes das regras da página. Se o layout puxasse, a montagem inverteria a ordem.
+import '../../styles/console-ps5.css';
+import digital from '../../assets/consoles/ps5/ps5-digital.webp';
+import pad from '../../assets/consoles/ps5/controle.webp';
+import pro from '../../assets/consoles/ps5/ps5-pro.webp';
+import scenery from '../../assets/consoles/ps5/cenario.webp';
+import withDrive from '../../assets/consoles/ps5/ps5-leitor.webp';
+import Dupla from '../../components/consoles/Dupla.astro';
+import Espaco from '../../components/consoles/Espaco.astro';
+import Controle from '../../components/consoles/ps5/Controle.astro';
+import Disco from '../../components/consoles/ps5/Disco.astro';
+import Console from '../../layouts/Console.astro';
+import { guide } from '../../lib/guias/ps5';
+---
+<Console guide={guide} scenery={scenery.src}>
+  <div class="torre" slot="capa"><div class="float"><Dupla console={withDrive} pad={pad} /><i></i><i></i><i></i><i></i><b class="faisca"></b></div></div>
+  <Dupla slot="produto" console={withDrive} pad={pad} lazy />
+  <Dupla slot="produto-ps5-digital" console={digital} pad={pad} lazy />
+  <Dupla slot="produto-ps5-pro" console={pro} pad={pad} lazy />
+  <Disco slot="cenas-1" scene={guide.scenes!.disco} />
+  <Fragment slot="cenas-2"><Controle scene={guide.scenes!.controle} /><Espaco space={guide.space!} /></Fragment>
+</Console>
+<script>
+  import '../../scripts/console-ps5.js';
+</script>

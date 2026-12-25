@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import catalogue from '../data/offers.json';
 import { collections } from '../lib/colecoes';
 import { editions } from '../lib/edicoes';
+import { guides } from '../lib/guias';
 import { byInitial } from '../lib/indice.js';
 import { eshopGuide, saleThemes, switchGuide } from '../lib/temas.js';
 import { checkedAt } from '../lib/vitrine';
@@ -12,6 +13,7 @@ export const GET: APIRoute = ({ site }) => {
   const collected = { nintendo: catalogue.checkedAt, xbox: collections.xbox.checkedAt, steam: collections.steam.checkedAt };
   const pages: [path: string, changedAt?: number][] = [
     ['/', checkedAt], [switchGuide, collected.nintendo], ['/guias/proximas-promocoes/', checkedAt], [eshopGuide], ['/como-funciona/'], ['/privacidade/'],
+    ['/consoles/'], ...guides.map((guide): [string] => [`/consoles/${guide.slug}/`]),
     ...saleThemes(editions).map(({ path, store }): [string, number] => [path, collected[store.key]]),
     ...byInitial(editions).map(([initial, games]): [string, number] => [
       `/catalogo/${initial}/`, Math.max(...games.map(({ slug }) => editions[slug].prices[0][0]))]),

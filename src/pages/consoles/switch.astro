@@ -1,0 +1,31 @@
+---
+// Este arquivo puxa o estilo comum antes das regras da página. Se o layout puxasse, a montagem inverteria a ordem.
+import '../../styles/console-switch.css';
+import base from '../../assets/consoles/switch/base.webp';
+import game from '../../assets/consoles/switch/jogo-noite.webp';
+import left from '../../assets/consoles/switch/joycon-azul.webp';
+import right from '../../assets/consoles/switch/joycon-vermelho.webp';
+import lite from '../../assets/consoles/switch/modelo-lite.webp';
+import oled from '../../assets/consoles/switch/modelo-oled.webp';
+import standard from '../../assets/consoles/switch/modelo-padrao.webp';
+import scenery from '../../assets/consoles/switch/cenario.webp';
+import tv from '../../assets/consoles/switch-2/tv.webp';
+import Modos from '../../components/consoles/Modos.astro';
+import Aparelho from '../../components/consoles/switch/Aparelho.astro';
+import Modelos from '../../components/consoles/switch/Modelos.astro';
+import Oled from '../../components/consoles/switch/Oled.astro';
+import Tela from '../../components/consoles/switch/Tela.astro';
+import Console from '../../layouts/Console.astro';
+import { guide } from '../../lib/guias/switch';
+---
+<Console guide={guide} scenery={scenery.src}>
+  <div class="showcase" slot="capa"><div class="float"><Aparelho /><i></i><i></i><i></i><i></i><b class="faisca"></b><b class="faisca"></b></div></div>
+  <img slot="produto" class="modelo" src={oled.src} alt="" width="949" height="400" loading="lazy" />
+  <img slot="produto-switch-padrao" class="modelo" src={standard.src} alt="" width="949" height="400" loading="lazy" />
+  <img slot="produto-switch-lite" class="modelo lite" src={lite.src} alt="" width="816" height="357" loading="lazy" />
+  <Modos slot="cenas-1" scene={guide.scenes!.modos} art={{ base, game, left, right, tv }}><Tela /></Modos>
+  <Fragment slot="cenas-2"><Modelos scene={guide.scenes!.modelos} /><Oled scene={guide.scenes!.tela} /></Fragment>
+</Console>
+<script>
+  import '../../scripts/console-switch.js';
+</script>

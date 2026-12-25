@@ -1,0 +1,29 @@
+---
+import card from '../../../assets/consoles/switch-2/cartucho.webp';
+import key from '../../../assets/consoles/switch-2/cartao-chave.webp';
+import Icon from '../../Icon.astro';
+import Tela from './Tela.astro';
+
+const kinds = [
+  { id: 'cartucho', art: card, name: 'Cartucho', steps: 'Colocar → Jogar', text: 'O jogo inteiro está dentro. É só colocar e jogar. Atualizações ainda podem pedir internet.' },
+  { id: 'cartao-chave', art: key, name: 'Cartão-chave', steps: 'Colocar → Baixar → Jogar', text: 'O jogo não está dentro. O cartão libera o download, que ocupa a memória do console, e precisa ficar no aparelho para jogar.' },
+];
+---
+<section id="midia" class="frame bloco">
+  <div class="cabeca">
+    <h2><Icon name="card" size={36} /><span>Cuidado: há dois tipos de caixa</span></h2>
+    <button class="rever so-com-roteiro" type="button"><Icon name="again" size={16} />Ver de novo</button>
+  </div>
+  <div class="duas">
+    {kinds.map(kind => <article>
+      <div class:list={['media-art', 'quadro', kind.id]} aria-hidden="true">
+        <b class="steps">{kind.steps}</b>
+        <img class="media" src={kind.art.src} alt="" width="84" height="124" loading="lazy" draggable="false" />
+        <Tela>{kind.id === 'cartao-chave' && <div class="load"><Icon name="download" />Baixando<div><i></i></div></div>}</Tela>
+      </div>
+      <h3><img src={kind.art.src} alt="" width="27" height="40" loading="lazy" />{kind.name}</h3>
+      <p>{kind.text}</p>
+    </article>)}
+  </div>
+  <p class="dica"><Icon name="star" /><span><strong>Antes de pagar, olhe a capa.</strong> No cartão-chave vem escrito “cartão de acesso de jogo” ou “Game-Key Card”.</span></p>
+</section>

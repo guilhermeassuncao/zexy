@@ -1,0 +1,32 @@
+---
+import back from '../../../assets/consoles/xbox/mochila-fundo.webp';
+import front from '../../../assets/consoles/xbox/mochila-frente.webp';
+import race from '../../../assets/consoles/xbox/jogo-corrida.webp';
+import big from '../../../assets/consoles/xbox/series-x.webp';
+import small from '../../../assets/consoles/xbox/series-s.webp';
+import type { GuideScene } from '../../../lib/guias/tipos';
+import Escolhas from '../Escolhas.astro';
+import Tv from '../Tv.astro';
+
+// O tamanho do Series S no rack, na mochila e ao lado do Series X, na mesma escala.
+interface Props { scene: GuideScene }
+---
+<Escolhas id="tamanho" icon="ruler" icons={['tv', 'backpack', 'ruler']} scene={Astro.props.scene}>
+  <div class="palco sala" data-passo="0" aria-hidden="true">
+    <div class="no-rack" data-so="0">
+      <Tv games={[{ src: race.src }]} />
+      <img class="s" src={small.src} alt="" width="451" height="822" draggable="false" />
+    </div>
+    <div class="mochila" data-so="1">
+      <img src={back.src} alt="" width="570" height="645" loading="lazy" draggable="false" />
+      <div class="entra"><img class="s" src={small.src} alt="" width="451" height="822" draggable="false" /></div>
+      <img src={front.src} alt="" width="570" height="645" loading="lazy" draggable="false" />
+    </div>
+    <div class="lado" data-so="2">
+      <p class="medida-s"><b>27,5 cm</b></p>
+      <img class="s" src={small.src} alt="" width="451" height="822" loading="lazy" draggable="false" />
+      <img class="x" src={big.src} alt="" width="551" height="900" loading="lazy" draggable="false" />
+      <p class="medida-x"><b>30,1 cm</b></p>
+    </div>
+  </div>
+</Escolhas>

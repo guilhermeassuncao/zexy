@@ -1,0 +1,64 @@
+/* As cenas dos dois Xbox. Cada página traz o cenário e o aparelho dela. */
+@import './console-mesa.css';
+.sala { background: url('../assets/consoles/xbox/sala.webp') center/cover }
+.dupla .controle { width: 50% }
+
+/* Trocar de jogo */
+#retomada { --cor: var(--lime) }
+#retomada .controle { left: 27%; bottom: 7%; width: 13%; height: auto; z-index: 1 }
+.retomando { left: 64.5%; top: 15%; z-index: 1; transform: translateX(-50%); visibility: hidden; display: flex; align-items: center; gap: 8px; width: max-content; padding: 6px 14px; background: var(--lime); box-shadow: 0 4px #0a0418a8; font-size: clamp(12px, 1.1vw, 16px); font-weight: 700; color: #17072e }
+
+/* O disco no Series X */
+#disco { --cor: #70dffd }
+#disco .corpo { left: 17% }
+/* A fenda fica na esquerda do aparelho: o disco vem de fora e some na borda dela. Sem movimento, ele para no meio do caminho. */
+#disco .fenda { right: 84%; top: 70%; width: 80%; height: 29% }
+#disco .disco { left: auto; right: 0; transform: translateX(38%) }
+
+@media (prefers-reduced-motion: no-preference) {
+  #retomada [data-passo] .tele .game { animation: acende .3s .75s steps(5, end) both }
+  #retomada [data-passo] .retomando { animation: espera 1.6s both }
+  #disco [data-passo="0"] .disco { animation: disco-entra 1.1s .5s steps(20) both }
+  #disco [data-passo="1"] .espera { animation: espera 60s both }
+  #disco [data-passo="1"] .espera i { animation: enche 3.4s .2s steps(20) both }
+  #disco [data-passo="2"] .tele .game { animation: acende .3s .2s steps(5, end) both }
+}
+/* No passo de instalar, a TV fica na barra: é o que a pessoa vê enquanto espera. */
+#disco [data-passo="1"] .espera { visibility: visible; animation-name: none }
+#disco .tele::before { content: ""; position: absolute; left: 3.55%; top: 6.2%; width: 92.9%; height: 77.5%; background: #110620 }
+@keyframes disco-entra { from { transform: translateX(-110%) } to { transform: translateX(104%) } }
+
+/* O tamanho do Series S */
+#tamanho { --cor: #ffab40 }
+#tamanho .palco > * { inset: 0 }
+#tamanho .palco > * > * { position: absolute }
+#tamanho .no-rack .s { left: 24%; bottom: 14%; height: 39%; width: auto }
+#tamanho .no-rack .tele { left: 34% }
+.mochila { left: 50% !important; right: auto !important; top: 3% !important; height: 95%; aspect-ratio: .8837; transform: translateX(-50%) }
+.mochila > img { inset: 0; width: 100%; height: 100% }
+.entra { left: 30.26%; top: 0; width: 39.47%; height: 94.88%; overflow: hidden }
+.entra .s { position: absolute; left: 0; top: 19.4%; width: 100%; height: auto }
+.lado :is(.s, .x) { bottom: 14%; width: auto }
+.lado .s { left: 30%; height: 63.9% }
+.lado .x { left: 52%; height: 70% }
+.lado p { bottom: 14%; border: solid var(--lime); border-width: 3px 0; width: 26px; display: grid; grid-template-columns: 100%; align-items: center }
+.lado p::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 3px solid var(--lime) }
+.lado p b { position: relative; width: max-content; padding: 4px 9px; background: #17072e; font-size: clamp(13px, 1.15vw, 17px); color: var(--lime) }
+.medida-s { left: 22%; height: 63.9% }
+.medida-s b { justify-self: end }
+.medida-x { right: 22%; height: 70% }
+@media (prefers-reduced-motion: no-preference) {
+  #tamanho .no-rack .s { animation: pousa .6s .3s cubic-bezier(.3,.9,.4,1) both }
+  #tamanho .entra .s { animation: guarda 1.7s .5s steps(26) both }
+  #tamanho .lado .x { animation: pousa .6s .7s cubic-bezier(.3,.9,.4,1) both }
+  #tamanho .lado .s { animation: pousa .6s .2s cubic-bezier(.3,.9,.4,1) both }
+  .medida-s { animation: acende .2s 1s steps(4, end) both }
+  .medida-x { animation: acende .2s 1.5s steps(4, end) both }
+}
+@keyframes guarda { from { transform: translateY(-120%) } 55% { transform: translateY(-14%) } 100% { transform: translateY(26%) } }
+@media (max-width: 760px) {
+  .retomando { left: 68.5% }
+  .lado .s { left: 27% }
+  .medida-s { left: 15% }
+  .medida-x { right: 15% }
+}

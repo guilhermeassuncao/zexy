@@ -1,0 +1,65 @@
+/* As cenas do PS5. */
+@import './console-mesa.css';
+.pagina-console { --cenario-cartao: url('../assets/consoles/ps5/cenario.webp') }
+.sala { background: url('../assets/consoles/ps5/sala.webp') center/cover }
+.dupla { --lado: 28% }
+.sozinho { height: 88%; width: auto; filter: drop-shadow(0 6px #1a053ca3) }
+
+/* Com disco ou só digital */
+#disco { --cor: #70dffd }
+#disco .corpo { left: 12%; aspect-ratio: .4733 }
+#disco .leitor { left: 83.8%; top: 54.56%; width: 13.38%; height: 38.67% }
+/* O disco some atrás da borda da fenda. */
+#disco .fenda { left: 90.4%; top: 60%; width: 150%; height: 31% }
+#disco .disco { transform: translateX(-104%) }
+#disco .faisca { left: 62%; top: 60%; width: 60%; background: #ffff8e }
+@media (prefers-reduced-motion: no-preference) {
+  #disco .disco { animation: disco-entra .9s .5s steps(18) both }
+  #disco [data-passo="0"] .tele .game { animation: acende .25s 1.5s steps(5, end) both }
+  #disco [data-passo="1"] .espera { animation: espera 2.6s both }
+  #disco [data-passo="1"] .espera i { animation: enche 2.2s .2s steps(16) both }
+  #disco [data-passo="1"] .tele .game { animation: acende .2s 2.6s steps(5, end) both }
+  #disco [data-passo="2"] .leitor { animation: encaixa .8s .3s cubic-bezier(.5,0,.6,1) both }
+  #disco [data-passo="2"] .faisca { animation: faisca .34s 1.05s steps(9) both }
+  #disco [data-passo="2"] .disco { animation-delay: 1.7s }
+  #disco [data-passo="2"] .fenda { animation: acende .1s 1.5s steps(1, end) both }
+  #disco [data-passo="2"] .tele .game { animation: acende .25s 2.7s steps(5, end) both }
+}
+@keyframes disco-entra { from { transform: translateX(110%) } }
+@keyframes encaixa { from { transform: translateX(420%); opacity: 0 } 20% { opacity: 1 } }
+
+/* O controle que faz sentir */
+#controle { --cor: #ff8fb8 }
+.sentir { background: #120820 }
+.fundo { inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.72) }
+.pad { left: 21%; bottom: -7%; width: 58%; aspect-ratio: 1.4957; filter: drop-shadow(0 8px #0a0418a8) }
+.pad > * { position: absolute }
+.pad > img, .pad > svg { left: 0; top: 0; width: 100%; height: 100% }
+.raio { inset: 0; background: white; opacity: 0 }
+.onda { top: 18%; bottom: 26%; width: 7%; left: -10%; border: solid white; border-width: 0 0 0 6px; border-radius: 50% 0 0 50%/50% 0 0 50%; opacity: .85; box-shadow: -14px 0 0 -4px #ffffff70 }
+.onda.dois { left: auto; right: -10%; transform: scaleX(-1) }
+.forca { right: -13%; top: 6%; width: 6%; height: 66%; border: 3px solid #130b20; background: #2c1c44; box-shadow: 0 0 0 1px #a779db }
+.forca i { position: absolute; inset: 22% 0 0; background: linear-gradient(#ff5a5a, #ffd34a 55%, var(--lime)); transform-origin: bottom }
+.luz { color: #29b8ff; filter: drop-shadow(0 0 8px currentColor) drop-shadow(0 0 18px currentColor) }
+.som { left: -22%; top: 16%; height: 40%; display: flex; align-items: center; gap: 5px }
+.som.outro { left: auto; right: -22% }
+.som i { width: clamp(5px, .7vw, 11px); height: 60%; background: var(--lime) }
+.som i:nth-child(even) { height: 100% }
+@media (prefers-reduced-motion: no-preference) {
+  #controle [data-passo="0"] .pad { animation: treme .11s .7s steps(2) 14 alternate }
+  #controle [data-passo="0"] .raio { animation: relampago 1.3s .55s steps(12) both }
+  #controle [data-passo="0"] .onda { animation: pulsa .22s .7s steps(3) 7 alternate both }
+  #controle [data-passo="1"] .apertado { animation: aperta 1.9s .3s steps(1) 2 both }
+  #controle [data-passo="1"] .forca i { animation: puxa 1.9s .3s steps(14) 2 both }
+  .luz { animation: cores 3.6s steps(1) infinite }
+  .som i { animation: barras .5s steps(4) infinite alternate }
+  .som i:nth-child(2n) { animation-duration: .37s }
+  .som i:nth-child(3n) { animation-duration: .61s }
+}
+@keyframes treme { from { transform: translate(-1%, .6%) rotate(-.7deg) } to { transform: translate(1%, -.6%) rotate(.7deg) } }
+@keyframes relampago { 0%, 12%, 26%, 100% { opacity: 0 } 6% { opacity: .75 } 20% { opacity: .45 } }
+@keyframes pulsa { from { opacity: 0 } to { opacity: .9 } }
+@keyframes aperta { 0% { opacity: 0 } 38%, 82% { opacity: 1 } 100% { opacity: 0 } }
+@keyframes puxa { 0% { transform: scaleY(0) } 60%, 82% { transform: scaleY(1) } 100% { transform: scaleY(0) } }
+@keyframes cores { 0% { color: #29b8ff } 25% { color: #b9f227 } 50% { color: #ff4d9d } 75% { color: #ffb02e } }
+@keyframes barras { from { transform: scaleY(.25) } }

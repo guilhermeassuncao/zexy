@@ -1,0 +1,350 @@
+{
+  "consoles": {
+    "switch": [
+      {
+        "anuncio": "1930141978:58221872410",
+        "modelo": "Switch OLED",
+        "titulo": "Console Nintendo Switch OLED Bundle Super Mario Bros Wonder",
+        "loja": "Kabum",
+        "jogo": "Super Mario Bros. Wonder",
+        "avisos": [],
+        "preco_centavos": 199900,
+        "afiliado": "https://s.shopee.com.br/Lpq2YjJir",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      {
+        "anuncio": "829012010:58215579449",
+        "modelo": "Switch OLED",
+        "titulo": "Console Nintendo Switch OLED + Super Mario Bros + 3 Meses NSO",
+        "loja": "Webfones",
+        "jogo": "Super Mario Bros.",
+        "avisos": [],
+        "preco_centavos": 199900,
+        "afiliado": "https://s.shopee.com.br/3BA1PTxOuc",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      {
+        "anuncio": "344390826:58201622740",
+        "modelo": "Switch OLED",
+        "titulo": "Nintendo Switch OLED Bundle Mario Bros. Wonder + NSO 3 Meses",
+        "loja": "Clicou Shops",
+        "jogo": "Super Mario Bros. Wonder",
+        "avisos": [],
+        "preco_centavos": 259999,
+        "afiliado": "https://s.shopee.com.br/20y41L1qHR",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      {
+        "anuncio": "1929663743:58220051144",
+        "modelo": "Switch OLED",
+        "titulo": "Nintendo Switch OLED 64GB 2 Controles Joy-Con Branco e Preto Super Mario Bros. Wonder 3 Meses de Nintendo Switch Online",
+        "loja": "Magalu",
+        "jogo": "Super Mario Bros. Wonder",
+        "avisos": [],
+        "preco_centavos": 263784,
+        "afiliado": "https://s.shopee.com.br/7VIzY17jM8",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      }
+    ],
+    "switch-2": [
+      {
+        "anuncio": "1343318906:50563932416",
+        "modelo": "Switch 2",
+        "titulo": "Console Nintendo Switch 2 – Modelo Nacional",
+        "loja": "NegociuN",
+        "jogo": null,
+        "avisos": [],
+        "preco_centavos": 425990,
+        "afiliado": "https://s.shopee.com.br/5frMO55Pjl",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      {
+        "anuncio": "1930141978:58220537677",
+        "modelo": "Switch 2",
+        "titulo": "Console Nintendo Switch 2, 256GB, Preto, Azul e Vermelho",
+        "loja": "Kabum",
+        "jogo": null,
+        "avisos": [],
+        "preco_centavos": 449900,
+        "afiliado": "https://s.shopee.com.br/BWPqFjx3q",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      {
+        "anuncio": "829012010:45616891985",
+        "modelo": "Switch 2",
+        "titulo": "Console Nintendo Switch 2 Cinza 256GB Modelo Nacional Com Tomada Nacional",
+        "loja": "Webfones",
+        "jogo": null,
+        "avisos": [],
+        "preco_centavos": 459900,
+        "afiliado": "https://s.shopee.com.br/3BA0OVuuge",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      {
+        "anuncio": "344390826:57768323303",
+        "modelo": "Switch 2",
+        "titulo": "Bundle Nintendo Switch 2 + Mario Kart World + 3 Meses Online",
+        "loja": "Clicou Shops",
+        "jogo": "Mario Kart World",
+        "avisos": [],
+        "preco_centavos": 484999,
+        "afiliado": "https://s.shopee.com.br/115WpV5eJP",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      }
+    ],
+    "ps5": [
+      {
+        "anuncio": "1929663743:58269935748",
+        "modelo": "PS5 com leitor de disco",
+        "titulo": "PlayStation 5 Slim Disk 1TB 1 Controle Branco Sony",
+        "loja": "Magalu",
+        "jogo": null,
+        "avisos": [],
+        "preco_centavos": 509900,
+        "afiliado": "https://s.shopee.com.br/4qIFOr9qfG",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      }
+    ]
+  },
+  "caixas": {
+    "ps5": {
+      "marvels-wolverine": {
+        "anuncio": "1930141978:58220047560",
+        "titulo": "Jogo Marvel's Wolverine, PS5 - 1000052329",
+        "loja": "Kabum",
+        "avisos": [],
+        "preco_centavos": 30000,
+        "afiliado": "https://s.shopee.com.br/3LTReiBEZL",
+        "foto": "https://cf.shopee.com.br/file/sg-11134201-82595-muc6xbfg67ls91",
+        "entrou_por": "loja de confiança",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      "ghost-of-yotei": {
+        "anuncio": "1930141978:22995373516",
+        "titulo": "Jogo Ghost of Yõtei, PS5 - 1000047665",
+        "loja": "Kabum",
+        "avisos": [],
+        "preco_centavos": 37107,
+        "afiliado": "https://s.shopee.com.br/4VfP2rBC10",
+        "foto": "https://cf.shopee.com.br/file/sg-11134201-8258v-muc4zs7800sod3",
+        "entrou_por": "loja de confiança",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      "saros": {
+        "anuncio": "1930141978:58270550071",
+        "titulo": "Jogo SAROS Edição Standard, para PS5 - 1000048816",
+        "loja": "Kabum",
+        "avisos": [],
+        "preco_centavos": 22900,
+        "afiliado": "https://s.shopee.com.br/2VuKfBEt6R",
+        "foto": "https://cf.shopee.com.br/file/sg-11134201-825bd-muc6xg126ux60b",
+        "entrou_por": "loja de confiança",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      "astro-bot": {
+        "anuncio": "318882415:23393514219",
+        "titulo": "Jogo Astro Bot PS5 Novo Lacrado Mídia Física",
+        "loja": "Santos Games",
+        "avisos": [],
+        "preco_centavos": 27000,
+        "afiliado": "https://s.shopee.com.br/8VBXoCwRhg",
+        "foto": "https://cf.shopee.com.br/file/br-11134207-81z1k-miej3kf6vshv83",
+        "entrou_por": "selo de loja indicada da Shopee",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      "gran-turismo-7": {
+        "anuncio": "1001665622:23199010668",
+        "titulo": "Gran Turismo 7 - Playstation 5 Midia Fisica",
+        "loja": "Solutions 2GO",
+        "avisos": [],
+        "preco_centavos": 34990,
+        "afiliado": "https://s.shopee.com.br/AKdBza2fJQ",
+        "foto": "https://cf.shopee.com.br/file/sg-11134201-824is-mfn71rft5x5796",
+        "entrou_por": "loja de confiança",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      "marvels-spider-man-2": {
+        "anuncio": "1930141978:58220521441",
+        "titulo": "Jogo Marvel's Spider-Man 2, PS5",
+        "loja": "Kabum",
+        "avisos": [],
+        "preco_centavos": 15717,
+        "afiliado": "https://s.shopee.com.br/9pgvOfM6Cu",
+        "foto": "https://cf.shopee.com.br/file/sg-11134201-8258v-muc502i3wy6g52",
+        "entrou_por": "loja de confiança",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      "god-of-war-ragnarok": {
+        "anuncio": "1001665622:22999014555",
+        "titulo": "God Of War Ragnarok Edicao Standard - Playstation 5",
+        "loja": "Solutions 2GO",
+        "avisos": [],
+        "preco_centavos": 34990,
+        "afiliado": "https://s.shopee.com.br/6fjtcqgxAw",
+        "foto": "https://cf.shopee.com.br/file/sg-11134201-824ia-mfn71rpdw4js35",
+        "entrou_por": "loja de confiança",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      "demons-souls": {
+        "anuncio": "1930141978:22899870152",
+        "titulo": "Jogo Demon's Souls, PS5",
+        "loja": "Kabum",
+        "avisos": [],
+        "preco_centavos": 16900,
+        "afiliado": "https://s.shopee.com.br/3VmrrJuXMV",
+        "foto": "https://cf.shopee.com.br/file/sg-11134201-82595-muc4znf6n4edda",
+        "entrou_por": "loja de confiança",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      "returnal": {
+        "anuncio": "1001665622:23794485865",
+        "titulo": "Returnal - Playstation 5",
+        "loja": "Solutions 2GO",
+        "avisos": [],
+        "preco_centavos": 34990,
+        "afiliado": "https://s.shopee.com.br/4VfNyu97Zc",
+        "foto": "https://cf.shopee.com.br/file/sg-11134201-824it-mfoeuuqyx6a48e",
+        "entrou_por": "loja de confiança",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      "the-last-of-us-part-ii-remastered": {
+        "anuncio": "1001665622:23694514251",
+        "titulo": "The Last of Us Part II Remastered Playstation 5 Midia Fisica",
+        "loja": "Solutions 2GO",
+        "avisos": [],
+        "preco_centavos": 27990,
+        "afiliado": "https://s.shopee.com.br/6AncVs7Dus",
+        "foto": "https://cf.shopee.com.br/file/sg-11134201-824hi-mfof3f5nc5545e",
+        "entrou_por": "loja de confiança",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      "the-last-of-us-part-i": {
+        "anuncio": "1857297995:23095177541",
+        "titulo": "Game The Last Of Us Part I - PS5",
+        "loja": "Americanas - Shop União Osasco",
+        "avisos": [],
+        "preco_centavos": 34999,
+        "afiliado": "https://s.shopee.com.br/6fjtGZXAlg",
+        "foto": "https://cf.shopee.com.br/file/br-11134207-7r98s-lmjf4wmwgkja3e",
+        "entrou_por": "loja de confiança",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      "horizon-forbidden-west": {
+        "anuncio": "1930141978:23099870036",
+        "titulo": "Jogo Horizon Forbidden West, PS5",
+        "loja": "Kabum",
+        "avisos": [],
+        "preco_centavos": 16900,
+        "afiliado": "https://s.shopee.com.br/8Ks7cEOCNW",
+        "foto": "https://cf.shopee.com.br/file/sg-11134201-82592-muc4zx7pcnpcd5",
+        "entrou_por": "loja de confiança",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      "ghost-of-tsushima": {
+        "anuncio": "318882415:21599570753",
+        "titulo": "GHOST OF TSUSHIMA PS5 NOVO MÍDIA FÍSICA",
+        "loja": "Santos Games",
+        "avisos": [],
+        "preco_centavos": 25900,
+        "afiliado": "https://s.shopee.com.br/AUwcCDOkZ4",
+        "foto": "https://cf.shopee.com.br/file/br-11134207-820ls-mtzxhrczad4yb7",
+        "entrou_por": "selo de loja indicada da Shopee",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      "death-stranding-2": {
+        "anuncio": "1930141978:22899870150",
+        "titulo": "Jogo Death Stranding 2: On The Beach, PS5 - 1000047637",
+        "loja": "Kabum",
+        "avisos": [],
+        "preco_centavos": 21297,
+        "afiliado": "https://s.shopee.com.br/70Mk1mxaj4",
+        "foto": "https://cf.shopee.com.br/file/sg-11134201-825ax-muc4zmmlyk9404",
+        "entrou_por": "loja de confiança",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      "ea-sports-fc-27": {
+        "anuncio": "1343318906:42286590038",
+        "titulo": "EA SPORTS FC 27 PS5 – Mídia Física",
+        "loja": "NegociuN",
+        "avisos": [],
+        "preco_centavos": 34900,
+        "afiliado": "https://s.shopee.com.br/3qPhdmpSx9",
+        "foto": "https://cf.shopee.com.br/file/br-11134207-820m8-mv6dbfwwyp6p0f",
+        "entrou_por": "loja de confiança",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      "elden-ring": {
+        "anuncio": "594422693:24095155165",
+        "titulo": "Elden Ring PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "avisos": [],
+        "preco_centavos": 21997,
+        "afiliado": "https://s.shopee.com.br/2qX9ypW2uv",
+        "foto": "https://cf.shopee.com.br/file/sg-11134201-7rfg5-m9j82iujfsyhb1",
+        "entrou_por": "loja de confiança",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      "hogwarts-legacy": {
+        "anuncio": "1001665622:23494514385",
+        "titulo": "Hogwarts Legacy - Playstation 5",
+        "loja": "Solutions 2GO",
+        "avisos": [],
+        "preco_centavos": 17990,
+        "afiliado": "https://s.shopee.com.br/qm64KhbS7",
+        "foto": "https://cf.shopee.com.br/file/sg-11134201-8258b-mra6kwkkdhxcd0",
+        "entrou_por": "loja de confiança",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      "grand-theft-auto-v": {
+        "anuncio": "594422693:21826266556",
+        "titulo": "Grand Theft Auto V GTA 5 PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "avisos": [],
+        "preco_centavos": 16989,
+        "afiliado": "https://s.shopee.com.br/70MjPekzwO",
+        "foto": "https://cf.shopee.com.br/file/4739ce14aed446ddaf0ba88302a0aa47",
+        "entrou_por": "loja de confiança",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      },
+      "mortal-kombat-1": {
+        "anuncio": "318882415:19398977061",
+        "titulo": "Mortal Kombat 1 Ps5 Novo Lacrado Mídia Física",
+        "loja": "Santos Games",
+        "avisos": [],
+        "preco_centavos": 23000,
+        "afiliado": "https://s.shopee.com.br/8Ks7cGNFmN",
+        "foto": "https://cf.shopee.com.br/file/br-11134207-820lz-mubkrb9smrcxe7",
+        "entrou_por": "selo de loja indicada da Shopee",
+        "visto_em": "2026-12-25T05:06:05+00:00",
+        "vence_em": "2026-12-26T17:06:05+00:00"
+      }
+    }
+  }
+}

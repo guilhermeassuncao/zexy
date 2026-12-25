@@ -1,0 +1,19 @@
+---
+import lite from '../../../assets/consoles/switch/modelo-lite.webp';
+import oled from '../../../assets/consoles/switch/modelo-oled.webp';
+import standard from '../../../assets/consoles/switch/modelo-padrao.webp';
+import type { GuideScene } from '../../../lib/guias/tipos';
+import Icon from '../../Icon.astro';
+import Escolhas from '../Escolhas.astro';
+
+// Os três modelos na mesma escala. O escolhido vem para a frente, com os modos em que ele joga.
+interface Props { scene: GuideScene }
+const models = [oled, standard, lite];
+const modes = [['tv', 'TV'], ['table', 'Mesa'], ['handheld', 'Mão']] as const;
+---
+<Escolhas id="modelos" icon="search" icons={['star', 'pad', 'handheld']} scene={Astro.props.scene} flip>
+  <div class="palco quadro" data-passo="0" aria-hidden="true">
+    {models.map((model, index) => <img class={`modelo m${index}`} src={model.src} alt="" width={model.width} height={model.height} loading="lazy" draggable="false" />)}
+    <p class="serve">{modes.map(([icon, name], index) => <span class:list={{ so: index < 2 }}><Icon name={icon} size={22} />{name}</span>)}</p>
+  </div>
+</Escolhas>

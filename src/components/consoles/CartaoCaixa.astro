@@ -1,0 +1,33 @@
+---
+import Icon from '../Icon.astro';
+import type { boxOffer } from '../../lib/consoles.js';
+import type { GuideBox } from '../../lib/guias/tipos';
+
+// Um jogo em caixa, com a foto e o preço da Shopee. Ele some quando a oferta vence (src/scripts/console.js).
+interface Props { game: GuideBox; offer: NonNullable<ReturnType<typeof boxOffer>> }
+const { game, offer } = Astro.props;
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+---
+<article class="card jogo-caixa" data-some={offer.expiresAt}>
+  <div class="foto"><img src={offer.photo} alt="" width="450" height="450" loading="lazy" referrerpolicy="no-referrer" /></div>
+  <div class="card-body">
+    <h3><a class="card-game" href={offer.url} target="_blank" rel="sponsored noopener">{game.title}</a></h3>
+    <p>{game.note}</p>
+    <div class="buy">
+      <div class="prices"><strong>{money.format(offer.price)}</strong><small>{['na ' + offer.seller, ...offer.notes].join(' · ')}</small></div>
+      <span class="card-open">Ver na Shopee <Icon name="link" size={16} /></span>
+    </div>
+  </div>
+</article>
+<style>
+  .foto { position: relative; aspect-ratio: 1.15; border-radius: 9px 9px 0 0; background: white; overflow: hidden; }
+  .foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  h3 { margin: 0 0 6px; }
+  p { margin-bottom: 14px; color: #c9bddb; font-size: 14px; line-height: 1.4; }
+  .buy { grid-template-columns: 1fr; }
+  .prices { display: block; }
+  .prices small { display: block; color: var(--muted); font-size: 13px; }
+  .card-open { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border-radius: 7px; background: #372153; color: #e3caff; font-size: 14px; font-weight: 700; }
+  .card:hover .card-open { background: #8130e9; color: white; }
+  @media (max-width: 760px) { h3 { margin-bottom: 4px; } p { font-size: 13px; margin-bottom: 10px; } }
+</style>

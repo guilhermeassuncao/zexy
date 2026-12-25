@@ -1,0 +1,23 @@
+---
+import disc from '../../../assets/consoles/ps5/disco.webp';
+import drive from '../../../assets/consoles/ps5/leitor.webp';
+import game from '../../../assets/consoles/ps5/jogo-mundo.webp';
+import machine from '../../../assets/consoles/ps5/ps5-digital.webp';
+import type { GuideScene } from '../../../lib/guias/tipos';
+import Escolhas from '../Escolhas.astro';
+import Tv from '../Tv.astro';
+
+// Com leitor, só digital e leitor avulso. O leitor é uma peça por cima do modelo Digital, como no aparelho de verdade.
+interface Props { scene: GuideScene }
+---
+<Escolhas id="disco" icon="disc" icons={['disc', 'download', 'plus']} scene={Astro.props.scene}>
+  <div class="palco sala" data-passo="0" aria-hidden="true">
+    <Tv games={[{ src: game.src }]} wait={{ text: 'Baixando', steps: '1' }} />
+    <div class="corpo">
+      <img src={machine.src} alt="" width="426" height="900" loading="lazy" draggable="false" />
+      <img class="leitor" data-so="02" src={drive.src} alt="" width="57" height="348" loading="lazy" draggable="false" />
+      <div class="fenda" data-so="02"><img class="disco" src={disc.src} alt="" width="240" height="240" loading="lazy" draggable="false" /></div>
+      <b class="faisca" data-so="2"></b>
+    </div>
+  </div>
+</Escolhas>

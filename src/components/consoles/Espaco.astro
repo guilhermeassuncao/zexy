@@ -1,0 +1,37 @@
+---
+import Icon from '../Icon.astro';
+import type { ConsoleGuide } from '../../lib/guias/tipos';
+
+// Quantos jogos cabem no console. A conta é refeita por src/scripts/cena-espaco.js. Sem ele, valem os jogos que cabem no primeiro modelo.
+interface Props { space: NonNullable<ConsoleGuide['space']>; flip?: boolean }
+const { space, flip = false } = Astro.props;
+const free = space.models[0].free;
+const number = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
+let used = 0;
+const games = space.games.map(game => {
+  const fits = used + game.size <= free;
+  if (fits) used += game.size;
+  return { ...game, fits };
+});
+---
+<section id="espaco" class:list={['frame', 'bloco', 'lado-a-lado', { 'arte-primeiro': flip }]}>
+  <div>
+    <h2><Icon name="download" size={36} /><span>{space.title}</span></h2>
+    <p class="chamada">{space.text}</p>
+    <p class="dica"><Icon name="star" /><span>{space.tip}</span></p>
+  </div>
+  <form class="quadro caixa-gb">
+    <div>
+      {space.models.length > 1 && <div class="modelos-gb so-com-roteiro" role="radiogroup" aria-label="Modelo">
+        {space.models.map((model, index) => <label><input type="radio" name="modelo" data-livre={model.free} checked={index === 0} /><span>{model.name}</span></label>)}
+      </div>}
+      {space.models.length === 1 && <input type="radio" data-livre={free} checked hidden />}
+      <div class="disco-gb" aria-hidden="true">{games.map(({ size, fits }) => <i style={`flex-basis:${100 * size / free}%`} hidden={!fits}></i>)}</div>
+      <p class="resultado-gb"><strong data-resultado>Sobram {number.format(free - used)} GB</strong><small>de {space.models.length > 1 ? 'espaço livre' : `${number.format(free)} GB livres`}</small></p>
+      <div class="jogos-gb">
+        {/* Sem o roteiro, a lista mostra só os jogos que entram na conta. */}
+        {games.map(({ name, size, fits }) => <label class:list={['gasto', { 'so-com-roteiro': !fits }]}><input type="checkbox" class="so-com-roteiro" data-gb={size} checked={fits} /><i aria-hidden="true"></i><span>{name}</span><b>{number.format(size)} GB</b></label>)}
+      </div>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,27 @@
+---
+import rain from '../../../assets/consoles/ps5/jogo-chuva.webp';
+import world from '../../../assets/consoles/ps5/jogo-mundo.webp';
+import pressed from '../../../assets/consoles/ps5/controle-gatilho.webp';
+import pad from '../../../assets/consoles/ps5/controle.webp';
+import type { GuideScene } from '../../../lib/guias/tipos';
+import Escolhas from '../Escolhas.astro';
+
+// O controle na frente do jogo: ele treme com o raio, o gatilho aperta com a corda do arco, e a luz e o som acompanham o voo.
+interface Props { scene: GuideScene }
+const bars = Array.from({ length: 5 });
+---
+<Escolhas id="controle" icon="pad" icons={['wave', 'trigger', 'sound']} scene={Astro.props.scene} flip>
+  <div class="palco sentir" data-passo="0" aria-hidden="true">
+    <img class="fundo" data-so="01" src={rain.src} alt="" width="960" height="540" loading="lazy" draggable="false" />
+    <img class="fundo" data-so="2" src={world.src} alt="" width="960" height="540" loading="lazy" draggable="false" />
+    <b class="raio" data-so="0"></b>
+    <div class="pad">
+      <img src={pad.src} alt="" width="560" height="374" loading="lazy" draggable="false" />
+      <img class="apertado" data-so="1" src={pressed.src} alt="" width="560" height="374" loading="lazy" draggable="false" />
+      <svg class="luz" viewBox="0 0 700 468" data-so="2"><path d="M208 62l24 128 12 8h212l12-8 24-128" fill="none" stroke="currentColor" stroke-width="10" /></svg>
+      <i class="onda" data-so="0"></i><i class="onda dois" data-so="0"></i>
+      <span class="forca" data-so="1"><i></i></span>
+      <span class="som" data-so="2">{bars.map(() => <i></i>)}</span><span class="som outro" data-so="2">{bars.map(() => <i></i>)}</span>
+    </div>
+  </div>
+</Escolhas>

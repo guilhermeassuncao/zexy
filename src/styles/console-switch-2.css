@@ -1,0 +1,37 @@
+/* As cenas só do Switch 2. O desenho do console vem de console-portatil.css. */
+@import './console-portatil.css';
+#modos .room { background: url('../assets/consoles/switch-2/sala.webp') center/100% 100% }
+.pagina-console { --cenario-cartao: url('../assets/consoles/switch-2/cenario.webp') }
+
+/* O controle vira mouse */
+#mouse { --cor: #70dffd }
+.mouse-art { aspect-ratio: 2.04 }
+.mouse-art .tablet { width: 62%; top: 5%; left: 19% }
+.mouse-art .i-cursor { position: absolute; top: 41%; left: 46%; width: 10%; height: 18%; color: white; filter: drop-shadow(2px 0 #17072e) drop-shadow(-2px 0 #17072e) drop-shadow(0 2px #17072e) drop-shadow(0 -2px #17072e) }
+.track { left: 14%; width: 72%; top: 82%; height: 9%; border: solid #9565d0; border-width: 0 0 3px }
+.track .right { position: absolute; width: 9.5%; height: auto; left: 45.25%; top: 100%; transform: translateY(-55%) rotate(-90deg) scaleX(.69); filter: drop-shadow(-5px 0 #100b1d) }
+.controles label { display: block; font-weight: 700 }
+#posicao { appearance: auto; display: block; width: min(100%, 360px); min-height: 44px; margin: 0 0 8px; accent-color: var(--lime); cursor: pointer }
+
+/* Cartucho e cartão-chave */
+#midia { --cor: #ffd34a; padding-top: 0 }
+.media-art { aspect-ratio: 2.35 }
+.media-art .tablet { width: 52%; left: 24%; bottom: 5% }
+.media-art .media { width: auto; height: 26%; bottom: 72%; left: 61%; transform: translateY(108%) }
+.steps { top: 0; left: 0; right: 0; height: 27%; display: grid; place-items: center; font-size: clamp(14px, 1.4vw, 19px); color: var(--lime); text-shadow: 0 2px 2px var(--bg) }
+.load { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 6px; font-size: clamp(12px, 1.2vw, 16px); font-weight: 700; background: #110620; opacity: 0 }
+.load > div { width: 10em; height: 10px; background: #382559 }
+.load i { display: block; height: 100%; background: var(--lime); transform-origin: left }
+.load .icon { color: var(--lime) }
+#midia h3 { display: flex; align-items: center; gap: 12px; margin: 20px 0 8px; font-size: 22px }
+@media (max-width: 760px) {
+  #midia .duas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px }
+  .media-art { aspect-ratio: 1.18 }
+  .media-art .tablet { width: 92%; left: 4%; bottom: 7% }
+  .media-art .media { bottom: 70%; left: 65% }
+  .steps { height: 31%; font-size: clamp(10px, 3.05vw, 16px); letter-spacing: -.02em }
+  .load { gap: 3px }
+  .load > div { height: 7px; width: 8em }
+  #midia h3 { gap: 8px; margin-top: 14px; font-size: 18px }
+  #midia article p { font-size: 15px; line-height: 1.48 }
+}

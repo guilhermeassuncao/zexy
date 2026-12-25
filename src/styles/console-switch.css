@@ -1,0 +1,61 @@
+/* As cenas do primeiro Switch. O desenho do console vem de console-portatil.css, com as medidas dele. */
+@import './console-portatil.css';
+.pagina-console { --cenario-cartao: url('../assets/consoles/switch/cenario.webp') }
+#modos .room { background: url('../assets/consoles/switch-2/sala.webp') center/100% 100% }
+.device { aspect-ratio: 2.3725 }
+.tablet { aspect-ratio: 1.7375 }
+.device .tablet { width: 73.24%; left: 13.38% }
+.device > :is(.left, .right) { width: 13.38% }
+.screen { inset: 7% 6.04% }
+.screen .game { object-fit: cover }
+.room .dock { width: 25.4%; left: 18.6%; bottom: 4.8% }
+.loja-arte .modelo { width: 74%; height: auto; transform: rotate(-6deg); filter: drop-shadow(0 6px #1a053ca3) }
+.loja-arte .modelo.lite { width: 64% }
+
+/* Topo: os Joy-Con descem pelos trilhos, como no aparelho de verdade. */
+.faisca { top: -8% }
+.faisca:last-child { top: -8% }
+@media (prefers-reduced-motion: no-preference) {
+  .showcase .left { animation: trilho .85s .15s cubic-bezier(.4,.1,.5,1) both }
+  .showcase .right { animation: trilho .85s .4s cubic-bezier(.4,.1,.5,1) both }
+  .showcase .game { animation-delay: 1.4s }
+  .faisca { animation-delay: .95s }
+  .faisca:last-child { animation-delay: 1.2s }
+}
+@keyframes trilho { from { transform: translateY(-78%); opacity: 0 } 25% { transform: translateY(-62%); opacity: 1 } }
+
+/* Os três modelos */
+#modelos { --cor: #ffab40 }
+.modelo { height: auto }
+#modelos .modelo { left: calc(50% + var(--x, 0%)); top: 42%; width: 60%; transform: translate(-50%,-50%) scale(var(--e, 1)); filter: drop-shadow(0 6px #1a053ca3) }
+#modelos .m2 { width: 51.6% }
+@media (prefers-reduced-motion: no-preference) {
+  #modelos .modelo { transition: left .5s cubic-bezier(.3,.9,.4,1), transform .5s cubic-bezier(.3,.9,.4,1), opacity .3s }
+}
+#modelos [data-passo] .modelo { z-index: 1 }
+#modelos [data-passo="0"] .m0, #modelos [data-passo="1"] .m1, #modelos [data-passo="2"] .m2 { --e: 1; --x: 0%; z-index: 2 }
+#modelos [data-passo="0"] .m1, #modelos [data-passo="1"] .m2, #modelos [data-passo="2"] .m0 { --e: .4; --x: 37%; opacity: .5 }
+#modelos [data-passo="0"] .m2, #modelos [data-passo="1"] .m0, #modelos [data-passo="2"] .m1 { --e: .4; --x: -37%; opacity: .5 }
+.serve { left: 0; right: 0; bottom: 6%; display: flex; justify-content: center; gap: 10px }
+.serve span { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid #6d8f1c; border-radius: 6px; background: #1c2a0d; font-size: 15px; font-weight: 700; color: var(--lime) }
+#modelos [data-passo="2"] .so { border-color: #7a3355; background: #2d1226; color: #ff8fb8; text-decoration: line-through }
+
+/* OLED ao lado do LCD */
+#tela { --cor: #70dffd; padding-top: 0 }
+.telas { aspect-ratio: 1.75; background: #0c0716 }
+.telas .tablet { left: 9%; top: 6%; width: 82% }
+.lcd { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--corte, 50%)) }
+.lcd .game { filter: brightness(1.05) contrast(.86) saturate(.86) }
+.lcd::after { content: ""; position: absolute; inset: 0; background: #3b4566; mix-blend-mode: screen; opacity: .55 }
+.divisa { position: absolute; top: 0; bottom: 0; left: var(--corte, 50%); width: 4px; margin-left: -2px; background: white; box-shadow: 0 0 0 2px #17072e }
+.nomes { left: 9%; right: 9%; bottom: 3%; display: flex; justify-content: space-between; font-size: 17px; letter-spacing: .04em }
+.nomes b:first-child { color: var(--lime) }
+.nomes b:last-child { color: #aebbe0 }
+.controles label { display: block; font-weight: 700 }
+#divisoria { appearance: auto; display: block; width: min(100%, 360px); min-height: 44px; accent-color: var(--lime); cursor: pointer }
+@media (max-width: 760px) {
+  .serve { bottom: 4%; gap: 6px }
+  .serve span { min-height: 32px; padding: 0 9px; gap: 6px; font-size: 13px }
+  .telas { aspect-ratio: 1.6 }
+  .nomes { font-size: 14px }
+}

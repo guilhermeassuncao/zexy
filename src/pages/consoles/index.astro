@@ -1,0 +1,106 @@
+---
+import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import '../../styles/consoles.css';
+import family from '../../assets/consoles/lista/familia.webp';
+import scenery from '../../assets/consoles/ps5/cenario.webp';
+import Icon from '../../components/Icon.astro';
+import Icones from '../../components/Icones.astro';
+import Rodape from '../../components/Rodape.astro';
+import Seo from '../../components/Seo.astro';
+import Topo from '../../components/Topo.astro';
+import offerData from '../../data/consoles.json';
+import { consoleOffers, currentOffers, priceWithoutOffer } from '../../lib/consoles.js';
+import { guides } from '../../lib/guias';
+import { breadcrumbSchema } from '../../lib/seo.js';
+import { versioned } from '../../lib/versao.js';
+
+// A porta de entrada das páginas de console. Os números da tabela são os que cada guia conferiu na fonte (src/lib/guias/).
+const now = Date.now();
+const arts = import.meta.glob<{ default: ImageMetadata }>('../../assets/consoles/lista/{cartao,retrato}-*.webp', { eager: true });
+const art = (kind: 'cartao' | 'retrato', slug: string) => arts[`../../assets/consoles/lista/${kind}-${slug}.webp`].default.src;
+const cards: Record<string, { short: string; text: string }> = {
+  'switch-2': { short: 'Switch 2', text: 'Para jogar os jogos novos da Nintendo na TV e também fora de casa.' },
+  switch: { short: 'Switch', text: 'Para gastar menos e jogar os Zelda, Mario e Pokémon que já saíram.' },
+  ps5: { short: 'PS5', text: 'Para jogar na TV os jogos que só a PlayStation tem ou usar seus discos de PS4.' },
+  'xbox-series-x': { short: 'Series X', text: 'Para quem já tem jogos no Xbox e uma TV 4K. Não tem venda oficial no Brasil.' },
+  'xbox-series-s': { short: 'Series S', text: 'Para jogar pelo Game Pass gastando menos. Só vale por um bom preço.' },
+};
+const table: [string, ...string[]][] = [
+  ['Joga fora de casa', 'Sim', 'Sim', 'Não', 'Não', 'Não'],
+  ['Imagem na TV', 'Até 4K', 'Até Full HD. O Lite não liga na TV', 'Até 4K', 'Até 4K', '1440p, entre Full HD e 4K'],
+  ['Jogo em caixa', 'Sim, em cartucho', 'Sim, em cartucho', 'Só no modelo com leitor', 'Só no modelo preto', 'Não'],
+  ['Memória', '256 GB', '32 ou 64 GB', '1 TB ou 825 GB', '1 TB', '512 GB ou 1 TB'],
+  ['Um ano de jogo online', 'R$ 109,90', 'R$ 109,90', 'R$ 359,90', 'R$ 526,80', 'R$ 526,80'],
+  ['Garantia no Brasil', '12 meses', '12 meses', '12 meses', 'Depende da loja', 'Depende da loja'],
+];
+const list = guides.map(guide => ({ guide, ...cards[guide.slug], prices: currentOffers(consoleOffers(offerData, guide.slug, now), priceWithoutOffer(guide)) }));
+const checked = guides.map(({ checkedOn }) => checkedOn).sort()[0].split('-').reverse().join('/');
+const title = 'Qual console comprar? Switch, PS5 ou Xbox | Zexy Games';
+const description = 'Compare Switch 2, Switch, PS5, Xbox Series X e Series S: para quem é cada um, preço de hoje, jogo em caixa, custo do online e garantia no Brasil.';
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#100b1d" />
+  <Seo path="/consoles/" image="/midia/consoles.jpg" imageAlt="Desenho em pixel art do PS5, dos dois Xbox e dos dois Switch" title={title} description={description} schema={breadcrumbSchema([['Consoles', '/consoles/']])} />
+  <Icones />
+  <link rel="preload" as="image" href={scenery.src} />
+  <link rel="stylesheet" href={`../${versioned('portal.css')}`} is:inline />
+  <style is:inline set:html={`
+    @font-face{font-family:Arcade;src:url("${arcade}") format("woff2");font-display:swap}
+    @font-face{font-family:Space;src:url("${space}") format("woff2");font-weight:300 700;font-display:swap}
+  `} />
+</head>
+<body class="pagina-console">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <Topo><a href="#consoles">Ver consoles</a></Topo>
+  <main id="conteudo">
+    <section class="capa" style={`--cenario:url("${scenery.src}")`} aria-labelledby="titulo">
+      <div class="frame">
+        <div class="capa-texto">
+          <h1 id="titulo">Qual console <em>comprar?</em></h1>
+          <p>Para jogar na TV, o PS5 é a compra mais segura. Para a família e para jogar na rua, vá de Switch 2. Para gastar menos, o primeiro Switch ainda vale.</p>
+        </div>
+        <div class="capa-arte"><div class="float"><img class="familia" src={family.src} alt="" width={family.width} height={family.height} /></div><p class="familia-nota">Os cinco na mesma escala</p></div>
+        <div class="capa-preco"><div class="acoes"><a class="primary" href="#consoles">Ver os cinco <Icon name="down" size={18} /></a><a class="botao" href="#tabela">Comparar na tabela</a></div></div>
+      </div>
+    </section>
+
+    <section id="consoles" class="frame bloco" style="--cor: var(--lime)">
+      <h2><Icon name="pad" size={36} /><span>Para quem é cada um</span></h2>
+      <p class="chamada">Abra o console que combina com você para ver prós, contras, jogos e quanto custa de verdade.</p>
+      <ul class="escolha-consoles">
+        {list.map(({ guide, text, prices }) => <li>
+          <picture><source media="(max-width: 760px)" srcset={art('retrato', guide.slug)} width="340" height="620" /><img src={art('cartao', guide.slug)} alt="" width="800" height="450" loading="lazy" /></picture>
+          <div class="texto">
+            <h3>{guide.name}</h3>
+            <p class="para">{text}</p>
+            <p class="preco" data-ofertas={JSON.stringify(prices)}><span data-texto>{prices[0][1]}</span><strong data-texto>{prices[0][2]}</strong><small data-texto>{prices[0][3]}</small></p>
+            <a class="botao" href={`${guide.slug}/`} aria-label={`Ver prós e contras do ${guide.name}`}>Prós e contras</a>
+          </div>
+        </li>)}
+      </ul>
+      <p class="aviso">Preços sem frete, só de console novo. As ofertas são de lojas de confiança na Shopee e mudam todo dia.</p>
+    </section>
+
+    <div class="faixa"><section id="tabela" class="frame bloco" style="--cor: #ffd34a">
+      <h2><Icon name="chart" size={36} /><span>Os cinco lado a lado</span></h2>
+      <p class="chamada">O preço do console é só uma parte. Veja também o que você paga depois e o que cada um aceita.</p>
+      <div class="rolagem" tabindex="0" role="region" aria-label="Tabela que compara os cinco consoles"><table>
+        <thead><tr><td></td>{list.map(({ short }) => <th scope="col">{short}</th>)}</tr></thead>
+        <tbody>{table.map(([label, ...values]) => <tr><th scope="row">{label}</th>{values.map(value => <td>{value.replaceAll('R$ ', 'R$\u00a0')}</td>)}</tr>)}</tbody>
+      </table></div>
+      <p class="aviso">Informações conferidas em {checked}. O ano online é o do plano mais barato de cada marca; no Xbox, são 12 meses do Game Pass Essential. As fontes estão no fim de cada página.</p>
+    </section></div>
+  </main>
+  <Rodape base="../" />
+  <script>
+    import { showCurrentOffers } from '../../scripts/ofertas.js';
+    showCurrentOffers();
+    setInterval(showCurrentOffers, 60000);
+  </script>
+</body>
+</html>
