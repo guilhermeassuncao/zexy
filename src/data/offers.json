@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-25",
-  "checkedAt": 1798233025186,
+  "checkedAt": 1798245637597,
   "games": [
     {
       "id": "70010000105851",
@@ -8068,20 +8068,6 @@
       "endsAt": "2027-01-09T07:59:59Z",
       "url": "https://www.nintendo.com/pt-br/store/products/giant-rush-silly-dlc-70050000053021-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000053021/d12b305a63d63e04e94dcef72e7a944fd793edd69da06f9701172e0b2b044221",
-      "publisher": "QubicGames",
-      "genres": [],
-      "category": "dlc"
-    },
-    {
-      "id": "70050000053017",
-      "title": "Giant Rush: Cute DLC",
-      "platform": "Switch",
-      "price": 7.99,
-      "regularPrice": 9.99,
-      "startsAt": "2026-12-18T08:00:00Z",
-      "endsAt": "2027-01-09T07:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/giant-rush-cute-dlc-70050000053017-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000053017/f69023b1c545c926ba1361eefee5a9f6fb50dda28ae3c0dea7e3d8bd3ec731c9",
       "publisher": "QubicGames",
       "genres": [],
       "category": "dlc"
@@ -100500,6 +100486,23 @@
       "category": "game"
     },
     {
+      "id": "70010000002701",
+      "title": "The Mummy Demastered",
+      "platform": "Switch",
+      "price": 37.79,
+      "regularPrice": 107.99,
+      "startsAt": "2026-12-21T17:00:00Z",
+      "endsAt": "2027-01-04T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/the-mummy-demastered-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000002701/98374d714b83507a7b3afb9e5b3ba77fd61c723580f6163f751f4ae546de15d9",
+      "publisher": "WayForward",
+      "genres": [
+        "Ação",
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000064211",
       "title": "Passpartout 2: The Lost Artist",
       "platform": "Switch",
@@ -130687,6 +130690,20 @@
       "url": "https://www.nintendo.com/pt-br/store/products/earth-defense-force6-for-nintendo-switch-2-deluxe-edition-switch-2/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch2/70070000042583/cc2a8ac23fb644e7666e74d9f19a5aa834fc20167f8f48bc35e58c9832d6de8f",
       "publisher": "D3PUBLISHER",
+      "genres": [],
+      "category": "bundle"
+    },
+    {
+      "id": "70070000042384",
+      "title": "Police Chase Simulator: Highway Racers Pursuit – Speed Patrol",
+      "platform": "Switch",
+      "price": 1733.01,
+      "regularPrice": 8098.19,
+      "startsAt": "2026-12-19T08:00:00Z",
+      "endsAt": "2027-01-02T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/police-chase-simulator-highway-racers-pursuit-speed-patrol-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000042384/7b4649b3178d4fa0a826f08a4475412a2ab341237373d150b605f8e0148512d6",
+      "publisher": "VRCFORGE STUDIOS",
       "genres": [],
       "category": "bundle"
     },

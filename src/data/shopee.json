@@ -14617,6 +14617,19 @@
         "vence_em": "2026-12-26T23:38:11+00:00"
       }
     ],
+    "new-super-lucky-s-tale-steam": [
+      {
+        "titulo": "New Super Luckys Tale PS5 Midia Fisica",
+        "loja": "GAMER HUT STORE",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 16997,
+        "afiliado": "https://s.shopee.com.br/W9FCmhjr4",
+        "visto_em": "2026-12-25T11:38:11+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-26T23:38:11+00:00"
+      }
+    ],
     "the-legend-of-tianding-xbox": [
       {
         "titulo": "The Legend of Tianding Switch Midia Fisica",
@@ -14901,6 +14914,19 @@
         "vence_em": "2026-12-26T23:49:36+00:00"
       }
     ],
+    "overpass-2-xbox": [
+      {
+        "titulo": "Overpass 2 PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 37989,
+        "afiliado": "https://s.shopee.com.br/6AnbxA0Uf6",
+        "visto_em": "2026-12-25T11:36:26+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-26T23:36:26+00:00"
+      }
+    ],
     "contra-operation-galuga-switch": [
       {
         "titulo": "Contra Operation Galuga PS4 Midia Fisica",
@@ -14924,19 +14950,6 @@
         "afiliado": "https://s.shopee.com.br/2VuJaPsSE4",
         "visto_em": "2026-12-25T11:36:26+00:00",
         "console": "PS4",
-        "vence_em": "2026-12-26T23:36:26+00:00"
-      }
-    ],
-    "overpass-2-xbox": [
-      {
-        "titulo": "Overpass 2 PS5 Midia Fisica",
-        "loja": "Gamer Hut",
-        "formato": "Mídia física",
-        "avisos": [],
-        "preco_centavos": 37989,
-        "afiliado": "https://s.shopee.com.br/6AnbxA0Uf6",
-        "visto_em": "2026-12-25T11:36:26+00:00",
-        "console": "PS5",
         "vence_em": "2026-12-26T23:36:26+00:00"
       }
     ],
@@ -15785,19 +15798,6 @@
         "vence_em": "2026-12-26T23:36:26+00:00"
       }
     ],
-    "tokyo-ghoul-re-call-to-exist-steam": [
-      {
-        "titulo": "Tokyo Ghoul Re Call To Exist - Playstation 4",
-        "loja": "Solutions 2GO",
-        "formato": "Mídia física",
-        "avisos": [],
-        "preco_centavos": 19990,
-        "afiliado": "https://s.shopee.com.br/1LiNpOh7wI",
-        "visto_em": "2026-12-25T11:49:36+00:00",
-        "console": "PS4",
-        "vence_em": "2026-12-26T23:49:36+00:00"
-      }
-    ],
     "the-diofield-chronicle-xbox": [
       {
         "titulo": "The Diofield Chronicle - Nintendo Switch",
@@ -15811,30 +15811,17 @@
         "vence_em": "2026-12-26T23:49:36+00:00"
       }
     ],
-    "wildermyth-steam": [
+    "tokyo-ghoul-re-call-to-exist-steam": [
       {
-        "titulo": "Wildermyth Switch Midia Fisica",
-        "loja": "Gamer Hut",
+        "titulo": "Tokyo Ghoul Re Call To Exist - Playstation 4",
+        "loja": "Solutions 2GO",
         "formato": "Mídia física",
         "avisos": [],
-        "preco_centavos": 22989,
-        "afiliado": "https://s.shopee.com.br/5LEUxQeCGs",
-        "visto_em": "2026-12-25T11:36:26+00:00",
-        "console": "Switch",
-        "vence_em": "2026-12-26T23:36:26+00:00"
-      },
-      {
-        "titulo": "Wildermyth PS5 AU Midia Fisica",
-        "loja": "Gamer Hut",
-        "formato": "Mídia física",
-        "avisos": [
-          "Importado"
-        ],
-        "preco_centavos": 11989,
-        "afiliado": "https://s.shopee.com.br/4qIEMPiSHD",
-        "visto_em": "2026-12-25T11:36:26+00:00",
-        "console": "PS5",
-        "vence_em": "2026-12-26T23:36:26+00:00"
+        "preco_centavos": 19990,
+        "afiliado": "https://s.shopee.com.br/1LiNpOh7wI",
+        "visto_em": "2026-12-25T11:49:36+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-26T23:49:36+00:00"
       }
     ],
     "under-the-island-switch": [
@@ -15858,6 +15845,32 @@
         "avisos": [],
         "preco_centavos": 25997,
         "afiliado": "https://s.shopee.com.br/6AnbwynL0p",
+        "visto_em": "2026-12-25T11:36:26+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-26T23:36:26+00:00"
+      }
+    ],
+    "wildermyth-steam": [
+      {
+        "titulo": "Wildermyth Switch Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 22989,
+        "afiliado": "https://s.shopee.com.br/5LEUxQeCGs",
+        "visto_em": "2026-12-25T11:36:26+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-26T23:36:26+00:00"
+      },
+      {
+        "titulo": "Wildermyth PS5 AU Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [
+          "Importado"
+        ],
+        "preco_centavos": 11989,
+        "afiliado": "https://s.shopee.com.br/4qIEMPiSHD",
         "visto_em": "2026-12-25T11:36:26+00:00",
         "console": "PS5",
         "vence_em": "2026-12-26T23:36:26+00:00"
