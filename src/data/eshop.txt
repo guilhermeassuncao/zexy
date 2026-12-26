@@ -10036,6 +10036,9 @@ flames-of-damnation-switch
 flandre-scarlet-music-pack-70050000045306-switch
 flannel-amethyst-switch
 flap-legends-switch
+flappy-dino-expansion-pack-1-70050000084782-switch
+flappy-dino-expansion-pack-2-70050000084783-switch
+flappy-dino-expansion-pack-3-70050000084784-switch
 flappy-dino-switch
 flashback-switch
 flashout-3-switch
@@ -11995,9 +11998,11 @@ hashire-hebereke-ex-switch
 hashiriya-drifter-car-racing-drift-drag-online-multiplayer-simulator-games-driving-sim-switch
 hashiriya-drifter-car-racing-drift-drag-remaster-drift-master-switch
 hashiriya-drifter-car-racing-drift-drag-remaster-extra-funds-70050000071888-switch
+hashiriya-drifter-car-racing-drift-drag-remaster-rainbow-burn-70050000085888-switch
 hashiriya-drifter-car-racing-drift-drag-remaster-road-success-70050000082242-switch
 hashiriya-drifter-car-racing-drift-drag-remaster-street-legends-switch
 hashiriya-drifter-car-racing-drift-drag-remaster-switch
+hashiriya-drifter-car-racing-drift-drag-remaster-tokyo-rush-switch
 haste-switch-2
 hatch-tales-a-heroic-hookshot-adventure-switch
 hatchwell-switch
@@ -13674,6 +13679,7 @@ just-find-it-4-collectors-edition-switch
 just-find-it-collectors-edition-switch
 just-place-brain-training-one-shot-70010000106641-switch
 just-place-brain-training-one-shot-switch
+just-pool-switch
 just-press-the-button-switch
 just-shapes-and-beats-switch
 just-yoga-switch
@@ -22026,6 +22032,8 @@ sayonara-wild-hearts-plus-lorelei-and-the-laser-eyes-bundle-switch
 sayonara-wild-hearts-switch
 scandal-in-the-spotlight-switch
 scandinavian-cottage-survival-simulator-bonus-funds-70050000073031-switch
+scandinavian-cottage-survival-simulator-fishing-and-tools-70050000085883-switch
+scandinavian-cottage-survival-simulator-forest-living-switch
 scandinavian-cottage-survival-simulator-summer-challenges-switch
 scandinavian-cottage-survival-simulator-switch
 scar-of-the-doll-a-psycho-horror-story-about-the-mystery-of-an-older-sister-switch

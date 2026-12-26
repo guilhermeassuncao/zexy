@@ -6509,21 +6509,6 @@
         "vence_em": "2026-12-26T23:49:36+00:00"
       }
     ],
-    "spyro-reignited-trilogy-steam": [
-      {
-        "titulo": "Spyro Reignited Trilogy (novo/lacrado) Xbox One - Mídia Física Original Jogos de Xbox Jogo Infantil",
-        "loja": "MauMausstore",
-        "formato": "Mídia física",
-        "avisos": [
-          "Disco de Xbox One"
-        ],
-        "preco_centavos": 11990,
-        "afiliado": "https://s.shopee.com.br/7pvqesOh04",
-        "visto_em": "2026-12-24T22:07:12+00:00",
-        "console": "Xbox",
-        "vence_em": "2026-12-26T10:07:12+00:00"
-      }
-    ],
     "f1-25-steam": [
       {
         "titulo": "F1 25 MÍDIA FÍSICA PS5 Português Brasil",
@@ -6934,32 +6919,6 @@
         "visto_em": "2026-12-25T11:49:36+00:00",
         "console": "PS5",
         "vence_em": "2026-12-26T23:49:36+00:00"
-      }
-    ],
-    "armored-core-vi-fires-of-rubicon-xbox": [
-      {
-        "titulo": "Armored Core VI Fires Of Rubicon Ps5 Lacrado",
-        "loja": "JR GAMES LTDA",
-        "formato": "Mídia física",
-        "avisos": [],
-        "preco_centavos": 32380,
-        "afiliado": "https://s.shopee.com.br/5frLsKYtM8",
-        "visto_em": "2026-12-24T22:06:22+00:00",
-        "console": "PS5",
-        "vence_em": "2026-12-26T10:06:22+00:00"
-      }
-    ],
-    "armored-core-vi-fires-of-rubicon-steam": [
-      {
-        "titulo": "Armored Core VI Fires Of Rubicon Ps5 Lacrado",
-        "loja": "JR GAMES LTDA",
-        "formato": "Mídia física",
-        "avisos": [],
-        "preco_centavos": 32380,
-        "afiliado": "https://s.shopee.com.br/5frLsKYtM8",
-        "visto_em": "2026-12-24T22:06:22+00:00",
-        "console": "PS5",
-        "vence_em": "2026-12-26T10:06:22+00:00"
       }
     ],
     "xenoblade-chronicles-2-nintendo-switch-2-edition-switch-2": [
@@ -12821,6 +12780,30 @@
       }
     ],
     "double-dragon-gaiden-rise-of-the-dragons-xbox": [
+      {
+        "titulo": "Double Dragon Gaiden Rise Of The Dragons Switch Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 19989,
+        "afiliado": "https://s.shopee.com.br/AKdAubhQZQ",
+        "visto_em": "2026-12-25T11:36:26+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-26T23:36:26+00:00"
+      },
+      {
+        "titulo": "Double Dragon Gaiden Rise Of The Dragons PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 18497,
+        "afiliado": "https://s.shopee.com.br/3BA0NQVBJh",
+        "visto_em": "2026-12-25T11:36:26+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-26T23:36:26+00:00"
+      }
+    ],
+    "double-dragon-gaiden-rise-of-the-dragons-steam": [
       {
         "titulo": "Double Dragon Gaiden Rise Of The Dragons Switch Midia Fisica",
         "loja": "Gamer Hut",
