@@ -5316,6 +5316,7 @@
   "neon-on-complete-edition-switch": {"id":"70070000021417","portuguese":false,"alone":true,"readAt":"2026-12-24"},
   "neon-souls-switch": {"id":"70010000057628","portuguese":false,"alone":true,"size":42991616,"square":"7e61929aad7746aca96944800a3f6bff_1024","readAt":"2026-12-24"},
   "neon-white-switch": {"id":"70010000037795","portuguese":true,"alone":true,"developer":"Annapurna Interactive","size":5132779520,"style":["Jogue pelo tempo mais rápido","Placares online","Plataformas","Primeira pessoa"],"square":"f48e18508ba1426a88685d129d8180b9_1024","readAt":"2026-12-24"},
+  "neoverse-trinity-edition-switch": {"id":"70010000034991","portuguese":true,"alone":true,"developer":"Tino Games","size":4333764608,"square":"356fc65a97544c30b38abb91e16d14c4_1024","readAt":"2026-12-26"},
   "nephenthesys-switch": {"id":"70010000072365","portuguese":false,"european":true,"alone":true,"developer":"eastasiasoft, Let's Dev Studios","size":179306496,"style":["Jogue pelo placar mais alto","Placares online"],"square":"99fb6ab250264c94b45ec7a33226a5b2_1024","readAt":"2026-12-24"},
   "neptune-spear-switch": {"id":"70010000103561","portuguese":false,"same":2,"size":3445620736,"square":"e237dd7fb9bb4a20b5f2ecd91bb2b9e5_1024","readAt":"2026-12-24"},
   "nero-and-sci-integral-edition-switch": {"id":"70010000123051","portuguese":false,"same":2,"size":2345664512,"style":["Plataformas","Resolução de enigmas"],"readAt":"2026-12-24"},
