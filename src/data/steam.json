@@ -1,4 +1,4 @@
-{"updatedAt":"2026-12-27","checkedAt":1798372183214,"games":[
+{"updatedAt":"2026-12-27","checkedAt":1798400001044,"games":[
   {"id":"4080220","slug":"ea-sports-fc-27-steam","price":119.6,"regularPrice":299,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"1174180","slug":"red-dead-redemption-2-steam","price":74.97,"regularPrice":299.9,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"3240220","slug":"grand-theft-auto-v-enhanced-steam","price":74.95,"regularPrice":149.9,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
@@ -1234,6 +1234,7 @@
   {"id":"1198970","slug":"i-am-jesus-christ-steam","price":23.09,"regularPrice":32.99,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"2542020","slug":"duskfade-steam","price":55.21,"regularPrice":84.95,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"1267540","slug":"wrc-9-fia-world-rally-championship-steam","price":6.99,"regularPrice":69.99,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
+  {"id":"5175310","slug":"worst-class-ever-steam","price":15.91,"regularPrice":24.49,"startsAt":"2026-12-27T19:33:21.044Z","endsAt":"2027-01-03T18:00:00.000Z"},
   {"id":"1641700","slug":"moving-out-2-steam","price":21.8,"regularPrice":109,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"383980","slug":"rivals-of-aether-steam","price":39.99,"regularPrice":79.99,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"2681030","slug":"outbound-steam","price":51.79,"regularPrice":73.99,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
@@ -2995,7 +2996,6 @@
   {"id":"2897590","slug":"gradius-origins-steam","price":84.5,"regularPrice":169,"startsAt":"2026-12-27T11:49:43.214Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"294860","slug":"valkyria-chronicles-steam","price":9.24,"regularPrice":36.99,"startsAt":"2026-12-27T11:49:43.214Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"973230","slug":"we-who-are-about-to-die-steam","price":41.99,"regularPrice":69.99,"startsAt":"2026-12-24T18:44:36.130Z","endsAt":"2027-01-04T18:00:00.000Z"},
-  {"id":"2701700","slug":"maestro-steam","price":38.47,"regularPrice":73.99,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"3705900","slug":"president-simulator-steam","price":34.79,"regularPrice":43.49,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"4338180","slug":"dearbnb-steam","price":19.24,"regularPrice":27.49,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"1386780","slug":"city-of-gangsters-steam","price":13.34,"regularPrice":88.99,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
@@ -3046,6 +3046,7 @@
   {"id":"951240","slug":"obenseuer-steam","price":59.99,"regularPrice":79.99,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"1158940","slug":"blazing-sails-steam","price":11.74,"regularPrice":46.99,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"2754090","slug":"aces-of-thunder-steam","price":49.5,"regularPrice":99,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
+  {"id":"2701700","slug":"maestro-steam","price":38.47,"regularPrice":73.99,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"603850","slug":"age-of-history-ii-steam","price":16.86,"regularPrice":22.49,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"4968640","slug":"japanese-ramen-simulator-steam","price":42.79,"regularPrice":53.49,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"1926520","slug":"ambulance-life-a-paramedic-simulator-steam","price":27.49,"regularPrice":109.99,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
