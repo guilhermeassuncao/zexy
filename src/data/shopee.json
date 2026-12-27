@@ -3939,43 +3939,6 @@
         "vence_em": "2026-12-27T23:16:31+00:00"
       }
     ],
-    "resident-evil-village-xbox": [
-      {
-        "titulo": "Resident Evil  Village Xbox One Mídia Física",
-        "loja": "Wobeto Games",
-        "formato": "Mídia física",
-        "avisos": [
-          "Disco de Xbox One"
-        ],
-        "preco_centavos": 10900,
-        "afiliado": "https://s.shopee.com.br/9AREG7Loxu",
-        "visto_em": "2026-12-25T20:58:42+00:00",
-        "console": "Xbox",
-        "vence_em": "2026-12-27T08:58:42+00:00"
-      },
-      {
-        "titulo": "Resident Evil Village para PS4 Capcom",
-        "loja": "Magalu",
-        "formato": "Mídia física",
-        "avisos": [],
-        "preco_centavos": 15746,
-        "afiliado": "https://s.shopee.com.br/1gLDKKoNBv",
-        "visto_em": "2026-12-26T11:52:38+00:00",
-        "console": "PS4",
-        "vence_em": "2026-12-27T23:52:38+00:00"
-      },
-      {
-        "titulo": "Resident Evil Village Ps5 Mídia Física Novo Lacrado Original",
-        "loja": "Select Games Imports",
-        "formato": "Mídia física",
-        "avisos": [],
-        "preco_centavos": 18490,
-        "afiliado": "https://s.shopee.com.br/6q3JTpUhhM",
-        "visto_em": "2026-12-25T20:58:42+00:00",
-        "console": "PS5",
-        "vence_em": "2026-12-27T08:58:42+00:00"
-      }
-    ],
     "rick-henderson-switch": [
       {
         "titulo": "Rick Henderson Switch Midia Fisica",
@@ -7848,20 +7811,7 @@
         "vence_em": "2026-12-27T23:46:46+00:00"
       }
     ],
-    "resident-evil-village-steam": [
-      {
-        "titulo": "Resident Evil  Village Xbox One Mídia Física",
-        "loja": "Wobeto Games",
-        "formato": "Mídia física",
-        "avisos": [
-          "Disco de Xbox One"
-        ],
-        "preco_centavos": 10900,
-        "afiliado": "https://s.shopee.com.br/9AREG7Loxu",
-        "visto_em": "2026-12-25T20:58:42+00:00",
-        "console": "Xbox",
-        "vence_em": "2026-12-27T08:58:42+00:00"
-      },
+    "resident-evil-village-xbox": [
       {
         "titulo": "Resident Evil Village para PS4 Capcom",
         "loja": "Magalu",
@@ -7872,17 +7822,19 @@
         "visto_em": "2026-12-26T11:52:38+00:00",
         "console": "PS4",
         "vence_em": "2026-12-27T23:52:38+00:00"
-      },
+      }
+    ],
+    "resident-evil-village-steam": [
       {
-        "titulo": "Resident Evil Village Ps5 Mídia Física Novo Lacrado Original",
-        "loja": "Select Games Imports",
+        "titulo": "Resident Evil Village para PS4 Capcom",
+        "loja": "Magalu",
         "formato": "Mídia física",
         "avisos": [],
-        "preco_centavos": 18490,
-        "afiliado": "https://s.shopee.com.br/6q3JTpUhhM",
-        "visto_em": "2026-12-25T20:58:42+00:00",
-        "console": "PS5",
-        "vence_em": "2026-12-27T08:58:42+00:00"
+        "preco_centavos": 15746,
+        "afiliado": "https://s.shopee.com.br/1gLDKKoNBv",
+        "visto_em": "2026-12-26T11:52:38+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-27T23:52:38+00:00"
       }
     ],
     "elden-ring-nightreign-xbox": [
@@ -9527,6 +9479,32 @@
         "vence_em": "2026-12-28T00:09:54+00:00"
       }
     ],
+    "nine-sols-switch": [
+      {
+        "titulo": "Nine Sols PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 31997,
+        "afiliado": "https://s.shopee.com.br/8AYgKjQuxm",
+        "visto_em": "2026-12-26T11:46:46+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-27T23:46:46+00:00"
+      }
+    ],
+    "nine-sols-steam": [
+      {
+        "titulo": "Nine Sols PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 31997,
+        "afiliado": "https://s.shopee.com.br/8AYgKjQuxm",
+        "visto_em": "2026-12-26T11:46:46+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-27T23:46:46+00:00"
+      }
+    ],
     "core-keeper-nintendo-switch-2-edition-switch-2": [
       {
         "titulo": "Core Keeper PS5 Midia Fisica",
@@ -9564,32 +9542,6 @@
         "visto_em": "2026-12-26T12:12:54+00:00",
         "console": "PS5",
         "vence_em": "2026-12-28T00:12:54+00:00"
-      }
-    ],
-    "nine-sols-switch": [
-      {
-        "titulo": "Nine Sols PS5 Midia Fisica",
-        "loja": "Gamer Hut",
-        "formato": "Mídia física",
-        "avisos": [],
-        "preco_centavos": 31997,
-        "afiliado": "https://s.shopee.com.br/8AYgKjQuxm",
-        "visto_em": "2026-12-26T11:46:46+00:00",
-        "console": "PS5",
-        "vence_em": "2026-12-27T23:46:46+00:00"
-      }
-    ],
-    "nine-sols-steam": [
-      {
-        "titulo": "Nine Sols PS5 Midia Fisica",
-        "loja": "Gamer Hut",
-        "formato": "Mídia física",
-        "avisos": [],
-        "preco_centavos": 31997,
-        "afiliado": "https://s.shopee.com.br/8AYgKjQuxm",
-        "visto_em": "2026-12-26T11:46:46+00:00",
-        "console": "PS5",
-        "vence_em": "2026-12-27T23:46:46+00:00"
       }
     ],
     "clive-barker-s-hellraiser-revival-xbox": [
@@ -9753,6 +9705,21 @@
         "vence_em": "2026-12-28T00:14:32+00:00"
       }
     ],
+    "the-witcher-3-wild-hunt-complete-edition-switch": [
+      {
+        "titulo": "The Witcher 3 Wild Hunt Complete Edition PS5 EUR Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [
+          "Importado"
+        ],
+        "preco_centavos": 24997,
+        "afiliado": "https://s.shopee.com.br/7pvqPFxjzU",
+        "visto_em": "2026-12-26T11:46:46+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-27T23:46:46+00:00"
+      }
+    ],
     "saints-row-xbox": [
       {
         "titulo": "Saints Row Day One Edition - Playstation 4",
@@ -9777,21 +9744,6 @@
         "visto_em": "2026-12-26T11:54:39+00:00",
         "console": "PS4",
         "vence_em": "2026-12-27T23:54:39+00:00"
-      }
-    ],
-    "the-witcher-3-wild-hunt-complete-edition-switch": [
-      {
-        "titulo": "The Witcher 3 Wild Hunt Complete Edition PS5 EUR Midia Fisica",
-        "loja": "Gamer Hut",
-        "formato": "Mídia física",
-        "avisos": [
-          "Importado"
-        ],
-        "preco_centavos": 24997,
-        "afiliado": "https://s.shopee.com.br/7pvqPFxjzU",
-        "visto_em": "2026-12-26T11:46:46+00:00",
-        "console": "PS5",
-        "vence_em": "2026-12-27T23:46:46+00:00"
       }
     ],
     "lego-batman-o-legado-do-cavaleiro-das-trevas-xbox": [
@@ -10956,32 +10908,6 @@
         "vence_em": "2026-12-27T23:54:39+00:00"
       }
     ],
-    "the-texas-chain-saw-massacre-xbox": [
-      {
-        "titulo": "The Texas Chain Saw Massacre PS5 Midia Fisica",
-        "loja": "Gamer Hut",
-        "formato": "Mídia física",
-        "avisos": [],
-        "preco_centavos": 21989,
-        "afiliado": "https://s.shopee.com.br/6fjsXsHS8X",
-        "visto_em": "2026-12-26T11:46:46+00:00",
-        "console": "PS5",
-        "vence_em": "2026-12-27T23:46:46+00:00"
-      }
-    ],
-    "the-texas-chain-saw-massacre-steam": [
-      {
-        "titulo": "The Texas Chain Saw Massacre PS5 Midia Fisica",
-        "loja": "Gamer Hut",
-        "formato": "Mídia física",
-        "avisos": [],
-        "preco_centavos": 21989,
-        "afiliado": "https://s.shopee.com.br/6fjsXsHS8X",
-        "visto_em": "2026-12-26T11:46:46+00:00",
-        "console": "PS5",
-        "vence_em": "2026-12-27T23:46:46+00:00"
-      }
-    ],
     "resident-evil-village-gold-edition-switch-2": [
       {
         "titulo": "Resident Evil Village Gold Edition PS4 Midia Fisica",
@@ -11030,17 +10956,30 @@
         "vence_em": "2026-12-27T23:46:46+00:00"
       }
     ],
-    "horizon-zero-dawn-remastered-steam": [
+    "the-texas-chain-saw-massacre-xbox": [
       {
-        "titulo": "Jogo Horizon Zero Dawn Remastered, PS5 - 3005776",
-        "loja": "Kabum",
+        "titulo": "The Texas Chain Saw Massacre PS5 Midia Fisica",
+        "loja": "Gamer Hut",
         "formato": "Mídia física",
         "avisos": [],
-        "preco_centavos": 18172,
-        "afiliado": "https://s.shopee.com.br/9fNVkIz9ut",
-        "visto_em": "2026-12-26T11:50:30+00:00",
+        "preco_centavos": 21989,
+        "afiliado": "https://s.shopee.com.br/6fjsXsHS8X",
+        "visto_em": "2026-12-26T11:46:46+00:00",
         "console": "PS5",
-        "vence_em": "2026-12-27T23:50:30+00:00"
+        "vence_em": "2026-12-27T23:46:46+00:00"
+      }
+    ],
+    "the-texas-chain-saw-massacre-steam": [
+      {
+        "titulo": "The Texas Chain Saw Massacre PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 21989,
+        "afiliado": "https://s.shopee.com.br/6fjsXsHS8X",
+        "visto_em": "2026-12-26T11:46:46+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-27T23:46:46+00:00"
       }
     ],
     "pikuniku-steam": [
@@ -11054,6 +10993,19 @@
         "visto_em": "2026-12-26T11:46:46+00:00",
         "console": "Switch",
         "vence_em": "2026-12-27T23:46:46+00:00"
+      }
+    ],
+    "horizon-zero-dawn-remastered-steam": [
+      {
+        "titulo": "Jogo Horizon Zero Dawn Remastered, PS5 - 3005776",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 18172,
+        "afiliado": "https://s.shopee.com.br/9fNVkIz9ut",
+        "visto_em": "2026-12-26T11:50:30+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-27T23:50:30+00:00"
       }
     ],
     "broforce-switch": [
@@ -15864,6 +15816,19 @@
       }
     ],
     "fantasian-neo-dimension-xbox": [
+      {
+        "titulo": "Fantasian Neo Dimension Switch Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 35989,
+        "afiliado": "https://s.shopee.com.br/8AYgKpWsjJ",
+        "visto_em": "2026-12-26T11:46:46+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-27T23:46:46+00:00"
+      }
+    ],
+    "fantasian-neo-dimension-steam": [
       {
         "titulo": "Fantasian Neo Dimension Switch Midia Fisica",
         "loja": "Gamer Hut",
