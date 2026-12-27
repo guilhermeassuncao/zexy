@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-26",
-  "checkedAt": 1798319442472,
+  "checkedAt": 1798332377549,
   "games": [
     {
       "id": "70010000105851",
@@ -79361,6 +79361,20 @@
       "url": "https://www.nintendo.com/pt-br/store/products/darkest-dungeon-ancestral-edition-70070000003451-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000003451/0f72076add0b0f53e2bb6f7e90ccdb4a69f3e85ceb1e358f4c96f3b409b78101",
       "publisher": "Red Hook Studios",
+      "genres": [],
+      "category": "bundle"
+    },
+    {
+      "id": "70070000011522",
+      "title": "WRC 9 The Official Game Deluxe Edition",
+      "platform": "Switch",
+      "price": 22.99,
+      "regularPrice": 229.9,
+      "startsAt": "2026-12-21T17:00:00Z",
+      "endsAt": "2027-01-04T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/wrc-9-the-official-game-deluxe-edition-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000011522/a2733869a884532940411bf4944d8a90bf09e0f4de86a20857d3c134cd31063b",
+      "publisher": "Nacon",
       "genres": [],
       "category": "bundle"
     },
