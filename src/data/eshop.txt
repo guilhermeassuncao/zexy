@@ -3277,6 +3277,7 @@ bmx-wild-run-switch
 bo-path-of-the-teal-lotus-switch
 board-skin-plus-uzboross-skinworking-zombies-set-70070000015064-switch
 board-skinworking-zombies-70050000036218-switch
+boarding-denied-switch
 boardwalk-builders-switch
 boat-delivery-island-transport-simulator-switch
 boat-driver-ship-parking-simulator-switch
@@ -3587,6 +3588,8 @@ brain-workout-spinning-dog-puzzle-switch
 brain-workout-spinning-insect-puzzle-switch
 brainrot-and-tung-collection-5-in-1-switch
 brainrot-card-market-simulator-switch
+brainrot-card-match-2-switch
+brainrot-card-match-3-switch
 brainrot-clicker-steal-all-switch
 brainrot-fighting-switch
 brainrot-tralalero-and-the-lost-soul-of-ai-switch
@@ -4981,6 +4984,7 @@ chess-grandmaster-ancient-egypt-battle-switch
 chess-knights-shinobi-switch
 chess-knights-viking-lands-switch
 chess-maiden-switch
+chess-morph-the-queens-wormholes-switch
 chess-openings-and-book-moves-switch
 chess-pills-switch
 chess-quest-from-pawn-to-master-switch
@@ -10419,6 +10423,7 @@ fortress-building-puzzle-galaxy-cube-tower-simulator-game-switch
 fortress-challenge-fort-boyard-switch
 fortress-defense-switch
 fortress-merge-claire-pack-dlc-70050000080389-switch
+fortress-merge-gem-bag-edition-switch
 fortress-merge-lightning-speed-edition-switch
 fortress-merge-strong-start-pack-switch
 fortress-merge-switch
@@ -11083,6 +11088,7 @@ gentle-classical-music-course-for-grown-ups-switch
 gentleman-explorer-character-pack-70050000027461-switch
 geo-book-scholar-edition-switch
 geo-book-switch
+geo-book-worldwide-edition-switch
 geo-brain-boost-50-u-s-states-silhouette-quiz-switch
 geo-brain-boost-japans-47-prefectures-silhouette-quiz-switch
 geo-brain-boost-world-map-silhouette-quiz-switch
@@ -11213,6 +11219,7 @@ giant-rush-fun-and-serious-edition-switch
 giant-rush-gold-edition-switch
 giant-rush-silly-dlc-70050000053021-switch
 giant-rush-silly-edition-switch
+giant-rush-snowy-edition-switch
 giant-rush-switch
 giant-snowflake-70050000031948-switch
 giant-wishes-switch
@@ -14696,6 +14703,7 @@ letters-a-written-adventure-switch
 letters-to-arralla-switch
 letters-to-heaven-switch
 level-pack-1-70050000085402-switch
+leviathan-rhino-switch
 lia-and-the-train-of-the-seasons-switch
 lia-hacking-destiny-switch
 liam-and-the-disaster-of-the-week-switch
@@ -15581,6 +15589,7 @@ mars-survivor-action-edition-switch
 mars-survivor-blue-blaster-70050000052814-switch
 mars-survivor-complete-edition-switch
 mars-survivor-explosive-edition-switch
+mars-survivor-frozen-edition-switch
 mars-survivor-gold-edition-switch
 mars-survivor-green-gun-70050000052816-switch
 mars-survivor-red-rifle-70050000052812-switch
@@ -16651,6 +16660,7 @@ more-activities-pack-fishing-raft-race-70050000058442-switch
 more-collection-pack-70050000058812-switch
 more-festivities-pack-lantern-lineup-paper-fan-battle-70050000060630-switch
 more-missions-pack-making-sweets-maiko-dance-70050000049563-switch
+more-new-years-fun-pack-70050000086176-switch
 more-skins-collection-70050000065752-switch
 more-to-collect-pack-70050000082794-switch
 more-to-gather-pack-70050000069561-switch
@@ -17556,6 +17566,7 @@ new-york-mysteries-power-of-art-switch
 new-york-mysteries-secrets-of-the-mafia-switch
 new-york-mysteries-the-lantern-of-souls-switch
 new-york-mysteries-the-outbreak-switch
+new-york-mysteries-the-undying-switch
 new-you-outfit-set-70050000056696-switch
 new-yuck-threats-70050000035895-switch
 newbie-maid-costume-for-isla-70050000054205-switch
@@ -18043,6 +18054,7 @@ oceanhorn-monster-of-uncharted-seas-switch
 oceanic-fish-set-70050000048852-switch
 oceans-heart-switch
 octafight-switch
+octarace-switch
 octo-curse-switch
 octopath-traveler-0-digital-deluxe-edition-switch
 octopath-traveler-0-digital-deluxe-edition-switch-2
@@ -18107,6 +18119,7 @@ ogu-and-the-secret-forest-winter-festival-blast-70050000067248-switch
 oh-edo-towns-switch
 oil-refinery-the-simulation-switch
 oirbo-switch
+ok-jelly-switch
 okami-hd-switch
 okinawa-rush-switch
 okunoka-madness-switch
@@ -18874,6 +18887,7 @@ party-party-time-plus-party-harder-pack-switch
 party-party-time-plus-premium-pack-set-switch
 party-party-time-plus-royal-pack-set-switch
 party-party-time-plus-ultra-pack-set-switch
+party-party-time-super-switch
 party-party-time-switch
 party-pool-switch
 party-poppers-switch
@@ -18945,6 +18959,7 @@ pba-pro-bowling-2023-switch
 pba-pro-bowling-2026-switch
 peaceful-bug-catching-story-plus-festival-pack-set-switch
 peaceful-bug-catching-story-switch
+peaceful-fishing-story-plus-sun-and-snow-pack-set-switch
 peaceful-fishing-story-plus-tropical-island-pack-set-switch
 peaceful-fishing-story-switch
 peak-climb-switch
@@ -20263,6 +20278,7 @@ pritto-prisoner-dlc-animal-skin-kogyaru-and-himelove-pack-70050000076234-switch
 pritto-prisoner-dlc-animal-skin-set-a-70050000072569-switch
 pritto-prisoner-dlc-animal-skin-set-b-70050000072572-switch
 pritto-prisoner-dlc-animal-skin-set-c-70050000072574-switch
+pritto-prisoner-dlc-animal-skin-set-d-70050000084960-switch
 pritto-prisoner-dlc-character-stamp-collection-70050000067202-switch
 pritto-prisoner-dlc-deco-set-hamburger-pack-70050000067204-switch
 pritto-prisoner-dlc-decoration-baby-angel-70050000067075-switch
@@ -20276,6 +20292,7 @@ pritto-prisoner-dlc-decoration-set-kogyaru-and-himelove-pack-b-70050000076254-sw
 pritto-prisoner-dlc-decoration-set-pirate-pack-70050000072568-switch
 pritto-prisoner-dlc-decoration-set-samurai-pack-70050000072567-switch
 pritto-prisoner-dlc-decoration-sparkling-eyes-70050000066966-switch
+pritto-prisoner-dlc-robot-skin-set-fluffy-pack-70050000084961-switch
 pritto-prisoner-dlc-robot-skin-set-skeleton-pack-70050000072573-switch
 pritto-prisoner-dlc-skin-biped-skin-bloody-70050000067194-switch
 pritto-prisoner-dlc-skin-biped-skin-camouflage-70050000067166-switch
@@ -21995,6 +22012,7 @@ santa-christmas-story-3-north-pole-rescue-switch
 santa-claus-and-christmas-happy-adventures-switch
 santa-hat-70050000031964-switch
 santa-s-monster-shootout-switch
+santa-s-quest-switch
 santa-s-world-switch
 santa-throw-switch
 santas-adventure-christmas-gifts-rush-deluxe-edition-switch
@@ -22024,6 +22042,7 @@ sausage-wars-complete-edition-switch
 sausage-wars-deadly-levels-70070000017594-switch
 sausage-wars-fire-edition-switch
 sausage-wars-gold-edition-switch
+sausage-wars-hazard-edition-switch
 sausage-wars-hot-edition-switch
 sausage-wars-laser-edition-switch
 sausage-wars-laser-massacre-70050000041656-switch
@@ -23229,6 +23248,7 @@ snowrunner-year-4-pass-70070000020307-switch
 snowrunner-year-4-pass-70070000035830-switch-2
 snowrunner-year-5-pass-70070000035831-switch-2
 snowrunner-years-1-to-5-pass-70070000035836-switch-2
+snowy-village-pack-70050000085840-switch
 snuffalo-thrills-70050000023242-switch
 snufkin-melody-of-moominvalley-cherished-keepsakes-70050000046784-switch
 snufkin-melody-of-moominvalley-digital-deluxe-edition-switch
@@ -24615,6 +24635,7 @@ sugardew-island-your-cozy-farm-shop-switch
 sugoro-quest-dice-heroes-switch
 sugoroku-casino-party-plus-more-skins-collection-set-switch
 sugoroku-casino-party-switch
+sugoroku-new-years-party-plus-more-new-years-fun-set-switch
 sugoroku-new-years-party-switch
 suhoshin-switch
 suicide-guy-bundle-switch
@@ -24696,6 +24717,7 @@ summoning-materia-polydroid-alexander-70050000076186-switch-2
 summum-aeterna-switch
 sumo-rumble-switch
 sumorbit-switch
+sun-and-snow-pack-set-70070000042643-switch
 sun-ce-pushing-forward-event-set-70050000025105-switch
 sun-haven-switch
 sun-hsiao-meis-map-bundle-70050000044928-switch
@@ -26598,6 +26620,7 @@ the-slormancer-nintendo-switch-2-edition-switch-2
 the-slormancer-nintendo-switch-2-edition-upgrade-pack-switch-2
 the-slormancer-switch
 the-smile-alchemist-switch
+the-smiling-flesh-switch
 the-smurfs-2-the-prisoner-of-the-green-stone-switch
 the-smurfs-colorful-stories-amazing-edition-switch
 the-smurfs-colorful-stories-classic-edition-switch
@@ -28685,6 +28708,7 @@ wallpapers-pack-5-70050000084937-switch
 walls-of-judgment-70050000070523-switch
 walls-pack-70050000073519-switch
 wally-and-the-fantastic-predators-switch
+walter-walnut-switch
 waltz-and-jam-switch-2
 wampir-dungeon-switch
 wander-scoop-strawberry-spring-switch

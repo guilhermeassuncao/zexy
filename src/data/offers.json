@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-28",
-  "checkedAt": 1798483259032,
+  "checkedAt": 1798492305563,
   "games": [
     {
       "id": "70010000105851",
@@ -5080,6 +5080,20 @@
       "url": "https://www.nintendo.com/pt-br/store/products/prison-architect-gangs-70050000035084-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000035084/0fe539d7ca999d564d981fb056965d52a1fd8bcac310b38265734391fead96f7",
       "publisher": "Paradox Interactive",
+      "genres": [],
+      "category": "dlc"
+    },
+    {
+      "id": "70050000013359",
+      "title": "Pacote Investigador",
+      "platform": "Switch",
+      "price": 6,
+      "regularPrice": 24,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-19T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/investigator-pack-70050000013359-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000013359/540c873f96ce6b547f200baad90cf9c2fc2fa87e686855404aa5322b5f62b23a",
+      "publisher": "Frogwares",
       "genres": [],
       "category": "dlc"
     },
@@ -13097,6 +13111,22 @@
       "category": "game"
     },
     {
+      "id": "70010000066321",
+      "title": "Hidden Cats in London",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 14.85,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-18T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/hidden-cats-in-london-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000066321/6e6c3ace831896068efb13ad7ad9ea0385a2e8d164e74a003a5e0071ce00af99",
+      "publisher": "Silesia Games",
+      "genres": [
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000067357",
       "title": "Army of Ruin",
       "platform": "Switch",
@@ -13875,6 +13905,22 @@
       "category": "game"
     },
     {
+      "id": "70010000054903",
+      "title": "Romeow: to the cracked Mars",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 15,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-18T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/romeow-to-the-cracked-mars-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000054903/a9114b1388670ad894c6653279ea773eebc7bd167de323cd738caaba734635cb",
+      "publisher": "Silesia Games",
+      "genres": [
+        "Quebra-cabeça"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000043695",
       "title": "Buissons",
       "platform": "Switch",
@@ -13988,6 +14034,22 @@
       "category": "game"
     },
     {
+      "id": "70010000053502",
+      "title": "Sudocats",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 15,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-18T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/sudocats-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000053502/dac04c46ad086c2d41ee5823202ba0c080ae7a1b0d6fd13a1e7d3378e9eb41c6",
+      "publisher": "Silesia Games",
+      "genres": [
+        "Quebra-cabeça"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000043693",
       "title": "Minigolf Adventure",
       "platform": "Switch",
@@ -14069,6 +14131,22 @@
       "category": "game"
     },
     {
+      "id": "70010000045728",
+      "title": "Zumba Aqua",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 15,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-18T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/zumba-aqua-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000045728/a92824748714bbec2cbecd13127feb4582b2191decf1f319f08634b38c950918",
+      "publisher": "Silesia Games",
+      "genres": [
+        "Quebra-cabeça"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000119351",
       "title": "A Bird Story",
       "platform": "Switch",
@@ -14114,6 +14192,22 @@
       "genres": [
         "Ação",
         "Esporte"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000075253",
+      "title": "Please Fix The Road",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 49,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-18T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/please-fix-the-road-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000075253/7f69ad50397b440dffa82d1a3bfba04ce3fc497139c30067bebb8228441ff0a1",
+      "publisher": "Silesia Games",
+      "genres": [
+        "Quebra-cabeça"
       ],
       "category": "game"
     },
@@ -14196,6 +14290,22 @@
       "publisher": "Testagamercreations",
       "genres": [
         "Simulação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000129736",
+      "title": "Cats Around Us: Black Cat",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 15,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-18T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/cats-around-us-black-cat-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000129736/100c07c823ab364d7fe7305ba62f878dc7f3399123fcb9ad06571ebe20b448a8",
+      "publisher": "Silesia Games",
+      "genres": [
+        "Quebra-cabeça"
       ],
       "category": "game"
     },
@@ -15229,6 +15339,22 @@
       "genres": [
         "Aventura",
         "Simulação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000096962",
+      "title": "Dialoop -Roguelite Puzzle-",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 26.49,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/dialoop-roguelite-puzzle-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000096962/9837927c1166e5f1a73139953a3af78525b1000573d07f58b00f492f8fb8f95c",
+      "publisher": "Byking",
+      "genres": [
+        "Quebra-cabeça"
       ],
       "category": "game"
     },
@@ -20506,6 +20632,23 @@
       "category": "game"
     },
     {
+      "id": "70010000082212",
+      "title": "Ricky Recharge",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 26.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-18T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/ricky-recharge-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000082212/bb24b9506e3572c1911dbb311b3cf9e343fe2d7647b68fbe8bc0997a057053ea",
+      "publisher": "Silesia Games",
+      "genres": [
+        "Ação",
+        "Tiro"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000085975",
       "title": "pureya",
       "platform": "Switch",
@@ -25167,6 +25310,22 @@
       "category": "game"
     },
     {
+      "id": "70010000050937",
+      "title": "War Mines Collection",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 20,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-18T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/war-mines-collection-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000050937/4096f3f361caa46ef58c1f14e95ae1974cd212284434aa9e68b05e6ef244789c",
+      "publisher": "Silesia Games",
+      "genres": [
+        "Quebra-cabeça"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000039763",
       "title": "As Far As The Eye",
       "platform": "Switch",
@@ -25195,6 +25354,22 @@
       "publisher": "Silver Lining Interactive",
       "genres": [
         "Esporte"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000049089",
+      "title": "O Anjo Caído da Memória do Abismo e o Caminho da Magia",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 16.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/abyss-memory-fallen-angel-and-the-path-of-magic-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000049089/19afedc2d09a56a223da4f1d9d17964540400a7c90d52be18da311c3ffe940af",
+      "publisher": "Byking",
+      "genres": [
+        "Ação"
       ],
       "category": "game"
     },
@@ -25652,6 +25827,22 @@
       "publisher": "Silesia Games",
       "genres": [
         "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000017596",
+      "title": "SpellKeeper",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 30,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-18T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/spellkeeper-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000017596/3c70c5ce996758d2b59c7d6ef2783148c397f0c77096e08ff62f9e03b6880246",
+      "publisher": "Silesia Games",
+      "genres": [
+        "Quebra-cabeça"
       ],
       "category": "game"
     },
@@ -29847,6 +30038,22 @@
       "category": "game"
     },
     {
+      "id": "70010000063419",
+      "title": "Summer Daze: Tilly's Tale",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 75,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-18T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/summer-daze-tillys-tale-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000063419/9bbbf3ee7f0a3cfec0bf1947badef17192186960613c488aa91f80ea85cc48d2",
+      "publisher": "Silesia Games",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000002507",
       "title": "Uurnog Uurnlimited",
       "platform": "Switch",
@@ -32261,6 +32468,22 @@
       "category": "game"
     },
     {
+      "id": "70010000089739",
+      "title": "Pixel Game Maker Series LUNLUN SUPER HERO BABIES PLUS NEWGAMES",
+      "platform": "Switch",
+      "price": 12,
+      "regularPrice": 23.5,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-lunlun-super-hero-babies-plus-newgames-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000089739/6d13897bb28bb83a461d8e676c816579189de4c74022afc0010cbc64f6171e1e",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000080399",
       "title": "Superstore",
       "platform": "Switch",
@@ -33650,6 +33873,22 @@
       "category": "game"
     },
     {
+      "id": "70010000054517",
+      "title": "Pixel Game Maker Series JETMAN",
+      "platform": "Switch",
+      "price": 12,
+      "regularPrice": 16.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-jetman-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000054517/ed6df3d5d5c1221f0f4d4aa9d74c971bafadef0751d9b19cc722293466437f7f",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000054037",
       "title": "Timber Story",
       "platform": "Switch",
@@ -33796,6 +34035,22 @@
       "publisher": "Ultimate Games",
       "genres": [
         "Jogos de mesa"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000050828",
+      "title": "Pixel Game Maker Series OMA2RI ADVENTURE",
+      "platform": "Switch",
+      "price": 12,
+      "regularPrice": 23.89,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-oma2ri-adventure-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000050828/07177fb638d8f1895d0bab6214ccf46b5172b428467613d053617f53f76d6cb5",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
       ],
       "category": "game"
     },
@@ -35451,6 +35706,38 @@
       "category": "game"
     },
     {
+      "id": "70010000086995",
+      "title": "Pixel Game Maker Series Chrotopia",
+      "platform": "Switch",
+      "price": 12.29,
+      "regularPrice": 20.49,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-chrotopia-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000086995/17c396fe2b8aef64b8c52dd46f9c3713c0be3b4b1c4e2034f393833929da4d39",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000080591",
+      "title": "Pixel Game Maker Series NYANxTECH",
+      "platform": "Switch",
+      "price": 12.29,
+      "regularPrice": 20.49,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-nyanxtech-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000080591/27ada8ba09b9736a133f65baef9d8aad0b960366dfd26a7a568ec65755021880",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000077811",
       "title": "Guayota",
       "platform": "Switch",
@@ -35541,6 +35828,38 @@
       "url": "https://www.nintendo.com/pt-br/store/products/lords-of-exile-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000064840/460db52839dd1d70326904d0f319094dc8777388e954f9662a5e235cc2dfb329",
       "publisher": "Plug In Digital",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000073701",
+      "title": "Pixel Game Maker Series HUNTER OF DEVIL",
+      "platform": "Switch",
+      "price": 12.25,
+      "regularPrice": 24.5,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-hunter-of-devil-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000073701/2d1c3d7c923713674c7c937c541ece605c7cfe83f21ccba84f3a898c315d03d8",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000075673",
+      "title": "Pixel Game Maker Series LUNLUN SUPERHEROBABYS DX",
+      "platform": "Switch",
+      "price": 12.25,
+      "regularPrice": 24.5,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-lunlun-superherobabys-dx-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000075673/f90c320cd1ff01e0db0d7b6895a033b688d8e8a4c3155a9cea0be8020361990e",
+      "publisher": "Gotcha Gotcha Games",
       "genres": [
         "Ação"
       ],
@@ -37716,6 +38035,23 @@
       "category": "game"
     },
     {
+      "id": "70010000096253",
+      "title": "Teeny Tiny Trains",
+      "platform": "Switch",
+      "price": 14,
+      "regularPrice": 35,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-18T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/teeny-tiny-trains-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000096253/8ec0335dee58c4617b80f74090b35a3cd32e694f08c115fd95ac4a6751d5965e",
+      "publisher": "Silesia Games",
+      "genres": [
+        "Quebra-cabeça",
+        "Simulação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000016009",
       "title": "Just Die Already",
       "platform": "Switch",
@@ -39822,6 +40158,54 @@
       "category": "game"
     },
     {
+      "id": "70010000145276",
+      "title": "Brainrot: Card Match 3",
+      "platform": "Switch",
+      "price": 12.66,
+      "regularPrice": 18.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-02-26T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/brainrot-card-match-3-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000145276/a2cfe80090cfb0176651e31ceab2b83d8dec79eff2739ce47eb797cbddf3fbe4",
+      "publisher": "Max Interactive Studio",
+      "genres": [
+        "Jogos de mesa"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000145254",
+      "title": "Brainrot: Card Match 2",
+      "platform": "Switch",
+      "price": 12.66,
+      "regularPrice": 18.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-02-26T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/brainrot-card-match-2-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000145254/4f9489dea8f6ee387454b4acd1e5ef2b0e1688e17f6d0d4e8f7674d851d1210b",
+      "publisher": "Max Interactive Studio",
+      "genres": [
+        "Jogos de mesa"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000142524",
+      "title": "Santa´s Quest",
+      "platform": "Switch",
+      "price": 12.59,
+      "regularPrice": 17.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-11T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/santa-s-quest-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000142524/531bab9d973efd3b4baedd71d9321a302b3592aefa2ebd8931aebe511898f373",
+      "publisher": "EntwicklerX",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000138813",
       "title": "Toy Wash",
       "platform": "Switch",
@@ -41551,6 +41935,23 @@
       "category": "game"
     },
     {
+      "id": "70010000098791",
+      "title": "Pixel Game Maker Series Tyraels Ascension: Hell Walker - The Video Game",
+      "platform": "Switch",
+      "price": 13.59,
+      "regularPrice": 16.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-tyraels-ascension-hell-walker-the-video-game-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000098791/954e36b90e1201cbe68c08e1bf206f441a031893c0b6d0fc63b2b57260bffb24",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação",
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000069324",
       "title": "Infinos",
       "platform": "Switch",
@@ -42207,6 +42608,23 @@
       "category": "game"
     },
     {
+      "id": "70010000097780",
+      "title": "Kokoro Clover SUN - Prehistoric Invaders!",
+      "platform": "Switch",
+      "price": 13.59,
+      "regularPrice": 16.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/kokoro-clover-sun-prehistoric-invaders-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000097780/ecbd71b2e5fd7561d5e183d60ef9c74be25634baf1009f8278be5d5e77f09181",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação",
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000094001",
       "title": "SHADOWFRAME",
       "platform": "Switch",
@@ -42334,6 +42752,22 @@
       "publisher": "Viron Games",
       "genres": [
         "Tiro"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000096029",
+      "title": "Pixel Game Maker Series GIRI Jump Extreme",
+      "platform": "Switch",
+      "price": 13.59,
+      "regularPrice": 16.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-giri-jump-extreme-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000096029/4652206dbb26d78e547534f1b37fb3967d0bf16d33493935b1cf2426a5b48548",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
       ],
       "category": "game"
     },
@@ -43740,6 +44174,22 @@
       "category": "game"
     },
     {
+      "id": "70010000080683",
+      "title": "Pixel Game Maker Series Moon Viewing Jump Rabbit",
+      "platform": "Switch",
+      "price": 14.7,
+      "regularPrice": 24.5,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-moon-viewing-jump-rabbit-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000080683/d87a284d2c33671faed013257996e7e67988abe0445276fb6e58a15197c91284",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000079758",
       "title": "Astroblaze DX",
       "platform": "Switch",
@@ -44111,6 +44561,23 @@
       "publisher": "SUCCESS GAMES",
       "genres": [
         "Corrida"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000076751",
+      "title": "Pixel Game Maker Series CAT AND CASTLE",
+      "platform": "Switch",
+      "price": 14.7,
+      "regularPrice": 24.5,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-cat-and-castle-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000076751/ffe43a0d3056c6f242158157a2edf20c04a23e6ade7a0a92003e270b5c0459ce",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação",
+        "Aventura"
       ],
       "category": "game"
     },
@@ -44578,6 +45045,22 @@
       "category": "game"
     },
     {
+      "id": "70010000069808",
+      "title": "Pixel Game Maker Series Ninja Runner",
+      "platform": "Switch",
+      "price": 12.5,
+      "regularPrice": 25,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-ninja-runner-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000069808/e494d8a402a1ba8f553ee4ece5ffbb4cbfd6dea5b69f3c4ecd9fe96e219a3460",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000071760",
       "title": "Car Parking Simulator 2024",
       "platform": "Switch",
@@ -44606,6 +45089,22 @@
       "publisher": "Ultimate Games",
       "genres": [
         "Aventura"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000069232",
+      "title": "Pixel Game Maker Series Ninja Sneaking VS: Battle On The Couch",
+      "platform": "Switch",
+      "price": 14.95,
+      "regularPrice": 29.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-ninja-sneaking-vs-battle-on-the-couch-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000069232/4c52109b499fa9c1d8699203ab6a3ce43e7ed2298e57dcc8dcd04c8ef941b440",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
       ],
       "category": "game"
     },
@@ -44993,6 +45492,22 @@
       "category": "game"
     },
     {
+      "id": "70010000065509",
+      "title": "Pixel Game Maker Series NINJA OTEDAMA R",
+      "platform": "Switch",
+      "price": 14.75,
+      "regularPrice": 29.5,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-ninja-otedama-r-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000065509/4d994ab9a9aebffc002959a572800d68df820934fa13c2743e28d97f473c7f87",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000060718",
       "title": "Velocity Noodle",
       "platform": "Switch",
@@ -45172,6 +45687,23 @@
       "category": "game"
     },
     {
+      "id": "70010000061934",
+      "title": "Pixel Game Maker Series Loplight",
+      "platform": "Switch",
+      "price": 15.3,
+      "regularPrice": 25.5,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-loplight-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000061934/ccfd8272ef7049da481c780312db1c9e2714937e3f9cb1f760601dc104218b04",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação",
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000013216",
       "title": "Panda Hero",
       "platform": "Switch",
@@ -45281,6 +45813,22 @@
       "genres": [
         "Ação",
         "Grupo"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000061838",
+      "title": "Pixel Game Maker Series CAT AND TOWER",
+      "platform": "Switch",
+      "price": 13.49,
+      "regularPrice": 26.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-cat-and-tower-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000061838/01041561a58952326bf8053294d13203eef89b1fe0a994634014983f118002e4",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
       ],
       "category": "game"
     },
@@ -45659,6 +46207,22 @@
       "category": "game"
     },
     {
+      "id": "70010000055943",
+      "title": "Pixel Game Maker Series Ninja Sneaking R",
+      "platform": "Switch",
+      "price": 15.19,
+      "regularPrice": 30.38,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-ninja-sneaking-r-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000055943/1ccf7d2e07e642b7bd74d8adc34d218909ec7626e22d473913edebfa34a593e9",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000022256",
       "title": "Bridge Constructor Ultimate Edition",
       "platform": "Switch",
@@ -45688,6 +46252,22 @@
       "publisher": "Akupara Games",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000048356",
+      "title": "Pixel Game Maker Series ClaM KNight",
+      "platform": "Switch",
+      "price": 15.27,
+      "regularPrice": 30.54,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-clam-knight-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000048356/858d50c33b79db25aa1d0d977b02a2da01ef0e959bff07563248fcf9ee4fb61e",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Quebra-cabeça"
       ],
       "category": "game"
     },
@@ -45851,6 +46431,39 @@
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000052414/5102bcdd1e0441bdb0f0c46b1043d7147465a5ad7d65f9fddfc000d0a0cb1f48",
       "publisher": "Forever Entertainment",
       "genres": [
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000052638",
+      "title": "Pixel Game Maker Series Fish Tornado",
+      "platform": "Switch",
+      "price": 12.55,
+      "regularPrice": 25.11,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-fish-tornado-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000052638/093624e14453a9b084145399c730a32a04393a1a11df68bf63711db84696369b",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000051569",
+      "title": "Pixel Game Maker Series MessiahEnd Refrain",
+      "platform": "Switch",
+      "price": 15.06,
+      "regularPrice": 25.11,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-messiahend-refrain-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000051569/b13500f080434b8f564cf0cd9f923672470edb35e1e4f94045d57231e243c42e",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação",
         "Aventura"
       ],
       "category": "game"
@@ -46267,6 +46880,22 @@
       "category": "game"
     },
     {
+      "id": "70010000048006",
+      "title": "Pixel Game Maker Series Biggerman.io",
+      "platform": "Switch",
+      "price": 14,
+      "regularPrice": 28,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-biggerman-io-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000048006/2e64fce804e72988c001c72b3516d2a00ecd64472a675927d21d672e182fd824",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000040329",
       "title": "Timelie",
       "platform": "Switch",
@@ -46390,6 +47019,22 @@
       "url": "https://www.nintendo.com/pt-br/store/products/jigsaw-fun-amazing-animals-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000044484/26ba3cf4cdc2d3811525371e2b8b1c7b7aa525395c5eaf6c1ad6ade53cce3522",
       "publisher": "Mindscape",
+      "genres": [
+        "Quebra-cabeça"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000046005",
+      "title": "Pixel Game Maker Series Shiba Mekuri",
+      "platform": "Switch",
+      "price": 14,
+      "regularPrice": 28,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-shiba-mekuri-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000046005/3e9d3db62fc748bb38242e74ab9c34538c64b6fff1eb4d45f28003a07b36f310",
+      "publisher": "Gotcha Gotcha Games",
       "genres": [
         "Quebra-cabeça"
       ],
@@ -49117,6 +49762,34 @@
       "category": "bundle"
     },
     {
+      "id": "70050000013366",
+      "title": "Adoradores do Necronomicon",
+      "platform": "Switch",
+      "price": 14.75,
+      "regularPrice": 59,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-19T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/worshippers-of-the-necronomicon-70050000013366-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000013366/540c873f96ce6b547f200baad90cf9c2fc2fa87e686855404aa5322b5f62b23a",
+      "publisher": "Frogwares",
+      "genres": [],
+      "category": "dlc"
+    },
+    {
+      "id": "70050000013364",
+      "title": "Misericordiosa Insanidade",
+      "platform": "Switch",
+      "price": 14.75,
+      "regularPrice": 59,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-19T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/merciful-madness-70050000013364-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000013364/540c873f96ce6b547f200baad90cf9c2fc2fa87e686855404aa5322b5f62b23a",
+      "publisher": "Frogwares",
+      "genres": [],
+      "category": "dlc"
+    },
+    {
       "id": "70050000007221",
       "title": "Prison Architect: Escape Mode DLC",
       "platform": "Switch",
@@ -50846,6 +51519,22 @@
       "category": "game"
     },
     {
+      "id": "70010000136171",
+      "title": "Sort It Out! Odd-One-Out Puzzles",
+      "platform": "Switch",
+      "price": 15.99,
+      "regularPrice": 19.99,
+      "startsAt": "2026-12-24T17:00:00Z",
+      "endsAt": "2027-01-15T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/sort-it-out-odd-one-out-puzzles-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000136171/cdd77435468939e6dea94332f6c74bb9a756fe40df31020d4ff477ebe0e89431",
+      "publisher": "MASK",
+      "genres": [
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000099172",
       "title": "Bad Cat",
       "platform": "Switch",
@@ -51362,6 +52051,23 @@
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000035433/6a64744c80f339a0b90a3dea55ed4def42a44334152a1ee17a0db508b25d2680",
       "publisher": "Skunkape Games",
       "genres": [
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000035082",
+      "title": "Pixel Game Maker Series The Witch and The 66 Mushrooms",
+      "platform": "Switch",
+      "price": 17.5,
+      "regularPrice": 35,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-the-witch-and-the-66-mushrooms-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000035082/37735c58d44c44cf51bd1b38676253a0483d9b91d2f3f9c7ffb44ec43d9cfe7f",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação",
         "Aventura"
       ],
       "category": "game"
@@ -52026,6 +52732,22 @@
       "category": "game"
     },
     {
+      "id": "70010000053826",
+      "title": "Pixel Game Maker Series Pearl Vs Grey",
+      "platform": "Switch",
+      "price": 16.99,
+      "regularPrice": 33.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-pearl-vs-grey-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000053826/774323073a9ce2828748bf24e750f7a3050909e1e9e2bec2a607abcd35b5263c",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000055410",
       "title": "Our Summer Sports",
       "platform": "Switch",
@@ -52559,6 +53281,22 @@
       "category": "game"
     },
     {
+      "id": "70010000121803",
+      "title": "Pixel Game Maker Series P-PAN",
+      "platform": "Switch",
+      "price": 17.54,
+      "regularPrice": 19.49,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-p-pan-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000121803/6e8e26a0b531bec5fc0235273c4212d81a7ace12c3b0c7516826decd856811a3",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000123760",
       "title": "Apex 2026: Rise of Legends",
       "platform": "Switch",
@@ -52620,6 +53358,23 @@
       "publisher": "Dragon Path Games",
       "genres": [
         "Simulação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000117246",
+      "title": "Pixel Game Maker Series Denizens of Darkwind",
+      "platform": "Switch",
+      "price": 18.44,
+      "regularPrice": 20.49,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-denizens-of-darkwind-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000117246/db8d06fb69c6b66ca57ebee4bd89f749468c5fc6f7b654d8d0f77e96f25ab26a",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação",
+        "Aventura"
       ],
       "category": "game"
     },
@@ -53045,6 +53800,22 @@
       "category": "game"
     },
     {
+      "id": "70010000103385",
+      "title": "Pixel Game Maker Series Stray Witch and the Ghost Train",
+      "platform": "Switch",
+      "price": 18.44,
+      "regularPrice": 20.49,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-stray-witch-and-the-ghost-train-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000103385/61e65a9974a41452f7d2b82a5bc53d46a022085daf0c6404a7707d3c129cf1c7",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000085708",
       "title": "Jelly Troops",
       "platform": "Switch",
@@ -53456,6 +54227,22 @@
       "category": "game"
     },
     {
+      "id": "70010000092067",
+      "title": "Pixel Game Maker Series Arcanion Magi Side Story",
+      "platform": "Switch",
+      "price": 16.39,
+      "regularPrice": 20.49,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-arcanion-magi-side-story-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000092067/04bbf7e8149bd576c83c30acbd2e948367fc32ca9b9c176cef1fb59eca4eaa7c",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000091035",
       "title": "Chained Through Hell",
       "platform": "Switch",
@@ -53514,6 +54301,22 @@
       "url": "https://www.nintendo.com/pt-br/store/products/super-slime-boy-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000095125/77841ad064f296ecc83da952e466d56af951955bf6438e5b36eb90bcbdfe60c9",
       "publisher": "Kanuni Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000091531",
+      "title": "Pixel Game Maker Series Rocket Frog",
+      "platform": "Switch",
+      "price": 16.39,
+      "regularPrice": 20.49,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-rocket-frog-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000091531/56324c63c6fbccbf2d610b9834c4943d0bb3b898e40d317d05e9fa51cc3d6810",
+      "publisher": "Gotcha Gotcha Games",
       "genres": [
         "Ação"
       ],
@@ -55257,6 +56060,23 @@
       "category": "game"
     },
     {
+      "id": "70010000059573",
+      "title": "Pixel Game Maker Series BombMachine Gunzohg",
+      "platform": "Switch",
+      "price": 18.59,
+      "regularPrice": 30.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-bombmachine-gunzohg-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000059573/b5d60504371b002b38817014b150001446164c11910b19f70b1b14673d4845f4",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação",
+        "Tiro"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000056182",
       "title": "Vengeful Guardian: Moonrider",
       "platform": "Switch",
@@ -55418,6 +56238,22 @@
         "Aventura",
         "Corrida",
         "Tiro"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000050822",
+      "title": "Magicians' Chase : Missing Curry Recipe",
+      "platform": "Switch",
+      "price": 17.02,
+      "regularPrice": 30.95,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-19T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/magicians-chase-missing-curry-recipe-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000050822/ced182ea00b6ebd7773978381b4eedd9a3f8145fa702e20e1b5038663bd7b6e0",
+      "publisher": "PLiCy",
+      "genres": [
+        "Ação"
       ],
       "category": "game"
     },
@@ -55875,6 +56711,22 @@
       "category": "game"
     },
     {
+      "id": "70010000042990",
+      "title": "Pixel Game Maker Series BLOCK SLIME CAVE",
+      "platform": "Switch",
+      "price": 17.85,
+      "regularPrice": 35.7,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-block-slime-cave-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000042990/b0eb22bda9598eb8ce7bde7cd28dfb876339c026dff868b86e8e7e13b6f69ac4",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000043983",
       "title": "City Match - A Block Pop Puzzle Game",
       "platform": "Switch",
@@ -56100,6 +56952,34 @@
       "publisher": "SUCCESS GAMES",
       "genres": [],
       "category": "bundle"
+    },
+    {
+      "id": "70050000086176",
+      "title": "More New Year's Fun Pack",
+      "platform": "Switch",
+      "price": 16.3,
+      "regularPrice": 27.17,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-26T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/more-new-years-fun-pack-70050000086176-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000086176/9248552f131df2660d32a3ce55de94ae6b6a1a8aa4ec6b8deee9dca6471f07f2",
+      "publisher": "SAT-BOX",
+      "genres": [],
+      "category": "dlc"
+    },
+    {
+      "id": "70050000085840",
+      "title": "Snowy Village Pack",
+      "platform": "Switch",
+      "price": 16.35,
+      "regularPrice": 19.02,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-26T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/snowy-village-pack-70050000085840-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000085840/f52ef33c1030611501f08867fdb4e2071ab79695d38d01276037e37b6e671fde",
+      "publisher": "SAT-BOX",
+      "genres": [],
+      "category": "dlc"
     },
     {
       "id": "70070000042703",
@@ -61579,6 +62459,22 @@
       "category": "game"
     },
     {
+      "id": "70010000053001",
+      "title": "Mischief Dungeon Life",
+      "platform": "Switch",
+      "price": 20.45,
+      "regularPrice": 40.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/mischief-dungeon-life-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000053001/067f9cfe52c2bbe0d8280cb3065bae206815bb519627266c0552b7bc6e3485b5",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000099348",
       "title": "My First Kawaii Drawing",
       "platform": "Switch",
@@ -62038,6 +62934,22 @@
       "category": "game"
     },
     {
+      "id": "70010000125355",
+      "title": "Pixel Cross Stitch: Miniatures",
+      "platform": "Switch",
+      "price": 19.8,
+      "regularPrice": 39.61,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-21T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-cross-stitch-miniatures-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000125355/72e3b91684056cad403241304a6f307f00dc18d6879f8612e5ec0cde3449ce22",
+      "publisher": "Error300 Games",
+      "genres": [
+        "Aplicativo"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000083624",
       "title": "Aero The Acro-Bat 2",
       "platform": "Switch",
@@ -62066,6 +62978,23 @@
       "publisher": "TROOOZE",
       "genres": [
         "Esporte"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000052137",
+      "title": "Pixel Game Maker Series LAB",
+      "platform": "Switch",
+      "price": 19.72,
+      "regularPrice": 32.87,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-lab-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000052137/507a902d85207417ad11f5b5c226235e9fec1573e782cedc13cdf9caddded60e",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação",
+        "Aventura"
       ],
       "category": "game"
     },
@@ -62197,6 +63126,22 @@
       "category": "game"
     },
     {
+      "id": "70010000046978",
+      "title": "Pixel Game Maker Series JEWELiNX",
+      "platform": "Switch",
+      "price": 20.37,
+      "regularPrice": 40.75,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-jewelinx-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000046978/392e21d9ebd6ed19aff609cda484aed2577ec1769340124507e64babad2beee8",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Quebra-cabeça"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000033560",
       "title": "Drawn to Life: Two Realms",
       "platform": "Switch",
@@ -62276,6 +63221,22 @@
       "publisher": "Shatterproof Games",
       "genres": [
         "Aventura"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000059613",
+      "title": "『俺』が『私』に変わった日…～Becoming a She～",
+      "platform": "Switch",
+      "price": 20.45,
+      "regularPrice": 40.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/becoming-a-she-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000059613/07eaa01053eb3b3dd0e75d9a1eec9f9ce64ed9b4c478082a52c4d49ba595b6c4",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -62406,6 +63367,54 @@
       "publisher": "Picnic Play",
       "genres": [
         "Simulação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000066576",
+      "title": "Pixel Game Maker Series Timothy and the Tower of Mu",
+      "platform": "Switch",
+      "price": 19.91,
+      "regularPrice": 24.89,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-timothy-and-the-tower-of-mu-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000066576/e4aa360339955d428c4528b0be022e6fdd8664e5bd66f54b31e73d6e0f34c50f",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000063374",
+      "title": "草食系男子の言いなり入院生活- A passive boy at the Huntress clinic -",
+      "platform": "Switch",
+      "price": 20.45,
+      "regularPrice": 40.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/a-passive-boy-at-the-huntress-clinic-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000063374/28887b0ba25259d1717921dc5e026808b812ca22d310a22d9879821950b3cfc4",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000059824",
+      "title": "- Isekai Harem Saver - ハーレム過ぎる異世界は俺が救う",
+      "platform": "Switch",
+      "price": 20.45,
+      "regularPrice": 40.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/isekai-harem-saver-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000059824/fcb757a4080d71b32a650e640d160b9e695108fc877890a00faf0289909fc3da",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -62588,6 +63597,22 @@
       "category": "game"
     },
     {
+      "id": "70010000065164",
+      "title": "Bitter-Sweet Cohabitation - ビタースイート - 家出少女とワケあり同棲生活 - ",
+      "platform": "Switch",
+      "price": 20.45,
+      "regularPrice": 40.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/bitter-sweet-cohabitation-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000065164/1acf3d14d0608866a7d8aabf2b2201687cc483d3152d432661159d71ec99869c",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000102273",
       "title": "Decluttering Journey",
       "platform": "Switch",
@@ -62632,6 +63657,22 @@
       "publisher": "Ratalaika Games",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000061761",
+      "title": "Menhera Girls Ensemble - Needy Girlfriends -",
+      "platform": "Switch",
+      "price": 20.45,
+      "regularPrice": 40.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/menhera-girls-ensemble-needy-girlfriends-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000061761/6cf7d23fdb70d89b4b3929b95361d92079dcfc5d5e655babcd143b6123adf9fb",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -63440,6 +64481,23 @@
       "category": "game"
     },
     {
+      "id": "70010000116200",
+      "title": "Rope-Kun Adventure",
+      "platform": "Switch",
+      "price": 19.79,
+      "regularPrice": 32.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-18T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/rope-kun-adventure-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000116200/c36f16709cc2434a0e72941914c2af1ce547ab2a6a86e35ee139871a99e6b6ea",
+      "publisher": "G-MODE",
+      "genres": [
+        "Ação",
+        "Quebra-cabeça"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000105079",
       "title": "Pororo Dia Esportivo (Pororo Sports Day)",
       "platform": "Switch",
@@ -63813,6 +64871,22 @@
       "genres": [
         "RPG",
         "Simulação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000097108",
+      "title": "Pixel Game Maker Series WEAPON USER",
+      "platform": "Switch",
+      "price": 18.8,
+      "regularPrice": 23.5,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-weapon-user-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000097108/35d7567c02e5cce402a1e96e67c0881a9bc4b59c1f0531c74b95384cee0c863c",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Luta"
       ],
       "category": "game"
     },
@@ -64677,6 +65751,23 @@
       "category": "game"
     },
     {
+      "id": "70010000080527",
+      "title": "Pixel Game Maker Series The Willow Man",
+      "platform": "Switch",
+      "price": 20.39,
+      "regularPrice": 33.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-the-willow-man-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000080527/308930a20b8ffc0c7a621784a008747674858331ac9ddb4c65eeda7161673402",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação",
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000064430",
       "title": "Nubla 2",
       "platform": "Switch",
@@ -65298,6 +66389,22 @@
       "category": "game"
     },
     {
+      "id": "70010000069946",
+      "title": "Female Nation Takeover - 女性国家乗っ取り計画 - 盗賊の俺が王になる -",
+      "platform": "Switch",
+      "price": 20.45,
+      "regularPrice": 40.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/female-nation-takeover-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000069946/32090f5a7e3aa7e44fb0da83814ba349ab3fa04141d142ec4a84051a92a8f180",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000065917",
       "title": "O olho do especialista",
       "platform": "Switch",
@@ -65379,6 +66486,22 @@
       "category": "game"
     },
     {
+      "id": "70010000068389",
+      "title": "- Stuck With Naughty Housewives - あまあま人妻包囲網",
+      "platform": "Switch",
+      "price": 20.45,
+      "regularPrice": 40.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/stuck-with-naughty-housewives-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000068389/ae7a49dc5a0411061072904f105849d0246e001b01cbb95d87e216a361681e51",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000024210",
       "title": "Bloo Kid 2",
       "platform": "Switch",
@@ -65391,6 +66514,22 @@
       "publisher": "winterworks",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000068545",
+      "title": "-Becoming Your Beautiful Cousin- 美人姉妹と入れ替わり生活",
+      "platform": "Switch",
+      "price": 20.45,
+      "regularPrice": 40.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/becoming-your-beautiful-cousin-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000068545/d034ae08c5d3ee6b7c645fcdf0b917819d3b313cd1d93cc44a29c8c3bc492758",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -65589,6 +66728,22 @@
       "category": "game"
     },
     {
+      "id": "70010000063189",
+      "title": "没落陰陽絵巻 - Tale of the fallen Onmyoji -",
+      "platform": "Switch",
+      "price": 20.45,
+      "regularPrice": 40.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/tale-of-the-fallen-onmyoji-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000063189/67636cdaef077c50260302581f86911edaad413612f056c7320f9eeb620abf44",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000059325",
       "title": "W.A.R.P.",
       "platform": "Switch",
@@ -65617,6 +66772,22 @@
       "publisher": "Flynns Arcade",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000061756",
+      "title": "I'll be your ideal lover! - My Dream Lover -",
+      "platform": "Switch",
+      "price": 20.45,
+      "regularPrice": 40.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/ill-be-your-ideal-lover-my-dream-lover-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000061756/dcaefe92c841cd60f258f606a2f4c5038fb814b67415a13fc5339339823eb555",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -65651,6 +66822,38 @@
       "genres": [
         "Corrida",
         "Esporte"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000058922",
+      "title": "Pure-hearted Gyaru and the Shape of Happiness",
+      "platform": "Switch",
+      "price": 20.45,
+      "regularPrice": 40.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pure-hearted-gyaru-and-the-shape-of-happiness-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000058922/f7fb5734215acf24b2a2900fbf1c46311a073b2d1113a055dd6cd47cd775692a",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000058482",
+      "title": "異世界最強勇者の悲恋物語 - Isekai Tragic Love -",
+      "platform": "Switch",
+      "price": 20.45,
+      "regularPrice": 40.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/isekai-tragic-love-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000058482/c38928f83eeda1fcf2b8337a8f8c9f52b63d0019eb410318a4f95e1525fcc202",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -65804,6 +67007,22 @@
       "category": "game"
     },
     {
+      "id": "70010000053006",
+      "title": "- Doki Doki Family - 特異体質者のドキドキ家族生活",
+      "platform": "Switch",
+      "price": 20.45,
+      "regularPrice": 40.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/doki-doki-family-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000053006/b140b1e051a7498fb1a6aeb321fa0de56185dd58f556a54f8adb6447395ee2c7",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000049776",
       "title": "Kao the Kangaroo",
       "platform": "Switch",
@@ -65833,6 +67052,22 @@
       "genres": [
         "Ação",
         "Corrida"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000053267",
+      "title": "Isekai Bride Hunting ",
+      "platform": "Switch",
+      "price": 20.45,
+      "regularPrice": 40.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/isekai-bride-hunting-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000053267/39b371166d7b604aa5c08b24ca81ce18c6733ea0075cf91fea6db3297c24b6d3",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -70086,6 +71321,23 @@
       "category": "game"
     },
     {
+      "id": "70010000019162",
+      "title": "The Sinking City",
+      "platform": "Switch",
+      "price": 21.9,
+      "regularPrice": 219,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-19T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/the-sinking-city-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000019162/540c873f96ce6b547f200baad90cf9c2fc2fa87e686855404aa5322b5f62b23a",
+      "publisher": "Frogwares",
+      "genres": [
+        "Ação",
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000127965",
       "title": "Menherarium",
       "platform": "Switch",
@@ -71466,6 +72718,22 @@
       "category": "game"
     },
     {
+      "id": "70010000117675",
+      "title": "Pixel Game Maker Series Pollux - Hero in the box",
+      "platform": "Switch",
+      "price": 23.84,
+      "regularPrice": 26.49,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-pollux-hero-in-the-box-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000117675/dce80634f38b51df6496e13d1d8f88b89c215bea9ce9cf21a475434a5665400b",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000119864",
       "title": "Carom Billiards",
       "platform": "Switch",
@@ -71819,6 +73087,23 @@
       "publisher": "Console Labs",
       "genres": [
         "Simulação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000100510",
+      "title": "Pixel Game Maker Series HacoPiyo",
+      "platform": "Switch",
+      "price": 23.99,
+      "regularPrice": 29.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-hacopiyo-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000100510/c34837cdbd63fff8dfb263be5b786fedf8d6ebd0fc4538c6a19eca70365dcbc4",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação",
+        "Quebra-cabeça"
       ],
       "category": "game"
     },
@@ -72893,6 +74178,23 @@
       "genres": [
         "Aventura",
         "Estratégia"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000070613",
+      "title": "Pixel Game Maker Series Storm Swordsman",
+      "platform": "Switch",
+      "price": 23.95,
+      "regularPrice": 39.92,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-storm-swordsman-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000070613/f6109fddb28f28a34c464abd92c477b4cb96cc0d6926fda4551e126507dd7a7a",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação",
+        "Aventura"
       ],
       "category": "game"
     },
@@ -74641,6 +75943,20 @@
       "endsAt": "2027-01-11T07:59:59Z",
       "url": "https://www.nintendo.com/pt-br/store/products/pixel-cross-stitch-color-by-number-season-2-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000032309/a4e973d767cd4789b8233d6d78a4ab667ae05cf31cd1f872433f8149df3d0e17",
+      "publisher": "Error300 Games",
+      "genres": [],
+      "category": "bundle"
+    },
+    {
+      "id": "70070000032302",
+      "title": "Pixel Cross Stitch Color by Number Seasons Collection Season 2",
+      "platform": "Switch",
+      "price": 24.95,
+      "regularPrice": 49.91,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-21T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-cross-stitch-color-by-number-seasons-collection-season-2-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000032302/5484e5df01a22461501c5b96e7d7d17623300f4114903c99f8d494a03119200b",
       "publisher": "Error300 Games",
       "genres": [],
       "category": "bundle"
@@ -77511,22 +78827,6 @@
       "category": "game"
     },
     {
-      "id": "70010000113095",
-      "title": "TetherGeist",
-      "platform": "Switch",
-      "price": 26.39,
-      "regularPrice": 43.99,
-      "startsAt": "2026-12-21T17:00:00Z",
-      "endsAt": "2027-01-04T07:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/tethergeist-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000113095/3aaf06aa9f36d88fc01ad9e8991eedf9382d504f13a274668924c023eb64c839",
-      "publisher": "Viridian Software",
-      "genres": [
-        "Ação"
-      ],
-      "category": "game"
-    },
-    {
       "id": "70010000065750",
       "title": "Pickleball Smash",
       "platform": "Switch",
@@ -77573,6 +78873,23 @@
       "genres": [
         "Ação",
         "Grupo"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000067092",
+      "title": "Pixel Game Maker Series Angel's Gear",
+      "platform": "Switch",
+      "price": 28.8,
+      "regularPrice": 48,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-angels-gear-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000067092/e930bac1c13d22f1f04196a46573a140502a33a515ab7f4b8d089345532f615d",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação",
+        "Aventura"
       ],
       "category": "game"
     },
@@ -78202,6 +79519,22 @@
       "category": "game"
     },
     {
+      "id": "70010000111125",
+      "title": "Chinami Holic",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/chinami-holic-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000111125/c2924ffa175dfd2a6e9edf96ecfe85e5bf387a5cdd565c004c8b1f184c19fd14",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000044515",
       "title": "River City Girls Zero",
       "platform": "Switch",
@@ -78214,6 +79547,22 @@
       "publisher": "WayForward",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000065849",
+      "title": "- Isekai Junior Manager - ハズレ転生:最底辺から始める異世界経営",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/isekai-junior-manager-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000065849/35ba6f77abc76335a0601943590d89f668b6d427e66c5f383103b49c8fda7761",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -78781,6 +80130,22 @@
       "category": "game"
     },
     {
+      "id": "70010000104957",
+      "title": "Pixel Game Maker Series Shiki-Shiki! Haunted Dungeon",
+      "platform": "Switch",
+      "price": 26.99,
+      "regularPrice": 29.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-shiki-shiki-haunted-dungeon-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000104957/5dce11cc4452e3fa5cbb39d0714cbbe099f0e4bab778cca4248ec9ef42998504",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000087534",
       "title": "BURGER RACE",
       "platform": "Switch",
@@ -78809,6 +80174,22 @@
       "publisher": "Cascadia Games",
       "genres": [
         "Corrida"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000091066",
+      "title": "SUMMER GIRLFRIEND なつ♡カノ",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/summer-girlfriend-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000091066/3cd4e5065ad325aac454c4a813773063d46cb904bd5a8fbaa8e7f88aef51e744",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -79025,6 +80406,22 @@
       "category": "game"
     },
     {
+      "id": "70010000046975",
+      "title": "Pixel Game Maker Series OUMUAMUA",
+      "platform": "Switch",
+      "price": 25.47,
+      "regularPrice": 50.95,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-oumuamua-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000046975/cb25b2a59e104b2764f8c1f0c4ed1fc9bc0aeec5ad5de6d36a11d0ee7e479bcc",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000091470",
       "title": "Puzzle Adventures - Forest Animals",
       "platform": "Switch",
@@ -79085,6 +80482,22 @@
       "publisher": "Airror Studio",
       "genres": [
         "Simulação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000069191",
+      "title": "Needy Princess Nerd Club - メンヘラオタ姫サークル -",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/needy-princess-nerd-club-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000069191/d6bb72322e182ab7e543d60d8a33754453ff519eade7abe4002ba8552fa46b86",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -79566,6 +80979,22 @@
       "category": "game"
     },
     {
+      "id": "70010000084597",
+      "title": "I'm Your Pet - 束縛彼女とペットな僕 -",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/im-your-pet-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000084597/9dc08e3dcec9b57852d7b390054ec9508cd639c9e2991ee5ec309a5e3b4c8970",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000133600",
       "title": "Super Shooting Gallery Battle",
       "platform": "Switch",
@@ -79663,6 +81092,22 @@
       "category": "game"
     },
     {
+      "id": "70010000078918",
+      "title": "- Fortunate Duo - 強運傭兵と宝石の姫騎士",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/fortunate-duo-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000078918/fde54b6d54b210368adba6e0a4cccf0c1b9a8aea215e540e36e31f9e00af2027",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000079684",
       "title": "Underling Uprising",
       "platform": "Switch",
@@ -79723,6 +81168,23 @@
       "publisher": "EpiXR Games",
       "genres": [
         "Simulação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000141041",
+      "title": "Party Party Time Super",
+      "platform": "Switch",
+      "price": 27.35,
+      "regularPrice": 37.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-26T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/party-party-time-super-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000141041/f4da07c8778f694d2d6290677d4f3084d7351b7a9e54e9a0d8778c49570c384b",
+      "publisher": "SAT-BOX",
+      "genres": [
+        "Ação",
+        "Grupo"
       ],
       "category": "game"
     },
@@ -80409,6 +81871,22 @@
       "category": "game"
     },
     {
+      "id": "70010000111186",
+      "title": "Serena Hanazono’s Lost Item ～Sweet Memory～",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/serena-hanazonos-lost-item-sweet-memory-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000111186/0aa02678df0de5d5a8423918cbfe49b7f8c5e9b544e6817c3a57d3357f5d69e1",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000120319",
       "title": "All Motors Racing Simulator",
       "platform": "Switch",
@@ -80723,6 +82201,22 @@
       "category": "game"
     },
     {
+      "id": "70010000104141",
+      "title": "Gal, Geek and Summer ギャルと優等生と夏休み",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/gal-geek-and-summer-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000104141/b36133b0487628322a5275125a61b48621c759b692267238d2a6143ff274c8a9",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000097254",
       "title": "Death Mask",
       "platform": "Switch",
@@ -80839,6 +82333,23 @@
       "category": "game"
     },
     {
+      "id": "70010000096629",
+      "title": "Pixel Game Maker Series Princess Pomu and the 5 Moons",
+      "platform": "Switch",
+      "price": 30.79,
+      "regularPrice": 38.49,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-princess-pomu-and-the-5-moons-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000096629/5a1a74cacaf9a2923c515fff34abb7a795b49532db2a4a6e7c7d57efb93d7e3d",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação",
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000097493",
       "title": "Sea Fantasy",
       "platform": "Switch",
@@ -80868,6 +82379,22 @@
       "publisher": "2K",
       "genres": [],
       "category": "upgrade"
+    },
+    {
+      "id": "70010000094615",
+      "title": "猫猫旅行社歡迎你！ Momo's Revitalization Project!",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/momos-revitalization-project-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000094615/46270d49ac010eea6d214387f706cf5bf84d2f1149e9f6d98aeda753bbabe16d",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
     },
     {
       "id": "70010000087645",
@@ -80963,6 +82490,22 @@
       "publisher": "Nejcraft",
       "genres": [
         "Aventura"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000096422",
+      "title": "Ghost of Boarding School お嬢様学院のインチキ占い師",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/ghost-of-boarding-school-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000096422/abc3010b8519d4f3e14edd8e5f0e695c3db75b21c13ad081f0d5033f8049ccf4",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -81068,6 +82611,38 @@
       "category": "game"
     },
     {
+      "id": "70010000096412",
+      "title": "School Photo Transformer 美少女スナップ！メタモル写真クラブ",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/school-photo-transformer-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000096412/9ccd4f3cb4415ecb3d84b282111ac0abd47a59ee48824045b8fd31c298128479",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000093136",
+      "title": "Can I crash at your place? おしかけねーちゃん",
+      "platform": "Switch",
+      "price": 30.7,
+      "regularPrice": 61.4,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/can-i-crash-at-your-place-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000093136/290407554ca5a579701b6472720f45660b1ad79cb457f1300e8d572facfeb29c",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000094543",
       "title": "Masters Tennis",
       "platform": "Switch",
@@ -81161,6 +82736,22 @@
       "publisher": "SAT-BOX",
       "genres": [
         "Simulação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000093141",
+      "title": "MIKO x MIKO SISTERS 神楽家の巫女と悪霊",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/miko-x-miko-sisters-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000093141/2ce285297da11ee72ccb217b7602b497f6cc8d71c318c999c8ce16fb1b306423",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -81524,6 +83115,38 @@
       "category": "game"
     },
     {
+      "id": "70010000088600",
+      "title": "Nurse Call 恋のナースコール",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/nurse-call-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000088600/38612333109e7ccee4e66c02d8c2ee4d41f8b235edb4db9ad1f31697d50b5a07",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000079024",
+      "title": "Me and gamer girl ゲーマー女子と引きこもり",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/me-and-gamer-girl-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000079024/3b87a6ee81ccdf6416e0a3252698b8ecedfc53056ca0e9a365264ccb0c8e3540",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000077468",
       "title": "Farmagia",
       "platform": "Switch",
@@ -81752,6 +83375,22 @@
       "category": "game"
     },
     {
+      "id": "70010000084403",
+      "title": "My Body Your Body ～まいにち男女入れ替わり生活！？～",
+      "platform": "Switch",
+      "price": 30.7,
+      "regularPrice": 61.4,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/my-body-your-body-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000084403/6e7802d13afb57adc4bab9f435d234c55630c163a2115f5b65c213ffc13c0842",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000076701",
       "title": "Omochapon",
       "platform": "Switch",
@@ -81899,6 +83538,38 @@
       "category": "game"
     },
     {
+      "id": "70010000083189",
+      "title": "Lady & Lonely Boy ～お嬢様とぼっちくん～",
+      "platform": "Switch",
+      "price": 30.7,
+      "regularPrice": 61.4,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/lady-and-lonely-boy-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000083189/1d53d993e756e84607aa13c9a7e60e96611e122e9377bc93b3567eb0a66ab6dc",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000083040",
+      "title": "Cheating Reset - 浮気リセット -",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/cheating-reset-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000083040/82e8522f5668cf4bace7be5715ecb266fa945d09064eddd8a19f5a399ad9de55",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000076047",
       "title": "A Street Cat's Tale 2: Outside is Dangerous",
       "platform": "Switch",
@@ -81912,6 +83583,22 @@
       "genres": [
         "Aventura",
         "Quebra-cabeça"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000081683",
+      "title": "Undesired Harem - ハーレムなんか望んでない！ -",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/undesired-harem-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000081683/a24d6f5bca1edf0c1cc5df00a804d58a5fa9b75ccffe966814a5a4aa923f2b97",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -81964,6 +83651,22 @@
       "category": "game"
     },
     {
+      "id": "70010000081329",
+      "title": "Love Palette - 恋色ぱれっと -",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/love-palette-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000081329/fb51fb8cc2a9901742b8b383cc1fcda5953fa30dff899438d06139110f2c82a6",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000072104",
       "title": "Rainbow Cotton",
       "platform": "Switch",
@@ -81993,6 +83696,54 @@
       "publisher": "House of Pandas",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000080500",
+      "title": "Blood Lines : Magicians' Chase2",
+      "platform": "Switch",
+      "price": 30.79,
+      "regularPrice": 55.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-19T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/blood-lines-magicians-chase2-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000080500/00f3e2014b7f58befac773c4f9a87bf4b86e38ce1beea93308853935fd2bf304",
+      "publisher": "PLiCy",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000080283",
+      "title": "The Purge Club ～救済！粛清サークル～",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/the-purge-club-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000080283/ba7b4578eeb40807f0ba34b9c02b55a0e348a7089373f6345cca2aca5fba32f7",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000080074",
+      "title": "Spirit Swap - ココロシャッフル -",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/spirit-swap-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000080074/1db9a26053c6ddafe0a7af3dbf50cd680e412f57faecccbd86432d4e1ff6a259",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -82126,6 +83877,22 @@
       "category": "game"
     },
     {
+      "id": "70010000078121",
+      "title": "Mommy's Warm Hot Spring ～ぽかぽかママ恋温泉～",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/mommys-warm-hot-spring-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000078121/749e7a0ee407dbcd1e8c4c6f68ed669c8801329fc330ecfee07b141c4f0b49ed",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000077191",
       "title": "Last 4 Survive: The Outbreak",
       "platform": "Switch",
@@ -82174,6 +83941,22 @@
       "category": "game"
     },
     {
+      "id": "70010000076758",
+      "title": "Neet Girl Rehabilitation Plan ～ぐうたら娘更生計画～",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/neet-girl-rehabilitation-plan-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000076758/1ac3bcbf18d09d9b433a79c33243c493e04f9f0316de8ef3f04916ce554c50fe",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70070000020654",
       "title": "Athanasy + CEIBA Bundle",
       "platform": "Switch",
@@ -82202,6 +83985,22 @@
       "publisher": "7 Raven Studios",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000073778",
+      "title": "- Math, BFF, and Notes - 数学と親友とネタ帳",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/math-bff-and-notes-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000073778/a518b64a8db32167cf1c677e7328169d28e3b84d6717f214175ee2c3815007ed",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -82436,6 +84235,22 @@
       "category": "game"
     },
     {
+      "id": "70010000069196",
+      "title": "Elder Sister's Love Training ～年上お姉さんの恋愛トレーニング～",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/elder-sisters-love-training-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000069196/8a5cc89bc48a1bc5acc54b8e85dd68ac4582d53106b15186caa10c9e6b5c4f98",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000043440",
       "title": "Enclave HD",
       "platform": "Switch",
@@ -82498,6 +84313,22 @@
       "publisher": "Feardemic",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000067448",
+      "title": "おいでませ、こくりさん - Welcome Kokuri-san -",
+      "platform": "Switch",
+      "price": 25.45,
+      "regularPrice": 50.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/welcome-kokuri-san-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000067448/3ea7be1909bb8d2f97f825d4fd7e112f608f2f043b5955940f751c56105205c4",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -82797,6 +84628,22 @@
       "category": "game"
     },
     {
+      "id": "70010000059127",
+      "title": "Pixel Game Maker Series ANGEL'S BLOOD",
+      "platform": "Switch",
+      "price": 31.09,
+      "regularPrice": 51.83,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-angels-blood-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000059127/03f0f9b129d828ab827092ffd6774900c53475eee8eda87773800a8110e7b173",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000015093",
       "title": "The Journey Down Trilogy",
       "platform": "Switch",
@@ -83027,6 +84874,22 @@
       "category": "game"
     },
     {
+      "id": "70010000051079",
+      "title": "Pixel Game Maker Series DANDAN Z",
+      "platform": "Switch",
+      "price": 30.16,
+      "regularPrice": 50.27,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-dandan-z-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000051079/d0c981abf68beaaf44a4d1e8dabe099f4b3adba8fe31a502ae70ffe1eb720373",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Luta"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000044374",
       "title": "COSPLAY LOVE! Enchanted princess",
       "platform": "Switch",
@@ -83108,6 +84971,22 @@
       "category": "game"
     },
     {
+      "id": "70010000036731",
+      "title": "Pixel Game Maker Series Steel Sword Story S",
+      "platform": "Switch",
+      "price": 30.16,
+      "regularPrice": 50.27,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-steel-sword-story-s-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000036731/44518a02f8a65e8f0b642031b810c6b8b1311f14907ca507b209776e4da72292",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000035647",
       "title": "Kraken Academy!!",
       "platform": "Switch",
@@ -83154,6 +85033,22 @@
       "genres": [
         "Ação",
         "Tiro"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000047933",
+      "title": "Pixel Game Maker Series Arcanion: Tale of Magi",
+      "platform": "Switch",
+      "price": 30.57,
+      "regularPrice": 50.95,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-arcanion-tale-of-magi-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000047933/654d2e901eb2c2894d63f23aef4f084bc20c5754dd2422d72bd999b127917801",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
       ],
       "category": "game"
     },
@@ -83285,6 +85180,22 @@
       "publisher": "CHIBIG",
       "genres": [
         "Aventura"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000046972",
+      "title": "Pixel Game Maker Series CHAM THE CAT ADVENTURE",
+      "platform": "Switch",
+      "price": 25.47,
+      "regularPrice": 50.95,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-cham-the-cat-adventure-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000046972/f8184d03bb190a991449221191d196594f3d035c22353338dcbdeef76a7bb6d8",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
       ],
       "category": "game"
     },
@@ -83719,6 +85630,38 @@
       "category": "game"
     },
     {
+      "id": "70010000038739",
+      "title": "Pixel Game Maker Series Osyaberi! Horijyo! Holin Slash",
+      "platform": "Switch",
+      "price": 30.57,
+      "regularPrice": 61.15,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-osyaberi-horijyo-holin-slash-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000038739/adfbba48cbaa5d9028d94d435597069970505836f1f159027db77a612197d6bb",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000039028",
+      "title": "Pixel Game Maker Series DRAGON PEAK",
+      "platform": "Switch",
+      "price": 25.47,
+      "regularPrice": 50.95,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-dragon-peak-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000039028/1e9d2d248493885be04f268d9dd6dae7765e98b065c3d125c76ce007e095bdbe",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000026840",
       "title": "Arkham Horror: Mother's Embrace",
       "platform": "Switch",
@@ -83732,6 +85675,23 @@
       "genres": [
         "Aventura",
         "Estratégia"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000038204",
+      "title": "Pixel Game Maker Series Remote Bomber",
+      "platform": "Switch",
+      "price": 25.47,
+      "regularPrice": 50.95,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-remote-bomber-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000038204/37bef4b0c95fd71031d0ec67466f0b0cc792d68685c9c4a99a6761c0190a9dc7",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação",
+        "Quebra-cabeça"
       ],
       "category": "game"
     },
@@ -83769,6 +85729,22 @@
       "category": "game"
     },
     {
+      "id": "70010000035746",
+      "title": "Pixel Game Maker Series DUNGEON OF NAZARICK",
+      "platform": "Switch",
+      "price": 27.73,
+      "regularPrice": 55.46,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-dungeon-of-nazarick-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000035746/572497594f79c5ecb2e647495f773597192f6b20c4e7aaccf5d22e7f4e4c96b0",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000026236",
       "title": "BioShock Infinite: Legacy Edition",
       "platform": "Switch",
@@ -83783,6 +85759,20 @@
         "Tiro"
       ],
       "category": "game"
+    },
+    {
+      "id": "70070000042643",
+      "title": "Sun & Snow Pack Set",
+      "platform": "Switch",
+      "price": 27.39,
+      "regularPrice": 32.61,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-26T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/sun-and-snow-pack-set-70070000042643-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000042643/66284b670503d995c6d7a63858f880ce05a66af4ef7e59a0a4cffb178883cbf5",
+      "publisher": "SAT-BOX",
+      "genres": [],
+      "category": "dlc"
     },
     {
       "id": "70070000042197",
@@ -87150,6 +89140,22 @@
       "category": "game"
     },
     {
+      "id": "70010000048347",
+      "title": "Pixel Game Maker Series THUNDER STRIKER",
+      "platform": "Switch",
+      "price": 36.69,
+      "regularPrice": 61.15,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-thunder-striker-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000048347/7cb58a165bf482e9841fdaf9acde7e7cc639d79fbae948255e0a825c4add1e2d",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Tiro"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000128380",
       "title": " Decollate Decoration",
       "platform": "Switch 2",
@@ -87194,6 +89200,22 @@
       "publisher": "IndieArk",
       "genres": [
         "Simulação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000138328",
+      "title": "Cascade",
+      "platform": "Switch",
+      "price": 31.99,
+      "regularPrice": 39.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-11T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/cascade-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000138328/352f91a1da129d79012bb376527c033b1358198acc27f9ad666cd00f241eb94c",
+      "publisher": "14Dimension",
+      "genres": [
+        "Ação"
       ],
       "category": "game"
     },
@@ -87247,6 +89269,22 @@
         "Aventura"
       ],
       "category": "game"
+    },
+    {
+      "id": "70070000014229",
+      "title": "Pacote Sherlock Holmes: Crimes e Punishments + Sherlock Holmes: The Devil's Daughter",
+      "platform": "Switch",
+      "price": 34.35,
+      "regularPrice": 229,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-19T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/sherlock-holmes-crimes-and-punishments-plus-sherlock-holmes-the-devils-daughter-bundle-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000014229/7e7b80f72a5bb30d7d177002ac39f1800d851eafdbb87b23a52dc40bc29b00b8",
+      "publisher": "Frogwares",
+      "genres": [
+        "Aventura"
+      ],
+      "category": "bundle"
     },
     {
       "id": "70010000086560",
@@ -87870,6 +89908,22 @@
       "category": "game"
     },
     {
+      "id": "70010000045286",
+      "title": "雨音スイッチ -AmaneSwitch-",
+      "platform": "Switch",
+      "price": 35.67,
+      "regularPrice": 71.35,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/amaneswitch-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000045286/d003d459989afdca2e8aea439cb9bae9d85b14d6e8e83b1c9a22c1eb2b367541",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000090124",
       "title": "Aireo FlightSimulator 2025 Edition",
       "platform": "Switch",
@@ -88294,6 +90348,23 @@
       "publisher": "Edia",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000144032",
+      "title": "Leviathan: Rhino",
+      "platform": "Switch",
+      "price": 34.39,
+      "regularPrice": 42.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-11T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/leviathan-rhino-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000144032/686eaff25c57898294ca5fc97c8692698fafe0636d091fb3e48bfdb301449c5b",
+      "publisher": "Sergei Alekseev",
+      "genres": [
+        "Aventura",
+        "Tiro"
       ],
       "category": "game"
     },
@@ -90097,6 +92168,22 @@
       "category": "game"
     },
     {
+      "id": "70010000064334",
+      "title": "Pixel Game Maker Series Tentacled Terrors Tyrannize Terra!",
+      "platform": "Switch",
+      "price": 37.19,
+      "regularPrice": 61.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-tentacled-terrors-tyrannize-terra-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000064334/1b804635c64d9d877d2fed53a6f41082638fe39ef68bcdd7875a66d88a68fdd1",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000064894",
       "title": "Stones Keeper",
       "platform": "Switch",
@@ -90193,6 +92280,23 @@
       "publisher": "Kairosoft",
       "genres": [
         "Simulação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000053685",
+      "title": "Pixel Game Maker Series Pentacore",
+      "platform": "Switch",
+      "price": 31.79,
+      "regularPrice": 52.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-pentacore-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000053685/7c4ae03791b0b1eed973aa9d16e3b6c59ab6f8552145a67347b5416920ddb704",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação",
+        "Aventura"
       ],
       "category": "game"
     },
@@ -90411,6 +92515,22 @@
       "category": "game"
     },
     {
+      "id": "70010000051827",
+      "title": "Pixel Game Maker Series KINGDOM FIGHTER",
+      "platform": "Switch",
+      "price": 32.89,
+      "regularPrice": 65.78,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-kingdom-fighter-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000051827/93cdc1463f492340121903d7b58340939d80829b1fe77f5f76740e25b7d00c44",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Luta"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000051832",
       "title": "TURN TACK",
       "platform": "Switch",
@@ -90507,6 +92627,22 @@
       "genres": [
         "Quebra-cabeça",
         "Simulação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000049720",
+      "title": "Pixel Game Maker Series RUMBLE DRAGON",
+      "platform": "Switch",
+      "price": 36.69,
+      "regularPrice": 61.15,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-rumble-dragon-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000049720/3548557fef48d59b5b85763e84e41a081dfaa327f71407aeb94b55d4e65f08d6",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
       ],
       "category": "game"
     },
@@ -90608,6 +92744,22 @@
       "category": "game"
     },
     {
+      "id": "70010000042987",
+      "title": "Pixel Game Maker Series BURAIGUN GALAXY STORM",
+      "platform": "Switch",
+      "price": 36.69,
+      "regularPrice": 61.15,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-buraigun-galaxy-storm-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000042987/f905869c6e158bc004f640200d9767fc516e6e68decbcf2d7a2f5111641de3fe",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Tiro"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000028592",
       "title": "Basketball Club Story",
       "platform": "Switch",
@@ -90637,6 +92789,22 @@
       "publisher": "Max Interactive Studio",
       "genres": [
         "Esporte"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000028032",
+      "title": "Forward To The Sky",
+      "platform": "Switch",
+      "price": 37.49,
+      "regularPrice": 249.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/forward-to-the-sky-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000028032/e22336b156a34d60b0241042d36e6d83227348d4fce778ec916118cefa332f07",
+      "publisher": "COSEN",
+      "genres": [
+        "Ação"
       ],
       "category": "game"
     },
@@ -97888,6 +100056,22 @@
       "category": "game"
     },
     {
+      "id": "70010000121798",
+      "title": "Pixel Game Maker Series Arcanion: The Mekanos Invasion",
+      "platform": "Switch",
+      "price": 43.19,
+      "regularPrice": 47.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-arcanion-the-mekanos-invasion-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000121798/abad256b6f054cd687dc92afd551ac881e7c0e772decf5434a7a4c21360bf346",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000117771",
       "title": "The Necromancer's Tale",
       "platform": "Switch 2",
@@ -98557,6 +100741,22 @@
       "publisher": "RECOTECHNOLOGY",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000101778",
+      "title": "MELON PARKER -We are Whatever Club!-",
+      "platform": "Switch",
+      "price": 40.6,
+      "regularPrice": 81.2,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/melon-parker-we-are-whatever-club-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000101778/42df4629c2f98825484b0a346351585db7d18a5292622033a2ae19adf3f3fa6c",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -99544,6 +101744,22 @@
       "category": "game"
     },
     {
+      "id": "70010000078876",
+      "title": "Rainbow Sea",
+      "platform": "Switch",
+      "price": 41.7,
+      "regularPrice": 83.4,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-18T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/rainbow-sea-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000078876/7493ac1a89b90b0a7b0de1b2653390e7f02c2d465fb3466c4b6dd9bbce52126d",
+      "publisher": "G-MODE",
+      "genres": [
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000084695",
       "title": "Hashihime of the Old Book Town append　fullscreen",
       "platform": "Switch",
@@ -99913,6 +102129,22 @@
       "category": "game"
     },
     {
+      "id": "70010000076273",
+      "title": "Fantastical Mystery Adventure Ultimate Jumbo Jet Murder Case",
+      "platform": "Switch",
+      "price": 40.6,
+      "regularPrice": 81.2,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/fantastical-mystery-adventure-ultimate-jumbo-jet-murder-case-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000076273/b317013693d0d034b122eac66a3ee6723b6699b6d323a02a5a28e9ae59af6254",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000069115",
       "title": "Snufkin: Melodia do Vale dos Moomins",
       "platform": "Switch",
@@ -100002,6 +102234,23 @@
       "publisher": "TROOOZE",
       "genres": [
         "Tiro"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000067084",
+      "title": "Pixel Game Maker Series Project Nosferatu",
+      "platform": "Switch",
+      "price": 45,
+      "regularPrice": 75,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-project-nosferatu-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000067084/1e85c328a6360c2afc6662ff73a360340c24005d93ed885acfbf9c3638d0e193",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação",
+        "RPG"
       ],
       "category": "game"
     },
@@ -100498,6 +102747,22 @@
       "publisher": "Forever Entertainment",
       "genres": [
         "Estratégia"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000058913",
+      "title": "Pixel Game Maker Series VERZEUS",
+      "platform": "Switch",
+      "price": 37.99,
+      "regularPrice": 63.32,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-verzeus-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000058913/edafab18f4efcb7fb70b4a59cdab969674ed899b11585972776551501326991c",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Tiro"
       ],
       "category": "game"
     },
@@ -101109,6 +103374,39 @@
       "category": "game"
     },
     {
+      "id": "70010000046412",
+      "title": "Pixel Game Maker Series GAME BATTLE TYCOON",
+      "platform": "Switch",
+      "price": 38.22,
+      "regularPrice": 76.45,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-game-battle-tycoon-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000046412/9fff0946f5c155669d307a0de38bfba772aebb3e507d3ed7b14b4fe56ff0d959",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Luta"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000048712",
+      "title": "Pixel Game Maker Series MEDIUM-NAUT",
+      "platform": "Switch",
+      "price": 38.22,
+      "regularPrice": 76.45,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-medium-naut-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000048712/42137bf6cf8bc2bad4f8427d2d062e998e9d43bbbee9a0da20b633f544766daf",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação",
+        "Tiro"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000038609",
       "title": "Heaven Dust 2",
       "platform": "Switch",
@@ -101405,6 +103703,22 @@
       "category": "game"
     },
     {
+      "id": "70010000040342",
+      "title": "Pixel Game Maker Series ISEKAI QUARTET Adventure:Action Game",
+      "platform": "Switch",
+      "price": 45.87,
+      "regularPrice": 76.45,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-isekai-quartet-adventure-action-game-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000040342/d0888e35a2d5932be70a4aedc2c6c2e7e96e0c8b3c846feda0e28b01398723c0",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000041694",
       "title": "ANIMUS: Revenant",
       "platform": "Switch",
@@ -101450,6 +103764,22 @@
       "publisher": "CFK",
       "genres": [
         "Aventura"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000036727",
+      "title": "Pixel Game Maker Series Puzzle Pedestrians",
+      "platform": "Switch",
+      "price": 38.22,
+      "regularPrice": 76.45,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pixel-game-maker-series-puzzle-pedestrians-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000036727/8f493a30975c20cb7fedd3d961c3e25046e6f789e8246090d828f0a7e24fb86a",
+      "publisher": "Gotcha Gotcha Games",
+      "genres": [
+        "Quebra-cabeça"
       ],
       "category": "game"
     },
@@ -103410,6 +105740,22 @@
       "publisher": "Top Hat Studios",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000019002",
+      "title": "True Disc Golf",
+      "platform": "Switch",
+      "price": 74.99,
+      "regularPrice": 99.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-09T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/true-disc-golf-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000019002/b19d434a26308fdf05b42d4b86b01ec3cbfd696285e11af1f46f6aa7db262030",
+      "publisher": "Kuvakertomo",
+      "genres": [
+        "Esporte"
       ],
       "category": "game"
     },
@@ -108530,6 +110876,22 @@
       "category": "game"
     },
     {
+      "id": "70010000141786",
+      "title": "Snap the Cat",
+      "platform": "Switch",
+      "price": 62.99,
+      "regularPrice": 69.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-04T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/snap-the-cat-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000141786/36c171fc17f1fe0bc3ac30d23da0b922c6eb1a280c91d705efd13940aac0ce9a",
+      "publisher": "PRIME",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70070000042665",
       "title": "Bag Fight: Gem Bag Edition",
       "platform": "Switch",
@@ -109587,6 +111949,22 @@
       "category": "game"
     },
     {
+      "id": "70010000112196",
+      "title": "Korean Monorail Panorama Line Soisan",
+      "platform": "Switch",
+      "price": 61.57,
+      "regularPrice": 82.1,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-11T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/korean-monorail-panorama-line-soisan-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000112196/bc976c6d925d9f6df8c36913979f36adba0b135cebd6204c3122f8e4044c41a9",
+      "publisher": "14Dimension",
+      "genres": [
+        "Simulação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000094367",
       "title": "Lovish",
       "platform": "Switch",
@@ -109797,6 +112175,22 @@
       "genres": [
         "Ação",
         "Aventura"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000111203",
+      "title": "Korean Monorail Panorama Line Hwagaesan",
+      "platform": "Switch",
+      "price": 60.25,
+      "regularPrice": 80.34,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-11T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/korean-monorail-panorama-line-hwagaesan-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000111203/2b3463526c9837256bd44b80cd6530c85eb890b7c39264cf6bccc96785745e6e",
+      "publisher": "14Dimension",
+      "genres": [
+        "Simulação"
       ],
       "category": "game"
     },
@@ -111756,6 +114150,22 @@
       "category": "game"
     },
     {
+      "id": "70010000055579",
+      "title": "SENGOKU Princess",
+      "platform": "Switch",
+      "price": 54.3,
+      "regularPrice": 108.61,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/sengoku-princess-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000055579/25e16ce5694cb7c65fa3f41ed7cae9e4c7d1926fabced3c48dbfa2b344d569f1",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000034453",
       "title": "Turrican Anthology Vol. I",
       "platform": "Switch",
@@ -111834,6 +114244,22 @@
       "publisher": "WayForward",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000055584",
+      "title": "Am I Kind Hearted?",
+      "platform": "Switch",
+      "price": 54.3,
+      "regularPrice": 108.61,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/am-i-kind-hearted-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000055584/ae2ed826d9f708368b6ca21004eb03c5ab6244e4592cba28bad4372a9e671f8b",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -111931,6 +114357,22 @@
       "publisher": "CRYPTON FUTURE MEDIA",
       "genres": [
         "Quebra-cabeça"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000051266",
+      "title": "My Lady Sayo 絶対君主！小夜様",
+      "platform": "Switch",
+      "price": 54.3,
+      "regularPrice": 108.61,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/my-lady-sayo-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000051266/87f3319a085465a07b099736400dac9a168e44d3d32748c41340dcc9adce6e8c",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -112311,6 +114753,20 @@
         "Ação"
       ],
       "category": "game"
+    },
+    {
+      "id": "70070000042937",
+      "title": "Sugoroku New Year's Party + More New Year's Fun Set",
+      "platform": "Switch",
+      "price": 54.61,
+      "regularPrice": 81.52,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-26T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/sugoroku-new-years-party-plus-more-new-years-fun-set-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000042937/679d96509baa88778fa17b647e65485d4216aac58857d808d1cab8949a7502d8",
+      "publisher": "SAT-BOX",
+      "genres": [],
+      "category": "bundle"
     },
     {
       "id": "70050000082260",
@@ -116346,6 +118802,22 @@
       "category": "bundle"
     },
     {
+      "id": "70010000116500",
+      "title": "The Return of Illunes",
+      "platform": "Switch",
+      "price": 79.99,
+      "regularPrice": 99.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-11T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/the-return-of-illunes-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000116500/e769ce9d09c1ed83d656de8c63593cacccd605fd5d0c7cdec6114ba2163b15d7",
+      "publisher": "14Dimension",
+      "genres": [
+        "RPG"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000037017",
       "title": "Love Esquire",
       "platform": "Switch",
@@ -116845,6 +119317,22 @@
       "category": "game"
     },
     {
+      "id": "70010000078238",
+      "title": "Korean Rail Driving Tour - LRT Uijeongbu",
+      "platform": "Switch",
+      "price": 82.42,
+      "regularPrice": 109.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-11T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/korean-rail-driving-tour-lrt-uijeongbu-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000078238/542c8702fb1c09bb70aa5e6ea34923c5a78765d255923e19e2c34e0634db3ee9",
+      "publisher": "14Dimension",
+      "genres": [
+        "Simulação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000099984",
       "title": "BOULDER DASH 40th Anniversary",
       "platform": "Switch",
@@ -117108,6 +119596,22 @@
         "Quebra-cabeça"
       ],
       "category": "bundle"
+    },
+    {
+      "id": "70010000123080",
+      "title": "Rica Mode♡",
+      "platform": "Switch",
+      "price": 97.93,
+      "regularPrice": 139.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/rica-mode-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000123080/30e11cd10e5e226032e9168e94c1569ec3ef003cbcc9f7c9942efe466bed23a8",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
     },
     {
       "id": "70010000059468",
@@ -117530,6 +120034,22 @@
       "genres": [
         "Corrida",
         "Esporte"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000126152",
+      "title": "Wantama☆Life",
+      "platform": "Switch",
+      "price": 97.93,
+      "regularPrice": 139.9,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/wantamalife-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000126152/a1ff8ab8d5e294bc696e45e22d51149d73bb20eca208899222ce18be8ae9909e",
+      "publisher": "CyberStep",
+      "genres": [
+        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -118189,6 +120709,20 @@
         "Tiro"
       ],
       "category": "game"
+    },
+    {
+      "id": "70070000042648",
+      "title": "Peaceful Fishing Story + Sun & Snow Pack Set",
+      "platform": "Switch",
+      "price": 76.3,
+      "regularPrice": 97.83,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-26T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/peaceful-fishing-story-plus-sun-and-snow-pack-set-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000042648/1f2481c9d9d76e40d5be72023ba21b5148eb0a8cf43f6237f407ab57afe9a68a",
+      "publisher": "SAT-BOX",
+      "genres": [],
+      "category": "bundle"
     },
     {
       "id": "70070000041738",
@@ -122939,6 +125473,22 @@
       "category": "game"
     },
     {
+      "id": "70010000081356",
+      "title": "Korean Rail Driving Tour LRT Busan-Gimhae",
+      "platform": "Switch",
+      "price": 105,
+      "regularPrice": 140,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-11T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/korean-rail-driving-tour-lrt-busan-gimhae-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000081356/1056ee11ea60a7271d6f9f522961de73862f9b84db07c258a954143aa6a74eab",
+      "publisher": "14Dimension",
+      "genres": [
+        "Simulação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000058171",
       "title": "The Crimson Flower that Divides: Lunar Coupling",
       "platform": "Switch",
@@ -123201,6 +125751,22 @@
       "publisher": "Edia",
       "genres": [
         "Tiro"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000106218",
+      "title": "Korean Rail Celesti Express ITX-MAUM Taebaek Line  ",
+      "platform": "Switch",
+      "price": 179.25,
+      "regularPrice": 239,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-11T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/korean-rail-celesti-express-itx-maum-taebaek-line-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000106218/d6f23940e64c31e471fb63c60513da8845cc95625c700d94eaaac4e2a4c27669",
+      "publisher": "14Dimension",
+      "genres": [
+        "Simulação"
       ],
       "category": "game"
     },
@@ -124627,6 +127193,23 @@
       "genres": [
         "Ação",
         "Simulação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000077383",
+      "title": "The Alchemist of Ars Magna",
+      "platform": "Switch",
+      "price": 225.49,
+      "regularPrice": 450.99,
+      "startsAt": "2026-12-28T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/the-alchemist-of-ars-magna-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000077383/566b2954dcf3b5d1e26227705449cc313109a385fcdcd03a7e584984ffad9536",
+      "publisher": "COSEN",
+      "genres": [
+        "Aventura narrativa",
+        "RPG"
       ],
       "category": "game"
     },
