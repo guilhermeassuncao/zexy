@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-28",
-  "checkedAt": 1798456219540,
+  "checkedAt": 1798483259032,
   "games": [
     {
       "id": "70010000105851",
@@ -50846,22 +50846,6 @@
       "category": "game"
     },
     {
-      "id": "70010000136171",
-      "title": "Sort It Out! Odd-One-Out Puzzles",
-      "platform": "Switch",
-      "price": 15.99,
-      "regularPrice": 19.99,
-      "startsAt": "2026-12-24T17:00:00Z",
-      "endsAt": "2027-01-15T07:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/sort-it-out-odd-one-out-puzzles-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000136171/cdd77435468939e6dea94332f6c74bb9a756fe40df31020d4ff477ebe0e89431",
-      "publisher": "MASK",
-      "genres": [
-        "Aventura"
-      ],
-      "category": "game"
-    },
-    {
       "id": "70010000099172",
       "title": "Bad Cat",
       "platform": "Switch",
@@ -68992,6 +68976,22 @@
       "genres": [
         "Ação",
         "Aventura"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000138987",
+      "title": "Astral Ascent – Nintendo Switch 2 Edition",
+      "platform": "Switch 2",
+      "price": 23.99,
+      "regularPrice": 59.99,
+      "startsAt": "2026-12-21T17:00:00Z",
+      "endsAt": "2027-01-04T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/astral-ascent-nintendo-switch-2-edition-switch-2/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch2/70010000138987/c10fe20164a0595f40c60cbc1f1647ba8ddacdbfb4758b3ee3239f1f280d194e",
+      "publisher": "MP2 Games",
+      "genres": [
+        "Ação"
       ],
       "category": "game"
     },
