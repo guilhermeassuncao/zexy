@@ -118,6 +118,12 @@ export const breadcrumbSchema = steps => ({
   })),
 });
 
+/** Quem faz o site. Vai na página inicial e na Sobre, com o mesmo nome e o mesmo símbolo. */
+export const organizationSchema = {
+  '@context': 'https://schema.org', '@type': 'Organization', '@id': `${site}/#zexy`, name: 'Zexy Games', alternateName: 'Zexy', url: `${site}/`,
+  logo: `${site}/favicon.png`, description: 'Projeto independente que mostra promoções e histórico de preços de jogos no Brasil.',
+};
+
 /** A lista de jogos de uma página, na ordem em que aparecem. @param {{ title: string, slug: string }[]} games */
 export const listSchema = games => games.length ? {
   '@context': 'https://schema.org', '@type': 'ItemList', numberOfItems: games.length,

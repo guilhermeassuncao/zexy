@@ -8,6 +8,7 @@ import Temas from '../components/Temas.astro';
 import Vitrine from '../components/Vitrine.astro';
 import Portal from '../layouts/Portal.astro';
 import { assetLink } from '../lib/enderecos.js';
+import { organizationSchema } from '../lib/seo.js';
 import { getMemberOffers, getOffers } from '../lib/vitrine';
 
 // A página montada também abre direto do disco, por dist/index.html.
@@ -22,7 +23,7 @@ const [hero, heroSmall, heroMedium, offers, memberOffers] = await Promise.all([
 const seo = {
   path: '/', title: 'Promoções de Switch, Xbox e Steam no Brasil | Zexy Games',
   description: 'Veja os jogos de Nintendo Switch, Xbox e PC em promoção no Brasil, com preço em reais, data final e histórico. Compare o preço entre as lojas.',
-  schema: { '@context': 'https://schema.org', '@type': 'WebSite', name: 'Zexy Games', alternateName: ['Zexy', 'zexy.com.br'], url: 'https://zexy.com.br/' },
+  schema: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Zexy Games', alternateName: ['Zexy', 'zexy.com.br'], url: 'https://zexy.com.br/' }, organizationSchema],
 };
 ---
 <Portal base="./" seo={seo}>

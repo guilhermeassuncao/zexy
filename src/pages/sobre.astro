@@ -1,0 +1,144 @@
+---
+import { getImage } from 'astro:assets';
+import arcade from '@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2?url';
+import space from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import '../styles/assinaturas.css';
+import '../styles/tabela.css';
+import scenery from '../assets/controles/cenario.webp';
+import pad from '../assets/zexy-games-icone.png';
+import Icon from '../components/Icon.astro';
+import Icones from '../components/Icones.astro';
+import Rodape from '../components/Rodape.astro';
+import Seo from '../components/Seo.astro';
+import Topo from '../components/Topo.astro';
+import { editions } from '../lib/edicoes';
+import { glue } from '../lib/guias/tipos';
+import { breadcrumbSchema, organizationSchema } from '../lib/seo.js';
+import { versioned } from '../lib/versao.js';
+import { getOffers } from '../lib/vitrine';
+
+// Quem é o Zexy, de onde vem cada preço e como ele ganha dinheiro. Só entra aqui o que o site faz de verdade: mudou a coleta
+// ou a regra das lojas, mude também este texto.
+const art = await getImage({ src: pad, width: 760, format: 'webp', quality: 92 });
+const number = (value: number) => value.toLocaleString('pt-BR');
+const offers = await getOffers();
+const columns = ['De onde vem', 'Conferido', 'Link de afiliado'];
+const { numbers, rows, words, shops, questions } = glue({
+  numbers: [
+    [number(offers.length), 'ofertas de Switch, Xbox e PC valendo agora'],
+    [number(Object.keys(editions).length), 'páginas de jogos e DLCs, com o preço em reais'],
+    ['4 vezes', 'por dia, o Zexy confere a eShop, a loja Xbox e a Steam'],
+    ['R$ 0', 'para usar o site, seguir jogos e receber avisos'],
+  ] as [string, string][],
+  rows: [
+    ['Jogos digitais', 'Nintendo eShop, loja Xbox e Steam, no Brasil', '4 vezes por dia', 'Não'],
+    ['Jogos em caixa', 'Shopee', '1 vez por dia', 'Sim'],
+    ['Consoles, controles e acessórios', 'Shopee', '1 vez por dia', 'Sim'],
+    ['Gift cards', 'Shopee e Mercado Livre', 'À mão, com a data na página', 'Sim'],
+    ['Assinaturas', 'Sites da Microsoft, da Sony e da Nintendo', 'À mão, com a data na página', 'Não'],
+  ] as [string, ...string[]][],
+  words: [
+    ['Menor preço registrado', 'É o menor que o Zexy já viu, não o menor de todos os tempos. O Zexy anota os preços desde dezembro de 2026.'],
+    ['Preço antigo', 'Alguns jogos têm preços de antes disso, que vieram de outra fonte. Eles aparecem marcados no gráfico.'],
+    ['Desconto', 'É a conta entre o preço da oferta e o preço cheio que a própria loja mostra.'],
+  ] as [string, string][],
+  shops: [
+    ['Loja de confiança', 'Tem o selo de loja oficial da Shopee ou foi liberada pelo Zexy.'],
+    ['Loja indicada', 'Tem o selo de loja indicada da Shopee.'],
+    ['Anúncio aprovado', 'Se a loja não tem selo, ele precisa de pelo menos 10 vendas e nota 4,5.'],
+  ] as [string, string][],
+  questions: [
+    ['O Zexy vende jogos?', 'Não. O Zexy mostra o preço e leva você até a loja. A compra, o pagamento, a entrega e a troca são com ela.'],
+    ['O Zexy é da Nintendo, da Xbox ou da Steam?', 'Não. É um projeto independente, sem ligação com as marcas. Os nomes e as capas dos jogos são dos donos deles.'],
+    ['Preciso criar conta?', 'Só para seguir um jogo e receber avisos. Para ver preços, histórico e listas, não.'],
+    ['Como recebo os avisos?', 'Entre com o Google, siga o jogo e conecte o seu Telegram. Quando ele entrar em promoção, chega uma mensagem.'],
+    ['O preço na loja está diferente. Por quê?', 'A loja pode ter mudado o preço depois da última conferência. Vale sempre o que aparece na loja na hora de pagar.'],
+    ['Achei um erro. Como aviso?', 'Escreva para o e-mail da página Privacidade e contato, com o nome do jogo e o que está errado.'],
+  ] as [string, string][],
+}) as { numbers: [string, string][]; rows: [string, ...string[]][]; words: [string, string][]; shops: [string, string][]; questions: [string, string][] };
+const title = 'Sobre o Zexy Games: de onde vêm os preços';
+const description = 'O Zexy Games mostra promoções e histórico de preços de jogos de Switch, Xbox e PC no Brasil. Veja de onde vem cada preço e como o site ganha dinheiro.';
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#100b1d" />
+  <Seo path="/sobre/" title={title} description={description} schema={[organizationSchema, breadcrumbSchema([['Sobre o Zexy', '/sobre/']])]} />
+  <Icones />
+  <link rel="preload" as="image" href={scenery.src} />
+  <link rel="stylesheet" href={`../${versioned('portal.css')}`} is:inline />
+  <style is:inline set:html={`
+    @font-face{font-family:Arcade;src:url("${arcade}") format("woff2");font-display:swap}
+    @font-face{font-family:Space;src:url("${space}") format("woff2");font-weight:300 700;font-display:swap}
+  `} />
+</head>
+<body class="pagina-console pagina-controles pagina-sobre">
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <Topo><a href="/#ofertas">Todas as ofertas</a></Topo>
+  <main id="conteudo" style={`--cenario:url("${scenery.src}")`}>
+    <section class="capa" aria-labelledby="titulo">
+      <div class="frame">
+        <div class="capa-texto">
+          <h1 id="titulo">Sobre o <em>Zexy Games</em></h1>
+          <p>O Zexy mostra o preço dos jogos no Brasil, guarda o histórico e avisa quando baixa. É grátis e não é uma loja: você compra direto em quem vende.</p>
+        </div>
+        <div class="capa-arte" aria-hidden="true"><div class="float marca"><img src={art.src} alt="" width="760" height="760" /><i></i><i></i><i></i><i></i></div></div>
+        <div class="capa-preco"><div class="acoes"><a class="primary" href="/#ofertas">Ver ofertas</a><a class="botao" href="#precos">De onde vêm os preços?</a></div></div>
+      </div>
+      <button id="pausar" class="so-com-roteiro" type="button" aria-label="Pausar animações" title="Pausar animações"><Icon name="pause" size={16} /><Icon name="play" size={16} /></button>
+    </section>
+
+    <section id="numeros" class="frame bloco" style="--cor: var(--lime)">
+      <h2><Icon name="star" size={36} /><span>O Zexy em números</span></h2>
+      <dl class="biblioteca contas">{numbers.map(([value, text]) => <div><dt>{value}</dt><dd>{text}</dd></div>)}</dl>
+    </section>
+
+    <div class="faixa"><section id="precos" class="frame bloco" style="--cor: #ffd34a">
+      <h2><Icon name="bag" size={36} /><span>De onde vem cada preço</span></h2>
+      <div class="rolagem funciona" style={`--colunas:${columns.length}`} tabindex="0" role="region" aria-label="Tabela com a origem de cada preço"><table>
+        <thead><tr><td></td>{columns.map(name => <th scope="col">{name}</th>)}</tr></thead>
+        <tbody>{rows.map(([name, ...values]) => <tr><th scope="row">{name}</th>{values.map(value => <td class="texto"><span>{value}</span></td>)}</tr>)}</tbody>
+      </table></div>
+      <p class="aviso">O preço pode mudar entre uma conferência e outra. Confira o valor na loja antes de pagar.</p>
+    </section></div>
+
+    <section id="historico" class="frame bloco" style="--cor: #70dffd">
+      <h2><Icon name="chart" size={36} /><span>Como ler o histórico</span></h2>
+      <dl class="biblioteca">{words.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+    </section>
+
+    <div class="faixa"><section id="lojas" class="frame bloco" style="--cor: #ff73a4">
+      <h2><Icon name="check" size={36} /><span>Quais anúncios da Shopee entram</span></h2>
+      <p class="chamada">O Zexy não mostra qualquer anúncio. Ele precisa passar em uma destas regras. Para console, só vale a primeira.</p>
+      <dl class="biblioteca">{shops.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+    </section></div>
+
+    <section id="dinheiro" class="frame bloco" style="--cor: var(--lime)">
+      <h2><Icon name="heart" size={36} /><span>Como o Zexy ganha dinheiro</span></h2>
+      <p class="chamada">Com comissão. Os links da Shopee e do Mercado Livre são de afiliado: se você comprar por eles, a loja pode pagar uma comissão ao Zexy. Você não paga mais por isso. Os links da Nintendo, do Xbox e da Steam não pagam nada ao Zexy.</p>
+    </section>
+
+    <div class="faixa"><section id="duvidas" class="frame bloco">
+      <h2><Icon name="chat" size={36} /><span>Perguntas frequentes</span></h2>
+      <div class="perguntas">{questions.map(([question, answer]) => <details><summary>{question}<Icon name="chevron" size={16} /></summary><p>{answer}</p></details>)}</div>
+      <p class="aviso mais-caixas"><a href="/como-funciona/">Como receber avisos</a><a href="/privacidade/">Privacidade e contato</a><a href="/listas/">Listas de jogos</a></p>
+    </section></div>
+  </main>
+  <Rodape base="../" />
+  <script>
+    import '../scripts/controles.js';
+  </script>
+</body>
+</html>
+<style>
+  .marca { position: relative; width: 62%; margin-inline: auto; }
+  .marca img { display: block; width: 100%; height: auto; }
+  .biblioteca.contas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .contas dt { font-size: 44px; color: var(--lime); }
+  .pagina-sobre #duvidas { padding-top: 48px; }
+  .pagina-sobre .chamada { max-width: 62em; }
+  @media (max-width: 1000px) { .biblioteca.contas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .contas div { padding: 14px 15px 16px; } .contas dt { font-size: 34px; } .contas dd { font-size: 14px; } }
+</style>

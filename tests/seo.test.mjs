@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { shareImage, shareSize, stores } from '../src/lib/lojas.js';
-import { descriptionLimit, gameSeo, listDescription, pickHighlights, priceAnswer, productSchema, siteTitle, titleLimit } from '../src/lib/seo.js';
+import { descriptionLimit, gameSeo, listDescription, organizationSchema, pickHighlights, priceAnswer, productSchema, siteTitle, titleLimit } from '../src/lib/seo.js';
 
 const plain = text => text.replace(/\u00a0/g, ' ');
 const offer = { price: 44.99, regularPrice: 59.99, endsAt: '2027-01-04T07:59:59Z' };
@@ -156,4 +156,13 @@ test('os destaques mudam de uma ficha para outra, são sempre os mesmos na mesma
 test('o jogo que saiu da loja não anuncia o preço antigo na busca', () => {
   const { description } = gameSeo({ name: 'LEGO The Incredibles', platform: 'PC', store: stores.steam, lastPrice: 8.99, note: 'Tem português do Brasil.', gone: true });
   assert.equal(description, 'Não achamos LEGO The Incredibles para PC à venda na Steam. Tem português do Brasil. Veja o histórico de preços e jogos parecidos.');
+});
+
+test('a página Sobre está no mapa do site, no rodapé e se apresenta com um símbolo que existe', () => {
+  assert.match(readFileSync('src/pages/sitemap.xml.ts', 'utf8'), /\['\/sobre\/'\]/);
+  assert.match(readFileSync('src/components/Rodape.astro', 'utf8'), /page\('sobre\/'\)/);
+  assert.ok(readFileSync(`public${new URL(organizationSchema.logo).pathname}`).length > 0);
+  const page = readFileSync('src/pages/sobre.astro', 'utf8');
+  const [, title] = page.match(/const title = '([^']+)'/) ?? [], [, description] = page.match(/const description = '([^']+)'/) ?? [];
+  assert.ok(title.length <= titleLimit && description.length <= descriptionLimit, `${title.length} e ${description.length}`);
 });
