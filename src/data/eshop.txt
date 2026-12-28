@@ -57,6 +57,7 @@
 15in1-solitaire-switch
 16-bit-soccer-switch
 16-faces-school-hp-switch
+16-indie-games-collection-switch
 18-in-1-cozy-games-mega-collection-switch
 18-in-1-family-games-giga-pack-switch
 1964-operation-velvet-twins-switch
@@ -654,6 +655,7 @@ additional-puzzle-pack-set-vol-23-70070000037419-switch
 additional-puzzle-pack-set-vol-24-70070000039092-switch
 additional-puzzle-pack-set-vol-25-70070000040398-switch
 additional-puzzle-pack-set-vol-26-70070000041611-switch
+additional-puzzle-pack-set-vol-27-70070000042832-switch
 additional-puzzle-pack-set-vol-3-70070000021769-switch
 additional-puzzle-pack-set-vol-4-70070000022229-switch
 additional-puzzle-pack-set-vol-5-70070000022808-switch
@@ -5246,6 +5248,7 @@ classic-snake-adventures-switch
 classic-solitaire-switch
 classic-soundtrack-70050000027477-switch
 classic-space-pack-70050000000526-switch
+classics-on-screen-70050000086223-switch
 classroom-mystery-secrets-behind-the-lessons-switch
 clavis-70050000028377-switch
 clawpunk-switch
@@ -5489,6 +5492,7 @@ color-snake-switch
 color-valley-the-lost-balloon-adventure-switch
 color-water-sort-calm-dlc-70050000049354-switch
 color-water-sort-challenge-edition-switch
+color-water-sort-chill-edition-switch
 color-water-sort-complete-edition-switch
 color-water-sort-fast-dlc-70050000049356-switch
 color-water-sort-gold-edition-switch
@@ -6730,6 +6734,7 @@ dance-mania-switch
 dance-of-cards-switch
 dance-of-death-du-lac-and-fey-switch
 dancin-divas-switch
+dancing-classics-70050000086229-switch
 dancing-dreamer-switch
 dandara-trials-of-fear-edition-switch
 dandy-ace-switch
@@ -7761,6 +7766,7 @@ dogpile-switch
 dogpile-switch-2
 dogs-70050000057501-switch
 dogs-donuts-switch
+dogs-on-a-scenic-journey-70050000086028-switch
 dogs-organized-neatly-switch
 dogs-puzzle-pack-1-70050000050810-switch
 dogs-puzzle-pack-2-70050000050811-switch
@@ -8855,6 +8861,7 @@ escape-backrooms-horror-eternal-light-70050000056562-switch
 escape-backrooms-horror-final-corridor-switch
 escape-backrooms-horror-hidden-terror-switch
 escape-backrooms-horror-lost-in-darkness-switch
+escape-backrooms-horror-maze-of-terror-switch
 escape-backrooms-horror-night-survival-switch
 escape-backrooms-horror-nightmare-switch
 escape-backrooms-horror-survival-journey-switch
@@ -9961,6 +9968,7 @@ fit-my-cat-directors-cut-switch
 fit-my-cat-extended-edition-switch
 fit-my-cat-feline-frenzy-edition-switch
 fit-my-cat-goty-edition-switch
+fit-my-cat-grand-collection-edition-switch
 fit-my-cat-home-style-edition-switch
 fit-my-cat-kitty-crew-edition-switch
 fit-my-cat-legendary-edition-switch
@@ -12807,7 +12815,9 @@ house-cleaner-simulator-car-makeover-70050000084237-switch
 house-cleaner-simulator-clean-master-switch
 house-cleaner-simulator-switch
 house-cleaning-simulator-chapter-expansion-pack-70050000084519-switch
+house-cleaning-simulator-cleaning-adventures-vol-2-70050000085972-switch
 house-cleaning-simulator-cleaning-journey-part-i-bundle-switch
+house-cleaning-simulator-cleaning-journey-part-ii-bundle-switch
 house-cleaning-simulator-switch
 house-facade-70050000057428-switch
 house-fighters-total-mess-switch
@@ -13013,6 +13023,7 @@ ichiyas-costume-anime-final-season-70050000021042-switch
 ichiyas-costume-dress-up-70050000021059-switch
 ichiyas-costume-special-swimsuit-70050000021026-switch
 icon-themes-70050000040070-switch
+iconic-dishes-of-the-world-70050000086026-switch
 idea-switch
 idle-breaker-deluxe-edition-switch
 idle-breaker-loot-boost-dlc-70050000085293-switch
@@ -14684,6 +14695,7 @@ letters-70050000065321-switch-2
 letters-a-written-adventure-switch
 letters-to-arralla-switch
 letters-to-heaven-switch
+level-pack-1-70050000085402-switch
 lia-and-the-train-of-the-seasons-switch
 lia-hacking-destiny-switch
 liam-and-the-disaster-of-the-week-switch
@@ -16167,6 +16179,7 @@ minighost-switch
 minigolf-adventure-cherry-blossom-valley-70050000037524-switch
 minigolf-adventure-deluxe-edition-switch
 minigolf-adventure-switch
+minigolf-brake-switch
 minigolf-family-party-switch
 minigolf-rush-switch
 minigolf-tour-switch
@@ -18615,6 +18628,7 @@ pac-man-world-re-pac-switch
 pachi-pachi-2-on-a-roll-switch
 pacify-switch
 pack-it-part-time-master-switch
+pack-the-cats-cozy-box-edition-switch
 pack-the-cats-switch
 package-inc-switch
 package-rush-switch
@@ -19670,6 +19684,9 @@ pixel-stars-70050000040338-switch
 pixel-warrior-switch
 pixel-wars-switch
 pixelbot-extreme-switch
+pixelheroscramble-plus-deluxe-edition-switch
+pixelheroscramble-plus-digital-artbook-and-soundtrack-70050000085688-switch
+pixelheroscramble-plus-digital-artbook-and-soundtrack-switch
 pixelheroscramble-plus-switch
 pixeljunk-monsters-2-danganronpa-pack-70050000005324-switch
 pixeljunk-monsters-2-encore-pack-70050000005323-switch
@@ -21478,6 +21495,7 @@ rogue-brahms-knight-night-black-70050000048017-switch
 rogue-cybane-tamahagane-silver-70050000048019-switch
 rogue-explorer-switch
 rogue-flight-switch
+rogue-flight-switch-2
 rogue-glitch-ultra-switch
 rogue-heroes-ruins-of-tasos-switch
 rogue-kaiser-castle-snow-70050000048015-switch
@@ -21994,6 +22012,7 @@ sanya-switch
 saomi-switch
 sapphire-earring-recovery-70050000021478-switch
 saras-outfit-70050000042900-switch
+saru-wars-2-player-co-op-mouse-action-switch-2
 satay-shop-tycoon-switch
 satryn-dx-switch
 saturnalia-switch
@@ -23043,6 +23062,7 @@ snake-pass-switch
 snake-vs-snake-switch
 snakebird-complete-switch
 snaky-snakes-switch
+snap-the-cat-switch
 snap-together-new-challenges-switch
 snap-together-plus-pool-together-bundle-switch
 snap-together-switch
@@ -24172,6 +24192,7 @@ starter-item-pack-70050000082156-switch-2
 starter-set-70050000079699-switch
 starter-support-set-70050000043839-switch
 startup-company-console-edition-switch
+starvaders-switch
 starward-rogue-augmented-70050000046123-switch
 starward-rogue-complete-edition-switch
 starward-rogue-switch
@@ -24979,6 +25000,7 @@ supersonic-tank-cats-switch
 superstar-strategy-switch
 superstore-switch
 supfly-delivery-simulator-switch
+support-content-auto-unlock-units-70050000083871-switch
 support-the-developers-fangshire-helm-70050000024418-switch
 support-the-developers-kraken-banner-70050000024415-switch
 support-the-developers-nordic-banner-70050000024416-switch
@@ -25941,6 +25963,7 @@ the-boba-teashop-switch
 the-bodycam-shooter-switch
 the-bonfire-forsaken-lands-switch
 the-books-tale-a-hop-adventure-switch
+the-boundless-realm-of-dreams-the-digital-canvas-7-70050000086029-switch
 the-bounty-huntress-switch
 the-boys-escape-switch
 the-brave-little-pigs-switch
@@ -27016,6 +27039,8 @@ tippy-pads-switch
 tippy-putts-switch
 titan-chaser-switch
 titanic-survival-simulator-deep-survival-switch
+titanic-survival-simulator-escape-the-depths-switch
+titanic-survival-simulator-survivor-boost-70050000085985-switch
 titanic-survival-simulator-survivors-edge-70050000084021-switch
 titanic-survival-simulator-switch
 titanigods-switch
@@ -27284,6 +27309,7 @@ toy-rhythm-beat-switch
 toy-rider-switch
 toy-tactics-switch
 toy-tale-the-forgotten-factory-switch
+toy-wash-switch
 toybox-christmas-festive-fittings-70050000054067-switch
 toybox-christmas-festive-fittings-edition-switch
 toybox-christmas-switch
@@ -28509,6 +28535,8 @@ visions-of-four-heroes-70050000067320-switch-2
 visitors-from-afar-pack-70050000041039-switch
 vitamin-connection-switch
 vivid-knight-switch
+vivid-world-switch
+vivid-world-switch-2
 vividlope-switch
 viviette-switch
 vixen-357-switch
@@ -29042,6 +29070,7 @@ whys-and-wonders-secrets-of-the-universe-switch
 wicce-switch
 wide-eyeline-makeup-70050000036661-switch
 wife-quest-switch
+wigged-out-switch
 wild-and-elegant-gesture-set-70050000038016-switch
 wild-arms-hunter-layered-armor-piece-70050000040611-switch
 wild-bastards-switch
@@ -29300,6 +29329,7 @@ world-cruise-story-switch
 world-cup-soccer-2026-switch
 world-flag-master-switch
 world-heritage-true-or-false-quiz-switch
+world-landmarks-adorned-with-flowers-70050000086027-switch
 world-map-crafted-city-builder-switch
 world-natural-heritage-70050000049161-switch
 world-of-deadliest-catch-2024-premium-edition-switch
