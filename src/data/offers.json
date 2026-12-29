@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-29",
-  "checkedAt": 1798542670814,
+  "checkedAt": 1798569648551,
   "games": [
     {
       "id": "70010000105851",
@@ -15105,6 +15105,23 @@
       "category": "game"
     },
     {
+      "id": "70010000005362",
+      "title": "TorqueL -Physics Modified Edition-",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 16.99,
+      "startsAt": "2026-12-18T08:00:00Z",
+      "endsAt": "2027-01-05T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/torquel-physics-modified-edition-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000005362/f45bad19e0fc96049bb03d5890aa1a93648c7b8987e16b126e94b51084ca16c3",
+      "publisher": "PLAYISM",
+      "genres": [
+        "Ação",
+        "Quebra-cabeça"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000053453",
       "title": "Vernal Edge",
       "platform": "Switch",
@@ -19808,6 +19825,22 @@
       "endsAt": "2027-01-05T07:59:59Z",
       "url": "https://www.nintendo.com/pt-br/store/products/replica-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000033322/646dad4cb603f018a37735c45afdf7b733893ae774429c9a1155094aa0dddb43",
+      "publisher": "PLAYISM",
+      "genres": [
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000019919",
+      "title": "Star Sky",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 16.99,
+      "startsAt": "2026-12-18T08:00:00Z",
+      "endsAt": "2027-01-05T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/star-sky-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000019919/87cbb87664b47260201fa8fd9ea70189c45176631ab52a427c4085daf1bc1881",
       "publisher": "PLAYISM",
       "genres": [
         "Aventura"
@@ -36819,22 +36852,6 @@
       "category": "game"
     },
     {
-      "id": "70010000038129",
-      "title": "Ski Jump Challenge",
-      "platform": "Switch",
-      "price": 12.22,
-      "regularPrice": 30.55,
-      "startsAt": "2026-12-21T17:00:00Z",
-      "endsAt": "2027-01-04T07:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/ski-jump-challenge-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000038129/30ace88e9c8413db6b498c994426c301e0617d329c00ac2fcd5a0c6f812da261",
-      "publisher": "Ultimate Games",
-      "genres": [
-        "Esporte"
-      ],
-      "category": "game"
-    },
-    {
       "id": "70010000036789",
       "title": "Contract Killers",
       "platform": "Switch",
@@ -46905,6 +46922,22 @@
       "genres": [
         "Ação",
         "Aventura"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000032373",
+      "title": "Attack on Beetle",
+      "platform": "Switch",
+      "price": 13.99,
+      "regularPrice": 25.45,
+      "startsAt": "2026-12-29T15:00:00Z",
+      "endsAt": "2027-01-06T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/attack-on-beetle-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000032373/288d8dc9122969dde8b47ac639a9818988fcd05f8e356d691a248626de6865ff",
+      "publisher": "PLiCy",
+      "genres": [
+        "Ação"
       ],
       "category": "game"
     },
@@ -72322,38 +72355,6 @@
       "category": "game"
     },
     {
-      "id": "70010000131974",
-      "title": "Dogpile",
-      "platform": "Switch",
-      "price": 23.09,
-      "regularPrice": 32.99,
-      "startsAt": "2026-12-07T17:00:00Z",
-      "endsAt": "2026-12-29T16:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/dogpile-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000131974/38dfda47dba45e1ae264f35f8f27faedc016754a9957d0f30c17232357de0b5c",
-      "publisher": "Foot Games",
-      "genres": [
-        "Quebra-cabeça"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000130778",
-      "title": "Dogpile",
-      "platform": "Switch 2",
-      "price": 23.09,
-      "regularPrice": 32.99,
-      "startsAt": "2026-12-07T17:00:00Z",
-      "endsAt": "2026-12-29T16:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/dogpile-switch-2/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch2/70010000130778/38dfda47dba45e1ae264f35f8f27faedc016754a9957d0f30c17232357de0b5c",
-      "publisher": "Foot Games",
-      "genres": [
-        "Quebra-cabeça"
-      ],
-      "category": "game"
-    },
-    {
       "id": "70010000134488",
       "title": "K-Pop Karaoke Party",
       "platform": "Switch",
@@ -92626,6 +92627,23 @@
       "category": "game"
     },
     {
+      "id": "70010000032614",
+      "title": "Super Shadow Break : Showdown! NINJA VS The Three KAIJUs",
+      "platform": "Switch",
+      "price": 33.63,
+      "regularPrice": 61.15,
+      "startsAt": "2026-12-29T15:00:00Z",
+      "endsAt": "2027-01-06T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/super-shadow-break-showdown-ninja-vs-the-three-kaijus-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000032614/d9b0568e1c324d145a9dc1188829d2a874141591f01301ea3c2d8728991f9611",
+      "publisher": "PLiCy",
+      "genres": [
+        "Ação",
+        "Tiro"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000049616",
       "title": "Parking Simulator",
       "platform": "Switch",
@@ -92702,6 +92720,22 @@
       "publisher": "Undercoders",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000046850",
+      "title": "Hell's High Harmonizers",
+      "platform": "Switch",
+      "price": 32.99,
+      "regularPrice": 59.99,
+      "startsAt": "2026-12-29T15:00:00Z",
+      "endsAt": "2027-01-06T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/hells-high-harmonizers-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000046850/73799e496030f323e346beee6d42cbe4349144ed0c282ea9d7006ea694a998a3",
+      "publisher": "PLiCy",
+      "genres": [
+        "Simulação"
       ],
       "category": "game"
     },
@@ -112375,22 +112409,6 @@
       "category": "game"
     },
     {
-      "id": "70010000093320",
-      "title": "Fate/hollow ataraxia REMASTERED",
-      "platform": "Switch",
-      "price": 53.39,
-      "regularPrice": 88.99,
-      "startsAt": "2026-12-08T15:00:00Z",
-      "endsAt": "2026-12-29T14:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/fate-hollow-ataraxia-remastered-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000093320/27c6d97cfbf0129b0f75cb52748cf4f1ec028bf97b655c45f59c9d4c66bc33ac",
-      "publisher": "Aniplex",
-      "genres": [
-        "Aventura narrativa"
-      ],
-      "category": "game"
-    },
-    {
       "id": "70010000099394",
       "title": "Dreaming in Cherry Blossoms, I Fall in Love with You",
       "platform": "Switch",
@@ -113054,22 +113072,6 @@
       "publisher": "KEMCO",
       "genres": [
         "RPG"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000077806",
-      "title": "Fate/stay night REMASTERED",
-      "platform": "Switch",
-      "price": 53.39,
-      "regularPrice": 88.99,
-      "startsAt": "2026-12-08T15:00:00Z",
-      "endsAt": "2026-12-29T14:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/fate-stay-night-remastered-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000077806/b3a71d75d33e56f610828bded1dfbbc43285e5d0123beddd0561d54825383e65",
-      "publisher": "Aniplex",
-      "genres": [
-        "Aventura narrativa"
       ],
       "category": "game"
     },
@@ -125274,6 +125276,24 @@
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000081356/1056ee11ea60a7271d6f9f522961de73862f9b84db07c258a954143aa6a74eab",
       "publisher": "14Dimension",
       "genres": [
+        "Simulação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000078581",
+      "title": "INAZUMA ELEVEN: Victory Road",
+      "platform": "Switch",
+      "price": 224.94,
+      "regularPrice": 374.9,
+      "startsAt": "2026-12-18T08:00:00Z",
+      "endsAt": "2027-01-05T08:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/inazuma-eleven-victory-road-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000078581/3000110c723ac488cb86d972729df2e9a261996a5c68aa4a41216651f692bfa0",
+      "publisher": "LEVEL5",
+      "genres": [
+        "Aventura",
+        "Esporte",
         "Simulação"
       ],
       "category": "game"

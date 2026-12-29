@@ -7574,32 +7574,6 @@
         "vence_em": "2026-12-29T23:42:09+00:00"
       }
     ],
-    "ace-combat-8-wings-of-theve-xbox": [
-      {
-        "titulo": "Ace Combat 8 Wings Of Theve PS5 Midia Fisica",
-        "loja": "Gamer Hut",
-        "formato": "Mídia física",
-        "avisos": [],
-        "preco_centavos": 39997,
-        "afiliado": "https://s.shopee.com.br/3LTVROplJE",
-        "visto_em": "2026-12-28T12:08:03+00:00",
-        "console": "PS5",
-        "vence_em": "2026-12-30T00:08:03+00:00"
-      }
-    ],
-    "ace-combat-8-wings-of-theve-steam": [
-      {
-        "titulo": "Ace Combat 8 Wings Of Theve PS5 Midia Fisica",
-        "loja": "Gamer Hut",
-        "formato": "Mídia física",
-        "avisos": [],
-        "preco_centavos": 39997,
-        "afiliado": "https://s.shopee.com.br/3LTVROplJE",
-        "visto_em": "2026-12-28T12:08:03+00:00",
-        "console": "PS5",
-        "vence_em": "2026-12-30T00:08:03+00:00"
-      }
-    ],
     "assassin-s-creed-unity-xbox": [
       {
         "titulo": "Assassins Creed Unity PS4 Midia Fisica",
@@ -7623,6 +7597,32 @@
         "afiliado": "https://s.shopee.com.br/6fjxPKqNL5",
         "visto_em": "2026-12-28T12:08:03+00:00",
         "console": "PS4",
+        "vence_em": "2026-12-30T00:08:03+00:00"
+      }
+    ],
+    "ace-combat-8-wings-of-theve-xbox": [
+      {
+        "titulo": "Ace Combat 8 Wings Of Theve PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 39997,
+        "afiliado": "https://s.shopee.com.br/3LTVROplJE",
+        "visto_em": "2026-12-28T12:08:03+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-30T00:08:03+00:00"
+      }
+    ],
+    "ace-combat-8-wings-of-theve-steam": [
+      {
+        "titulo": "Ace Combat 8 Wings Of Theve PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 39997,
+        "afiliado": "https://s.shopee.com.br/3LTVROplJE",
+        "visto_em": "2026-12-28T12:08:03+00:00",
+        "console": "PS5",
         "vence_em": "2026-12-30T00:08:03+00:00"
       }
     ],
@@ -9066,32 +9066,6 @@
         "vence_em": "2026-12-29T23:38:49+00:00"
       }
     ],
-    "yakuza-kiwami-2-switch-2": [
-      {
-        "titulo": "Yakuza Kiwami 2 Ps4 Lacrado",
-        "loja": "JR GAMES LTDA",
-        "formato": "Mídia física",
-        "avisos": [],
-        "preco_centavos": 22880,
-        "afiliado": "https://s.shopee.com.br/2gDlQLTaKW",
-        "visto_em": "2026-12-28T11:49:54+00:00",
-        "console": "PS4",
-        "vence_em": "2026-12-29T23:49:54+00:00"
-      }
-    ],
-    "yakuza-kiwami-2-steam": [
-      {
-        "titulo": "Yakuza Kiwami 2 Ps4 Lacrado",
-        "loja": "JR GAMES LTDA",
-        "formato": "Mídia física",
-        "avisos": [],
-        "preco_centavos": 22880,
-        "afiliado": "https://s.shopee.com.br/2gDlQLTaKW",
-        "visto_em": "2026-12-28T11:49:54+00:00",
-        "console": "PS4",
-        "vence_em": "2026-12-29T23:49:54+00:00"
-      }
-    ],
     "dead-island-2-xbox": [
       {
         "titulo": "Dead Island 2 Ps 4 Lacrado Mídia Física - Envio Rápido",
@@ -9138,6 +9112,32 @@
         "visto_em": "2026-12-28T11:52:33+00:00",
         "console": "PS5",
         "vence_em": "2026-12-29T23:52:33+00:00"
+      }
+    ],
+    "yakuza-kiwami-2-switch-2": [
+      {
+        "titulo": "Yakuza Kiwami 2 Ps4 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 22880,
+        "afiliado": "https://s.shopee.com.br/2gDlQLTaKW",
+        "visto_em": "2026-12-28T11:49:54+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-29T23:49:54+00:00"
+      }
+    ],
+    "yakuza-kiwami-2-steam": [
+      {
+        "titulo": "Yakuza Kiwami 2 Ps4 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 22880,
+        "afiliado": "https://s.shopee.com.br/2gDlQLTaKW",
+        "visto_em": "2026-12-28T11:49:54+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-29T23:49:54+00:00"
       }
     ],
     "resident-evil-6-switch": [
@@ -10262,6 +10262,19 @@
         "vence_em": "2026-12-29T23:46:48+00:00"
       }
     ],
+    "battlefield-6-xbox": [
+      {
+        "titulo": "Jogo Battlefield 6 PS5 - EA000014PS5",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 28922,
+        "afiliado": "https://s.shopee.com.br/A00QxpIGZI",
+        "visto_em": "2026-12-28T12:16:09+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-30T00:16:09+00:00"
+      }
+    ],
     "cronos-the-new-dawn-switch-2": [
       {
         "titulo": "Cronos The New Dawn PS5 Midia Fisica",
@@ -10299,19 +10312,6 @@
         "visto_em": "2026-12-28T12:08:03+00:00",
         "console": "PS5",
         "vence_em": "2026-12-30T00:08:03+00:00"
-      }
-    ],
-    "battlefield-6-xbox": [
-      {
-        "titulo": "Jogo Battlefield 6 PS5 - EA000014PS5",
-        "loja": "Kabum",
-        "formato": "Mídia física",
-        "avisos": [],
-        "preco_centavos": 28922,
-        "afiliado": "https://s.shopee.com.br/A00QxpIGZI",
-        "visto_em": "2026-12-28T12:16:09+00:00",
-        "console": "PS5",
-        "vence_em": "2026-12-30T00:16:09+00:00"
       }
     ],
     "final-fantasy-xvi-xbox": [
@@ -11084,19 +11084,6 @@
         "vence_em": "2026-12-30T00:08:03+00:00"
       }
     ],
-    "pikuniku-steam": [
-      {
-        "titulo": "Pikuniku Switch Midia Fisica",
-        "loja": "Gamer Hut",
-        "formato": "Mídia física",
-        "avisos": [],
-        "preco_centavos": 22989,
-        "afiliado": "https://s.shopee.com.br/4qIJE0jMA0",
-        "visto_em": "2026-12-28T12:08:03+00:00",
-        "console": "Switch",
-        "vence_em": "2026-12-30T00:08:03+00:00"
-      }
-    ],
     "fallout-4-game-of-the-year-edition-xbox": [
       {
         "titulo": "Fallout 4 Game of The Year Edition PS4 Midia Fisica",
@@ -11107,6 +11094,19 @@
         "afiliado": "https://s.shopee.com.br/80FKzoc6Ye",
         "visto_em": "2026-12-28T12:08:03+00:00",
         "console": "PS4",
+        "vence_em": "2026-12-30T00:08:03+00:00"
+      }
+    ],
+    "pikuniku-steam": [
+      {
+        "titulo": "Pikuniku Switch Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 22989,
+        "afiliado": "https://s.shopee.com.br/4qIJE0jMA0",
+        "visto_em": "2026-12-28T12:08:03+00:00",
+        "console": "Switch",
         "vence_em": "2026-12-30T00:08:03+00:00"
       }
     ],
@@ -14138,6 +14138,19 @@
         "vence_em": "2026-12-30T00:08:03+00:00"
       }
     ],
+    "puppet-house-xbox": [
+      {
+        "titulo": "Puppet House PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 24989,
+        "afiliado": "https://s.shopee.com.br/6VQXD4z4x4",
+        "visto_em": "2026-12-28T12:08:03+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-30T00:08:03+00:00"
+      }
+    ],
     "coffee-talk-tokyo-steam": [
       {
         "titulo": "Coffee Talk Tokyo Switch Midia Fisica",
@@ -14157,19 +14170,6 @@
         "avisos": [],
         "preco_centavos": 25997,
         "afiliado": "https://s.shopee.com.br/7fcUbF6x3z",
-        "visto_em": "2026-12-28T12:08:03+00:00",
-        "console": "PS5",
-        "vence_em": "2026-12-30T00:08:03+00:00"
-      }
-    ],
-    "puppet-house-xbox": [
-      {
-        "titulo": "Puppet House PS5 Midia Fisica",
-        "loja": "Gamer Hut",
-        "formato": "Mídia física",
-        "avisos": [],
-        "preco_centavos": 24989,
-        "afiliado": "https://s.shopee.com.br/6VQXD4z4x4",
         "visto_em": "2026-12-28T12:08:03+00:00",
         "console": "PS5",
         "vence_em": "2026-12-30T00:08:03+00:00"
@@ -14920,32 +14920,6 @@
         "vence_em": "2026-12-30T00:08:03+00:00"
       }
     ],
-    "nikoderiko-the-magical-world-director-s-cut-steam": [
-      {
-        "titulo": "Nikoderiko The Magical World Directors Cut Switch Midia Fisica",
-        "loja": "Gamer Hut",
-        "formato": "Mídia física",
-        "avisos": [],
-        "preco_centavos": 19989,
-        "afiliado": "https://s.shopee.com.br/A00PNUUUUq",
-        "visto_em": "2026-12-28T12:08:03+00:00",
-        "console": "Switch",
-        "vence_em": "2026-12-30T00:08:03+00:00"
-      },
-      {
-        "titulo": "Nikoderiko The Magical World Directors Cut Xbox Series X Midia Fisica",
-        "loja": "Gamer Hut",
-        "formato": "Mídia física",
-        "avisos": [
-          "Disco de Xbox Series X"
-        ],
-        "preco_centavos": 19989,
-        "afiliado": "https://s.shopee.com.br/1W1rFs0qk0",
-        "visto_em": "2026-12-28T12:08:03+00:00",
-        "console": "Xbox",
-        "vence_em": "2026-12-30T00:08:03+00:00"
-      }
-    ],
     "grime-xbox": [
       {
         "titulo": "Grime PS4 Midia Fisica",
@@ -14991,6 +14965,32 @@
         "afiliado": "https://s.shopee.com.br/LptriRlK3",
         "visto_em": "2026-12-28T12:08:03+00:00",
         "console": "PS5",
+        "vence_em": "2026-12-30T00:08:03+00:00"
+      }
+    ],
+    "nikoderiko-the-magical-world-director-s-cut-steam": [
+      {
+        "titulo": "Nikoderiko The Magical World Directors Cut Switch Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 19989,
+        "afiliado": "https://s.shopee.com.br/A00PNUUUUq",
+        "visto_em": "2026-12-28T12:08:03+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-30T00:08:03+00:00"
+      },
+      {
+        "titulo": "Nikoderiko The Magical World Directors Cut Xbox Series X Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox Series X"
+        ],
+        "preco_centavos": 19989,
+        "afiliado": "https://s.shopee.com.br/1W1rFs0qk0",
+        "visto_em": "2026-12-28T12:08:03+00:00",
+        "console": "Xbox",
         "vence_em": "2026-12-30T00:08:03+00:00"
       }
     ],
