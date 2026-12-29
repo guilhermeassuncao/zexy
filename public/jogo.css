@@ -75,6 +75,11 @@
 .game-thumbs button:hover, .game-thumbs button[aria-pressed="true"] { opacity: 1 }
 .game-thumbs button[aria-pressed="true"] { border-color: var(--accent) }
 .game-thumbs button:focus-visible { outline-offset: -3px }
+/* As capturas disputavam a internet com a capa e atrasavam a página no celular. O jogo.js marca data-ready quando a capa chega. */
+@media (scripting: enabled) {
+  .game-art:not([data-ready]) :is(.game-slides img[loading="lazy"], .game-thumbs img) { display: none }
+  .game-art:not([data-ready]) .game-thumbs button::before { content: ""; display: block; aspect-ratio: 16/9 }
+}
 .game-slide-position { flex: none; padding: 4px 9px; border-radius: 16px; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap }
 @media (prefers-reduced-motion: no-preference) {
   .game-slides { scroll-behavior: smooth }

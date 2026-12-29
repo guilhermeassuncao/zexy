@@ -90,7 +90,12 @@
     else if (thumb.right > strip.right) thumbStrip.scrollLeft += thumb.right - strip.right;
   }
 
+  // As outras imagens só aparecem, e só então são baixadas, depois da capa (jogo.css).
+  const gallery = slides.closest('.game-art');
+  const showOthers = () => gallery.dataset.ready = '';
+
   function showSlide(index) {
+    showOthers();
     const closingTrailer = trailer && !trailer.hidden;
     if (closingTrailer) {
       trailer.hidden = true;
@@ -115,6 +120,9 @@
     image.addEventListener('error', hideImage, { once: true });
     if (image.complete && !image.naturalWidth) hideImage();
   }
+  if (!images.length || images[0].complete) showOthers();
+  else for (const event of ['load', 'error']) images[0].addEventListener(event, showOthers, { once: true });
+  slides.addEventListener('pointerdown', showOthers, { once: true });
   if (controls) {
     const step = direction => showSlide(currentSlide() + direction);
     for (const thumbnail of thumbnails) {
