@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-28",
-  "checkedAt": 1798492305563,
+  "checkedAt": 1798505000807,
   "games": [
     {
       "id": "70010000105851",
@@ -78827,6 +78827,22 @@
       "category": "game"
     },
     {
+      "id": "70010000113095",
+      "title": "TetherGeist",
+      "platform": "Switch",
+      "price": 26.39,
+      "regularPrice": 43.99,
+      "startsAt": "2026-12-21T17:00:00Z",
+      "endsAt": "2027-01-04T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/tethergeist-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000113095/3aaf06aa9f36d88fc01ad9e8991eedf9382d504f13a274668924c023eb64c839",
+      "publisher": "Viridian Software",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000065750",
       "title": "Pickleball Smash",
       "platform": "Switch",
@@ -84001,23 +84017,6 @@
       "publisher": "CyberStep",
       "genres": [
         "Aventura narrativa"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000054044",
-      "title": "Nessy The Robot",
-      "platform": "Switch",
-      "price": 25,
-      "regularPrice": 50,
-      "startsAt": "2026-12-21T17:00:00Z",
-      "endsAt": "2027-01-04T07:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/nessy-the-robot-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000054044/c7a0d6e3e1086e92970b5d44c07323588bff8aab55dc0d68c043b92468dacc64",
-      "publisher": "Nami Tentou",
-      "genres": [
-        "Ação",
-        "Aventura"
       ],
       "category": "game"
     },
@@ -106991,23 +106990,6 @@
       "genres": [
         "Ação",
         "Aventura"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000084569",
-      "title": "Minishoot' Adventures",
-      "platform": "Switch",
-      "price": 54.56,
-      "regularPrice": 77.95,
-      "startsAt": "2026-12-23T17:00:00Z",
-      "endsAt": "2027-01-04T07:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/minishoot-adventures-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000084569/a3ba69e5be953be00c5a91957be02dfd62e3f82a5769c64316f668eaf8283a87",
-      "publisher": "Seaven Studio",
-      "genres": [
-        "Ação",
-        "Tiro"
       ],
       "category": "game"
     },
