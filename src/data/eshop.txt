@@ -433,7 +433,6 @@ ace-thunder-aircraft-wingman-simulator-switch
 aces-of-the-luftwaffe-squadron-nebelgeschwader-70050000004321-switch
 aces-of-the-luftwaffe-squadron-switch
 achilles-bundle-legends-untold-and-survivor-switch
-achilles-legends-untold-switch
 achilles-survivor-switch
 acklaos-favorite-x5-70050000031089-switch
 acl-pro-cornhole-switch
@@ -6178,6 +6177,7 @@ cozy-tiny-home-fantasy-collection-switch
 cozy-tiny-home-fitness-collection-switch
 cozy-tiny-home-japanese-collection-switch
 cozy-tiny-home-mini-decorator-edition-switch
+cozy-tiny-home-retro-disco-collection-switch
 cozy-tiny-home-snow-festival-switch
 cozy-tiny-home-special-edition-switch
 cozy-tiny-home-switch
@@ -9375,6 +9375,7 @@ family-chess-ocean-blue-pack-switch
 family-chess-platinum-edition-switch
 family-chess-premium-edition-switch
 family-chess-prime-edition-switch
+family-chess-rainforest-pack-switch
 family-chess-refined-edition-switch
 family-chess-signature-edition-switch
 family-chess-sky-blue-pack-switch
@@ -10955,6 +10956,8 @@ gas-guzzlers-extreme-switch
 gas-ratio-switch
 gas-station-highway-services-switch
 gas-station-idle-simulator-switch
+gas-station-manager-2026-golden-road-70050000086156-switch
+gas-station-manager-2026-roadside-magnate-switch
 gas-station-manager-2026-switch
 gas-station-simulator-airstrip-dlc-70050000048337-switch
 gas-station-simulator-airstrip-dlc-and-can-touch-this-dlc-bundle-70070000025377-switch
@@ -11753,7 +11756,6 @@ guidus-zero-switch
 guild-of-ascension-switch
 guild-of-darksteel-switch
 guild-of-dungeoneering-ultimate-edition-switch
-guilty-gear-strive-nintendo-switch-edition-switch
 gum-plus-switch
 gummy-invaders-switch
 gun-bro-switch
@@ -13323,6 +13325,8 @@ island-survival-2026-craft-build-grow-switch
 island-survival-craft-build-grow-and-zombie-harvest-survival-farming-simulator-bundle-collection-switch
 island-survival-craft-build-grow-switch
 island-survival-deluxe-bundle-craft-build-grow-switch
+island-survive-simulator-craft-build-grow-adventure-starter-kit-70050000085979-switch
+island-survive-simulator-craft-build-grow-explorers-edition-bundle-switch
 island-survive-simulator-craft-build-grow-switch
 island-trouble-switch
 islanders-new-shores-island-hopping-bundle-switch
@@ -15828,11 +15832,9 @@ membal-switch
 membrane-switch
 meme-mayhem-switch
 memebonk-switch
-memories-of-dusk-complete-set-70070000026378-switch
 memories-of-dusk-crius-70050000054742-switch
 memories-of-dusk-lucien-70050000054741-switch
 memories-of-dusk-tyril-70050000054743-switch
-memories-of-dusk-zenn-70050000054744-switch
 memories-of-east-coast-switch
 memorize-the-evidence-1-minute-memory-mystery-switch
 memorrha-switch
@@ -20822,6 +20824,7 @@ rainbow-skies-switch
 rainbow-snake-switch
 rainbow-yggdrasil-switch
 raindrop-sprinters-switch
+rainforest-chessboard-70050000085871-switch
 raining-coins-switch
 rakuen-deluxe-edition-switch
 rally-and-hypercar-bundle-switch
@@ -20915,7 +20918,6 @@ ravenswatch-nintendo-switch-2-edition-switch-2
 ravenswatch-ravens-skin-pack-70050000053673-switch
 ravenswatch-romeo-and-juliet-70050000057991-switch
 ravenswatch-romeo-and-juliet-skin-pack-70050000057992-switch
-ravenswatch-switch
 ravenswatch-timeless-skin-pack-70050000061508-switch
 ravenswatch-unleashed-skin-pack-70050000055233-switch
 ravenswatch-year-one-dlc-pack-70070000033447-switch
@@ -21235,6 +21237,7 @@ retro-battle-switch
 retro-bowl-switch
 retro-collection-3-in-1-switch
 retro-diner-style-amy-costume-70050000046297-switch
+retro-disco-70050000085870-switch
 retro-drive-revamped-switch
 retro-fighter-dragons-revenge-switch
 retro-game-pack-switch
@@ -23503,7 +23506,6 @@ sort-the-bunnies-switch
 sort-them-cars-sorting-simulator-switch
 sos-ops-guns-n-ops-70050000052494-switch
 sos-ops-switch
-sos-ops-trials-70050000052488-switch
 sotano-switch
 soul-coin-and-soul-gem-for-digital-dx-70050000037896-switch
 soul-dog-td-switch
@@ -24118,7 +24120,6 @@ star-racer-switch
 star-renegades-switch
 star-rush-stack-and-jump-switch
 star-seeker-in-the-secret-of-the-sorcerous-standoff-switch
-star-sky-switch
 star-titans-war-of-the-galaxy-switch
 star-trek-voyager-across-the-unknown-captains-collection-switch-2
 star-trek-voyager-across-the-unknown-delta-chronicles-2-dlc-70050000076093-switch-2
@@ -26176,9 +26177,11 @@ the-gardener-simulator-plant-grow-decorate-build-sim-switch
 the-general-saga-switch
 the-genie-of-the-wonderful-lamp-switch
 the-ghostx-sniper-simulator-arsenal-expansion-dlc-70050000049479-switch
+the-ghostx-sniper-simulator-money-boost-70050000086058-switch
 the-ghostx-sniper-simulator-new-gun-pack-70050000057100-switch
 the-ghostx-sniper-simulator-tactical-shooting-and-eliminator-legendary-shooter-switch
 the-ghostx-sniper-simulator-tactical-shooting-and-eliminator-premium-edition-switch
+the-ghostx-sniper-simulator-tactical-shooting-and-eliminator-sniper-warfare-switch
 the-ghostx-sniper-simulator-tactical-shooting-and-eliminator-switch
 the-glass-staircase-switch
 the-god-who-never-forgot-a-bl-adventure-of-curses-and-obsession-switch
@@ -27248,7 +27251,6 @@ torn-tales-rebound-edition-switch
 toro-2-recortes-dlc-70050000085673-switch
 toro-2-switch
 toroom-switch
-torquel-physics-modified-edition-switch
 total-arcade-racing-switch
 total-chaos-switch-2
 totally-accurate-battle-simulator-switch
