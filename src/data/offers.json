@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-29",
-  "checkedAt": 1798569648551,
+  "checkedAt": 1798578700523,
   "games": [
     {
       "id": "70010000105851",
@@ -3782,6 +3782,48 @@
       "category": "dlc"
     },
     {
+      "id": "70050000046179",
+      "title": "Hamster Playground - Magicians Skin Pack",
+      "platform": "Switch",
+      "price": 1.2,
+      "regularPrice": 4.8,
+      "startsAt": "2026-12-29T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/hamster-playground-magicians-skin-pack-70050000046179-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000046179/c0874b2fdec857841c472870be33c1093e6b21a019e75842262e53ed26d8fbf0",
+      "publisher": "We Dig Games",
+      "genres": [],
+      "category": "dlc"
+    },
+    {
+      "id": "70050000046175",
+      "title": "Hamster Playground - Time Travelers Skin Pack",
+      "platform": "Switch",
+      "price": 1.2,
+      "regularPrice": 4.8,
+      "startsAt": "2026-12-29T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/hamster-playground-time-travelers-skin-pack-70050000046175-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000046175/f5f8813bfe3eaa83552f09b2cdd94f628ee93f7162787b6d2d26b63244b7a791",
+      "publisher": "We Dig Games",
+      "genres": [],
+      "category": "dlc"
+    },
+    {
+      "id": "70050000046171",
+      "title": "Hamster Playground - Detectives Skin Pack",
+      "platform": "Switch",
+      "price": 1.2,
+      "regularPrice": 4.8,
+      "startsAt": "2026-12-29T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/hamster-playground-detectives-skin-pack-70050000046171-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000046171/a8b021a3494374e044979285e747494bbbdf8822d8cb0796087de22fe586f466",
+      "publisher": "We Dig Games",
+      "genres": [],
+      "category": "dlc"
+    },
+    {
       "id": "70050000056981",
       "title": "Mini Madness: Turbo Thrill",
       "platform": "Switch",
@@ -4058,6 +4100,90 @@
       "url": "https://www.nintendo.com/pt-br/store/products/ticket-to-ride-nordic-expansion-70050000050250-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000050250/2c83f25e08388c5b6ebad611ef016e56c27a8be6a8e1be08e9bb90023bb2797a",
       "publisher": "Marmalade Game Studio",
+      "genres": [],
+      "category": "dlc"
+    },
+    {
+      "id": "70050000046169",
+      "title": "Hamster Playground - Conquerors Skin Pack",
+      "platform": "Switch",
+      "price": 1.2,
+      "regularPrice": 4.8,
+      "startsAt": "2026-12-29T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/hamster-playground-conquerors-skin-pack-70050000046169-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000046169/ced259e62ee10dd718b97481d47345e245e7c976dbbcbf29898d9e6c2956f1e9",
+      "publisher": "We Dig Games",
+      "genres": [],
+      "category": "dlc"
+    },
+    {
+      "id": "70050000046167",
+      "title": "Hamster Playground - Ancient Skin Pack",
+      "platform": "Switch",
+      "price": 1.2,
+      "regularPrice": 4.8,
+      "startsAt": "2026-12-29T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/hamster-playground-ancient-skin-pack-70050000046167-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000046167/4a924337aaacaceb8b3a128a4ae506400a530f965bbd91c211cdd74969f03902",
+      "publisher": "We Dig Games",
+      "genres": [],
+      "category": "dlc"
+    },
+    {
+      "id": "70050000046165",
+      "title": "Hamster Playground - Vehicle Pull Game Mode",
+      "platform": "Switch",
+      "price": 3.65,
+      "regularPrice": 14.6,
+      "startsAt": "2026-12-29T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/hamster-playground-vehicle-pull-game-mode-70050000046165-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000046165/98fb185497009767ad878873af612b2187dcd705fa89c3ba8ec4e65bc9504dcf",
+      "publisher": "We Dig Games",
+      "genres": [],
+      "category": "dlc"
+    },
+    {
+      "id": "70050000046157",
+      "title": "Hamster Playground - Modo de Jogo Cuidado com o Gato",
+      "platform": "Switch",
+      "price": 3.65,
+      "regularPrice": 14.6,
+      "startsAt": "2026-12-29T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/hamster-playground-beware-the-cat-game-mode-70050000046157-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000046157/879957075562f8233c945d2e89a1c26917f0db1e5c91ef8684f18e1de63d26c6",
+      "publisher": "We Dig Games",
+      "genres": [],
+      "category": "dlc"
+    },
+    {
+      "id": "70050000046147",
+      "title": "Hamster Playground - Eating Contest Game Mode",
+      "platform": "Switch",
+      "price": 3.65,
+      "regularPrice": 14.6,
+      "startsAt": "2026-12-29T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/hamster-playground-eating-contest-game-mode-70050000046147-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000046147/687ea856094f941b80cbeec1cf10750a0d248903a6b44f8422732f998d95afed",
+      "publisher": "We Dig Games",
+      "genres": [],
+      "category": "dlc"
+    },
+    {
+      "id": "70050000046145",
+      "title": "Hamster Playground - Skateboard Game Mode",
+      "platform": "Switch",
+      "price": 3.65,
+      "regularPrice": 14.6,
+      "startsAt": "2026-12-29T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/hamster-playground-skateboard-game-mode-70050000046145-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000046145/5574f0de73cb8e3e955f12fd445a6bcd5c6a125df6fb3103aba01c538602101b",
+      "publisher": "We Dig Games",
       "genres": [],
       "category": "dlc"
     },
@@ -36852,6 +36978,22 @@
       "category": "game"
     },
     {
+      "id": "70010000038129",
+      "title": "Ski Jump Challenge",
+      "platform": "Switch",
+      "price": 12.22,
+      "regularPrice": 30.55,
+      "startsAt": "2026-12-21T17:00:00Z",
+      "endsAt": "2027-01-04T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/ski-jump-challenge-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000038129/30ace88e9c8413db6b498c994426c301e0617d329c00ac2fcd5a0c6f812da261",
+      "publisher": "Ultimate Games",
+      "genres": [
+        "Esporte"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000036789",
       "title": "Contract Killers",
       "platform": "Switch",
@@ -40098,6 +40240,22 @@
       "endsAt": "2027-02-26T07:59:59Z",
       "url": "https://www.nintendo.com/pt-br/store/products/brainrot-card-match-3-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000145276/a2cfe80090cfb0176651e31ceab2b83d8dec79eff2739ce47eb797cbddf3fbe4",
+      "publisher": "Max Interactive Studio",
+      "genres": [
+        "Jogos de mesa"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000145321",
+      "title": "Brainrot : Card Match 4",
+      "platform": "Switch",
+      "price": 12.66,
+      "regularPrice": 18.99,
+      "startsAt": "2026-12-29T17:00:00Z",
+      "endsAt": "2027-02-27T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/brainrot-card-match-4-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000145321/8efb1b82c8b45340369b1bb6b261c06e3833f3d1ef06a406a452520ca5311f5b",
       "publisher": "Max Interactive Studio",
       "genres": [
         "Jogos de mesa"
@@ -86746,6 +86904,20 @@
       "category": "bundle"
     },
     {
+      "id": "70050000053282",
+      "title": "Hamster Playground - Adventure & Style DLC Pack",
+      "platform": "Switch",
+      "price": 30.17,
+      "regularPrice": 120.7,
+      "startsAt": "2026-12-29T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/hamster-playground-adventure-and-style-dlc-pack-70050000053282-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000053282/de78fd38e9dafc381cf69a81bebca1b855614a659849b9ca10b4f87d95395af9",
+      "publisher": "We Dig Games",
+      "genres": [],
+      "category": "dlc"
+    },
+    {
       "id": "70070000025829",
       "title": "Party Party Time 3 + Party Miracle Pack",
       "platform": "Switch",
@@ -96807,6 +96979,23 @@
       "category": "game"
     },
     {
+      "id": "70010000112444",
+      "title": "Dragon Loop",
+      "platform": "Switch",
+      "price": 48.49,
+      "regularPrice": 74.6,
+      "startsAt": "2026-12-29T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/dragon-loop-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000112444/9828a204ad8601a0ddb12f293898236664a098f9d3524589c5679ae369a4831a",
+      "publisher": "Happy Player",
+      "genres": [
+        "Ação",
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000091400",
       "title": "Livro de Colorir para Adultos 2",
       "platform": "Switch",
@@ -104676,6 +104865,20 @@
       "category": "bundle"
     },
     {
+      "id": "70050000057462",
+      "title": "Hamster Playground - The Whole Playground Pack",
+      "platform": "Switch",
+      "price": 42.62,
+      "regularPrice": 170.5,
+      "startsAt": "2026-12-29T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/hamster-playground-the-whole-playground-pack-70050000057462-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000057462/842dd4ad6f7a50f2fd8a58338668d1b696d6554fb88373b0e19d29b364bcb026",
+      "publisher": "We Dig Games",
+      "genres": [],
+      "category": "dlc"
+    },
+    {
       "id": "70070000027611",
       "title": "Puzzle & Cores Jogos para Crianças 500+ Pacote Completo",
       "platform": "Switch",
@@ -110602,6 +110805,38 @@
         "Quebra-cabeça"
       ],
       "category": "bundle"
+    },
+    {
+      "id": "70010000141316",
+      "title": "Snowman Boyfriend: He Melts When You Kiss Him",
+      "platform": "Switch",
+      "price": 50,
+      "regularPrice": 125,
+      "startsAt": "2026-12-29T17:00:00Z",
+      "endsAt": "2027-01-28T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/snowman-boyfriend-he-melts-when-you-kiss-him-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000141316/8f782d84cd774633a876008af3ca56cbd6f600dccc32c5232d44abc366f01246",
+      "publisher": "Red Fables",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000141310",
+      "title": "Snowman Girlfriend: She Melts When You Kiss Her",
+      "platform": "Switch",
+      "price": 50,
+      "regularPrice": 125,
+      "startsAt": "2026-12-29T17:00:00Z",
+      "endsAt": "2027-01-28T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/snowman-girlfriend-she-melts-when-you-kiss-her-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000141310/2962f706b79312e0e63abd9646439058260bb30d28f5079ca2258409b25b32e6",
+      "publisher": "Red Fables",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
     },
     {
       "id": "70070000042665",
