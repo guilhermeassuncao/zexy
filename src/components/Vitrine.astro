@@ -21,13 +21,14 @@ interface Props {
   /** Os filtros com que a página abre, no formato do endereço da página inicial. */ search?: string;
   /** O arquivo com a lista inteira, como "catalogo/a", quando ela traz também jogos fora de promoção. */ source?: string;
   /** O nome da ordem em que a lista abre. */ order?: string;
+  /** Deixa pôr a lista de A a Z. */ byName?: boolean;
   /** Mostra o filtro de jogar junto. */ modes?: boolean;
   /** Quantos cartões por página. */ size?: number;
   /** O mesmo jogo tem um cartão para cada loja e edição: a conta é de opções, e não de jogos. */ perStore?: boolean;
   /** Primeiro quem mais baixou em reais. */ bySaving?: boolean;
   /** O dia dos preços, em AAAA-MM-DD. */ updatedAt?: string;
 }
-const { base = './', title, games, filtersFrom = games, search = '', source, order = 'Destaques', modes = false, size = pageSize, perStore = false, bySaving, updatedAt = oldestUpdate } = Astro.props;
+const { base = './', title, games, filtersFrom = games, search = '', source, order = 'Destaques', byName = false, modes = false, size = pageSize, perStore = false, bySaving, updatedAt = oldestUpdate } = Astro.props;
 const home = base === './';
 const Title = home ? 'h2' : 'h1';
 const platformsOf = genrePlatforms(filtersFrom);
@@ -98,6 +99,7 @@ const tabs = !onlyStore ? everyTab : onlyStore === 'Nintendo' ? [['Nintendo', 'T
           <span aria-hidden="true">Ordenar:</span>
           <select id="sort" aria-label="Ordenar">
             <option value="position">{order}</option>
+            {byName && <option value="title">De A a Z</option>}
             <option value="discount">Maior desconto</option>
             <option value="price">Menor preço</option>
             <option value="end">Termina antes</option>

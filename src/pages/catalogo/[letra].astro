@@ -2,39 +2,60 @@
 import Icon from '../../components/Icon.astro';
 import Vitrine from '../../components/Vitrine.astro';
 import Portal from '../../layouts/Portal.astro';
-import { siteTitle } from '../../lib/seo.js';
-import { getLetters } from '../../lib/vitrine';
+import { pageSize } from '../../lib/busca.js';
+import { getFamousLetters } from '../../lib/montar-listas';
+import { listDescription, listSchema } from '../../lib/seo.js';
 
 export async function getStaticPaths() {
-  const letters = await getLetters();
-  const initials = letters.map(([initial]) => initial);
-  return letters.map(([initial, games]) => ({ params: { letra: initial }, props: { games, initials } }));
+  const letters = await getFamousLetters();
+  const initials = letters.map(({ initial }) => initial);
+  return letters.map(letter => ({ params: { letra: letter.initial }, props: { letter, initials } }));
 }
 
-const { games, initials } = Astro.props;
+const { letter: { games, sorted, names, total }, initials } = Astro.props;
 const letra = Astro.params.letra!;
-const group = letra === '0-9' ? 'números' : `a letra ${letra.toUpperCase()}`;
-const title = `Jogos de Switch, Xbox e PC com ${group}`;
+const numbers = letra === '0-9';
+const heading = numbers ? 'Jogos que começam com número' : `Jogos com a letra ${letra.toUpperCase()}`;
+const start = numbers ? 'número' : letra.toUpperCase();
+const count = (value: number, one: string, many: string) => `${value.toLocaleString('pt-BR')} ${value === 1 ? one : many}`;
+// A edição especial ocupa o lugar de outro jogo, e às vezes o próprio jogo já está na frase.
+const best = names.filter(name => name.length <= 40 && !/\b(?:edition|edi[cç][aã]o)(?!\p{L})/iu.test(name)).slice(0, 5);
 ---
-<Portal base="../../" seo={{ path: `/catalogo/${letra}/`, title: siteTitle(`${title}: preços`),
-  description: `${title}. Veja a foto, o preço em reais e o desconto, e abra a ficha para o histórico e a data final da promoção.` }}>
-  <Vitrine base="../../" title={letra === '0-9' ? 'Jogos que começam com número' : `Jogos com a letra ${letra.toUpperCase()}`} games={games} source={`catalogo/${letra}`} order="De A a Z">
-    <nav slot="lead" class="letters" aria-label="Letra inicial">
-      {initials.map(initial => <a href={`../${initial}/index.html`} aria-current={initial === letra ? 'page' : undefined}>{initial.toUpperCase()}</a>)}
-    </nav>
+<Portal base="../../" seo={{ path: `/catalogo/${letra}/`, title: `${heading}: lista de nomes${numbers ? '' : ' (Switch, Xbox e PC)'}`,
+  description: listDescription(`Lista com ${count(total, 'jogo que começa', 'jogos que começam')} com ${start}, com foto e preço.`, names),
+  schema: listSchema(games.slice(0, pageSize)) }}>
+  <Vitrine base="../../" title={heading} games={games} source={`catalogo/${letra}`} order="Mais conhecidos" byName perStore={total < games.length}>
+    <Fragment slot="lead">
+      <nav class="letters" aria-label="Letra inicial">
+        {initials.map(initial => <a href={`../${initial}/index.html`} aria-current={initial === letra ? 'page' : undefined}>{initial.toUpperCase()}</a>)}
+      </nav>
+      <p class="list-lead">
+        {count(total, 'jogo', 'jogos')} de videogame que {total === 1 ? 'começa' : 'começam'} com {start}, para Switch, Xbox e PC.
+        {best.length > 2 && ` Os mais conhecidos são ${new Intl.ListFormat('pt-BR').format(best)}.`}
+        {' '}<a class="only-names" href="#nomes">Ver só os nomes</a>
+      </p>
+    </Fragment>
   </Vitrine>
   {/* Sem estes links, quase nenhuma ficha recebe um link em HTML e os buscadores só as acham pelo sitemap. */}
   <section class="frame names">
-    <details>
-      <summary>Só os nomes: {games.length.toLocaleString('pt-BR')} jogos com {group}<Icon name="chevron" size={14} /></summary>
+    <details id="nomes">
+      <summary>Só os nomes, de A a Z<Icon name="chevron" size={14} /></summary>
       <ul>
-        {games.map(({ slug, title: name, platform }) => <li><a href={`../../jogos/${slug}/index.html`}>{name} <small>{platform}</small></a></li>)}
+        {sorted.map(({ slug, title: name, platform }) => <li><a href={`../../jogos/${slug}/index.html`}>{name} <small>{platform}</small></a></li>)}
       </ul>
     </details>
   </section>
 </Portal>
+<script>
+  // O endereço com #nomes só rola a página: é preciso abrir a lista também.
+  const list = document.querySelector<HTMLDetailsElement>('#nomes')!;
+  document.querySelector('.only-names')!.addEventListener('click', () => list.open = true);
+  if (location.hash === '#nomes') list.open = true;
+</script>
 <style>
+  .only-names { color: var(--lime); white-space: nowrap; }
   .names { padding-bottom: 46px; }
+  details { scroll-margin-top: 16px; }
   details { border: 1px solid var(--card-line); border-radius: 8px; background: #1a132b; }
   summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 16px; list-style: none; cursor: pointer; font-size: 15px; font-weight: 700; }
   summary::-webkit-details-marker { display: none; }

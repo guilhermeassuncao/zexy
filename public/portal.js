@@ -42,6 +42,7 @@
   const choose = find('#choose');
   const toast = find('.toast');
   let account = null;
+  const alphabet = new Intl.Collator('pt-BR', { numeric: true });
   const prepare = games => games.map((game, position) => ({
     ...game, position, normalizedTitle: searchText(game.title),
     alias: searchSlug(game.slug), end: game.endsAt ? Date.parse(game.endsAt) : Infinity,
@@ -352,6 +353,7 @@
     const categorized = Boolean(filters.mode || filters.discount || filters.genre || filters.plan || filters.category || filters.price);
     const changed = Object.keys(filters).some(key => filters[key] !== defaultFilters[key]);
     const direction = field === 'discount' ? -1 : 1;
+    const compare = field === 'title' ? (a, b) => alphabet.compare(a.title, b.title) : (a, b) => direction * (a[field] - b[field]);
     const now = Date.now();
     if (source) endSales(now);
     // Quem abriu a ficha por "Só os nomes" volta para a página em que o jogo está, e não para a primeira.
@@ -372,7 +374,7 @@
     const themed = isHome || source ? () => 0 : themeOrder(bySaving);
     const games = matchingGames(filters, now).sort((a, b) => (field === 'position'
       ? (term ? a.rank - b.rank : 0) || Boolean(b.memberOnly) - Boolean(a.memberOnly) || themed(a, b)
-      : (field === 'discount' ? inflated(a) - inflated(b) : 0) || direction * (a[field] - b[field])) || a.position - b.position);
+      : (field === 'discount' ? inflated(a) - inflated(b) : 0) || compare(a, b)) || a.position - b.position);
     const total = !watching && initialView && partial ? totalOffers : games.length;
     if (!waitingForOffers) {
       const position = seeking ? games.findIndex(game => game.slug === returnSlug) : -1;

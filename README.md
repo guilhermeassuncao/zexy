@@ -84,7 +84,7 @@ Cada página traz só os 36 primeiros jogos dela. Ao buscar, filtrar, ordenar ou
 | Arquivo | Conteúdo |
 | --- | --- |
 | `ofertas.js` | Nome, preços, prazo, gênero e tipo de todas as ofertas, com as capas da primeira página de cada ordenação |
-| `catalogo/<letra>.js` | Os jogos com ficha de uma letra, em promoção ou não, em ordem alfabética e com as capas. Só a lista de A a Z usa |
+| `catalogo/<letra>.js` | Os jogos com ficha de uma letra, em promoção ou não, com as capas e os mais conhecidos na frente. Só a lista de A a Z usa |
 | `catalogo.js` | Os demais jogos da eShop, para seguir a preço cheio, com o nome, o preço e a capa dos que têm ficha |
 | `capas/<n>.js` | Endereço da capa de cada jogo de um bloco de 36 ofertas, baixado quando um jogo do bloco aparece na tela |
 | `capas/c<n>.js` | Endereço da capa dos jogos da Nintendo fora da vitrine, em 256 blocos. A busca e a lista de quem a pessoa segue baixam só os blocos dos jogos que mostram |

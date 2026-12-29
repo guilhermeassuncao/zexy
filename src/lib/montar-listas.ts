@@ -4,9 +4,9 @@ import steamFacts from '../data/detalhes-steam.json';
 import xboxFacts from '../data/detalhes-xbox.json';
 import type { Facts } from './detalhes.js';
 import { editions } from './edicoes';
-import { lists as definitions, nameOf, waitingFor, type Catalog, type List } from './listas.js';
+import { letterOrder, lists as definitions, nameOf, waitingFor, type Catalog, type List } from './listas.js';
 import { getSeries } from './series';
-import { getGames, type ListedGame } from './vitrine';
+import { getGames, getLetters, type ListedGame } from './vitrine';
 
 // As listas de `listas.js` com os jogos, os preços e as capas do dia.
 /** `total` conta cada jogo uma vez, mesmo com um cartão para cada loja e edição. */
@@ -37,6 +37,23 @@ let lists: ReturnType<typeof buildLists> | undefined;
 export const getLists = () => {
   if (import.meta.env.DEV) return buildLists();
   return lists ??= buildLists();
+};
+
+export interface Letter { initial: string; /** Os mais conhecidos primeiro. */ games: ListedGame[]; /** De A a Z. */ sorted: ListedGame[]; names: string[]; total: number }
+
+/** As páginas de A a Z. Quem procura "jogos com V" quer nomes que conhece, e a ordem alfabética começava pelos desconhecidos. */
+async function buildFamousLetters(): Promise<Letter[]> {
+  const known = await getGames();
+  return (await getLetters()).map(([initial, sorted]) => {
+    const { slugs, names, total } = letterOrder(sorted.map(({ slug }) => slug), catalog);
+    return { initial, sorted, games: slugs.map(slug => known.get(slug)!), names, total };
+  });
+}
+
+let letters: ReturnType<typeof buildFamousLetters> | undefined;
+export const getFamousLetters = () => {
+  if (import.meta.env.DEV) return buildFamousLetters();
+  return letters ??= buildFamousLetters();
 };
 
 /** Os cartões que levam às listas e às séries. Cada um mostra três capas, ou duas na série de dois jogos, e nenhuma se repete. */

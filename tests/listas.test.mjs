@@ -6,7 +6,7 @@ import { compactList } from '../src/lib/busca.js';
 import { gameKey } from '../src/lib/comparar.js';
 import { summaryKey } from '../src/lib/detalhes.js';
 import { filterGroups } from '../src/lib/filtros.js';
-import { bestGames, byFame, dubbedGames, inPortuguese, lists, mostBest, playModes, playTogether, waitingFor } from '../src/lib/listas.js';
+import { bestGames, byFame, dubbedGames, inPortuguese, letterOrder, lists, mostBest, playModes, playTogether, waitingFor } from '../src/lib/listas.js';
 import { platformOf } from '../src/lib/lojas.js';
 import { descriptionLimit, siteTitle, titleLimit } from '../src/lib/seo.js';
 
@@ -29,6 +29,19 @@ test('o mesmo jogo em três lojas não abre a lista com três cartões iguais', 
   assert.equal(new Set(order.slice(0, 3).map(slug => games.editions[slug].title)).size, 3, order.join(' '));
   assert.equal(new Set(order.slice(0, 2).map(platformOf)).size, 2, 'as plataformas se alternam');
   assert.equal(order.length, 6, 'nenhuma versão some');
+});
+
+test('por letra: os conhecidos na frente, cada nome uma vez e a DLC no fim', () => {
+  const games = catalog({
+    'vagalume-switch': ['Vagalume', {}], 'vento-dlc-steam': ['Vento: Roupas', votes(900_000), { category: 'dlc' }],
+    'vento-deluxe-steam': ['Vento Edição Deluxe', votes(500_000)], 'vento-switch': ['Vento™', {}], 'vulto-xbox': ['Vulto', votes(80_000)],
+    'veu-switch': ['Véu', {}, { chosen: true }], 'veu-steam': ['Véu', votes(300)], 'vila-switch': ['Vila', {}, { chosen: true }], 'voo-switch': ['Voo', {}],
+  }, { scores: { 'voo-switch': { nota: 95, analises: 4 } } });
+  const { slugs: order, names, total } = letterOrder(Object.keys(games.editions), games);
+  assert.deepEqual(names, ['Vulto', 'Vento', 'Vila', 'Véu'], 'sem quem ninguém mostra que é conhecido, sem a marca e sem a edição');
+  assert.deepEqual(order.slice(-1), ['vento-dlc-steam']);
+  assert.ok(order.indexOf('vagalume-switch') > order.indexOf('vulto-xbox'));
+  assert.deepEqual([order.length, total], [9, 6]);
 });
 
 test('jogar junto: a loja diz o coop, e na Nintendo vale a outra loja ou a conferência', () => {

@@ -58,10 +58,9 @@ export function fame(catalog) {
 /**
  * Os mais conhecidos primeiro. O mesmo jogo em três lojas daria três cartões iguais lado a lado: a primeira versão fica no
  * lugar dele, alternando as plataformas, e as outras descem.
- * @param {Pick[]} picks @param {Catalog} catalog @returns {Pick[]}
+ * @param {Pick[]} picks @param {Catalog} catalog @param {Map<string, number>} [known] @returns {Pick[]}
  */
-export function byFame(picks, catalog) {
-  const known = fame(catalog);
+export function byFame(picks, catalog, known = fame(catalog)) {
   /** @type {Map<string, Pick[]>} */
   const versions = new Map();
   for (const pick of picks) {
@@ -78,6 +77,50 @@ export function byFame(picks, catalog) {
     shown[first] = (shown[first] ?? 0) + 1;
     return ordered.map((pick, index) => ({ pick, rank: ((known.get(name) ?? 0) + 1) * (pick.weight ?? 1) / 4 ** index }));
   }).sort((a, b) => b.rank - a.rank).map(({ pick }) => pick);
+}
+
+/**
+ * O quanto cada jogo é conhecido por quem joga. Onde há avaliações de jogadores, só elas valem: uma nota alta ou a escolha à
+ * mão punham um jogo raro na frente dos famosos. No que só a Nintendo vende, valem a nota de muitas críticas ou a escolha.
+ * @param {Catalog} catalog
+ */
+export function playerFame(catalog) {
+  /** @type {Map<string, { rated: number, other: number }>} */
+  const known = new Map();
+  for (const slug of gamesIn(catalog)) {
+    const count = factsOf(catalog, slug)?.rating?.count ?? 0;
+    const { nota = 0, analises = 0 } = catalog.scores[slug] ?? {};
+    const nintendo = storeOf(slug) === stores.nintendo;
+    const name = nameOf(catalog, slug);
+    const { rated, other } = known.get(name) ?? { rated: 0, other: 0 };
+    known.set(name, {
+      rated: Math.max(rated, storeOf(slug) === stores.xbox ? count * 10 : count),
+      other: Math.max(other, nintendo && nota > 80 && analises >= 20 ? (nota - 80) * 2e4 : 0, nintendo && catalog.editions[slug].chosen ? 6e4 : 0),
+    });
+  }
+  return new Map([...known].map(([name, { rated, other }]) => [name, rated || other]));
+}
+
+const editionTail = /[\s:–—-]+(?:\d{4}|definitive|complete|deluxe|enhanced|ultimate|anniversary|game of the year|goty)\s+edition$/i;
+
+/**
+ * Os jogos de uma letra, com os mais conhecidos na frente. O que não é jogo, como DLC e pacote, fica no fim, em ordem alfabética.
+ * `names` traz só quem as lojas ou a crítica mostram que é conhecido, uma vez cada, e `total` conta cada jogo uma vez.
+ * @param {string[]} slugs em ordem alfabética @param {Catalog} catalog
+ */
+export function letterOrder(slugs, catalog) {
+  const known = playerFame(catalog);
+  const playable = new Set(gamesIn(catalog));
+  const games = byFame(slugs.filter(slug => playable.has(slug)).map(slug => ({ slug, note: '' })), catalog, known).map(({ slug }) => slug);
+  /** @type {Map<string, string>} */
+  const names = new Map();
+  for (const slug of games) {
+    const name = nameOf(catalog, slug);
+    const title = catalog.editions[slug].title.replace(/[™®©]/g, '').replace(/\s+/g, ' ').trim().replace(editionTail, '');
+    // Entre as versões do mesmo jogo, o nome mais curto é o que as pessoas usam.
+    if (known.get(name) && (!names.has(name) || title.length < (names.get(name) ?? '').length)) names.set(name, title);
+  }
+  return { slugs: [...games, ...slugs.filter(slug => !playable.has(slug))], names: [...names.values()], total: new Set(games.map(slug => nameOf(catalog, slug))).size };
 }
 
 /**

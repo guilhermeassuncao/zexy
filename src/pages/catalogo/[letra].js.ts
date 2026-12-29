@@ -1,10 +1,11 @@
 import type { APIContext } from 'astro';
 import { compactList } from '../../lib/busca.js';
-import { checkedAt, getLetters, type ListedGame } from '../../lib/vitrine';
+import { getFamousLetters } from '../../lib/montar-listas';
+import { checkedAt, type ListedGame } from '../../lib/vitrine';
 
 // O restante da lista de cada letra, que a página só pede quando a pessoa filtra, ordena ou avança.
 export async function getStaticPaths() {
-  return (await getLetters()).map(([letra, games]) => ({ params: { letra }, props: { games } }));
+  return (await getFamousLetters()).map(({ initial: letra, games }) => ({ params: { letra }, props: { games } }));
 }
 
 export function GET({ props }: APIContext<{ games: ListedGame[] }>) {
