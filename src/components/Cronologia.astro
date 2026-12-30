@@ -1,0 +1,63 @@
+---
+import card from '../assets/jogos/cartucho.webp';
+import disc from '../assets/jogos/disco.webp';
+import { assetLink, pageLink } from '../lib/enderecos.js';
+import type { Timeline } from '../lib/series';
+
+// A linha do tempo de uma série, com os jogos que não estão mais à venda. A história que se divide tem um quadro para cada caminho.
+// Quem tem ficha no site mostra a capa e leva a ela. O resto mostra o desenho da mídia em que saiu.
+interface Props { timeline: Timeline; base?: string }
+const { timeline: { branches }, base = '../../' } = Astro.props;
+const colors = ['var(--lime)', '#ff73a4', '#70dffd', '#ffd34a', '#c79bff', '#ff9d5c'];
+const cartridge = /nintendinho|nes\b|super nintendo|nintendo 64|game ?boy|\bds\b|\b3ds\b|switch|master system|mega drive|msx|ps ?vita/i;
+/** Quantos por linha para sobrar o menor buraco no fim. */
+const columns = (total: number) => {
+  if (total < 5) return total;
+  const gap = (size: number) => (size - total % size) % size;
+  return gap(3) < gap(4) ? 3 : 4;
+};
+// Dois caminhos curtos seguidos dividem a linha. O resto ocupa a largura toda.
+const half = branches.map(() => false);
+let waiting = -1;
+for (const [index, { games }] of branches.entries()) {
+  if (branches.length === 1 || games.length > 3) waiting = -1;
+  else if (waiting < 0) waiting = index;
+  else { half[waiting] = half[index] = true; waiting = -1; }
+}
+---
+<div class="cronologia">
+  {branches.map(({ name, text, games }, index) => <section class:list={['ramo', { meio: half[index] }]} style={`--cor:${colors[index % colors.length]};--colunas:${half[index] ? 1 : columns(games.length)}`}>
+    {name && <h3>{name}</h3>}
+    {text && <p>{text}</p>}
+    <ol>{games.map(({ name: game, year, where, slug, cover }, place) => {
+      const art = cartridge.test(where.split(',')[0]) ? card : disc;
+      return <li>
+        <span class="foto">{cover ? <img src={assetLink(base, cover)} alt="" width="384" height="216" loading="lazy" decoding="async" />
+          : <img class="midia" src={assetLink(base, art.src)} alt="" width={art.width} height={art.height} loading="lazy" decoding="async" />}<b>{place + 1}</b></span>
+        <span class="texto">{slug ? <a href={pageLink(base, `jogos/${slug}/`)}>{game}</a> : <strong>{game}</strong>}<small><time datetime={String(year)}>{year}</time> · {where}</small></span>
+      </li>;
+    })}</ol>
+  </section>)}
+</div>
+<style>
+  .cronologia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .ramo { grid-column: 1 / -1; margin: 0; padding: 20px 22px 22px; border: 1px solid var(--card-line); border-top: 4px solid var(--cor); border-radius: 10px; background: var(--panel); box-shadow: 0 4px 0 #090510; }
+  .meio { grid-column: auto; }
+  h3 { margin: 0 0 4px; color: var(--cor); font: 400 28px/1 var(--arcade); }
+  p { max-width: 80ch; margin: 0 0 16px; color: #d5c9e9; font-size: 15px; line-height: 1.5; }
+  ol { display: grid; grid-template-columns: repeat(var(--colunas), minmax(0, 1fr)); gap: 12px 16px; margin: 0; padding: 0; list-style: none; }
+  li { position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 63px; }
+  .foto { position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 16/9; border-radius: 7px; background: #291943; }
+  .foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .foto .midia { width: auto; height: 46px; object-fit: contain; }
+  .foto b { position: absolute; left: 0; bottom: 0; min-width: 24px; padding: 0 7px 2px; background: var(--cor); color: #20112e; font: 400 19px/20px var(--arcade); text-align: center; }
+  .texto { min-width: 0; line-height: 1.3; }
+  a, strong { display: block; color: white; font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+  /* A linha inteira leva à ficha. */
+  a::after { content: ''; position: absolute; inset: 0; }
+  li:has(a):hover a { color: var(--cor); text-decoration: underline; text-underline-offset: 3px; }
+  small { display: block; margin-top: 3px; color: #bcaed2; font-size: 13px; }
+  time { color: var(--cor); font-weight: 700; }
+  @media (max-width: 1100px) { ol { grid-template-columns: repeat(min(var(--colunas), 2), minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .cronologia { grid-template-columns: minmax(0, 1fr); gap: 14px; } .ramo { padding: 16px 14px 18px; } ol { grid-template-columns: minmax(0, 1fr); } li { grid-template-columns: 104px minmax(0, 1fr); } }
+</style>

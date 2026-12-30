@@ -1,3 +1,3440 @@
 {
-  "ofertas": {}
+  "ofertas": {
+    "sonic-racing-crossworlds-switch": [
+      {
+        "titulo": "Sonic Racing CrossWorlds Switch Lacrado",
+        "loja": "ms. Geek",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 29990,
+        "afiliado": "https://s.shopee.com.br/6q3NbGCdRk",
+        "visto_em": "2026-12-30T02:37:10+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:37:10+00:00"
+      },
+      {
+        "titulo": "Sonic Racing CrossWorlds Launch Edition PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 22997,
+        "afiliado": "https://s.shopee.com.br/6q3Nbgbk6a",
+        "visto_em": "2026-12-30T02:37:10+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:37:10+00:00"
+      }
+    ],
+    "a-way-out-xbox": [
+      {
+        "titulo": "A Way Out Xbox One Mídia Física Original",
+        "loja": "LEVEL UP GAMES COMERCIO LTDA",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 6500,
+        "afiliado": "https://s.shopee.com.br/3qPnaqKw7r",
+        "visto_em": "2026-12-30T02:40:09+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:40:09+00:00"
+      },
+      {
+        "titulo": "Jogo A Way Out Playstation 4 PS4 Mídia Física",
+        "loja": "NT7 GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 18991,
+        "afiliado": "https://s.shopee.com.br/2Lazo5QeAg",
+        "visto_em": "2026-12-30T02:40:09+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:40:09+00:00"
+      }
+    ],
+    "absolum-switch": [
+      {
+        "titulo": "Absolum Switch Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 24997,
+        "afiliado": "https://s.shopee.com.br/6VQbLTABBS",
+        "visto_em": "2026-12-30T02:37:54+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:37:54+00:00"
+      },
+      {
+        "titulo": "Absolum PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 24997,
+        "afiliado": "https://s.shopee.com.br/6L7B9AAoWR",
+        "visto_em": "2026-12-30T02:37:54+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:37:54+00:00"
+      }
+    ],
+    "assassin-s-creed-valhalla-xbox": [
+      {
+        "titulo": "Jogo Assassin´s Creed Valhalla Xbox One Midia Física",
+        "loja": "NT7 GAMES",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 18041,
+        "afiliado": "https://s.shopee.com.br/9V4CvAcJRn",
+        "visto_em": "2026-12-30T02:40:38+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:40:38+00:00"
+      }
+    ],
+    "batman-return-to-arkham-xbox": [
+      {
+        "titulo": "Batman Return to Arkham Xbox One Original Mídia Física",
+        "loja": "Gotham Games",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 9999,
+        "afiliado": "https://s.shopee.com.br/1gLIzd36I5",
+        "visto_em": "2026-12-30T02:41:22+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:41:22+00:00"
+      }
+    ],
+    "battlefield-v-edicao-padrao-xbox": [
+      {
+        "titulo": "Battlefield V para Xbox One",
+        "loja": "Magalu",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 22838,
+        "afiliado": "https://s.shopee.com.br/qmEbJpLLm",
+        "visto_em": "2026-12-30T02:41:44+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:41:44+00:00"
+      },
+      {
+        "titulo": "Jogo Battlefield V Playstation 4 PS4 Mídia fisica",
+        "loja": "NT7 GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 15761,
+        "afiliado": "https://s.shopee.com.br/4qINMfa7EQ",
+        "visto_em": "2026-12-30T02:41:44+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:41:44+00:00"
+      }
+    ],
+    "burnout-paradise-remastered-xbox": [
+      {
+        "titulo": "Burnout Paradise Remastered Xbox One (Novo / Lacrado) - Original Jogos de Carro Jogo de Corrida Jogos de Xbox Series X",
+        "loja": "MauMausstore",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One e Series X"
+        ],
+        "preco_centavos": 6990,
+        "afiliado": "https://s.shopee.com.br/80FMXJhlVg",
+        "visto_em": "2026-12-30T02:41:53+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:41:53+00:00"
+      },
+      {
+        "titulo": "Jogo Burnout Paradise Remastered Playstation 4 PS4 Mídia Fisica",
+        "loja": "NT7 GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 18991,
+        "afiliado": "https://s.shopee.com.br/20y9OI4bgS",
+        "visto_em": "2026-12-30T02:41:53+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:41:53+00:00"
+      }
+    ],
+    "chicory-a-colorful-tale-switch": [
+      {
+        "titulo": "Chicory A Colorful Tale Switch Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 34989,
+        "afiliado": "https://s.shopee.com.br/2VuORpggIl",
+        "visto_em": "2026-12-30T02:37:58+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:37:58+00:00"
+      },
+      {
+        "titulo": "Chicory A Colorful Tale PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 34989,
+        "afiliado": "https://s.shopee.com.br/5Av9cjWWt1",
+        "visto_em": "2026-12-30T02:37:58+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:37:58+00:00"
+      }
+    ],
+    "cyberpunk-2077-ultimate-edition-switch-2": [
+      {
+        "titulo": "Cyberpunk 2077 Ultimate Edition Switch 2 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 41997,
+        "afiliado": "https://s.shopee.com.br/9ph0ihsSi4",
+        "visto_em": "2026-12-30T02:34:50+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:34:50+00:00"
+      },
+      {
+        "titulo": "Cyberpunk 2077 Ultimate Edition PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 31997,
+        "afiliado": "https://s.shopee.com.br/5frQDe8UQc",
+        "visto_em": "2026-12-30T02:34:50+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:34:50+00:00"
+      }
+    ],
+    "dark-souls-remastered-xbox": [
+      {
+        "titulo": "Dark Souls Remastered - Xbox One/Series Original Mídia Física NOVO Lacrado",
+        "loja": "Eliú Shop",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One e Series X"
+        ],
+        "preco_centavos": 24900,
+        "afiliado": "https://s.shopee.com.br/BWVCxkO9j",
+        "visto_em": "2026-12-30T02:42:14+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:42:14+00:00"
+      },
+      {
+        "titulo": "Dark Souls Remastered PS4 Midia Fisica",
+        "loja": "GAMER HUT STORE",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 12989,
+        "afiliado": "https://s.shopee.com.br/9ARJvVC7tk",
+        "visto_em": "2026-12-30T02:42:14+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:42:14+00:00"
+      }
+    ],
+    "dragon-ball-xenoverse-2-xbox": [
+      {
+        "titulo": "Dragon Ball Xenoverse 2 - Xbox One Midia Fisica",
+        "loja": "Solutions 2GO",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 17990,
+        "afiliado": "https://s.shopee.com.br/5VY49z9V1P",
+        "visto_em": "2026-12-30T02:43:03+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:43:03+00:00"
+      },
+      {
+        "titulo": "Dragon Ball Xenoverse 2 PS4",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 12989,
+        "afiliado": "https://s.shopee.com.br/5Av9cZw5Nx",
+        "visto_em": "2026-12-30T02:43:03+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:43:03+00:00"
+      },
+      {
+        "titulo": "Dragon Ball Xenoverse 2 PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 14997,
+        "afiliado": "https://s.shopee.com.br/6fjxPLCr7E",
+        "visto_em": "2026-12-30T02:43:03+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:43:03+00:00"
+      }
+    ],
+    "dairoku-agents-of-sakuratani-switch": [
+      {
+        "titulo": "Dairoku Agents of Sakuratani Switch Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 26989,
+        "afiliado": "https://s.shopee.com.br/80FKzr5gOT",
+        "visto_em": "2026-12-30T02:42:09+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:42:09+00:00"
+      }
+    ],
+    "dead-rising-4-xbox": [
+      {
+        "titulo": "Dead Rising 4 Xbox One Original Mídia Física",
+        "loja": "Gotham Games",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 7999,
+        "afiliado": "https://s.shopee.com.br/1D51pzbMS",
+        "visto_em": "2026-12-30T02:42:27+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:42:27+00:00"
+      },
+      {
+        "titulo": "Jogo Dead Rising 4 Ps4 Novo Lacrado Mídia Física",
+        "loja": "Santos Games",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 12400,
+        "afiliado": "https://s.shopee.com.br/70MpMhYxA9",
+        "visto_em": "2026-12-30T02:42:27+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:42:27+00:00"
+      }
+    ],
+    "donkey-kong-bananza-switch-2": [
+      {
+        "titulo": "Jogo Donkey Kong Bananza, Nintendo Switch 2 - NT000049NSW",
+        "loja": "Kabum",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 46871,
+        "afiliado": "https://s.shopee.com.br/6L771ApXur",
+        "visto_em": "2026-12-30T02:42:53+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:42:53+00:00"
+      }
+    ],
+    "elden-ring-tarnished-edition-switch-2": [
+      {
+        "titulo": "Elden Ring Tarnished Edition Switch 2",
+        "loja": "Gamer Hut",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 48997,
+        "afiliado": "https://s.shopee.com.br/8fV1nCVSUn",
+        "visto_em": "2026-12-30T02:43:26+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:43:26+00:00"
+      }
+    ],
+    "final-fantasy-vii-rebirth-switch-2": [
+      {
+        "titulo": "Jogo Final Fantasy VII Rebirth Standard Edition, Nintendo Switch 2 - NSCA10000027FGR",
+        "loja": "Kabum",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 26664,
+        "afiliado": "https://s.shopee.com.br/30qgZVpkfU",
+        "visto_em": "2026-12-30T02:35:18+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:35:18+00:00"
+      },
+      {
+        "titulo": "Final Fantasy VII Rebirth Ps5 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 32380,
+        "afiliado": "https://s.shopee.com.br/6AniLKdhFK",
+        "visto_em": "2026-12-30T02:35:18+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:35:18+00:00"
+      }
+    ],
+    "forza-horizon-5-edicao-padrao-xbox": [
+      {
+        "titulo": "Forza Horizon 5 Xbox Séries X Xbox One Mídia Física Original",
+        "loja": "LEVEL UP GAMES COMERCIO LTDA",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One e Series X"
+        ],
+        "preco_centavos": 35000,
+        "afiliado": "https://s.shopee.com.br/2VuPzRnqTD",
+        "visto_em": "2026-12-30T02:43:46+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:43:46+00:00"
+      }
+    ],
+    "halo-5-guardians-xbox": [
+      {
+        "titulo": "Halo 5 Guardians Xbox One Original Mídia Física",
+        "loja": "Gotham Games",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 7999,
+        "afiliado": "https://s.shopee.com.br/8KsCwCMuZP",
+        "visto_em": "2026-12-30T02:44:03+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:44:03+00:00"
+      }
+    ],
+    "halo-wars-2-standard-edition-xbox": [
+      {
+        "titulo": "Jogo Halo Wars 2 - Xbox One - Midia Fisica",
+        "loja": "Start Games JGR",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 6104,
+        "afiliado": "https://s.shopee.com.br/6fjyx9g3Fs",
+        "visto_em": "2026-12-30T02:44:15+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:44:15+00:00"
+      }
+    ],
+    "hollow-knight-silksong-xbox": [
+      {
+        "titulo": "Hollow Knight Silksong Xbox Series X Midia Fisica",
+        "loja": "GAMER HUT STORE",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox Series X"
+        ],
+        "preco_centavos": 28997,
+        "afiliado": "https://s.shopee.com.br/40jDlIVyDM",
+        "visto_em": "2026-12-30T02:34:45+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:34:45+00:00"
+      }
+    ],
+    "lego-harry-potter-collection-xbox": [
+      {
+        "titulo": "LEGO Harry Potter Collection para Xbox One WB Games",
+        "loja": "Magalu",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 6899,
+        "afiliado": "https://s.shopee.com.br/80FP8hWUPz",
+        "visto_em": "2026-12-30T02:44:50+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:44:50+00:00"
+      }
+    ],
+    "lego-os-incriveis-xbox": [
+      {
+        "titulo": "Lego Os Incríveis Xbox One Mídia Física Original",
+        "loja": "LEVEL UP GAMES COMERCIO LTDA",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 8900,
+        "afiliado": "https://s.shopee.com.br/30qgbPDEGM",
+        "visto_em": "2026-12-30T02:45:06+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:45:06+00:00"
+      },
+      {
+        "titulo": "LEGO Os Incríveis | Mídia Física | Jogos Originais para PS4",
+        "loja": "Angel  Store Tech & Toys",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 11490,
+        "afiliado": "https://s.shopee.com.br/1D51tOeLU",
+        "visto_em": "2026-12-30T02:45:06+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:45:06+00:00"
+      }
+    ],
+    "like-a-dragon-infinite-wealth-xbox": [
+      {
+        "titulo": "Like a Dragon Infinite Wealth Xbox Series X Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox Series X"
+        ],
+        "preco_centavos": 29989,
+        "afiliado": "https://s.shopee.com.br/4fyuaUFPvT",
+        "visto_em": "2026-12-30T02:45:16+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:45:16+00:00"
+      },
+      {
+        "titulo": "Like a Dragon Infinite Wealth PS5 (Novo/Lacrado) - Original Mídia Física Jogos de RPG PlayStation 5",
+        "loja": "MauMausstore",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 25990,
+        "afiliado": "https://s.shopee.com.br/50bkz6E9FV",
+        "visto_em": "2026-12-30T02:45:16+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:45:16+00:00"
+      }
+    ],
+    "metal-gear-solid-v-the-phantom-pain-xbox": [
+      {
+        "titulo": "Metal Gear Solid V The Phantom Pain Xbox One Original Mídia Física",
+        "loja": "Gotham Games",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 7999,
+        "afiliado": "https://s.shopee.com.br/7fcWA0yiAm",
+        "visto_em": "2026-12-30T02:45:49+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:45:49+00:00"
+      }
+    ],
+    "monster-hunter-world-xbox": [
+      {
+        "titulo": "Monster Hunter World Xbox One Mídia Física",
+        "loja": "Wobeto Games",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 7400,
+        "afiliado": "https://s.shopee.com.br/3LTWzFDPJT",
+        "visto_em": "2026-12-30T02:46:27+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:46:27+00:00"
+      },
+      {
+        "titulo": "Monster Hunter World PS4 mídia física original",
+        "loja": "LEVEL UP GAMES COMERCIO LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 7900,
+        "afiliado": "https://s.shopee.com.br/9fNaWspISM",
+        "visto_em": "2026-12-30T02:46:27+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:46:27+00:00"
+      }
+    ],
+    "mario-kart-8-deluxe-switch": [
+      {
+        "titulo": "Mario Kart 8 Deluxe Switch Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 39980,
+        "afiliado": "https://s.shopee.com.br/1BP4zXtMzh",
+        "visto_em": "2026-12-30T02:36:07+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:36:07+00:00"
+      }
+    ],
+    "metroid-prime-4-beyond-switch": [
+      {
+        "titulo": "Jogo Metroid Prime 4: Beyond, para Nintendo Switch - NT000062NSW",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 31474,
+        "afiliado": "https://s.shopee.com.br/80FMXmjfBE",
+        "visto_em": "2026-12-30T02:46:03+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:46:03+00:00"
+      }
+    ],
+    "monopoly-star-wars-heroes-vs-villains-switch": [
+      {
+        "titulo": "Monopoly Star Wars Heroes vs Villains Switch Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 19997,
+        "afiliado": "https://s.shopee.com.br/6L770kiRwY",
+        "visto_em": "2026-12-30T02:39:03+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:39:03+00:00"
+      },
+      {
+        "titulo": "Monopoly Star Wars Heroes vs Villains Switch 2",
+        "loja": "Gamer Hut",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 19997,
+        "afiliado": "https://s.shopee.com.br/7fcUbCdNEg",
+        "visto_em": "2026-12-30T02:39:03+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:39:03+00:00"
+      },
+      {
+        "titulo": "Monopoly Star Wars Heroes vs Villains PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 19997,
+        "afiliado": "https://s.shopee.com.br/6AngoRj5HV",
+        "visto_em": "2026-12-30T02:39:03+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:39:03+00:00"
+      }
+    ],
+    "monopoly-star-wars-heroes-vs-villains-switch-2": [
+      {
+        "titulo": "Monopoly Star Wars Heroes vs Villains Switch 2",
+        "loja": "Gamer Hut",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 19997,
+        "afiliado": "https://s.shopee.com.br/7fcUbCdNEg",
+        "visto_em": "2026-12-30T02:39:03+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:39:03+00:00"
+      },
+      {
+        "titulo": "Monopoly Star Wars Heroes vs Villains Switch Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 19997,
+        "afiliado": "https://s.shopee.com.br/6L770kiRwY",
+        "visto_em": "2026-12-30T02:39:03+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:39:03+00:00"
+      },
+      {
+        "titulo": "Monopoly Star Wars Heroes vs Villains PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 19997,
+        "afiliado": "https://s.shopee.com.br/6AngoRj5HV",
+        "visto_em": "2026-12-30T02:39:03+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:39:03+00:00"
+      }
+    ],
+    "mortal-kombat-xl-xbox": [
+      {
+        "titulo": "Mortal Kombat XL Xbox One Midia Física",
+        "loja": "Apollo Tecnologia ",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 8750,
+        "afiliado": "https://s.shopee.com.br/5AvBAdFAPF",
+        "visto_em": "2026-12-30T02:46:43+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:46:43+00:00"
+      }
+    ],
+    "octopath-traveler-ii-switch": [
+      {
+        "titulo": "Octopath Traveler II Nintendo Switch - Mídia Física - Lacrado",
+        "loja": "cademeujogo",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 34970,
+        "afiliado": "https://s.shopee.com.br/2VuSalZiU0",
+        "visto_em": "2026-12-30T02:47:20+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:47:20+00:00"
+      },
+      {
+        "titulo": "Octopath Traveler II Switch 2",
+        "loja": "Gamer Hut",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 31497,
+        "afiliado": "https://s.shopee.com.br/5frRlbyaOg",
+        "visto_em": "2026-12-30T02:47:20+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:47:20+00:00"
+      },
+      {
+        "titulo": "Octopath Traveler II - Playstation 4",
+        "loja": "Solutions 2GO",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 29990,
+        "afiliado": "https://s.shopee.com.br/2BHcC9az9y",
+        "visto_em": "2026-12-30T02:47:20+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:47:20+00:00"
+      }
+    ],
+    "octopath-traveler-ii-switch-2": [
+      {
+        "titulo": "Octopath Traveler II Switch 2",
+        "loja": "Gamer Hut",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 31497,
+        "afiliado": "https://s.shopee.com.br/5frRlbyaOg",
+        "visto_em": "2026-12-30T02:47:20+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:47:20+00:00"
+      },
+      {
+        "titulo": "Octopath Traveler II Nintendo Switch - Mídia Física - Lacrado",
+        "loja": "cademeujogo",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 34970,
+        "afiliado": "https://s.shopee.com.br/2VuSalZiU0",
+        "visto_em": "2026-12-30T02:47:20+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:47:20+00:00"
+      },
+      {
+        "titulo": "Octopath Traveler II - Playstation 4",
+        "loja": "Solutions 2GO",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 29990,
+        "afiliado": "https://s.shopee.com.br/2BHcC9az9y",
+        "visto_em": "2026-12-30T02:47:20+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:47:20+00:00"
+      }
+    ],
+    "pokemon-pokopia-switch-2": [
+      {
+        "titulo": "Pokémon Pokopia Nintendo Switch 2 Mídia Física Lacrado",
+        "loja": "cademeujogo",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 44970,
+        "afiliado": "https://s.shopee.com.br/9ARJuuibPt",
+        "visto_em": "2026-12-30T02:36:02+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:36:02+00:00"
+      }
+    ],
+    "resident-evil-requiem-switch-2": [
+      {
+        "titulo": "Resident Evil Requiem - Nintendo Switch 2 Físico Lacrado Novo",
+        "loja": "Elite Fusion store",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 38000,
+        "afiliado": "https://s.shopee.com.br/gSoOY2ApQ",
+        "visto_em": "2026-12-30T02:34:58+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:34:58+00:00"
+      },
+      {
+        "titulo": "RESIDENT EVIL REQUIEM Ps5 Mídia Física (Lacrado)",
+        "loja": "Redfield Games & Importados",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 45990,
+        "afiliado": "https://s.shopee.com.br/7AgI8UdQe2",
+        "visto_em": "2026-12-30T02:34:58+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:34:58+00:00"
+      }
+    ],
+    "super-mario-odyssey-switch": [
+      {
+        "titulo": "Super Mario Odyssey Switch Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 39980,
+        "afiliado": "https://s.shopee.com.br/8fV5vJ5dSH",
+        "visto_em": "2026-12-30T02:35:48+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:35:48+00:00"
+      }
+    ],
+    "the-legend-of-zelda-tears-of-the-kingdom-switch": [
+      {
+        "titulo": "The Legend of Zelda Tears of the Kingdom Switch Midia Fisica",
+        "loja": "Nintendo",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 37997,
+        "afiliado": "https://s.shopee.com.br/6AngpZGoA8",
+        "visto_em": "2026-12-30T02:35:59+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:35:59+00:00"
+      },
+      {
+        "titulo": "The Legend of Zelda: Tears of the Kingdom Nintendo Switch 2 Mídia Física Lacrado",
+        "loja": "cademeujogo",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 49970,
+        "afiliado": "https://s.shopee.com.br/3BA5D4AUri",
+        "visto_em": "2026-12-30T02:35:59+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:35:59+00:00"
+      }
+    ],
+    "the-legend-of-zelda-tears-of-the-kingdom-nintendo-switch-2-edition-switch-2": [
+      {
+        "titulo": "The Legend of Zelda: Tears of the Kingdom Nintendo Switch 2 Mídia Física Lacrado",
+        "loja": "cademeujogo",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 49970,
+        "afiliado": "https://s.shopee.com.br/3BA5D4AUri",
+        "visto_em": "2026-12-30T02:35:59+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:35:59+00:00"
+      },
+      {
+        "titulo": "The Legend of Zelda Tears of the Kingdom Switch Midia Fisica",
+        "loja": "Nintendo",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 37997,
+        "afiliado": "https://s.shopee.com.br/6AngpZGoA8",
+        "visto_em": "2026-12-30T02:35:59+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:35:59+00:00"
+      }
+    ],
+    "yakuza-0-directors-cut-switch-2": [
+      {
+        "titulo": "Jogo Yakuza 0 Director's Cut, Nintendo Switch 2 - SG000088NSW",
+        "loja": "Kabum",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 32023,
+        "afiliado": "https://s.shopee.com.br/W9LbGzWdQ",
+        "visto_em": "2026-12-30T02:38:49+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:38:49+00:00"
+      }
+    ],
+    "yakuza-kiwami-3-and-dark-ties-switch-2": [
+      {
+        "titulo": "Yakuza Kiwami 3 & Dark Ties Switch 2",
+        "loja": "Gamer Hut",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 34989,
+        "afiliado": "https://s.shopee.com.br/5frQDeUcs2",
+        "visto_em": "2026-12-30T02:38:53+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:38:53+00:00"
+      },
+      {
+        "titulo": "Yakuza Kiwami 3 & Dark Ties Xbox Series X Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox Series X"
+        ],
+        "preco_centavos": 34989,
+        "afiliado": "https://s.shopee.com.br/1gLHSIjqze",
+        "visto_em": "2026-12-30T02:38:53+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:38:53+00:00"
+      },
+      {
+        "titulo": "Yakuza Kiwami 3 & Dark Ties PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 34989,
+        "afiliado": "https://s.shopee.com.br/5LEZp2VtXw",
+        "visto_em": "2026-12-30T02:38:53+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:38:53+00:00"
+      }
+    ],
+    "yakuza-kiwami-3-dark-ties-xbox": [
+      {
+        "titulo": "Yakuza Kiwami 3 & Dark Ties Xbox Series X Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox Series X"
+        ],
+        "preco_centavos": 34989,
+        "afiliado": "https://s.shopee.com.br/1gLHSIjqze",
+        "visto_em": "2026-12-30T02:38:53+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:38:53+00:00"
+      },
+      {
+        "titulo": "Yakuza Kiwami 3 & Dark Ties Switch 2",
+        "loja": "Gamer Hut",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 34989,
+        "afiliado": "https://s.shopee.com.br/5frQDeUcs2",
+        "visto_em": "2026-12-30T02:38:53+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:38:53+00:00"
+      },
+      {
+        "titulo": "Yakuza Kiwami 3 & Dark Ties PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 34989,
+        "afiliado": "https://s.shopee.com.br/5LEZp2VtXw",
+        "visto_em": "2026-12-30T02:38:53+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:38:53+00:00"
+      }
+    ],
+    "dark-souls-remastered-switch": [
+      {
+        "titulo": "Dark Souls Remastered - Xbox One/Series Original Mídia Física NOVO Lacrado",
+        "loja": "Eliú Shop",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One e Series X"
+        ],
+        "preco_centavos": 24900,
+        "afiliado": "https://s.shopee.com.br/BWVCxkO9j",
+        "visto_em": "2026-12-30T02:42:14+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:42:14+00:00"
+      },
+      {
+        "titulo": "Dark Souls Remastered PS4 Midia Fisica",
+        "loja": "GAMER HUT STORE",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 12989,
+        "afiliado": "https://s.shopee.com.br/9ARJvVC7tk",
+        "visto_em": "2026-12-30T02:42:14+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:42:14+00:00"
+      }
+    ],
+    "dark-souls-remastered-steam": [
+      {
+        "titulo": "Dark Souls Remastered - Xbox One/Series Original Mídia Física NOVO Lacrado",
+        "loja": "Eliú Shop",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One e Series X"
+        ],
+        "preco_centavos": 24900,
+        "afiliado": "https://s.shopee.com.br/BWVCxkO9j",
+        "visto_em": "2026-12-30T02:42:14+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:42:14+00:00"
+      },
+      {
+        "titulo": "Dark Souls Remastered PS4 Midia Fisica",
+        "loja": "GAMER HUT STORE",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 12989,
+        "afiliado": "https://s.shopee.com.br/9ARJvVC7tk",
+        "visto_em": "2026-12-30T02:42:14+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:42:14+00:00"
+      }
+    ],
+    "metal-gear-solid-v-the-phantom-pain-steam": [
+      {
+        "titulo": "Metal Gear Solid V The Phantom Pain Xbox One Original Mídia Física",
+        "loja": "Gotham Games",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 7999,
+        "afiliado": "https://s.shopee.com.br/7fcWA0yiAm",
+        "visto_em": "2026-12-30T02:45:49+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:45:49+00:00"
+      }
+    ],
+    "ea-sports-fc-26-switch": [
+      {
+        "titulo": "Jogo EA Sports FC 26, PS5 - EA000011PS5",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 35247,
+        "afiliado": "https://s.shopee.com.br/6VQYnOVafn",
+        "visto_em": "2026-12-30T02:43:17+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:43:17+00:00"
+      }
+    ],
+    "ea-sports-fc-26-switch-2": [
+      {
+        "titulo": "Jogo EA Sports FC 26, PS5 - EA000011PS5",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 35247,
+        "afiliado": "https://s.shopee.com.br/6VQYnOVafn",
+        "visto_em": "2026-12-30T02:43:17+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:43:17+00:00"
+      }
+    ],
+    "edicao-standard-do-ea-sports-fc-26-xbox": [
+      {
+        "titulo": "Jogo EA Sports FC 26, PS5 - EA000011PS5",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 35247,
+        "afiliado": "https://s.shopee.com.br/6VQYnOVafn",
+        "visto_em": "2026-12-30T02:43:17+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:43:17+00:00"
+      }
+    ],
+    "ea-sports-fc-26-steam": [
+      {
+        "titulo": "Jogo EA Sports FC 26, PS5 - EA000011PS5",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 35247,
+        "afiliado": "https://s.shopee.com.br/6VQYnOVafn",
+        "visto_em": "2026-12-30T02:43:17+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:43:17+00:00"
+      }
+    ],
+    "cyberpunk-2077-xbox": [
+      {
+        "titulo": "Cyberpunk 2077 PS4 midia fisica",
+        "loja": "LEVEL UP GAMES COMERCIO LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 14000,
+        "afiliado": "https://s.shopee.com.br/4qIKlWBUra",
+        "visto_em": "2026-12-30T02:42:02+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:42:02+00:00"
+      }
+    ],
+    "cyberpunk-2077-steam": [
+      {
+        "titulo": "Cyberpunk 2077 PS4 midia fisica",
+        "loja": "LEVEL UP GAMES COMERCIO LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 14000,
+        "afiliado": "https://s.shopee.com.br/4qIKlWBUra",
+        "visto_em": "2026-12-30T02:42:02+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:42:02+00:00"
+      }
+    ],
+    "resident-evil-requiem-xbox": [
+      {
+        "titulo": "Resident Evil Requiem - Nintendo Switch 2 Físico Lacrado Novo",
+        "loja": "Elite Fusion store",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 38000,
+        "afiliado": "https://s.shopee.com.br/gSoOY2ApQ",
+        "visto_em": "2026-12-30T02:34:58+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:34:58+00:00"
+      },
+      {
+        "titulo": "RESIDENT EVIL REQUIEM Ps5 Mídia Física (Lacrado)",
+        "loja": "Redfield Games & Importados",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 45990,
+        "afiliado": "https://s.shopee.com.br/7AgI8UdQe2",
+        "visto_em": "2026-12-30T02:34:58+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:34:58+00:00"
+      }
+    ],
+    "resident-evil-requiem-steam": [
+      {
+        "titulo": "Resident Evil Requiem - Nintendo Switch 2 Físico Lacrado Novo",
+        "loja": "Elite Fusion store",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 38000,
+        "afiliado": "https://s.shopee.com.br/gSoOY2ApQ",
+        "visto_em": "2026-12-30T02:34:58+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:34:58+00:00"
+      },
+      {
+        "titulo": "RESIDENT EVIL REQUIEM Ps5 Mídia Física (Lacrado)",
+        "loja": "Redfield Games & Importados",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 45990,
+        "afiliado": "https://s.shopee.com.br/7AgI8UdQe2",
+        "visto_em": "2026-12-30T02:34:58+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:34:58+00:00"
+      }
+    ],
+    "assassin-s-creed-valhalla-steam": [
+      {
+        "titulo": "Jogo Assassin´s Creed Valhalla Xbox One Midia Física",
+        "loja": "NT7 GAMES",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 18041,
+        "afiliado": "https://s.shopee.com.br/9V4CvAcJRn",
+        "visto_em": "2026-12-30T02:40:38+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:40:38+00:00"
+      }
+    ],
+    "ark-survival-ascended-xbox": [
+      {
+        "titulo": "Ark Survival Ascended Ps5 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 32380,
+        "afiliado": "https://s.shopee.com.br/3BA6mJ3k1m",
+        "visto_em": "2026-12-30T02:40:27+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:40:27+00:00"
+      }
+    ],
+    "ark-survival-ascended-steam": [
+      {
+        "titulo": "Ark Survival Ascended Ps5 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 32380,
+        "afiliado": "https://s.shopee.com.br/3BA6mJ3k1m",
+        "visto_em": "2026-12-30T02:40:27+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:40:27+00:00"
+      }
+    ],
+    "hollow-knight-silksong-nintendo-switch-2-edition-switch-2": [
+      {
+        "titulo": "Hollow Knight Silksong Xbox Series X Midia Fisica",
+        "loja": "GAMER HUT STORE",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox Series X"
+        ],
+        "preco_centavos": 28997,
+        "afiliado": "https://s.shopee.com.br/40jDlIVyDM",
+        "visto_em": "2026-12-30T02:34:45+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:34:45+00:00"
+      }
+    ],
+    "hollow-knight-silksong-switch": [
+      {
+        "titulo": "Hollow Knight Silksong Xbox Series X Midia Fisica",
+        "loja": "GAMER HUT STORE",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox Series X"
+        ],
+        "preco_centavos": 28997,
+        "afiliado": "https://s.shopee.com.br/40jDlIVyDM",
+        "visto_em": "2026-12-30T02:34:45+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:34:45+00:00"
+      }
+    ],
+    "hollow-knight-silksong-steam": [
+      {
+        "titulo": "Hollow Knight Silksong Xbox Series X Midia Fisica",
+        "loja": "GAMER HUT STORE",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox Series X"
+        ],
+        "preco_centavos": 28997,
+        "afiliado": "https://s.shopee.com.br/40jDlIVyDM",
+        "visto_em": "2026-12-30T02:34:45+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:34:45+00:00"
+      }
+    ],
+    "nba-2k27-switch-2": [
+      {
+        "titulo": "NBA 2K27 - Playstation 5 Midia Fisica",
+        "loja": "Solutions 2GO",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 24990,
+        "afiliado": "https://s.shopee.com.br/A00POdfL69",
+        "visto_em": "2026-12-30T02:47:00+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:47:00+00:00"
+      }
+    ],
+    "nba-2k27-edicao-standard-xbox": [
+      {
+        "titulo": "NBA 2K27 - Playstation 5 Midia Fisica",
+        "loja": "Solutions 2GO",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 24990,
+        "afiliado": "https://s.shopee.com.br/A00POdfL69",
+        "visto_em": "2026-12-30T02:47:00+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:47:00+00:00"
+      }
+    ],
+    "nba-2k27-steam": [
+      {
+        "titulo": "NBA 2K27 - Playstation 5 Midia Fisica",
+        "loja": "Solutions 2GO",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 24990,
+        "afiliado": "https://s.shopee.com.br/A00POdfL69",
+        "visto_em": "2026-12-30T02:47:00+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:47:00+00:00"
+      }
+    ],
+    "ghost-of-tsushima-versao-do-diretor-steam": [
+      {
+        "titulo": "Ghost of Tsushima Versão do Diretor PS4 Mídia Física Novo Lacrado Original",
+        "loja": "Select Games Imports",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 18490,
+        "afiliado": "https://s.shopee.com.br/gSlo5HIwj",
+        "visto_em": "2026-12-30T02:43:49+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:43:49+00:00"
+      },
+      {
+        "titulo": "Ghost Of Tsushima Versão do Diretor PS5 Mídia Física Lacrado BR",
+        "loja": "CJ ELETRÔNICOS E GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 25999,
+        "afiliado": "https://s.shopee.com.br/9V4Cu5H7LM",
+        "visto_em": "2026-12-30T02:43:49+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:43:49+00:00"
+      }
+    ],
+    "god-of-war-ragnarok-steam": [
+      {
+        "titulo": "God Of War Ragnarok Edicao Standard - Playstation 4",
+        "loja": "Solutions 2GO",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 29990,
+        "afiliado": "https://s.shopee.com.br/70Mrwnbm6m",
+        "visto_em": "2026-12-30T02:43:54+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:43:54+00:00"
+      },
+      {
+        "titulo": "God Of War Ragnarok Edicao Standard - Playstation 5",
+        "loja": "Solutions 2GO",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 34990,
+        "afiliado": "https://s.shopee.com.br/7pvywKYbPt",
+        "visto_em": "2026-12-30T02:43:54+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:43:54+00:00"
+      }
+    ],
+    "007-first-light-standard-edition-xbox": [
+      {
+        "titulo": "Jogo 007 FIRST LIGHT, PS5 - IO000005PS5",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 29900,
+        "afiliado": "https://s.shopee.com.br/AUwhYkGMYR",
+        "visto_em": "2026-12-30T02:40:01+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:40:01+00:00"
+      }
+    ],
+    "007-first-light-steam": [
+      {
+        "titulo": "Jogo 007 FIRST LIGHT, PS5 - IO000005PS5",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 29900,
+        "afiliado": "https://s.shopee.com.br/AUwhYkGMYR",
+        "visto_em": "2026-12-30T02:40:01+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:40:01+00:00"
+      }
+    ],
+    "monster-hunter-wilds-switch-2": [
+      {
+        "titulo": "Monster Hunter Wilds PS5 BR Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 32989,
+        "afiliado": "https://s.shopee.com.br/4qIKlyvFGR",
+        "visto_em": "2026-12-30T02:46:18+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:46:18+00:00"
+      }
+    ],
+    "monster-hunter-wilds-xbox": [
+      {
+        "titulo": "Monster Hunter Wilds PS5 BR Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 32989,
+        "afiliado": "https://s.shopee.com.br/4qIKlyvFGR",
+        "visto_em": "2026-12-30T02:46:18+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:46:18+00:00"
+      }
+    ],
+    "monster-hunter-wilds-steam": [
+      {
+        "titulo": "Monster Hunter Wilds PS5 BR Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 32989,
+        "afiliado": "https://s.shopee.com.br/4qIKlyvFGR",
+        "visto_em": "2026-12-30T02:46:18+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:46:18+00:00"
+      }
+    ],
+    "hogwarts-legacy-switch": [
+      {
+        "titulo": "Hogwarts Legacy Ps4 Mídia Física Nacional Novo Lacrado Original",
+        "loja": "Select Games Imports",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 17490,
+        "afiliado": "https://s.shopee.com.br/20y9OafoYC",
+        "visto_em": "2026-12-30T02:44:24+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:44:24+00:00"
+      },
+      {
+        "titulo": "Hogwarts Legacy - Playstation 5",
+        "loja": "Solutions 2GO",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 17990,
+        "afiliado": "https://s.shopee.com.br/W9LbplWat",
+        "visto_em": "2026-12-30T02:44:24+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:44:24+00:00"
+      }
+    ],
+    "hogwarts-legacy-switch-2": [
+      {
+        "titulo": "Hogwarts Legacy Ps4 Mídia Física Nacional Novo Lacrado Original",
+        "loja": "Select Games Imports",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 17490,
+        "afiliado": "https://s.shopee.com.br/20y9OafoYC",
+        "visto_em": "2026-12-30T02:44:24+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:44:24+00:00"
+      },
+      {
+        "titulo": "Hogwarts Legacy - Playstation 5",
+        "loja": "Solutions 2GO",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 17990,
+        "afiliado": "https://s.shopee.com.br/W9LbplWat",
+        "visto_em": "2026-12-30T02:44:24+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:44:24+00:00"
+      }
+    ],
+    "hogwarts-legacy-xbox": [
+      {
+        "titulo": "Hogwarts Legacy Ps4 Mídia Física Nacional Novo Lacrado Original",
+        "loja": "Select Games Imports",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 17490,
+        "afiliado": "https://s.shopee.com.br/20y9OafoYC",
+        "visto_em": "2026-12-30T02:44:24+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:44:24+00:00"
+      },
+      {
+        "titulo": "Hogwarts Legacy - Playstation 5",
+        "loja": "Solutions 2GO",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 17990,
+        "afiliado": "https://s.shopee.com.br/W9LbplWat",
+        "visto_em": "2026-12-30T02:44:24+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:44:24+00:00"
+      }
+    ],
+    "hogwarts-legacy-steam": [
+      {
+        "titulo": "Hogwarts Legacy Ps4 Mídia Física Nacional Novo Lacrado Original",
+        "loja": "Select Games Imports",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 17490,
+        "afiliado": "https://s.shopee.com.br/20y9OafoYC",
+        "visto_em": "2026-12-30T02:44:24+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:44:24+00:00"
+      },
+      {
+        "titulo": "Hogwarts Legacy - Playstation 5",
+        "loja": "Solutions 2GO",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 17990,
+        "afiliado": "https://s.shopee.com.br/W9LbplWat",
+        "visto_em": "2026-12-30T02:44:24+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:44:24+00:00"
+      }
+    ],
+    "f1-25-steam": [
+      {
+        "titulo": "F1 25 MÍDIA FÍSICA PS5 Português Brasil",
+        "loja": "ImpaktoGames",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 32990,
+        "afiliado": "https://s.shopee.com.br/6q3P9NgxNI",
+        "visto_em": "2026-12-30T02:43:30+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:43:30+00:00"
+      }
+    ],
+    "final-fantasy-vii-rebirth-xbox": [
+      {
+        "titulo": "Jogo Final Fantasy VII Rebirth Standard Edition, Nintendo Switch 2 - NSCA10000027FGR",
+        "loja": "Kabum",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 26664,
+        "afiliado": "https://s.shopee.com.br/30qgZVpkfU",
+        "visto_em": "2026-12-30T02:35:18+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:35:18+00:00"
+      },
+      {
+        "titulo": "Final Fantasy VII Rebirth Ps5 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 32380,
+        "afiliado": "https://s.shopee.com.br/6AniLKdhFK",
+        "visto_em": "2026-12-30T02:35:18+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:35:18+00:00"
+      }
+    ],
+    "final-fantasy-vii-rebirth-steam": [
+      {
+        "titulo": "Jogo Final Fantasy VII Rebirth Standard Edition, Nintendo Switch 2 - NSCA10000027FGR",
+        "loja": "Kabum",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 26664,
+        "afiliado": "https://s.shopee.com.br/30qgZVpkfU",
+        "visto_em": "2026-12-30T02:35:18+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:35:18+00:00"
+      },
+      {
+        "titulo": "Final Fantasy VII Rebirth Ps5 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 32380,
+        "afiliado": "https://s.shopee.com.br/6AniLKdhFK",
+        "visto_em": "2026-12-30T02:35:18+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:35:18+00:00"
+      }
+    ],
+    "forza-horizon-5-steam": [
+      {
+        "titulo": "Forza Horizon 5 Xbox Séries X Xbox One Mídia Física Original",
+        "loja": "LEVEL UP GAMES COMERCIO LTDA",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One e Series X"
+        ],
+        "preco_centavos": 35000,
+        "afiliado": "https://s.shopee.com.br/2VuPzRnqTD",
+        "visto_em": "2026-12-30T02:43:46+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:43:46+00:00"
+      }
+    ],
+    "days-gone-steam": [
+      {
+        "titulo": "Jogo Days Gone Playstation 4 PS4 Midia física",
+        "loja": "NT7 GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 12284,
+        "afiliado": "https://s.shopee.com.br/8AYmjfkf9r",
+        "visto_em": "2026-12-30T02:42:18+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:42:18+00:00"
+      }
+    ],
+    "metroid-prime-4-beyond-nintendo-switch-2-edition-switch-2": [
+      {
+        "titulo": "Jogo Metroid Prime 4: Beyond, para Nintendo Switch - NT000062NSW",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 31474,
+        "afiliado": "https://s.shopee.com.br/80FMXmjfBE",
+        "visto_em": "2026-12-30T02:46:03+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:46:03+00:00"
+      }
+    ],
+    "helldivers-2-xbox": [
+      {
+        "titulo": "Helldivers 2 para PS5 Arrowhead Game Studios AB",
+        "loja": "Magalu",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 15753,
+        "afiliado": "https://s.shopee.com.br/6AniMF3suu",
+        "visto_em": "2026-12-30T02:44:19+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:44:19+00:00"
+      }
+    ],
+    "helldivers-2-steam": [
+      {
+        "titulo": "Helldivers 2 para PS5 Arrowhead Game Studios AB",
+        "loja": "Magalu",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 15753,
+        "afiliado": "https://s.shopee.com.br/6AniMF3suu",
+        "visto_em": "2026-12-30T02:44:19+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:44:19+00:00"
+      }
+    ],
+    "marvel-s-spider-man-2-steam": [
+      {
+        "titulo": "Jogo Marvel's Spider-Man 2, PS5",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 37191,
+        "afiliado": "https://s.shopee.com.br/907th77bZX",
+        "visto_em": "2026-12-30T02:45:40+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:45:40+00:00"
+      }
+    ],
+    "dying-light-steam": [
+      {
+        "titulo": "Dying Light PS4 midia fisica original",
+        "loja": "LEVEL UP GAMES COMERCIO LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 7800,
+        "afiliado": "https://s.shopee.com.br/7AgFXxTdgu",
+        "visto_em": "2026-12-30T02:43:12+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:43:12+00:00"
+      }
+    ],
+    "armored-core-vi-fires-of-rubicon-xbox": [
+      {
+        "titulo": "Armored Core VI Fires Of Rubicon Ps5 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 32380,
+        "afiliado": "https://s.shopee.com.br/9fNaWG13z2",
+        "visto_em": "2026-12-30T02:40:34+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:40:34+00:00"
+      }
+    ],
+    "armored-core-vi-fires-of-rubicon-steam": [
+      {
+        "titulo": "Armored Core VI Fires Of Rubicon Ps5 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 32380,
+        "afiliado": "https://s.shopee.com.br/9fNaWG13z2",
+        "visto_em": "2026-12-30T02:40:34+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:40:34+00:00"
+      }
+    ],
+    "detroit-become-human-steam": [
+      {
+        "titulo": "Detroit Become Human PS4 Original Mídia Física",
+        "loja": "Gotham Games",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 9999,
+        "afiliado": "https://s.shopee.com.br/60UI9lHLkf",
+        "visto_em": "2026-12-30T02:42:48+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:42:48+00:00"
+      }
+    ],
+    "marvel-s-spider-man-miles-morales-steam": [
+      {
+        "titulo": "Jogo Marvel's Spider-Man: Miles Morales PS4",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 11400,
+        "afiliado": "https://s.shopee.com.br/5LEbMr3QER",
+        "visto_em": "2026-12-30T02:45:45+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:45:45+00:00"
+      },
+      {
+        "titulo": "Jogo Marvel´s Spider-man: Miles Morales Standard Edition Ps5 Mídia Física",
+        "loja": "Kapivara Games",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 14900,
+        "afiliado": "https://s.shopee.com.br/1gLJ07HNg5",
+        "visto_em": "2026-12-30T02:45:45+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:45:45+00:00"
+      }
+    ],
+    "assassin-s-creed-odyssey-xbox": [
+      {
+        "titulo": "Assassin's Creed ODYSSEY | Mídia Física | Jogos Originais para PS4",
+        "loja": "Angel  Store Tech & Toys",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 13990,
+        "afiliado": "https://s.shopee.com.br/80FP8QUQ5z",
+        "visto_em": "2026-12-30T02:40:49+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:40:49+00:00"
+      }
+    ],
+    "assassin-s-creed-odyssey-steam": [
+      {
+        "titulo": "Assassin's Creed ODYSSEY | Mídia Física | Jogos Originais para PS4",
+        "loja": "Angel  Store Tech & Toys",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 13990,
+        "afiliado": "https://s.shopee.com.br/80FP8QUQ5z",
+        "visto_em": "2026-12-30T02:40:49+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:40:49+00:00"
+      }
+    ],
+    "naruto-shippuden-ultimate-ninja-storm-trilogy-switch": [
+      {
+        "titulo": "Naruto Shippuden Ultimate Ninja Storm Trilogy Ps4 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 31080,
+        "afiliado": "https://s.shopee.com.br/3g6PysVfcU",
+        "visto_em": "2026-12-30T02:46:52+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:46:52+00:00"
+      }
+    ],
+    "naruto-shippuden-ultimate-ninja-storm-trilogy-xbox": [
+      {
+        "titulo": "Naruto Shippuden Ultimate Ninja Storm Trilogy Ps4 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 31080,
+        "afiliado": "https://s.shopee.com.br/3g6PysVfcU",
+        "visto_em": "2026-12-30T02:46:52+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:46:52+00:00"
+      }
+    ],
+    "monster-hunter-world-steam": [
+      {
+        "titulo": "Monster Hunter World Xbox One Mídia Física",
+        "loja": "Wobeto Games",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 7400,
+        "afiliado": "https://s.shopee.com.br/3LTWzFDPJT",
+        "visto_em": "2026-12-30T02:46:27+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:46:27+00:00"
+      },
+      {
+        "titulo": "Monster Hunter World PS4 mídia física original",
+        "loja": "LEVEL UP GAMES COMERCIO LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 7900,
+        "afiliado": "https://s.shopee.com.br/9fNaWspISM",
+        "visto_em": "2026-12-30T02:46:27+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:46:27+00:00"
+      }
+    ],
+    "ace-combat-8-wings-of-theve-xbox": [
+      {
+        "titulo": "Ace Combat 8 Wings Of Theve PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 39997,
+        "afiliado": "https://s.shopee.com.br/3LTVROplJE",
+        "visto_em": "2026-12-30T02:40:20+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:40:20+00:00"
+      }
+    ],
+    "ace-combat-8-wings-of-theve-steam": [
+      {
+        "titulo": "Ace Combat 8 Wings Of Theve PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 39997,
+        "afiliado": "https://s.shopee.com.br/3LTVROplJE",
+        "visto_em": "2026-12-30T02:40:20+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:40:20+00:00"
+      }
+    ],
+    "dragon-ball-xenoverse-2-steam": [
+      {
+        "titulo": "Dragon Ball Xenoverse 2 - Xbox One Midia Fisica",
+        "loja": "Solutions 2GO",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 17990,
+        "afiliado": "https://s.shopee.com.br/5VY49z9V1P",
+        "visto_em": "2026-12-30T02:43:03+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:43:03+00:00"
+      },
+      {
+        "titulo": "Dragon Ball Xenoverse 2 PS4",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 12989,
+        "afiliado": "https://s.shopee.com.br/5Av9cZw5Nx",
+        "visto_em": "2026-12-30T02:43:03+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:43:03+00:00"
+      },
+      {
+        "titulo": "Dragon Ball Xenoverse 2 PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 14997,
+        "afiliado": "https://s.shopee.com.br/6fjxPLCr7E",
+        "visto_em": "2026-12-30T02:43:03+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:43:03+00:00"
+      }
+    ],
+    "death-stranding-2-on-the-beach-steam": [
+      {
+        "titulo": "Jogo Death Stranding 2: On The Beach, PS5 - 1000047637",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 21297,
+        "afiliado": "https://s.shopee.com.br/7fcYiiJDSZ",
+        "visto_em": "2026-12-30T02:42:33+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:42:33+00:00"
+      }
+    ],
+    "elden-ring-nightreign-xbox": [
+      {
+        "titulo": "Elden Ring Nightreign Ps5 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 29880,
+        "afiliado": "https://s.shopee.com.br/8poTY5igfd",
+        "visto_em": "2026-12-30T02:43:22+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:43:22+00:00"
+      }
+    ],
+    "elden-ring-nightreign-steam": [
+      {
+        "titulo": "Elden Ring Nightreign Ps5 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 29880,
+        "afiliado": "https://s.shopee.com.br/8poTY5igfd",
+        "visto_em": "2026-12-30T02:43:22+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:43:22+00:00"
+      }
+    ],
+    "naruto-x-boruto-ultimate-ninja-storm-connections-switch": [
+      {
+        "titulo": "Naruto X Boruto Ultimate Ninja Storm Connections PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 14997,
+        "afiliado": "https://s.shopee.com.br/7VJ4Os9gQL",
+        "visto_em": "2026-12-30T02:46:56+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:46:56+00:00"
+      }
+    ],
+    "naruto-x-boruto-ultimate-ninja-storm-connections-xbox": [
+      {
+        "titulo": "Naruto X Boruto Ultimate Ninja Storm Connections PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 14997,
+        "afiliado": "https://s.shopee.com.br/7VJ4Os9gQL",
+        "visto_em": "2026-12-30T02:46:56+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:46:56+00:00"
+      }
+    ],
+    "naruto-x-boruto-ultimate-ninja-storm-connections-steam": [
+      {
+        "titulo": "Naruto X Boruto Ultimate Ninja Storm Connections PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 14997,
+        "afiliado": "https://s.shopee.com.br/7VJ4Os9gQL",
+        "visto_em": "2026-12-30T02:46:56+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:46:56+00:00"
+      }
+    ],
+    "dead-space-xbox": [
+      {
+        "titulo": "Dead Space PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 20997,
+        "afiliado": "https://s.shopee.com.br/5VY01EKou4",
+        "visto_em": "2026-12-30T02:42:31+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:42:31+00:00"
+      }
+    ],
+    "dead-space-steam": [
+      {
+        "titulo": "Dead Space PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 20997,
+        "afiliado": "https://s.shopee.com.br/5VY01EKou4",
+        "visto_em": "2026-12-30T02:42:31+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:42:31+00:00"
+      }
+    ],
+    "a-way-out-steam": [
+      {
+        "titulo": "A Way Out Xbox One Mídia Física Original",
+        "loja": "LEVEL UP GAMES COMERCIO LTDA",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 6500,
+        "afiliado": "https://s.shopee.com.br/3qPnaqKw7r",
+        "visto_em": "2026-12-30T02:40:09+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:40:09+00:00"
+      },
+      {
+        "titulo": "Jogo A Way Out Playstation 4 PS4 Mídia Física",
+        "loja": "NT7 GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 18991,
+        "afiliado": "https://s.shopee.com.br/2Lazo5QeAg",
+        "visto_em": "2026-12-30T02:40:09+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:40:09+00:00"
+      }
+    ],
+    "battlefield-1-xbox": [
+      {
+        "titulo": "BATTLEFIELD 1 PS4 ORIGINAL FISICO",
+        "loja": "DL MEGAPHONES & VIDEO GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 8000,
+        "afiliado": "https://s.shopee.com.br/1qeln8hsuc",
+        "visto_em": "2026-12-30T02:41:29+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:41:29+00:00"
+      }
+    ],
+    "battlefield-1-steam": [
+      {
+        "titulo": "BATTLEFIELD 1 PS4 ORIGINAL FISICO",
+        "loja": "DL MEGAPHONES & VIDEO GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 8000,
+        "afiliado": "https://s.shopee.com.br/1qeln8hsuc",
+        "visto_em": "2026-12-30T02:41:29+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:41:29+00:00"
+      }
+    ],
+    "mortal-kombat-11-steam": [
+      {
+        "titulo": "MORTAL KOMBAT 11 PS4 FISICO ORIGINAL",
+        "loja": "DL MEGAPHONES & VIDEO GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 10000,
+        "afiliado": "https://s.shopee.com.br/1BP50GjzXH",
+        "visto_em": "2026-12-30T02:46:39+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:46:39+00:00"
+      }
+    ],
+    "batman-arkham-knight-switch": [
+      {
+        "titulo": "Jogo Batman Arkham Knight Playstation 4 PS4 Mídia física",
+        "loja": "NT7 GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 9491,
+        "afiliado": "https://s.shopee.com.br/80FMXGIvI1",
+        "visto_em": "2026-12-30T02:41:17+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:41:17+00:00"
+      }
+    ],
+    "batman-arkham-knight-xbox": [
+      {
+        "titulo": "Jogo Batman Arkham Knight Playstation 4 PS4 Mídia física",
+        "loja": "NT7 GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 9491,
+        "afiliado": "https://s.shopee.com.br/80FMXGIvI1",
+        "visto_em": "2026-12-30T02:41:17+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:41:17+00:00"
+      }
+    ],
+    "batman-arkham-knight-steam": [
+      {
+        "titulo": "Jogo Batman Arkham Knight Playstation 4 PS4 Mídia física",
+        "loja": "NT7 GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 9491,
+        "afiliado": "https://s.shopee.com.br/80FMXGIvI1",
+        "visto_em": "2026-12-30T02:41:17+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:41:17+00:00"
+      }
+    ],
+    "lego-harry-potter-collection-switch": [
+      {
+        "titulo": "LEGO Harry Potter Collection para Xbox One WB Games",
+        "loja": "Magalu",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 6899,
+        "afiliado": "https://s.shopee.com.br/80FP8hWUPz",
+        "visto_em": "2026-12-30T02:44:50+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:44:50+00:00"
+      }
+    ],
+    "lego-harry-potter-collection-switch-2": [
+      {
+        "titulo": "LEGO Harry Potter Collection para Xbox One WB Games",
+        "loja": "Magalu",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 6899,
+        "afiliado": "https://s.shopee.com.br/80FP8hWUPz",
+        "visto_em": "2026-12-30T02:44:50+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:44:50+00:00"
+      }
+    ],
+    "lego-harry-potter-collection-steam": [
+      {
+        "titulo": "LEGO Harry Potter Collection para Xbox One WB Games",
+        "loja": "Magalu",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 6899,
+        "afiliado": "https://s.shopee.com.br/80FP8hWUPz",
+        "visto_em": "2026-12-30T02:44:50+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:44:50+00:00"
+      }
+    ],
+    "dragon-ball-fighterz-switch": [
+      {
+        "titulo": "Jogo Dragon ball FighterZ Playstation 4 PS4 Mídia fisica",
+        "loja": "NT7 GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 15191,
+        "afiliado": "https://s.shopee.com.br/50bnZ3pXdY",
+        "visto_em": "2026-12-30T02:42:58+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:42:58+00:00"
+      }
+    ],
+    "dragon-ball-fighterz-xbox": [
+      {
+        "titulo": "Jogo Dragon ball FighterZ Playstation 4 PS4 Mídia fisica",
+        "loja": "NT7 GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 15191,
+        "afiliado": "https://s.shopee.com.br/50bnZ3pXdY",
+        "visto_em": "2026-12-30T02:42:58+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:42:58+00:00"
+      }
+    ],
+    "dragon-ball-fighterz-steam": [
+      {
+        "titulo": "Jogo Dragon ball FighterZ Playstation 4 PS4 Mídia fisica",
+        "loja": "NT7 GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 15191,
+        "afiliado": "https://s.shopee.com.br/50bnZ3pXdY",
+        "visto_em": "2026-12-30T02:42:58+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:42:58+00:00"
+      }
+    ],
+    "cyberpunk-2077-ultimate-edition-xbox": [
+      {
+        "titulo": "Cyberpunk 2077 Ultimate Edition Switch 2 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 41997,
+        "afiliado": "https://s.shopee.com.br/9ph0ihsSi4",
+        "visto_em": "2026-12-30T02:34:50+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:34:50+00:00"
+      },
+      {
+        "titulo": "Cyberpunk 2077 Ultimate Edition PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 31997,
+        "afiliado": "https://s.shopee.com.br/5frQDe8UQc",
+        "visto_em": "2026-12-30T02:34:50+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:34:50+00:00"
+      }
+    ],
+    "guilty-gear-strive-xbox": [
+      {
+        "titulo": "Guilty Gear Strive Ps5 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 35680,
+        "afiliado": "https://s.shopee.com.br/2VuSaXEYp6",
+        "visto_em": "2026-12-30T02:43:58+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:43:58+00:00"
+      }
+    ],
+    "guilty-gear-strive-steam": [
+      {
+        "titulo": "Guilty Gear Strive Ps5 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 35680,
+        "afiliado": "https://s.shopee.com.br/2VuSaXEYp6",
+        "visto_em": "2026-12-30T02:43:58+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:43:58+00:00"
+      }
+    ],
+    "burnout-paradise-remastered-switch": [
+      {
+        "titulo": "Burnout Paradise Remastered Xbox One (Novo / Lacrado) - Original Jogos de Carro Jogo de Corrida Jogos de Xbox Series X",
+        "loja": "MauMausstore",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One e Series X"
+        ],
+        "preco_centavos": 6990,
+        "afiliado": "https://s.shopee.com.br/80FMXJhlVg",
+        "visto_em": "2026-12-30T02:41:53+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:41:53+00:00"
+      },
+      {
+        "titulo": "Jogo Burnout Paradise Remastered Playstation 4 PS4 Mídia Fisica",
+        "loja": "NT7 GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 18991,
+        "afiliado": "https://s.shopee.com.br/20y9OI4bgS",
+        "visto_em": "2026-12-30T02:41:53+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:41:53+00:00"
+      }
+    ],
+    "burnout-paradise-remastered-steam": [
+      {
+        "titulo": "Burnout Paradise Remastered Xbox One (Novo / Lacrado) - Original Jogos de Carro Jogo de Corrida Jogos de Xbox Series X",
+        "loja": "MauMausstore",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One e Series X"
+        ],
+        "preco_centavos": 6990,
+        "afiliado": "https://s.shopee.com.br/80FMXJhlVg",
+        "visto_em": "2026-12-30T02:41:53+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:41:53+00:00"
+      },
+      {
+        "titulo": "Jogo Burnout Paradise Remastered Playstation 4 PS4 Mídia Fisica",
+        "loja": "NT7 GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 18991,
+        "afiliado": "https://s.shopee.com.br/20y9OI4bgS",
+        "visto_em": "2026-12-30T02:41:53+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:41:53+00:00"
+      }
+    ],
+    "battlefield-v-steam": [
+      {
+        "titulo": "Battlefield V para Xbox One",
+        "loja": "Magalu",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 22838,
+        "afiliado": "https://s.shopee.com.br/qmEbJpLLm",
+        "visto_em": "2026-12-30T02:41:44+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:41:44+00:00"
+      },
+      {
+        "titulo": "Jogo Battlefield V Playstation 4 PS4 Mídia fisica",
+        "loja": "NT7 GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 15761,
+        "afiliado": "https://s.shopee.com.br/4qINMfa7EQ",
+        "visto_em": "2026-12-30T02:41:44+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:41:44+00:00"
+      }
+    ],
+    "horizon-forbidden-west-edicao-completa-steam": [
+      {
+        "titulo": "Horizon Forbidden West para PS4 Guerrilla Games",
+        "loja": "Magalu",
+        "formato": "Mídia física",
+        "avisos": [
+          "Edição comum, sem a expansão"
+        ],
+        "preco_centavos": 14994,
+        "afiliado": "https://s.shopee.com.br/3qPqB1mH4t",
+        "visto_em": "2026-12-30T02:44:36+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:44:36+00:00"
+      },
+      {
+        "titulo": "Jogo Horizon Forbidden West Complete Edition, PS5 - 1000030398",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 21297,
+        "afiliado": "https://s.shopee.com.br/3g6PyimuPq",
+        "visto_em": "2026-12-30T02:44:36+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:44:36+00:00"
+      }
+    ],
+    "homefront-the-revolution-xbox": [
+      {
+        "titulo": "Homefront The Revolution PS4 Original Mídia Física",
+        "loja": "Gotham Games",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 7999,
+        "afiliado": "https://s.shopee.com.br/80FMXcrgnC",
+        "visto_em": "2026-12-30T02:44:29+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:44:29+00:00"
+      }
+    ],
+    "homefront-the-revolution-steam": [
+      {
+        "titulo": "Homefront The Revolution PS4 Original Mídia Física",
+        "loja": "Gotham Games",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 7999,
+        "afiliado": "https://s.shopee.com.br/80FMXcrgnC",
+        "visto_em": "2026-12-30T02:44:29+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:44:29+00:00"
+      }
+    ],
+    "borderlands-4-steam": [
+      {
+        "titulo": "Jogo Borderlands 4, PS5 - TT000265PS5",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 37990,
+        "afiliado": "https://s.shopee.com.br/70MpOJTgew",
+        "visto_em": "2026-12-30T02:41:48+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:41:48+00:00"
+      }
+    ],
+    "sonic-racing-crossworlds-nintendo-switch-2-edition-switch-2": [
+      {
+        "titulo": "Sonic Racing CrossWorlds Switch Lacrado",
+        "loja": "ms. Geek",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 29990,
+        "afiliado": "https://s.shopee.com.br/6q3NbGCdRk",
+        "visto_em": "2026-12-30T02:37:10+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:37:10+00:00"
+      },
+      {
+        "titulo": "Sonic Racing CrossWorlds Launch Edition PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 22997,
+        "afiliado": "https://s.shopee.com.br/6q3Nbgbk6a",
+        "visto_em": "2026-12-30T02:37:10+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:37:10+00:00"
+      }
+    ],
+    "sonic-racing-crossworlds-xbox": [
+      {
+        "titulo": "Sonic Racing CrossWorlds Switch Lacrado",
+        "loja": "ms. Geek",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 29990,
+        "afiliado": "https://s.shopee.com.br/6q3NbGCdRk",
+        "visto_em": "2026-12-30T02:37:10+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:37:10+00:00"
+      },
+      {
+        "titulo": "Sonic Racing CrossWorlds Launch Edition PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 22997,
+        "afiliado": "https://s.shopee.com.br/6q3Nbgbk6a",
+        "visto_em": "2026-12-30T02:37:10+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:37:10+00:00"
+      }
+    ],
+    "sonic-racing-crossworlds-steam": [
+      {
+        "titulo": "Sonic Racing CrossWorlds Switch Lacrado",
+        "loja": "ms. Geek",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 29990,
+        "afiliado": "https://s.shopee.com.br/6q3NbGCdRk",
+        "visto_em": "2026-12-30T02:37:10+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:37:10+00:00"
+      },
+      {
+        "titulo": "Sonic Racing CrossWorlds Launch Edition PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 22997,
+        "afiliado": "https://s.shopee.com.br/6q3Nbgbk6a",
+        "visto_em": "2026-12-30T02:37:10+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:37:10+00:00"
+      }
+    ],
+    "lies-of-p-xbox": [
+      {
+        "titulo": "Lies of P PS4 Midia Fisica",
+        "loja": "GAMER HUT STORE",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 27989,
+        "afiliado": "https://s.shopee.com.br/1gLJ0xr9w3",
+        "visto_em": "2026-12-30T02:45:11+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:45:11+00:00"
+      },
+      {
+        "titulo": "Lies Of P Ps5 - Fisico - Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 37980,
+        "afiliado": "https://s.shopee.com.br/9fNaXfMhho",
+        "visto_em": "2026-12-30T02:45:11+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:45:11+00:00"
+      }
+    ],
+    "lies-of-p-steam": [
+      {
+        "titulo": "Lies of P PS4 Midia Fisica",
+        "loja": "GAMER HUT STORE",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 27989,
+        "afiliado": "https://s.shopee.com.br/1gLJ0xr9w3",
+        "visto_em": "2026-12-30T02:45:11+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:45:11+00:00"
+      },
+      {
+        "titulo": "Lies Of P Ps5 - Fisico - Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 37980,
+        "afiliado": "https://s.shopee.com.br/9fNaXfMhho",
+        "visto_em": "2026-12-30T02:45:11+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:45:11+00:00"
+      }
+    ],
+    "mortal-kombat-11-ultimate-switch": [
+      {
+        "titulo": "Mortal Kombat 11 Ultimate PS4 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 17997,
+        "afiliado": "https://s.shopee.com.br/6fjxPM3eTd",
+        "visto_em": "2026-12-30T02:46:35+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:46:35+00:00"
+      },
+      {
+        "titulo": "Mortal Kombat 11 Ultimate PS5 Mídia Física Novo Lacrado Original",
+        "loja": "Select Games Imports",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 17490,
+        "afiliado": "https://s.shopee.com.br/9KkmjGxiO5",
+        "visto_em": "2026-12-30T02:46:35+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:46:35+00:00"
+      }
+    ],
+    "mortal-kombat-11-ultimate-xbox": [
+      {
+        "titulo": "Mortal Kombat 11 Ultimate PS4 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 17997,
+        "afiliado": "https://s.shopee.com.br/6fjxPM3eTd",
+        "visto_em": "2026-12-30T02:46:35+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:46:35+00:00"
+      },
+      {
+        "titulo": "Mortal Kombat 11 Ultimate PS5 Mídia Física Novo Lacrado Original",
+        "loja": "Select Games Imports",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 17490,
+        "afiliado": "https://s.shopee.com.br/9KkmjGxiO5",
+        "visto_em": "2026-12-30T02:46:35+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:46:35+00:00"
+      }
+    ],
+    "atomic-heart-xbox": [
+      {
+        "titulo": "Atomic Heart Ps5 Lacrado Mídia Física",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 33580,
+        "afiliado": "https://s.shopee.com.br/4LM6lhqQkM",
+        "visto_em": "2026-12-30T02:41:05+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:41:05+00:00"
+      }
+    ],
+    "atomic-heart-steam": [
+      {
+        "titulo": "Atomic Heart Ps5 Lacrado Mídia Física",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 33580,
+        "afiliado": "https://s.shopee.com.br/4LM6lhqQkM",
+        "visto_em": "2026-12-30T02:41:05+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:41:05+00:00"
+      }
+    ],
+    "metaphor-refantazio-switch-2": [
+      {
+        "titulo": "Metaphor ReFantazio PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 24997,
+        "afiliado": "https://s.shopee.com.br/7VJ4OuvGvM",
+        "visto_em": "2026-12-30T02:45:56+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:45:56+00:00"
+      }
+    ],
+    "metaphor-refantazio-xbox": [
+      {
+        "titulo": "Metaphor ReFantazio PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 24997,
+        "afiliado": "https://s.shopee.com.br/7VJ4OuvGvM",
+        "visto_em": "2026-12-30T02:45:56+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:45:56+00:00"
+      }
+    ],
+    "metaphor-refantazio-steam": [
+      {
+        "titulo": "Metaphor ReFantazio PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 24997,
+        "afiliado": "https://s.shopee.com.br/7VJ4OuvGvM",
+        "visto_em": "2026-12-30T02:45:56+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:45:56+00:00"
+      }
+    ],
+    "halo-campaign-evolved-standard-edition-xbox": [
+      {
+        "titulo": "Halo Campaign Evolved PS5 Mídia Física Lacrado",
+        "loja": "cademeujogo",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 44970,
+        "afiliado": "https://s.shopee.com.br/BWVDCE05u",
+        "visto_em": "2026-12-30T02:44:10+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:44:10+00:00"
+      }
+    ],
+    "halo-campaign-evolved-steam": [
+      {
+        "titulo": "Halo Campaign Evolved PS5 Mídia Física Lacrado",
+        "loja": "cademeujogo",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 44970,
+        "afiliado": "https://s.shopee.com.br/BWVDCE05u",
+        "visto_em": "2026-12-30T02:44:10+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:44:10+00:00"
+      }
+    ],
+    "dead-island-2-xbox": [
+      {
+        "titulo": "Dead Island 2 Ps 4 Lacrado Mídia Física - Envio Rápido",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 26380,
+        "afiliado": "https://s.shopee.com.br/2Lazo7Z7Rp",
+        "visto_em": "2026-12-30T02:42:22+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:42:22+00:00"
+      },
+      {
+        "titulo": "Dead Island 2 Ps 5 Lacrado Mídia Física Envio Rápido",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 26380,
+        "afiliado": "https://s.shopee.com.br/2BHZboZkmo",
+        "visto_em": "2026-12-30T02:42:22+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:42:22+00:00"
+      }
+    ],
+    "dead-island-2-steam": [
+      {
+        "titulo": "Dead Island 2 Ps 4 Lacrado Mídia Física - Envio Rápido",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 26380,
+        "afiliado": "https://s.shopee.com.br/2Lazo7Z7Rp",
+        "visto_em": "2026-12-30T02:42:22+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:42:22+00:00"
+      },
+      {
+        "titulo": "Dead Island 2 Ps 5 Lacrado Mídia Física Envio Rápido",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 26380,
+        "afiliado": "https://s.shopee.com.br/2BHZboZkmo",
+        "visto_em": "2026-12-30T02:42:22+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:42:22+00:00"
+      }
+    ],
+    "battlefield-4-xbox": [
+      {
+        "titulo": "Jogo Battlefield 4 Playstation 4 PS4 Mídia física",
+        "loja": "NT7 GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 9491,
+        "afiliado": "https://s.shopee.com.br/50bnYxrtf9",
+        "visto_em": "2026-12-30T02:41:34+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:41:34+00:00"
+      }
+    ],
+    "battlefield-4-steam": [
+      {
+        "titulo": "Jogo Battlefield 4 Playstation 4 PS4 Mídia física",
+        "loja": "NT7 GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 9491,
+        "afiliado": "https://s.shopee.com.br/50bnYxrtf9",
+        "visto_em": "2026-12-30T02:41:34+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:41:34+00:00"
+      }
+    ],
+    "death-stranding-director-s-cut-xbox": [
+      {
+        "titulo": "Death Stranding Director's Cut Ps5 Mídia Física",
+        "loja": "Redfield Games & Importados",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 14999,
+        "afiliado": "https://s.shopee.com.br/3g6LrEbWvK",
+        "visto_em": "2026-12-30T02:42:36+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:42:36+00:00"
+      }
+    ],
+    "death-stranding-director-s-cut-steam": [
+      {
+        "titulo": "Death Stranding Director's Cut Ps5 Mídia Física",
+        "loja": "Redfield Games & Importados",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 14999,
+        "afiliado": "https://s.shopee.com.br/3g6LrEbWvK",
+        "visto_em": "2026-12-30T02:42:36+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:42:36+00:00"
+      }
+    ],
+    "assetto-corsa-competizione-xbox": [
+      {
+        "titulo": "Assetto Corsa Competizione Ps5 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 26380,
+        "afiliado": "https://s.shopee.com.br/6Ankx4NS6w",
+        "visto_em": "2026-12-30T02:41:00+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:41:00+00:00"
+      }
+    ],
+    "assetto-corsa-competizione-steam": [
+      {
+        "titulo": "Assetto Corsa Competizione Ps5 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 26380,
+        "afiliado": "https://s.shopee.com.br/6Ankx4NS6w",
+        "visto_em": "2026-12-30T02:41:00+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:41:00+00:00"
+      }
+    ],
+    "monster-hunter-world-iceborne-master-edition-xbox": [
+      {
+        "titulo": "Jogo Monster hunter world iceborne master edition Playstation 4 PS4 Mídia fisica",
+        "loja": "NT7 GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 18041,
+        "afiliado": "https://s.shopee.com.br/3BA6mwE2eS",
+        "visto_em": "2026-12-30T02:46:22+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:46:22+00:00"
+      }
+    ],
+    "nine-sols-switch": [
+      {
+        "titulo": "Nine Sols PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 31997,
+        "afiliado": "https://s.shopee.com.br/6AngoZ6aPl",
+        "visto_em": "2026-12-30T02:35:01+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:35:01+00:00"
+      }
+    ],
+    "nine-sols-steam": [
+      {
+        "titulo": "Nine Sols PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 31997,
+        "afiliado": "https://s.shopee.com.br/6AngoZ6aPl",
+        "visto_em": "2026-12-30T02:35:01+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:35:01+00:00"
+      }
+    ],
+    "animal-well-switch": [
+      {
+        "titulo": "Animal Well PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 22989,
+        "afiliado": "https://s.shopee.com.br/4LM2d5lGAt",
+        "visto_em": "2026-12-30T02:35:25+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:35:25+00:00"
+      }
+    ],
+    "animal-well-xbox": [
+      {
+        "titulo": "Animal Well PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 22989,
+        "afiliado": "https://s.shopee.com.br/4LM2d5lGAt",
+        "visto_em": "2026-12-30T02:35:25+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:35:25+00:00"
+      }
+    ],
+    "animal-well-steam": [
+      {
+        "titulo": "Animal Well PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 22989,
+        "afiliado": "https://s.shopee.com.br/4LM2d5lGAt",
+        "visto_em": "2026-12-30T02:35:25+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:35:25+00:00"
+      }
+    ],
+    "kingdom-come-deliverance-royal-edition-switch": [
+      {
+        "titulo": "Kingdom Come Deliverance Royal Edition Ps4 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 47280,
+        "afiliado": "https://s.shopee.com.br/7VJ4NpeCZa",
+        "visto_em": "2026-12-30T02:44:44+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:44:44+00:00"
+      },
+      {
+        "titulo": "Kingdom Come Deliverance Royal Edition PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 24989,
+        "afiliado": "https://s.shopee.com.br/8poRzMqCDE",
+        "visto_em": "2026-12-30T02:44:44+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:44:44+00:00"
+      }
+    ],
+    "kingdom-come-deliverance-royal-edition-xbox": [
+      {
+        "titulo": "Kingdom Come Deliverance Royal Edition Ps4 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 47280,
+        "afiliado": "https://s.shopee.com.br/7VJ4NpeCZa",
+        "visto_em": "2026-12-30T02:44:44+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:44:44+00:00"
+      },
+      {
+        "titulo": "Kingdom Come Deliverance Royal Edition PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 24989,
+        "afiliado": "https://s.shopee.com.br/8poRzMqCDE",
+        "visto_em": "2026-12-30T02:44:44+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:44:44+00:00"
+      }
+    ],
+    "dragon-ball-z-kakarot-xbox": [
+      {
+        "titulo": "Dragon Ball Z Kakarot PS4 Mídia Física Novo Lacrado Original",
+        "loja": "Select Games Imports",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 16990,
+        "afiliado": "https://s.shopee.com.br/5VY49zQkrG",
+        "visto_em": "2026-12-30T02:43:07+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:43:07+00:00"
+      },
+      {
+        "titulo": "Dragon Ball Z Kakarot Ps5 Mídia Física Novo Lacrado Original",
+        "loja": "Select Games Imports",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 17490,
+        "afiliado": "https://s.shopee.com.br/6AnkxDODVK",
+        "visto_em": "2026-12-30T02:43:07+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:43:07+00:00"
+      }
+    ],
+    "dragon-ball-z-kakarot-steam": [
+      {
+        "titulo": "Dragon Ball Z Kakarot PS4 Mídia Física Novo Lacrado Original",
+        "loja": "Select Games Imports",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 16990,
+        "afiliado": "https://s.shopee.com.br/5VY49zQkrG",
+        "visto_em": "2026-12-30T02:43:07+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:43:07+00:00"
+      },
+      {
+        "titulo": "Dragon Ball Z Kakarot Ps5 Mídia Física Novo Lacrado Original",
+        "loja": "Select Games Imports",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 17490,
+        "afiliado": "https://s.shopee.com.br/6AnkxDODVK",
+        "visto_em": "2026-12-30T02:43:07+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:43:07+00:00"
+      }
+    ],
+    "the-witcher-3-wild-hunt-complete-edition-switch": [
+      {
+        "titulo": "The Witcher 3 Wild Hunt Complete Edition PS5 EUR Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [
+          "Importado"
+        ],
+        "preco_centavos": 24997,
+        "afiliado": "https://s.shopee.com.br/4qIKmaShDh",
+        "visto_em": "2026-12-30T02:36:35+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:36:35+00:00"
+      }
+    ],
+    "yakuza-0-director-s-cut-xbox": [
+      {
+        "titulo": "Jogo Yakuza 0 Director's Cut, Nintendo Switch 2 - SG000088NSW",
+        "loja": "Kabum",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 32023,
+        "afiliado": "https://s.shopee.com.br/W9LbGzWdQ",
+        "visto_em": "2026-12-30T02:38:49+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:38:49+00:00"
+      }
+    ],
+    "yakuza-0-director-s-cut-steam": [
+      {
+        "titulo": "Jogo Yakuza 0 Director's Cut, Nintendo Switch 2 - SG000088NSW",
+        "loja": "Kabum",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 32023,
+        "afiliado": "https://s.shopee.com.br/W9LbGzWdQ",
+        "visto_em": "2026-12-30T02:38:49+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:38:49+00:00"
+      }
+    ],
+    "absolum-nintendo-switch-2-edition-switch-2": [
+      {
+        "titulo": "Absolum Switch Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 24997,
+        "afiliado": "https://s.shopee.com.br/6VQbLTABBS",
+        "visto_em": "2026-12-30T02:37:54+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:37:54+00:00"
+      },
+      {
+        "titulo": "Absolum PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 24997,
+        "afiliado": "https://s.shopee.com.br/6L7B9AAoWR",
+        "visto_em": "2026-12-30T02:37:54+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:37:54+00:00"
+      }
+    ],
+    "absolum-xbox": [
+      {
+        "titulo": "Absolum Switch Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 24997,
+        "afiliado": "https://s.shopee.com.br/6VQbLTABBS",
+        "visto_em": "2026-12-30T02:37:54+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:37:54+00:00"
+      },
+      {
+        "titulo": "Absolum PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 24997,
+        "afiliado": "https://s.shopee.com.br/6L7B9AAoWR",
+        "visto_em": "2026-12-30T02:37:54+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:37:54+00:00"
+      }
+    ],
+    "absolum-steam": [
+      {
+        "titulo": "Absolum Switch Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 24997,
+        "afiliado": "https://s.shopee.com.br/6VQbLTABBS",
+        "visto_em": "2026-12-30T02:37:54+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:37:54+00:00"
+      },
+      {
+        "titulo": "Absolum PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 24997,
+        "afiliado": "https://s.shopee.com.br/6L7B9AAoWR",
+        "visto_em": "2026-12-30T02:37:54+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:37:54+00:00"
+      }
+    ],
+    "assassin-s-creed-mirage-xbox": [
+      {
+        "titulo": "Assassin’s Creed Mirage Ps4 Mídia Física Lacrado",
+        "loja": "Redfield Games & Importados",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 23999,
+        "afiliado": "https://s.shopee.com.br/30qf4cBRvI",
+        "visto_em": "2026-12-30T02:40:44+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:40:44+00:00"
+      }
+    ],
+    "assassin-s-creed-mirage-steam": [
+      {
+        "titulo": "Assassin’s Creed Mirage Ps4 Mídia Física Lacrado",
+        "loja": "Redfield Games & Importados",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 23999,
+        "afiliado": "https://s.shopee.com.br/30qf4cBRvI",
+        "visto_em": "2026-12-30T02:40:44+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:40:44+00:00"
+      }
+    ],
+    "battlefield-6-xbox": [
+      {
+        "titulo": "Jogo Battlefield 6 PS5 - EA000014PS5",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 28922,
+        "afiliado": "https://s.shopee.com.br/A00QxpIGZI",
+        "visto_em": "2026-12-30T02:41:39+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:41:39+00:00"
+      }
+    ],
+    "cronos-the-new-dawn-switch-2": [
+      {
+        "titulo": "Cronos The New Dawn PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 22997,
+        "afiliado": "https://s.shopee.com.br/7KzeCbZq5l",
+        "visto_em": "2026-12-30T02:41:57+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:41:57+00:00"
+      }
+    ],
+    "cronos-the-new-dawn-xbox": [
+      {
+        "titulo": "Cronos The New Dawn PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 22997,
+        "afiliado": "https://s.shopee.com.br/7KzeCbZq5l",
+        "visto_em": "2026-12-30T02:41:57+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:41:57+00:00"
+      }
+    ],
+    "cronos-the-new-dawn-steam": [
+      {
+        "titulo": "Cronos The New Dawn PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 22997,
+        "afiliado": "https://s.shopee.com.br/7KzeCbZq5l",
+        "visto_em": "2026-12-30T02:41:57+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:41:57+00:00"
+      }
+    ],
+    "final-fantasy-xvi-xbox": [
+      {
+        "titulo": "Final Fantasy XVI Original PS5 Midia Fisica",
+        "loja": "Console Lab",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 21900,
+        "afiliado": "https://s.shopee.com.br/1qejDEroWN",
+        "visto_em": "2026-12-30T02:43:39+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:43:39+00:00"
+      }
+    ],
+    "final-fantasy-xvi-steam": [
+      {
+        "titulo": "Final Fantasy XVI Original PS5 Midia Fisica",
+        "loja": "Console Lab",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 21900,
+        "afiliado": "https://s.shopee.com.br/1qejDEroWN",
+        "visto_em": "2026-12-30T02:43:39+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:43:39+00:00"
+      }
+    ],
+    "yakuza-kiwami-3-dark-ties-steam": [
+      {
+        "titulo": "Yakuza Kiwami 3 & Dark Ties Switch 2",
+        "loja": "Gamer Hut",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 34989,
+        "afiliado": "https://s.shopee.com.br/5frQDeUcs2",
+        "visto_em": "2026-12-30T02:38:53+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:38:53+00:00"
+      },
+      {
+        "titulo": "Yakuza Kiwami 3 & Dark Ties Xbox Series X Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox Series X"
+        ],
+        "preco_centavos": 34989,
+        "afiliado": "https://s.shopee.com.br/1gLHSIjqze",
+        "visto_em": "2026-12-30T02:38:53+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:38:53+00:00"
+      },
+      {
+        "titulo": "Yakuza Kiwami 3 & Dark Ties PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 34989,
+        "afiliado": "https://s.shopee.com.br/5LEZp2VtXw",
+        "visto_em": "2026-12-30T02:38:53+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:38:53+00:00"
+      }
+    ],
+    "monopoly-star-wars-heroes-vs-villains-xbox": [
+      {
+        "titulo": "Monopoly Star Wars Heroes vs Villains Switch Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 19997,
+        "afiliado": "https://s.shopee.com.br/6L770kiRwY",
+        "visto_em": "2026-12-30T02:39:03+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:39:03+00:00"
+      },
+      {
+        "titulo": "Monopoly Star Wars Heroes vs Villains Switch 2",
+        "loja": "Gamer Hut",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 19997,
+        "afiliado": "https://s.shopee.com.br/7fcUbCdNEg",
+        "visto_em": "2026-12-30T02:39:03+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:39:03+00:00"
+      },
+      {
+        "titulo": "Monopoly Star Wars Heroes vs Villains PS5 Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 19997,
+        "afiliado": "https://s.shopee.com.br/6AngoRj5HV",
+        "visto_em": "2026-12-30T02:39:03+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:39:03+00:00"
+      }
+    ],
+    "sid-meiers-civilization-vii-nintendo-switch-2-edition-switch-2": [
+      {
+        "titulo": "Jogo Sid Meier's Civilization VII, PS5 - TT000261PS5",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 23240,
+        "afiliado": "https://s.shopee.com.br/8KsCylObwo",
+        "visto_em": "2026-12-30T02:39:07+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:39:07+00:00"
+      }
+    ],
+    "sid-meiers-civilization-vii-switch": [
+      {
+        "titulo": "Jogo Sid Meier's Civilization VII, PS5 - TT000261PS5",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 23240,
+        "afiliado": "https://s.shopee.com.br/8KsCylObwo",
+        "visto_em": "2026-12-30T02:39:07+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:39:07+00:00"
+      }
+    ],
+    "sid-meier-s-civilization-vii-xbox": [
+      {
+        "titulo": "Jogo Sid Meier's Civilization VII, PS5 - TT000261PS5",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 23240,
+        "afiliado": "https://s.shopee.com.br/8KsCylObwo",
+        "visto_em": "2026-12-30T02:39:07+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:39:07+00:00"
+      }
+    ],
+    "sid-meier-s-civilization-vii-steam": [
+      {
+        "titulo": "Jogo Sid Meier's Civilization VII, PS5 - TT000261PS5",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 23240,
+        "afiliado": "https://s.shopee.com.br/8KsCylObwo",
+        "visto_em": "2026-12-30T02:39:07+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:39:07+00:00"
+      }
+    ],
+    "dead-rising-4-steam": [
+      {
+        "titulo": "Dead Rising 4 Xbox One Original Mídia Física",
+        "loja": "Gotham Games",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 7999,
+        "afiliado": "https://s.shopee.com.br/1D51pzbMS",
+        "visto_em": "2026-12-30T02:42:27+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:42:27+00:00"
+      },
+      {
+        "titulo": "Jogo Dead Rising 4 Ps4 Novo Lacrado Mídia Física",
+        "loja": "Santos Games",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 12400,
+        "afiliado": "https://s.shopee.com.br/70MpMhYxA9",
+        "visto_em": "2026-12-30T02:42:27+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:42:27+00:00"
+      }
+    ],
+    "horizon-zero-dawn-remastered-steam": [
+      {
+        "titulo": "Jogo Horizon Zero Dawn Remastered, PS5 - 3005776",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 18172,
+        "afiliado": "https://s.shopee.com.br/1W1sqCocoM",
+        "visto_em": "2026-12-30T02:44:40+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:44:40+00:00"
+      }
+    ],
+    "marvel-tokon-fighting-souls-steam": [
+      {
+        "titulo": "Jogo Marvel Tokon: Fighting Souls, para PS5 - 1000052661",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 22900,
+        "afiliado": "https://s.shopee.com.br/20y9R7minX",
+        "visto_em": "2026-12-30T02:45:33+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:45:33+00:00"
+      }
+    ],
+    "like-a-dragon-infinite-wealth-steam": [
+      {
+        "titulo": "Like a Dragon Infinite Wealth Xbox Series X Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox Series X"
+        ],
+        "preco_centavos": 29989,
+        "afiliado": "https://s.shopee.com.br/4fyuaUFPvT",
+        "visto_em": "2026-12-30T02:45:16+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:45:16+00:00"
+      },
+      {
+        "titulo": "Like a Dragon Infinite Wealth PS5 (Novo/Lacrado) - Original Mídia Física Jogos de RPG PlayStation 5",
+        "loja": "MauMausstore",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 25990,
+        "afiliado": "https://s.shopee.com.br/50bkz6E9FV",
+        "visto_em": "2026-12-30T02:45:16+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:45:16+00:00"
+      }
+    ],
+    "ninja-gaiden-4-standard-edition-xbox": [
+      {
+        "titulo": "Ninja Gaiden 4 Ps5 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 55680,
+        "afiliado": "https://s.shopee.com.br/1LiSbdk9Aa",
+        "visto_em": "2026-12-30T02:47:15+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:47:15+00:00"
+      }
+    ],
+    "ninja-gaiden-4-steam": [
+      {
+        "titulo": "Ninja Gaiden 4 Ps5 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 55680,
+        "afiliado": "https://s.shopee.com.br/1LiSbdk9Aa",
+        "visto_em": "2026-12-30T02:47:15+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:47:15+00:00"
+      }
+    ],
+    "ninja-gaiden-4-deluxe-edition-xbox": [
+      {
+        "titulo": "Ninja Gaiden 4 Deluxe Edition Ps5 Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 67480,
+        "afiliado": "https://s.shopee.com.br/1W1snwjVpd",
+        "visto_em": "2026-12-30T02:47:04+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:47:04+00:00"
+      }
+    ],
+    "octopath-traveler-ii-xbox": [
+      {
+        "titulo": "Octopath Traveler II Nintendo Switch - Mídia Física - Lacrado",
+        "loja": "cademeujogo",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 34970,
+        "afiliado": "https://s.shopee.com.br/2VuSalZiU0",
+        "visto_em": "2026-12-30T02:47:20+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:47:20+00:00"
+      },
+      {
+        "titulo": "Octopath Traveler II Switch 2",
+        "loja": "Gamer Hut",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 31497,
+        "afiliado": "https://s.shopee.com.br/5frRlbyaOg",
+        "visto_em": "2026-12-30T02:47:20+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:47:20+00:00"
+      },
+      {
+        "titulo": "Octopath Traveler II - Playstation 4",
+        "loja": "Solutions 2GO",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 29990,
+        "afiliado": "https://s.shopee.com.br/2BHcC9az9y",
+        "visto_em": "2026-12-30T02:47:20+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:47:20+00:00"
+      }
+    ],
+    "octopath-traveler-ii-steam": [
+      {
+        "titulo": "Octopath Traveler II Nintendo Switch - Mídia Física - Lacrado",
+        "loja": "cademeujogo",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 34970,
+        "afiliado": "https://s.shopee.com.br/2VuSalZiU0",
+        "visto_em": "2026-12-30T02:47:20+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:47:20+00:00"
+      },
+      {
+        "titulo": "Octopath Traveler II Switch 2",
+        "loja": "Gamer Hut",
+        "formato": "A confirmar",
+        "avisos": [],
+        "preco_centavos": 31497,
+        "afiliado": "https://s.shopee.com.br/5frRlbyaOg",
+        "visto_em": "2026-12-30T02:47:20+00:00",
+        "console": "Switch 2",
+        "vence_em": "2026-12-31T14:47:20+00:00"
+      },
+      {
+        "titulo": "Octopath Traveler II - Playstation 4",
+        "loja": "Solutions 2GO",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 29990,
+        "afiliado": "https://s.shopee.com.br/2BHcC9az9y",
+        "visto_em": "2026-12-30T02:47:20+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:47:20+00:00"
+      }
+    ],
+    "lost-soul-aside-steam": [
+      {
+        "titulo": "Lost Soul Aside PS5 BR Midia Fisica",
+        "loja": "Gamer Hut",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 29989,
+        "afiliado": "https://s.shopee.com.br/8poRzOy7UJ",
+        "visto_em": "2026-12-30T02:45:25+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:45:25+00:00"
+      }
+    ],
+    "lego-horizon-adventures-steam": [
+      {
+        "titulo": "Lego Horizon Adventures Switch Lacrado",
+        "loja": "JR GAMES LTDA",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 26380,
+        "afiliado": "https://s.shopee.com.br/8fV3KtsgQd",
+        "visto_em": "2026-12-30T02:44:54+00:00",
+        "console": "Switch",
+        "vence_em": "2026-12-31T14:44:54+00:00"
+      },
+      {
+        "titulo": "Jogo LEGO Horizon Adventures, PS5 - 1000043538",
+        "loja": "Kabum",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 25366,
+        "afiliado": "https://s.shopee.com.br/9ARJyILRG3",
+        "visto_em": "2026-12-30T02:44:54+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:44:54+00:00"
+      }
+    ],
+    "deathloop-xbox": [
+      {
+        "titulo": "Deathloop para PS5 Bethesda Softworks",
+        "loja": "Magalu",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 16037,
+        "afiliado": "https://s.shopee.com.br/8KsCw2DgPc",
+        "visto_em": "2026-12-30T02:42:40+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:42:40+00:00"
+      }
+    ],
+    "deathloop-steam": [
+      {
+        "titulo": "Deathloop para PS5 Bethesda Softworks",
+        "loja": "Magalu",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 16037,
+        "afiliado": "https://s.shopee.com.br/8KsCw2DgPc",
+        "visto_em": "2026-12-30T02:42:40+00:00",
+        "console": "PS5",
+        "vence_em": "2026-12-31T14:42:40+00:00"
+      }
+    ],
+    "lords-of-the-fallen-2014-steam": [
+      {
+        "titulo": "Lords of the Fallen Xbox One Original Mídia Física",
+        "loja": "Gotham Games",
+        "formato": "Mídia física",
+        "avisos": [
+          "Disco de Xbox One"
+        ],
+        "preco_centavos": 7999,
+        "afiliado": "https://s.shopee.com.br/20yBzi9dnZ",
+        "visto_em": "2026-12-30T02:45:21+00:00",
+        "console": "Xbox",
+        "vence_em": "2026-12-31T14:45:21+00:00"
+      },
+      {
+        "titulo": "Jogo lords of the fallen Playstation 4 PS4 Mídia fisica",
+        "loja": "NT7 GAMES",
+        "formato": "Mídia física",
+        "avisos": [],
+        "preco_centavos": 12341,
+        "afiliado": "https://s.shopee.com.br/gSoPGEiVR",
+        "visto_em": "2026-12-30T02:45:21+00:00",
+        "console": "PS4",
+        "vence_em": "2026-12-31T14:45:21+00:00"
+      }
+    ]
+  }
 }

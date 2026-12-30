@@ -75,6 +75,7 @@ const tabs = !onlyStore ? everyTab : onlyStore === 'Nintendo' ? [['Nintendo', 'T
     </form>
   </div>
   <slot name="lead" />
+  <slot name="top" />
   <div class="offer-toolbar">
     <button type="button" id="toggle-filters" class="filter-toggle" aria-expanded="true" aria-controls="offer-sidebar">
       <Icon name="filter" size={15} /><span>Ocultar filtros</span>

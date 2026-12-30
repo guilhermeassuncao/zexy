@@ -1,18 +1,21 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Listas from '../../components/Listas.astro';
 import Perguntas from '../../components/Perguntas.astro';
+import TopDez from '../../components/TopDez.astro';
 import Vitrine from '../../components/Vitrine.astro';
 import Portal from '../../layouts/Portal.astro';
 import { pageSize } from '../../lib/busca.js';
 import { pageLink } from '../../lib/enderecos.js';
 import { mostBest, playModes } from '../../lib/listas.js';
-import { getLists } from '../../lib/montar-listas';
+import { firstTen } from '../../lib/melhores';
+import { bestPages, getLists } from '../../lib/montar-listas';
 import { breadcrumbSchema, listSchema, siteTitle } from '../../lib/seo.js';
 import { oldestUpdate, updatedAt } from '../../lib/vitrine';
 
 export async function getStaticPaths() {
   const lists = await getLists();
-  return lists.map(list => ({ params: { lista: list.slug }, props: { list, siblings: lists.filter(({ group }) => group === list.group) } }));
+  return lists.map(list => ({ params: { lista: list.slug }, props: { list, siblings: list.group === 'melhores' ? bestPages : lists.filter(({ group }) => group === list.group) } }));
 }
 
 const { list, siblings } = Astro.props;
@@ -20,6 +23,7 @@ const { path, heading, games, store, total, onSale } = list;
 const count = (value: number) => value.toLocaleString('pt-BR');
 // A lista dos cem melhores aparece inteira. As outras têm milhares de cartões e vão por páginas.
 const size = games.length <= mostBest ? mostBest : pageSize;
+const top = list.group === 'melhores' ? await firstTen(games) : [];
 ---
 <Portal base="../../" seo={{ path, store, title: siteTitle(list.title), description: list.description,
   schema: [breadcrumbSchema([['Listas de jogos', '/listas/'], [heading, path]]), listSchema(games.slice(0, size))] }}>
@@ -34,6 +38,11 @@ const size = games.length <= mostBest ? mostBest : pageSize;
         {siblings.map(({ path: other, short }) => <a href={pageLink('../../', other.slice(1))} aria-current={other === path ? 'page' : undefined}>{short}</a>)}
       </nav>}
     </Fragment>
+    {top.length > 0 && <div slot="top" class="top-ten">
+      <h2><Icon name="fire" size={28} />Top 10 {list.short === 'Steam' ? 'da Steam' : `de ${list.short}`}</h2>
+      <TopDez games={top} />
+      <h2 id="todos"><Icon name="pad" size={26} />A lista completa, com os {total}</h2>
+    </div>}
     {list.source && <Fragment slot="note">{' '}<a href={list.source.url} target="_blank" rel="noopener noreferrer">{list.source.text}</a>.</Fragment>}
   </Vitrine>
   <section class="frame about-list" aria-labelledby="sobre-a-lista">
@@ -44,5 +53,9 @@ const size = games.length <= mostBest ? mostBest : pageSize;
 </Portal>
 <style>
   .about-list { padding-bottom: 44px; }
+  .top-ten { margin: 26px 0 0; }
+  .top-ten h2 { display: flex; align-items: center; gap: 11px; margin: 0 0 16px; font-size: clamp(28px, 3vw, 36px); }
+  .top-ten h2:last-child { margin-top: 44px; }
+  .top-ten h2 :global(.icon) { flex: none; color: var(--lime); }
   .about-list h2 { margin: 0 0 16px; font-size: clamp(28px, 3vw, 36px); }
 </style>

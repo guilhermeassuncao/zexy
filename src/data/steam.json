@@ -1,4 +1,4 @@
-{"updatedAt":"2026-12-29","checkedAt":1798591520690,"games":[
+{"updatedAt":"2026-12-29","checkedAt":1798598099217,"games":[
   {"id":"4080220","slug":"ea-sports-fc-27-steam","price":119.6,"regularPrice":299,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"1174180","slug":"red-dead-redemption-2-steam","price":74.97,"regularPrice":299.9,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"3240220","slug":"grand-theft-auto-v-enhanced-steam","price":74.95,"regularPrice":149.9,"startsAt":"2026-12-23T02:28:13.242Z","endsAt":"2027-01-04T18:00:00.000Z"},
@@ -3141,5 +3141,11 @@
   {"id":"268650","slug":"from-the-depths-steam","price":33.59,"regularPrice":83.99,"startsAt":"2026-12-26T11:14:17.113Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"5103870","slug":"anywhere-rpg-steam","price":51.19,"regularPrice":63.99,"startsAt":"2026-12-26T18:44:25.378Z","endsAt":"2027-01-04T18:00:00.000Z"},
   {"id":"2897590","slug":"gradius-origins-steam","price":84.5,"regularPrice":169,"startsAt":"2026-12-27T11:49:43.214Z","endsAt":"2027-01-04T18:00:00.000Z"},
-  {"id":"2772990","slug":"ghost-janitors-steam","price":24.36,"regularPrice":37.49,"startsAt":"2026-12-28T11:13:41.681Z","endsAt":"2027-01-04T18:00:00.000Z"}
+  {"id":"2772990","slug":"ghost-janitors-steam","price":24.36,"regularPrice":37.49,"startsAt":"2026-12-28T11:13:41.681Z","endsAt":"2027-01-04T18:00:00.000Z"},
+  {"id":"540840","slug":"lara-croft-go-steam","price":6.22,"regularPrice":41.49,"startsAt":"2026-12-30T02:34:59.217Z","endsAt":"2027-01-04T18:00:00.000Z"},
+  {"id":"35130","slug":"lara-croft-and-the-guardian-of-light-steam","price":6.22,"regularPrice":41.49,"startsAt":"2026-12-30T02:34:59.217Z","endsAt":"2027-01-04T18:00:00.000Z"},
+  {"id":"204120","slug":"lego-harry-potter-years-5-7-steam","price":13.49,"regularPrice":89.99,"startsAt":"2026-12-30T02:34:59.217Z","endsAt":"2027-01-04T18:00:00.000Z"},
+  {"id":"3837340","slug":"final-fantasy-vii-steam","price":7.99,"regularPrice":19.99,"startsAt":"2026-12-30T02:34:59.217Z","endsAt":"2027-01-04T18:00:00.000Z"},
+  {"id":"2807960","slug":"battlefield-6-steam","price":74.75,"regularPrice":299,"startsAt":"2026-12-30T02:34:59.217Z","endsAt":"2027-01-04T18:00:00.000Z"},
+  {"id":"543900","slug":"metal-gear-survive-steam","price":47.4,"regularPrice":79,"startsAt":"2026-12-30T02:34:59.217Z","endsAt":"2027-01-04T18:00:00.000Z"}
 ]}

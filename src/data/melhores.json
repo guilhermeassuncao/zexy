@@ -1,0 +1,827 @@
+{
+ "conferidoEm": "2026-12-29",
+ "listas": {
+  "ps5": [
+   {
+    "titulo": "Elden Ring",
+    "nota": 96,
+    "analises": 93,
+    "plataforma": "PS5",
+    "ano": 2022,
+    "slugs": [
+     "elden-ring-tarnished-edition-switch-2",
+     "elden-ring-xbox",
+     "elden-ring-steam"
+    ],
+    "chave": null,
+    "genero": "RPG de ação",
+    "texto": "Explore um mundo aberto enorme e escolha a ordem dos desafios. Os chefes são duros e pedem paciência, então serve para quem gosta de insistir até vencer.",
+    "fonte": "https://www.metacritic.com/game/elden-ring/"
+   },
+   {
+    "titulo": "Baldur's Gate 3",
+    "nota": 96,
+    "analises": 39,
+    "plataforma": "PS5",
+    "ano": 2023,
+    "slugs": [
+     "baldur-s-gate-3-xbox",
+     "baldur-s-gate-3-steam"
+    ],
+    "chave": null,
+    "genero": "RPG por turnos",
+    "texto": "Monte um grupo de aventureiros e resolva cada situação na conversa, às escondidas ou em batalhas por turnos. É longo e serve para quem gosta de decidir o rumo da história.",
+    "fonte": "https://www.metacritic.com/game/baldurs-gate-3/"
+   },
+   {
+    "titulo": "God of War Ragnarök",
+    "nota": 94,
+    "analises": 150,
+    "plataforma": "PS5",
+    "ano": 2022,
+    "slugs": [
+     "god-of-war-ragnarok-steam"
+    ],
+    "chave": null,
+    "genero": "Ação e aventura",
+    "texto": "Kratos e o filho Atreus atravessam os reinos da mitologia nórdica, entre lutas de perto e enigmas. Serve para quem procura uma boa história, de preferência depois do jogo de 2018.",
+    "fonte": "https://www.metacritic.com/game/god-of-war-ragnarok/"
+   },
+   {
+    "titulo": "Astro Bot",
+    "nota": 94,
+    "analises": 141,
+    "plataforma": "PS5",
+    "ano": 2024,
+    "slugs": [],
+    "chave": "astro-bot",
+    "genero": "Plataforma 3D",
+    "texto": "Um robozinho pula por dezenas de planetas curtos, cada um com uma ideia nova para o controle do PS5. Serve para crianças e para adultos que gostam de jogo de plataforma.",
+    "fonte": "https://www.metacritic.com/game/astro-bot/"
+   },
+   {
+    "titulo": "Metaphor: ReFantazio",
+    "nota": 94,
+    "analises": 59,
+    "plataforma": "PS5",
+    "ano": 2024,
+    "slugs": [
+     "metaphor-refantazio-switch-2",
+     "metaphor-refantazio-xbox",
+     "metaphor-refantazio-steam"
+    ],
+    "chave": null,
+    "genero": "RPG por turnos",
+    "texto": "Você disputa o trono de um reino de fantasia, com dias contados para treinar, fazer amizades e lutar por turnos. Serve para quem gostou de Persona.",
+    "fonte": "https://www.metacritic.com/game/metaphor-refantazio/"
+   },
+   {
+    "titulo": "The Witcher 3: Wild Hunt Complete Edition",
+    "nota": 94,
+    "analises": 37,
+    "plataforma": "PS5",
+    "ano": 2022,
+    "slugs": [
+     "the-witcher-3-wild-hunt-complete-edition-switch",
+     "the-witcher-3-wild-hunt-remastered-xbox",
+     "the-witcher-3-wild-hunt-remastered-steam"
+    ],
+    "chave": null,
+    "genero": "RPG de ação",
+    "texto": "O caçador de monstros Geralt procura Ciri em um mundo aberto cheio de missões com escolhas. A edição traz as duas expansões e serve para quem quer um jogo longo.",
+    "fonte": "https://www.metacritic.com/game/the-witcher-3-wild-hunt-complete-edition/"
+   },
+   {
+    "titulo": "Resident Evil 4",
+    "nota": 93,
+    "analises": 133,
+    "plataforma": "PS5",
+    "ano": 2023,
+    "slugs": [
+     "resident-evil-4-gold-edition-switch-2",
+     "resident-evil-4-xbox",
+     "resident-evil-4-steam"
+    ],
+    "chave": null,
+    "genero": "Terror e ação",
+    "texto": "Leon enfrenta um vilarejo tomado por moradores violentos, com munição contada e mira cuidadosa. É o clássico de 2005 refeito do zero e serve para quem aguenta sustos.",
+    "fonte": "https://www.metacritic.com/game/resident-evil-4/"
+   },
+   {
+    "titulo": "Hades",
+    "nota": 93,
+    "analises": 31,
+    "plataforma": "PS5",
+    "ano": 2021,
+    "slugs": [
+     "hades-switch",
+     "hades-xbox",
+     "hades-steam"
+    ],
+    "chave": null,
+    "genero": "Ação por tentativas",
+    "texto": "Lute sala por sala para fugir do Submundo e, ao morrer, recomece com novos poderes. As tentativas são curtas, boas para quem joga um pouco por dia.",
+    "fonte": "https://www.metacritic.com/game/hades/"
+   },
+   {
+    "titulo": "Final Fantasy VII Rebirth",
+    "nota": 92,
+    "analises": 151,
+    "plataforma": "PS5",
+    "ano": 2024,
+    "slugs": [
+     "final-fantasy-vii-rebirth-switch-2",
+     "final-fantasy-vii-rebirth-xbox",
+     "final-fantasy-vii-rebirth-steam"
+    ],
+    "chave": null,
+    "genero": "RPG de ação",
+    "texto": "Cloud e o grupo viajam por regiões abertas, com combate que mistura ação e comandos. É a segunda parte da história refeita, então comece por Final Fantasy VII Remake.",
+    "fonte": "https://www.metacritic.com/game/final-fantasy-vii-rebirth/"
+   },
+   {
+    "titulo": "Demon's Souls",
+    "nota": 92,
+    "analises": 106,
+    "plataforma": "PS5",
+    "ano": 2020,
+    "slugs": [],
+    "chave": "demons-souls",
+    "genero": "RPG de ação",
+    "texto": "Avance com cuidado por castelos e masmorras em que qualquer inimigo pode derrubar você. É o jogo de 2009 refeito para o PS5, para quem gosta de desafio.",
+    "fonte": "https://www.metacritic.com/game/demons-souls/"
+   },
+   {
+    "titulo": "Street Fighter 6",
+    "nota": 92,
+    "analises": 100,
+    "plataforma": "PS5",
+    "ano": 2023,
+    "slugs": [
+     "street-fighter-6-switch-2",
+     "street-fighter-6-xbox",
+     "street-fighter-6-steam"
+    ],
+    "chave": null,
+    "genero": "Jogo de luta",
+    "texto": "Duelos de um contra um, com comandos simples para quem está começando e muito a aprender para quem quer competir. Também há um modo de história com personagem próprio.",
+    "fonte": "https://www.metacritic.com/game/street-fighter-6/"
+   },
+   {
+    "titulo": "Clair Obscur: Expedition 33",
+    "nota": 92,
+    "analises": 86,
+    "plataforma": "PS5",
+    "ano": 2025,
+    "slugs": [
+     "clair-obscur-expedition-33-xbox",
+     "clair-obscur-expedition-33-steam"
+    ],
+    "chave": null,
+    "genero": "RPG por turnos",
+    "texto": "Nas batalhas por turnos, você aperta o botão na hora certa para desviar e revidar. A história fala de luto e serve para quem quer um RPG adulto.",
+    "fonte": "https://www.metacritic.com/game/clair-obscur-expedition-33/"
+   },
+   {
+    "titulo": "Hollow Knight: Silksong",
+    "nota": 92,
+    "analises": 21,
+    "plataforma": "PS5",
+    "ano": 2025,
+    "slugs": [
+     "hollow-knight-silksong-nintendo-switch-2-edition-switch-2",
+     "hollow-knight-silksong-xbox",
+     "hollow-knight-silksong-steam"
+    ],
+    "chave": null,
+    "genero": "Ação e exploração",
+    "texto": "Hornet salta, luta com uma agulha e explora um reino de insetos desenhado à mão. É difícil e serve para quem tem paciência para repetir chefes.",
+    "fonte": "https://www.metacritic.com/game/hollow-knight-silksong/"
+   },
+   {
+    "titulo": "Split Fiction",
+    "nota": 91,
+    "analises": 116,
+    "plataforma": "PS5",
+    "ano": 2025,
+    "slugs": [
+     "split-fiction-switch-2",
+     "split-fiction-xbox",
+     "split-fiction-steam"
+    ],
+    "chave": null,
+    "genero": "Aventura em dupla",
+    "texto": "Só dá para jogar em duas pessoas, no mesmo sofá ou pela internet. As habilidades mudam a cada fase, entre ficção científica e fantasia, bom para casais e amigos.",
+    "fonte": "https://www.metacritic.com/game/split-fiction/"
+   },
+   {
+    "titulo": "Marvel's Spider-Man 2",
+    "nota": 90,
+    "analises": 152,
+    "plataforma": "PS5",
+    "ano": 2023,
+    "slugs": [
+     "marvel-s-spider-man-2-steam"
+    ],
+    "chave": null,
+    "genero": "Ação e aventura",
+    "texto": "Balance-se em teias por Nova York e troque entre Peter Parker e Miles Morales. Serve para quem quer uma história de super-herói com combate fácil de pegar.",
+    "fonte": "https://www.metacritic.com/game/marvels-spider-man-2/"
+   },
+   {
+    "titulo": "Tekken 8",
+    "nota": 90,
+    "analises": 98,
+    "plataforma": "PS5",
+    "ano": 2024,
+    "slugs": [
+     "tekken-8-xbox",
+     "tekken-8-steam"
+    ],
+    "chave": null,
+    "genero": "Jogo de luta",
+    "texto": "Lutas em 3D que premiam quem ataca, com um estilo de comandos simplificados para iniciantes. Serve para disputar com amigos no sofá ou com outras pessoas pela internet.",
+    "fonte": "https://www.metacritic.com/game/tekken-8/"
+   },
+   {
+    "titulo": "The Last of Us Parte II Remastered",
+    "nota": 90,
+    "analises": 91,
+    "plataforma": "PS5",
+    "ano": 2024,
+    "slugs": [
+     "the-last-of-us-parte-ii-remastered-steam"
+    ],
+    "chave": null,
+    "genero": "Ação e aventura",
+    "texto": "Ellie atravessa cidades em ruínas atrás de vingança, entre trechos de silêncio e lutas brutais. É uma história pesada, para adultos, e continua a do primeiro jogo.",
+    "fonte": "https://www.metacritic.com/game/the-last-of-us-part-ii-remastered/"
+   },
+   {
+    "titulo": "Trails in the Sky 2nd Chapter",
+    "nota": 90,
+    "analises": 27,
+    "plataforma": "PS5",
+    "ano": 2026,
+    "slugs": [
+     "trails-in-the-sky-2nd-chapter-nintendo-switch-2-edition-switch-2",
+     "trails-in-the-sky-2nd-chapter-steam"
+    ],
+    "chave": null,
+    "genero": "RPG por turnos",
+    "texto": "Estelle procura Joshua pelo reino de Liberl, com batalhas por turnos e muita conversa. É a continuação direta do primeiro capítulo, para quem já jogou aquele e lê em inglês.",
+    "fonte": "https://www.metacritic.com/game/trails-in-the-sky-2nd-chapter/"
+   },
+   {
+    "titulo": "Death Stranding 2: On the Beach",
+    "nota": 89,
+    "analises": 153,
+    "plataforma": "PS5",
+    "ano": 2025,
+    "slugs": [
+     "death-stranding-2-on-the-beach-steam"
+    ],
+    "chave": null,
+    "genero": "Aventura de entregas",
+    "texto": "Sam leva encomendas a pé e de veículo por terrenos difíceis, planejando rota e carga. O ritmo é calmo, com trechos de combate, para quem gosta de histórias estranhas.",
+    "fonte": "https://www.metacritic.com/game/death-stranding-2-on-the-beach/"
+   },
+   {
+    "titulo": "Resident Evil Requiem",
+    "nota": 89,
+    "analises": 141,
+    "plataforma": "PS5",
+    "ano": 2026,
+    "slugs": [
+     "resident-evil-requiem-switch-2",
+     "resident-evil-requiem-xbox",
+     "resident-evil-requiem-steam"
+    ],
+    "chave": null,
+    "genero": "Terror e ação",
+    "texto": "Com Grace, você se esconde e poupa munição. Com Leon, parte para cima dos zumbis. Serve para quem gosta de terror e quer variar entre medo e ação.",
+    "fonte": "https://www.metacritic.com/game/resident-evil-requiem/"
+   }
+  ],
+  "2026": [
+   {
+    "titulo": "Grand Theft Auto VI",
+    "nota": 98,
+    "analises": 167,
+    "plataforma": "PS5",
+    "ano": 2026,
+    "slugs": [
+     "grand-theft-auto-vi-xbox"
+    ],
+    "chave": null,
+    "genero": "Mundo aberto",
+    "texto": "Jason e Lucia vivem do crime em Leonida, estado inspirado na Flórida onde fica Vice City. É para adultos que gostam de explorar uma cidade, dirigir e cumprir missões.",
+    "fonte": "https://www.metacritic.com/game/grand-theft-auto-vi/"
+   },
+   {
+    "titulo": "The Legend of Zelda: Ocarina of Time (2026)",
+    "nota": 95,
+    "analises": 150,
+    "plataforma": "Switch 2",
+    "ano": 2026,
+    "slugs": [
+     "the-legend-of-zelda-ocarina-of-time-switch-2"
+    ],
+    "chave": null,
+    "genero": "Ação e aventura",
+    "texto": "Link viaja no tempo entre a infância e a vida adulta para salvar Hyrule. O clássico de 1998 volta refeito, com controles atuais, para quem gosta de templos e enigmas.",
+    "fonte": "https://www.metacritic.com/game/the-legend-of-zelda-ocarina-of-time-2026/"
+   },
+   {
+    "titulo": "Big Walk",
+    "nota": 91,
+    "analises": 30,
+    "plataforma": "PC",
+    "ano": 2026,
+    "slugs": [
+     "big-walk-steam"
+    ],
+    "chave": null,
+    "genero": "Cooperação e enigmas",
+    "texto": "De duas a doze pessoas exploram uma área aberta de mata e resolvem enigmas juntas pela internet. As vozes somem com a distância, então serve para grupos de amigos.",
+    "fonte": "https://www.metacritic.com/game/big-walk/"
+   },
+   {
+    "titulo": "Forza Horizon 6",
+    "nota": 90,
+    "analises": 83,
+    "plataforma": "Xbox Series X|S",
+    "ano": 2026,
+    "slugs": [
+     "forza-horizon-6-standard-edition-xbox",
+     "forza-horizon-6-steam"
+    ],
+    "chave": null,
+    "genero": "Corrida de carros",
+    "texto": "Dirija centenas de carros reais por Tóquio e pelo interior do Japão, em provas no asfalto e na terra. Serve para iniciantes e para quem gosta de colecionar carros.",
+    "fonte": "https://www.metacritic.com/game/forza-horizon-6/"
+   },
+   {
+    "titulo": "Mina the Hollower",
+    "nota": 90,
+    "analises": 74,
+    "plataforma": "PC",
+    "ano": 2026,
+    "slugs": [
+     "mina-the-hollower-nintendo-switch-2-edition-switch-2",
+     "mina-the-hollower-xbox",
+     "mina-the-hollower-steam"
+    ],
+    "chave": null,
+    "genero": "Ação e aventura",
+    "texto": "Mina cava por baixo de monstros e armadilhas em uma ilha amaldiçoada, com visual de Game Boy Color. É para quem gosta dos Zelda antigos e de desafio.",
+    "fonte": "https://www.metacritic.com/game/mina-the-hollower/"
+   },
+   {
+    "titulo": "Trails in the Sky 2nd Chapter",
+    "nota": 90,
+    "analises": 27,
+    "plataforma": "PS5",
+    "ano": 2026,
+    "slugs": [
+     "trails-in-the-sky-2nd-chapter-nintendo-switch-2-edition-switch-2",
+     "trails-in-the-sky-2nd-chapter-steam"
+    ],
+    "chave": null,
+    "genero": "RPG por turnos",
+    "texto": "Estelle procura Joshua pelo reino de Liberl, com batalhas por turnos e muita conversa. É a continuação direta do primeiro capítulo, para quem já jogou aquele e lê em inglês.",
+    "fonte": "https://www.metacritic.com/game/trails-in-the-sky-2nd-chapter/"
+   },
+   {
+    "titulo": "Queen's Domain",
+    "nota": 90,
+    "analises": 26,
+    "plataforma": "PC",
+    "ano": 2026,
+    "slugs": [
+     "queens-domain-switch-2",
+     "queen-s-domain-xbox",
+     "queen-s-domain-steam"
+    ],
+    "chave": null,
+    "genero": "RPG de ação",
+    "texto": "Explore uma ilha em primeira pessoa, com fôlego contado nas lutas e visual de jogo antigo. Não há salvamento automático, então serve para quem joga com cautela.",
+    "fonte": "https://www.metacritic.com/game/queens-domain/"
+   },
+   {
+    "titulo": "Resident Evil Requiem",
+    "nota": 89,
+    "analises": 141,
+    "plataforma": "PS5",
+    "ano": 2026,
+    "slugs": [
+     "resident-evil-requiem-switch-2",
+     "resident-evil-requiem-xbox",
+     "resident-evil-requiem-steam"
+    ],
+    "chave": null,
+    "genero": "Terror e ação",
+    "texto": "Com Grace, você se esconde e poupa munição. Com Leon, parte para cima dos zumbis. Serve para quem gosta de terror e quer variar entre medo e ação.",
+    "fonte": "https://www.metacritic.com/game/resident-evil-requiem/"
+   },
+   {
+    "titulo": "Pokémon Pokopia",
+    "nota": 89,
+    "analises": 122,
+    "plataforma": "Switch 2",
+    "ano": 2026,
+    "slugs": [
+     "pokemon-pokopia-switch-2"
+    ],
+    "chave": null,
+    "genero": "Simulação de vida",
+    "texto": "Um Ditto em forma de gente reconstrói um mundo abandonado, fabricando objetos, montando casas e atraindo Pokémon. É um jogo calmo, para quem prefere construir a batalhar.",
+    "fonte": "https://www.metacritic.com/game/pokemon-pokopia/"
+   },
+   {
+    "titulo": "Fire Emblem: Fortune's Weave",
+    "nota": 89,
+    "analises": 119,
+    "plataforma": "Switch 2",
+    "ano": 2026,
+    "slugs": [
+     "fire-emblem-fortunes-weave-switch-2"
+    ],
+    "chave": null,
+    "genero": "Estratégia por turnos",
+    "texto": "Comande soldados em tabuleiros por turnos e acompanhe quatro heróis em um torneio de combate. Dá para voltar jogadas, o que ajuda quem nunca jogou estratégia.",
+    "fonte": "https://www.metacritic.com/game/fire-emblem-fortunes-weave/"
+   },
+   {
+    "titulo": "Schrödinger's Call",
+    "nota": 89,
+    "analises": 21,
+    "plataforma": "PC",
+    "ano": 2026,
+    "slugs": [
+     "schrodingers-call-switch"
+    ],
+    "chave": null,
+    "genero": "História para ler",
+    "texto": "Mary atende, em um telefone antigo, ligações de pessoas entre a vida e a morte. É quase só leitura, com visual de livro ilustrado e sem tradução para o português.",
+    "fonte": "https://www.metacritic.com/game/schrodingers-call/"
+   },
+   {
+    "titulo": "Star Wars: Galactic Racer",
+    "nota": 88,
+    "analises": 83,
+    "plataforma": "PS5",
+    "ano": 2026,
+    "slugs": [
+     "star-wars-galactic-racer-edicao-deluxe-xbox",
+     "star-wars-galactic-racer-steam"
+    ],
+    "chave": null,
+    "genero": "Corrida futurista",
+    "texto": "Corra com pods, motos e outros veículos flutuantes por planetas como Tatooine e Jakku. A campanha muda a cada tentativa, e até doze pessoas disputam provas pela internet.",
+    "fonte": "https://www.metacritic.com/game/star-wars-galactic-racer/"
+   },
+   {
+    "titulo": "Phantom Blade Zero",
+    "nota": 88,
+    "analises": 61,
+    "plataforma": "PC",
+    "ano": 2026,
+    "slugs": [
+     "phantom-blade-zero-steam"
+    ],
+    "chave": null,
+    "genero": "Ação",
+    "texto": "Soul tem 66 dias de vida para descobrir quem armou contra ele. As lutas de espada são rápidas, no estilo dos filmes de kung fu, e a dificuldade é ajustável.",
+    "fonte": "https://www.metacritic.com/game/phantom-blade-zero/"
+   },
+   {
+    "titulo": "Mewgenics",
+    "nota": 88,
+    "analises": 58,
+    "plataforma": "PC",
+    "ano": 2026,
+    "slugs": [
+     "mewgenics-steam"
+    ],
+    "chave": null,
+    "genero": "Estratégia por turnos",
+    "texto": "Cruze gatos, que passam qualidades e defeitos aos filhotes, e leve o time a batalhas por turnos. O humor é ácido, para adultos que gostam de testar combinações.",
+    "fonte": "https://www.metacritic.com/game/mewgenics/"
+   },
+   {
+    "titulo": "Denshattack!",
+    "nota": 88,
+    "analises": 48,
+    "plataforma": "PC",
+    "ano": 2026,
+    "slugs": [
+     "denshattack-switch-2",
+     "denshattack-edicao-digital-deluxe-xbox",
+     "denshattack-steam"
+    ],
+    "chave": null,
+    "genero": "Plataforma e manobras",
+    "texto": "Conduza um trem que salta, gira e desliza como um skate por um Japão distópico. É rápido e serve para quem gosta de repetir fases atrás de pontos.",
+    "fonte": "https://www.metacritic.com/game/denshattack!/"
+   }
+  ],
+  "sempre": [
+   {
+    "titulo": "Grand Theft Auto VI",
+    "nota": 98,
+    "analises": 167,
+    "plataforma": "PS5",
+    "ano": 2026,
+    "slugs": [
+     "grand-theft-auto-vi-xbox"
+    ],
+    "chave": null,
+    "genero": "Mundo aberto",
+    "texto": "Jason e Lucia vivem do crime em Leonida, estado inspirado na Flórida onde fica Vice City. É para adultos que gostam de explorar uma cidade, dirigir e cumprir missões.",
+    "fonte": "https://www.metacritic.com/game/grand-theft-auto-vi/"
+   },
+   {
+    "titulo": "Grand Theft Auto IV",
+    "nota": 98,
+    "analises": 86,
+    "plataforma": "Xbox 360",
+    "ano": 2008,
+    "slugs": [
+     "grand-theft-auto-iv-xbox",
+     "grand-theft-auto-iv-the-complete-edition-steam"
+    ],
+    "chave": null,
+    "genero": "Mundo aberto",
+    "texto": "Niko Bellic tenta recomeçar em Liberty City, cidade inspirada em Nova York, e acaba no crime. Dirija, troque tiros e siga uma história séria, feita para adultos.",
+    "fonte": "https://www.metacritic.com/game/grand-theft-auto-iv/"
+   },
+   {
+    "titulo": "Super Mario Odyssey",
+    "nota": 97,
+    "analises": 124,
+    "plataforma": "Switch",
+    "ano": 2017,
+    "slugs": [
+     "super-mario-odyssey-switch"
+    ],
+    "chave": null,
+    "genero": "Plataforma 3D",
+    "texto": "Mario joga o chapéu para controlar inimigos e objetos em reinos abertos cheios de segredos. É fácil de começar e tem modo para duas pessoas, bom para famílias.",
+    "fonte": "https://www.metacritic.com/game/super-mario-odyssey/"
+   },
+   {
+    "titulo": "The Legend of Zelda: Breath of the Wild",
+    "nota": 97,
+    "analises": 117,
+    "plataforma": "Switch",
+    "ano": 2017,
+    "slugs": [
+     "the-legend-of-zelda-breath-of-the-wild-switch"
+    ],
+    "chave": null,
+    "genero": "Ação e aventura",
+    "texto": "Vá para qualquer lado desde o começo, escale montanhas, cozinhe e resolva os desafios na ordem que quiser. Serve para quem gosta de descobrir as coisas sem roteiro.",
+    "fonte": "https://www.metacritic.com/game/the-legend-of-zelda-breath-of-the-wild/"
+   },
+   {
+    "titulo": "Red Dead Redemption 2",
+    "nota": 97,
+    "analises": 109,
+    "plataforma": "PS4",
+    "ano": 2018,
+    "slugs": [
+     "red-dead-redemption-2-xbox",
+     "red-dead-redemption-2-steam"
+    ],
+    "chave": null,
+    "genero": "Mundo aberto",
+    "texto": "Arthur Morgan vive os últimos dias de uma gangue no Velho Oeste, entre assaltos, caçadas e cavalgadas. O ritmo é lento, para quem gosta de histórias longas.",
+    "fonte": "https://www.metacritic.com/game/red-dead-redemption-2/"
+   },
+   {
+    "titulo": "Grand Theft Auto V",
+    "nota": 97,
+    "analises": 66,
+    "plataforma": "PS4",
+    "ano": 2013,
+    "slugs": [
+     "grand-theft-auto-v-xbox",
+     "grand-theft-auto-v-enhanced-steam"
+    ],
+    "chave": null,
+    "genero": "Mundo aberto",
+    "texto": "Alterne entre três criminosos para planejar assaltos e circular por Los Santos, cidade inspirada em Los Angeles. É para adultos e ainda traz um modo pela internet.",
+    "fonte": "https://www.metacritic.com/game/grand-theft-auto-v/"
+   },
+   {
+    "titulo": "The Legend of Zelda: Tears of the Kingdom",
+    "nota": 96,
+    "analises": 156,
+    "plataforma": "Switch",
+    "ano": 2023,
+    "slugs": [
+     "the-legend-of-zelda-tears-of-the-kingdom-switch"
+    ],
+    "chave": null,
+    "genero": "Ação e aventura",
+    "texto": "Grude peças para montar carros, barcos e máquinas voadoras e explore Hyrule do céu às profundezas. Serve para quem gosta de inventar soluções e já conhece Breath of the Wild.",
+    "fonte": "https://www.metacritic.com/game/the-legend-of-zelda-tears-of-the-kingdom/"
+   },
+   {
+    "titulo": "Baldur's Gate 3",
+    "nota": 96,
+    "analises": 119,
+    "plataforma": "PC",
+    "ano": 2023,
+    "slugs": [
+     "baldur-s-gate-3-xbox",
+     "baldur-s-gate-3-steam"
+    ],
+    "chave": null,
+    "genero": "RPG por turnos",
+    "texto": "Monte um grupo de aventureiros e resolva cada situação na conversa, às escondidas ou em batalhas por turnos. É longo e serve para quem gosta de decidir o rumo da história.",
+    "fonte": "https://www.metacritic.com/game/baldurs-gate-3/"
+   },
+   {
+    "titulo": "Mass Effect 2",
+    "nota": 96,
+    "analises": 98,
+    "plataforma": "Xbox 360",
+    "ano": 2010,
+    "slugs": [
+     "mass-effect-2-xbox"
+    ],
+    "chave": null,
+    "genero": "RPG de tiro",
+    "texto": "Recrute uma equipe pela galáxia e ganhe a lealdade de cada um antes de uma missão suicida. Mistura tiro, conversa e decisões, para quem gosta de ficção científica.",
+    "fonte": "https://www.metacritic.com/game/mass-effect-2/"
+   },
+   {
+    "titulo": "Elden Ring",
+    "nota": 96,
+    "analises": 93,
+    "plataforma": "PS5",
+    "ano": 2022,
+    "slugs": [
+     "elden-ring-tarnished-edition-switch-2",
+     "elden-ring-xbox",
+     "elden-ring-steam"
+    ],
+    "chave": null,
+    "genero": "RPG de ação",
+    "texto": "Explore um mundo aberto enorme e escolha a ordem dos desafios. Os chefes são duros e pedem paciência, então serve para quem gosta de insistir até vencer.",
+    "fonte": "https://www.metacritic.com/game/elden-ring/"
+   },
+   {
+    "titulo": "Half-Life 2",
+    "nota": 96,
+    "analises": 81,
+    "plataforma": "PC",
+    "ano": 2004,
+    "slugs": [
+     "half-life-2-steam"
+    ],
+    "chave": null,
+    "genero": "Tiro com enigmas",
+    "texto": "Gordon Freeman enfrenta a ocupação alienígena com uma arma que puxa e arremessa objetos, útil nas lutas e nos enigmas. Serve para quem quer conhecer um clássico do PC.",
+    "fonte": "https://www.metacritic.com/game/half-life-2/"
+   },
+   {
+    "titulo": "Batman: Arkham City",
+    "nota": 96,
+    "analises": 42,
+    "plataforma": "PS3",
+    "ano": 2011,
+    "slugs": [
+     "batman-arkham-city-switch",
+     "batman-arkham-city-game-of-the-year-edition-steam"
+    ],
+    "chave": null,
+    "genero": "Ação e aventura",
+    "texto": "Batman plana entre prédios, ataca das sombras e luta contra grupos em uma parte de Gotham que virou prisão. Serve para quem gosta de super-heróis e de investigação.",
+    "fonte": "https://www.metacritic.com/game/batman-arkham-city/"
+   },
+   {
+    "titulo": "Half-Life",
+    "nota": 96,
+    "analises": 24,
+    "plataforma": "PC",
+    "ano": 1998,
+    "slugs": [
+     "half-life-steam"
+    ],
+    "chave": null,
+    "genero": "Tiro com enigmas",
+    "texto": "O cientista Gordon Freeman tenta escapar de um laboratório depois que um experimento dá errado. É tiro em primeira pessoa com visual antigo, para quem gosta de clássicos.",
+    "fonte": "https://www.metacritic.com/game/half-life/"
+   },
+   {
+    "titulo": "The Legend of Zelda: Ocarina of Time (2026)",
+    "nota": 95,
+    "analises": 150,
+    "plataforma": "Switch 2",
+    "ano": 2026,
+    "slugs": [
+     "the-legend-of-zelda-ocarina-of-time-switch-2"
+    ],
+    "chave": null,
+    "genero": "Ação e aventura",
+    "texto": "Link viaja no tempo entre a infância e a vida adulta para salvar Hyrule. O clássico de 1998 volta refeito, com controles atuais, para quem gosta de templos e enigmas.",
+    "fonte": "https://www.metacritic.com/game/the-legend-of-zelda-ocarina-of-time-2026/"
+   },
+   {
+    "titulo": "Red Dead Redemption",
+    "nota": 95,
+    "analises": 96,
+    "plataforma": "Xbox 360",
+    "ano": 2010,
+    "slugs": [
+     "red-dead-redemption-nintendo-switch-2-edition-switch-2",
+     "red-dead-redemption-switch",
+     "red-dead-redemption-xbox",
+     "red-dead-redemption-steam"
+    ],
+    "chave": null,
+    "genero": "Mundo aberto",
+    "texto": "John Marston, um ex-bandido, é forçado a caçar os antigos parceiros no Velho Oeste. Cavalgue, lace cavalos e troque tiros, para quem gosta de faroeste.",
+    "fonte": "https://www.metacritic.com/game/red-dead-redemption/"
+   },
+   {
+    "titulo": "Persona 5 Royal",
+    "nota": 95,
+    "analises": 74,
+    "plataforma": "PS4",
+    "ano": 2019,
+    "slugs": [
+     "persona-5-royal-switch",
+     "persona-5-royal-xbox",
+     "persona-5-royal-steam"
+    ],
+    "chave": null,
+    "genero": "RPG por turnos",
+    "texto": "De dia, vida de estudante em Tóquio. De noite, invasões à mente de adultos corruptos, com batalhas por turnos. É muito longo, para quem gosta de RPG com amizades.",
+    "fonte": "https://www.metacritic.com/game/persona-5-royal/"
+   },
+   {
+    "titulo": "Portal 2",
+    "nota": 95,
+    "analises": 66,
+    "plataforma": "Xbox 360",
+    "ano": 2011,
+    "slugs": [
+     "portal-2-xbox",
+     "portal-2-steam"
+    ],
+    "chave": null,
+    "genero": "Enigmas com portais",
+    "texto": "Abra portais nas paredes para atravessar salas e resolver enigmas, com muito humor no caminho. Tem campanha separada para duas pessoas e serve para quem não quer tiroteio.",
+    "fonte": "https://www.metacritic.com/game/portal-2/"
+   },
+   {
+    "titulo": "Hades II",
+    "nota": 95,
+    "analises": 56,
+    "plataforma": "Switch 2",
+    "ano": 2025,
+    "slugs": [
+     "hades-ii-nintendo-switch-2-edition-switch-2",
+     "hades-ii-xbox",
+     "hades-ii-steam"
+    ],
+    "chave": null,
+    "genero": "Ação por tentativas",
+    "texto": "Melinoë luta sala por sala contra as forças de Cronos, com armas e magias que mudam a cada tentativa. Serve para quem gosta de ação rápida e não se importa em recomeçar.",
+    "fonte": "https://www.metacritic.com/game/hades-ii/"
+   },
+   {
+    "titulo": "God of War Ragnarök",
+    "nota": 94,
+    "analises": 150,
+    "plataforma": "PS5",
+    "ano": 2022,
+    "slugs": [
+     "god-of-war-ragnarok-steam"
+    ],
+    "chave": null,
+    "genero": "Ação e aventura",
+    "texto": "Kratos e o filho Atreus atravessam os reinos da mitologia nórdica, entre lutas de perto e enigmas. Serve para quem procura uma boa história, de preferência depois do jogo de 2018.",
+    "fonte": "https://www.metacritic.com/game/god-of-war-ragnarok/"
+   },
+   {
+    "titulo": "God of War",
+    "nota": 94,
+    "analises": 131,
+    "plataforma": "PS4",
+    "ano": 2018,
+    "slugs": [
+     "god-of-war-steam"
+    ],
+    "chave": null,
+    "genero": "Ação e aventura",
+    "texto": "Kratos e o filho Atreus atravessam terras da mitologia nórdica, com um machado que volta à mão. Dá para começar por ele sem conhecer os jogos antigos.",
+    "fonte": "https://www.metacritic.com/game/god-of-war/"
+   }
+  ]
+ }
+}

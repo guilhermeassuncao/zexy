@@ -1,10 +1,11 @@
 ---
+import ps5 from '../assets/consoles/lista/cartao-ps5.webp';
 import Icon from './Icon.astro';
 import { assetLink, pageLink } from '../lib/enderecos.js';
 import { getListCards } from '../lib/montar-listas';
 
-// Os cartões que levam às listas de jogos e às séries, com três capas cada um. Fora da página que reúne tudo são dez, duas linhas
-// cheias na tela larga: as listas e quatro séries.
+// Os cartões que levam às listas de jogos e às séries, com três capas cada um. Fora da página que reúne tudo são quinze, três linhas
+// cheias na tela larga: as listas e seis séries.
 interface Props { base?: string; /** O endereço da página aberta, como "/listas/jogos-coop/". */ current?: string;
   /** Só um dos tipos, em cartões maiores, na página que reúne as listas. */ only?: 'listas' | 'series';
   /** Cartões já escolhidos, no lugar de todos os do tipo. */ chosen?: { path: string; label: string; total: number; covers: string[] }[]; /** O que o número conta. */ unit?: string }
@@ -12,19 +13,20 @@ const { base = './', current, only, chosen, unit = 'jogos' } = Astro.props;
 const all = await getListCards();
 const lists = all.filter(({ path }) => path.startsWith('/listas/'));
 const series = all.filter(({ path }) => path.startsWith('/series/'));
-// Cada página mostra quatro séries diferentes, a partir de onde ela está na fila. Assim, toda série ganha link de várias páginas.
+// Cada página mostra seis séries diferentes, a partir de onde ela está na fila. Assim, toda série ganha link de várias páginas.
 const here = series.findIndex(({ path }) => path === current);
-const from = here >= 0 ? here + 1 : Math.max(0, lists.findIndex(({ path }) => path === current)) * 4;
-const cards = chosen ?? (only ? { listas: lists, series }[only] : [...lists, ...[0, 1, 2, 3].map(index => series[(from + index) % series.length])]);
+const side = 6;
+const from = here >= 0 ? here + 1 : Math.max(0, lists.findIndex(({ path }) => path === current)) * side;
+const cards = chosen ?? (only ? { listas: lists, series }[only] : [...lists, ...Array.from({ length: side }, (_, index) => series[(from + index) % series.length])]);
 ---
 <section class:list={['frame', 'game-lists', only]} aria-labelledby={only ? undefined : 'listas-titulo'}>
   {!only && <div class="lists-title"><h2 id="listas-titulo">Listas de jogos</h2><a href={pageLink(base, 'listas/')}>Ver todas as {all.length}</a></div>}
   <ul>
     {cards.map(({ path, label, total, covers }) => <li>
       <a href={path.includes('?') ? path : pageLink(base, path.slice(1))} aria-current={path === current ? 'page' : undefined}>
-        <span class="covers">{covers.map(cover => <img src={assetLink(base, cover)} alt="" width="384" height="216" loading="lazy" decoding="async" />)}</span>
+        <span class="covers">{(covers.length ? covers : [ps5.src]).map(cover => <img src={assetLink(base, cover)} alt="" width="384" height="216" loading="lazy" decoding="async" />)}</span>
         <b>{label}</b>
-        <small>{total.toLocaleString('pt-BR')} {unit}<Icon name="chevron" size={12} /></small>
+        <small>{total.toLocaleString('pt-BR')} {total === 1 && !chosen ? 'jogo' : unit}<Icon name="chevron" size={12} /></small>
       </a>
     </li>)}
   </ul>
@@ -43,6 +45,7 @@ const cards = chosen ?? (only ? { listas: lists, series }[only] : [...lists, ...
   .covers { grid-column: 1 / -1; display: grid; grid-template: repeat(2, minmax(0, 1fr)) / 2fr 1fr; gap: 2px; aspect-ratio: 16 / 8; background: #100b1d; }
   .covers img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
   .covers img:first-child, .covers img:nth-child(2):last-child { grid-row: 1 / -1; }
+  .covers img:only-child { grid-column: 1 / -1; }
   /* A série de dois jogos só tem duas capas: elas dividem o quadro ao meio. */
   .covers:has(img:nth-child(2):last-child) { grid-template-columns: 1fr 1fr; }
   b { padding: 11px 0 13px 13px; font-size: 16px; line-height: 1.25; }
@@ -51,13 +54,21 @@ const cards = chosen ?? (only ? { listas: lists, series }[only] : [...lists, ...
   .listas ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 18px; }
   .series ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 18px; }
   .listas b { font-size: 19px; }
+  /* O último cartão cresce para não deixar um buraco no fim da grade. Nele, as capas ficam em fila. */
+  @media (min-width: 1101px) { .series li:last-child:nth-child(4n+3) { grid-column: span 2; } .series li:last-child:nth-child(4n+3) .covers { grid-template: minmax(0, 1fr) / repeat(3, minmax(0, 1fr)); aspect-ratio: 4.12; } .series li:last-child:nth-child(4n+3) .covers img { grid-row: 1; } }
   @media (max-width: 1100px) {
     ul, .series ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    :is(.game-lists:not(.listas), .series) li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    :is(.game-lists:not(.listas), .series) li:last-child:nth-child(odd) .covers { grid-template: minmax(0, 1fr) / repeat(3, minmax(0, 1fr)); aspect-ratio: 4.1; }
+    :is(.game-lists:not(.listas), .series) li:last-child:nth-child(odd) .covers img { grid-row: 1; }
   }
   @media (max-width: 760px) {
     ul, .listas ul, .series ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     li a { grid-template-columns: 1fr; }
     b, .listas b { padding: 9px 10px 2px; font-size: 15px; }
     small { padding: 0 10px 10px; }
+    .listas li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .listas li:last-child:nth-child(odd) .covers { grid-template: minmax(0, 1fr) / repeat(3, minmax(0, 1fr)); aspect-ratio: 4.1; }
+    .listas li:last-child:nth-child(odd) .covers img { grid-row: 1; }
   }
 </style>

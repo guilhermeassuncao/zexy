@@ -142,9 +142,12 @@ test('o que foi conferido à mão aponta para jogos que existem', () => {
   assert.equal(new Set(dublados).size, dublados.length);
 });
 
+/** As chaves dos jogos em caixa que a página do PS5 conhece. */
+const ps5Boxes = new Set([...readFileSync(new URL('../src/lib/guias/ps5.ts', import.meta.url), 'utf8').matchAll(/key: '([^']+)'/g)].map(([, key]) => key));
+
 test('cada série tem tudo o que a página mostra, sem jogo repetido', () => {
   const kinds = ['principal', 'remake', 'remaster', 'derivado'];
-  for (const [name, { resposta, comecar, jogos, pacotes = [], perguntas, fontes }] of Object.entries(read('series.json'))) {
+  for (const [name, { resposta, comecar, jogos, pacotes = [], noPs5 = [], perguntas, fontes }] of Object.entries(read('series.json'))) {
     const all = [...jogos.flatMap(({ slugs }) => slugs), ...pacotes.flatMap(({ slugs }) => slugs)];
     assert.equal(new Set(all).size, all.length, `${name}: jogo repetido`);
     // O complemento não entra: quem compra só ele não consegue jogar.
@@ -153,14 +156,61 @@ test('cada série tem tudo o que a página mostra, sem jogo repetido', () => {
       assert.ok(kinds.includes(tipo) && texto && ano >= 1981 && (version === null || version >= ano), `${name}: ${titulo}`);
     }
     assert.ok(resposta && comecar.length === Math.min(3, jogos.length) && perguntas.length === 4 && fontes.length, name);
+    assert.ok(jogos.length || noPs5.length, `${name}: página sem jogo nenhum`);
+    for (const { chave, titulo, texto } of noPs5) assert.ok(ps5Boxes.has(chave) && titulo && texto, `${name}: ${titulo}`);
     for (const { slug } of comecar) assert.ok(jogos.some(({ slugs }) => slugs.includes(slug)), `${name}: ${slug}`);
   }
 });
 
 test('a série não diz que falta um jogo que a página do PS5 mostra em caixa', () => {
-  const boxes = new Set([...readFileSync(new URL('../src/lib/guias/ps5.ts', import.meta.url), 'utf8').matchAll(/key: '([^']+)'/g)].map(([, key]) => key));
-  assert.ok(boxes.has('demons-souls'));
+  assert.ok(ps5Boxes.has('demons-souls'));
   for (const [name, { faltam = [] }] of Object.entries(read('series.json'))) {
-    for (const missing of faltam) assert.ok(!boxes.has(gameKey(missing.replace(/ \(\d{4}\)$/, '')).replaceAll(' ', '-')), `${name}: ${missing}`);
+    for (const missing of faltam) assert.ok(!ps5Boxes.has(gameKey(missing.replace(/ \(\d{4}\)$/, '')).replaceAll(' ', '-')), `${name}: ${missing}`);
+  }
+});
+
+test('a linha do tempo leva a fichas que existem e cabe no quadro', () => {
+  for (const [name, { cronologia, jogos }] of Object.entries(read('series.json'))) {
+    if (!cronologia) continue;
+    const { titulo, texto, ramos } = cronologia;
+    assert.ok(titulo && texto && ramos.length, name);
+    // Com um caminho só, o nome dele repetiria o título. Com mais de um, cada um precisa dizer o que é.
+    for (const { nome, texto: about } of ramos) assert.equal(Boolean(nome && about), ramos.length > 1, `${name}: ${nome}`);
+    const own = new Set(jogos.flatMap(({ slugs }) => slugs));
+    const games = ramos.flatMap(branch => branch.jogos);
+    assert.equal(new Set(games.map(({ nome, ano }) => nome + ano)).size, games.length, `${name}: jogo repetido na linha do tempo`);
+    for (const { nome, ano, onde, slug } of games) {
+      assert.ok(nome && ano >= 1981 && ano <= 2027 && onde && onde.length <= 62, `${name}: ${nome}`);
+      assert.ok(slug === null || own.has(slug) || editions[slug], `${name}: ${slug}`);
+    }
+  }
+});
+
+test('os melhores pela nota da crítica vêm em ordem, e todo jogo leva a algum lugar', () => {
+  const { conferidoEm, listas } = read('melhores.json');
+  assert.match(conferidoEm, /^\d{4}-\d{2}-\d{2}$/);
+  for (const [name, games] of Object.entries(listas)) {
+    assert.ok(games.length >= 10, `${name}: ${games.length} jogos`);
+    assert.equal(new Set(games.map(({ titulo }) => titulo)).size, games.length);
+    for (const [index, { titulo, nota, ano, plataforma, genero, texto, slugs, chave }] of games.entries()) {
+      assert.ok(index === 0 || nota <= games[index - 1].nota, `${name}: ${titulo} fora da ordem`);
+      assert.ok(nota >= 80 && nota <= 100 && ano >= 1986 && plataforma && genero && texto, `${name}: ${titulo}`);
+      for (const slug of slugs) assert.ok(['game', 'bundle'].includes(editions[slug]?.category), `${name}: ${slug}`);
+      // Só o jogo de PS5 pode não ter ficha, e aí ele precisa da caixa.
+      assert.ok(slugs.length || (name !== 'sempre' && chave), `${name}: ${titulo} sem ficha e sem caixa`);
+    }
+  }
+});
+
+test('os títulos das séries e dos melhores cabem no resultado da busca', () => {
+  for (const file of ['series.ts', 'melhores.ts']) {
+    const source = readFileSync(new URL(`../src/lib/${file}`, import.meta.url), 'utf8');
+    const text = quoted => quoted.replace(/\\'/g, "'");
+    const titles = [...source.matchAll(/[ {]title: '((?:[^'\\]|\\.)+)'/g)].map(([, title]) => text(title));
+    const descriptions = [...source.matchAll(/ description: '((?:[^'\\]|\\.)+)'/g)].map(([, about]) => text(about));
+    assert.ok(titles.length && titles.length === descriptions.length, file);
+    for (const title of titles) assert.ok(siteTitle(title).length <= titleLimit, title);
+    for (const about of descriptions) assert.ok(about.length <= descriptionLimit, `${about.length}: ${about}`);
+    assert.equal(new Set(titles).size, titles.length);
   }
 });

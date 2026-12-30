@@ -5,6 +5,7 @@ import xboxFacts from '../data/detalhes-xbox.json';
 import type { Facts } from './detalhes.js';
 import { editions } from './edicoes';
 import { letterOrder, lists as definitions, nameOf, waitingFor, type Catalog, type List } from './listas.js';
+import { getTops, tops } from './melhores';
 import { getSeries } from './series';
 import { getGames, getLetters, type ListedGame } from './vitrine';
 
@@ -33,6 +34,9 @@ async function buildLists(): Promise<FullList[]> {
   });
 }
 
+/** As páginas dos melhores jogos: as três de loja, a do PS5, a do ano e a de todos os tempos. */
+export const bestPages = [...definitions.filter(({ group }) => group === 'melhores'), ...tops].map(({ path, short }) => ({ path, short }));
+
 let lists: ReturnType<typeof buildLists> | undefined;
 export const getLists = () => {
   if (import.meta.env.DEV) return buildLists();
@@ -56,12 +60,13 @@ export const getFamousLetters = () => {
   return letters ??= buildFamousLetters();
 };
 
-/** Os cartões que levam às listas e às séries. Cada um mostra três capas, ou duas na série de dois jogos, e nenhuma se repete. */
+/** Os cartões que levam às listas e às séries. Cada um mostra três capas, ou menos na série curta, e nenhuma se repete. A série que só existe no PS5 não tem capa. */
 export async function getListCards() {
   const all = [
-    ...(await getSeries()).map(({ path, label, games, start }) => ({ path, label, total: games.length,
-      covers: [...start.map(({ game }) => game), ...games].map(({ name, smallCover }) => ({ name, cover: smallCover })) })),
+    ...(await getSeries()).map(({ path, label, games, packs, start, timeline }) => ({ path, label, total: games.length || (timeline?.branches.flatMap(branch => branch.games).length ?? 0),
+      covers: [...start.map(({ game }) => game), ...games, ...packs].map(({ name, smallCover }) => ({ name, cover: smallCover })) })),
     ...(await getLists()).map(({ path, label, games, total }) => ({ path, label, total, covers: games.slice(0, 60).map(({ title, smallCover }) => ({ name: title, cover: smallCover })) })),
+    ...(await getTops()).map(({ path, label, games }) => ({ path, label, total: games.length, covers: games.flatMap(({ name, cover }) => cover ? [{ name, cover }] : []) })),
   ];
   const used = new Set<string>();
   const cards = all.map(({ covers, ...card }) => {

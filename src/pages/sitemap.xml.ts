@@ -9,6 +9,7 @@ import { guides } from '../lib/guias';
 import { devices } from '../lib/controles';
 import { byInitial } from '../lib/indice.js';
 import { lists } from '../lib/listas.js';
+import { tops } from '../lib/melhores';
 import { getSeries } from '../lib/series';
 import { eshopGuide, saleThemes, switchGuide } from '../lib/temas.js';
 import { checkedAt } from '../lib/vitrine';
@@ -24,6 +25,7 @@ export const GET: APIRoute = async ({ site }) => {
     ['/acessorios/'], ...gearPages.map((page): [string] => [`/acessorios/${page.slug}/`]),
     ['/assinaturas/'], ...subscriptions.map((sub): [string] => [`/assinaturas/${sub.slug}/`]),
     ['/listas/', checkedAt], ...lists.map(({ path, store }): [string, number] => [path, store ? collected[store.key] : checkedAt]),
+    ...tops.map(({ path }): [string, number] => [path, checkedAt]),
     ...(await getSeries()).map(({ path, store }): [string, number] => [path, store ? collected[store.key] : checkedAt]),
     ['/gift-cards/'], ...giftCards.map((card): [string] => [`/gift-cards/${card.slug}/`]),
     ...saleThemes(editions).map(({ path, store }): [string, number] => [path, collected[store.key]]),

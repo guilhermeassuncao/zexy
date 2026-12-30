@@ -19,6 +19,7 @@ import Icon from './Icon.astro';
 import { assetLink, pageLink } from '../lib/enderecos.js';
 import { giftCards } from '../lib/cartoes';
 import { guides } from '../lib/guias';
+import { tops } from '../lib/melhores';
 import { definitions } from '../lib/series';
 
 // As páginas do site que combinam com a busca. Sem elas, quem procura "ps5", "gift card" ou "astro bot" lê que não existe.
@@ -27,7 +28,10 @@ import { definitions } from '../lib/series';
 interface Props { base?: string }
 const { base = './' } = Astro.props;
 const boxes = (guides.find(({ slug }) => slug === 'ps5')?.boxes ?? []).flatMap(({ list }) => list).map(({ title }) => title);
-const extra: Record<string, string[]> = { 'dark-souls': ['Elden Ring', 'Sekiro', 'Bloodborne'], 'red-dead': ['RDR'], 'the-witcher': ['Witcher'] };
+const extra: Record<string, string[]> = { 'dark-souls': ['Elden Ring', 'Sekiro', 'Bloodborne'], 'red-dead': ['RDR'], 'the-witcher': ['Witcher'],
+  fnaf: ['five nights at freddys', 'freddy'], 'ea-fc': ['fifa', 'ea sports fc', 'fc 26', 'fc 27'], 'elder-scrolls': ['skyrim', 'oblivion', 'morrowind'], 'harry-potter': ['hogwarts legacy'],
+  'ghost-of-tsushima': ['ghost of yotei', 'yotei'], cyberpunk: ['cyberpunk 2077'], 'metal-gear': ['mgs', 'solid snake'], 'the-sims': ['sims'], batman: ['arkham'], 'tomb-raider': ['lara croft'], 'donkey-kong': ['dk bananza'],
+  'final-fantasy': ['ff7', 'ff16'], 'hollow-knight': ['silksong'] };
 const gifts = ['gift card', 'giftcard', 'cartao presente', 'vale presente', 'saldo', 'credito'];
 const cardArt: Record<string, ImageMetadata> = { nintendo: nintendoCard, playstation: psCard, xbox: xboxCard, steam: steamCard };
 const cardWords: Record<string, string[]> = { playstation: ['psn', 'gift card ps5'], nintendo: ['gift card eshop', 'gift card switch'] };
@@ -50,6 +54,10 @@ const pages: Shortcut[] = [
   { path: 'listas/jogos-coop/', icon: 'star', label: 'Jogos coop', art: games, words: ['coop', 'cooperativo', 'multiplayer', 'tela dividida'] },
   { path: 'listas/jogos-dublados/', icon: 'star', label: 'Jogos dublados', art: games, words: ['dublado', 'dublados'] },
   { path: 'listas/jogos-em-portugues/', icon: 'star', label: 'Jogos em português', art: games, words: ['portugues', 'pt br', 'legendado'] },
+  { path: 'listas/melhores-jogos-switch/', icon: 'star', label: 'Top 10 de Switch', art: games, words: ['top 10', 'top 100', 'melhores jogos', 'melhores jogos de switch', 'top 10 switch', 'top 10 nintendo'] },
+  { path: 'listas/melhores-jogos-xbox/', icon: 'star', label: 'Top 10 de Xbox', art: games, words: ['top 10', 'melhores jogos', 'melhores jogos de xbox', 'top 10 xbox'] },
+  { path: 'listas/melhores-jogos-steam/', icon: 'star', label: 'Top 10 da Steam', art: games, words: ['top 10', 'melhores jogos', 'melhores jogos de pc', 'top 10 steam', 'top 10 pc'] },
+  ...tops.map(({ path, label, short }) => ({ path: path.slice(1), icon: 'star' as const, label, art: short === 'PS5' ? box : games, words: ['top 10', 'melhores jogos', label, `top 10 ${short}`] })),
   ...definitions.map(({ slug, path, label }) => ({ path: path.slice(1), icon: 'star' as const, label, art: games, words: [slug.replaceAll('-', ' '), ...extra[slug] ?? []] })),
 ];
 const links = await Promise.all(pages.map(async page => {

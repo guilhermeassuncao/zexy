@@ -1,15 +1,14 @@
 ---
-import ps5Art from '../../assets/consoles/lista/cartao-ps5.webp';
 import CartaoSerie from '../../components/CartaoSerie.astro';
+import Cronologia from '../../components/Cronologia.astro';
 import Icon from '../../components/Icon.astro';
 import Listas from '../../components/Listas.astro';
 import Perguntas from '../../components/Perguntas.astro';
+import SoNoPs5 from '../../components/SoNoPs5.astro';
 import Guia from '../../layouts/Guia.astro';
-import { assetLink } from '../../lib/enderecos.js';
 import { listSchema } from '../../lib/seo.js';
 import { getSeries, storyTime } from '../../lib/series';
 import checked from '../../data/listas.json';
-import texts from '../../data/series.json';
 import { oldestUpdate, updatedAt } from '../../lib/vitrine';
 
 export async function getStaticPaths() {
@@ -17,7 +16,7 @@ export async function getStaticPaths() {
 }
 
 const { series } = Astro.props;
-const { path, heading, title, description, store, games, packs, start, answer, missing, questions, sources, groups } = series;
+const { path, heading, title, description, store, games, packs, start, answer, missing, questions, sources, groups, timeline, onlyPs5, checkedAt = checked.conferidoEm } = series;
 // Os pacotes fecham a lista, e assim não abrem uma linha quase vazia só para eles.
 const all = [...games, ...packs];
 const inStory = games.filter(({ story }) => story !== null).sort((a, b) => a.story! - b.story! || a.year - b.year);
@@ -25,22 +24,22 @@ const inStory = games.filter(({ story }) => story !== null).sort((a, b) => a.sto
 const short = all.length <= 3;
 // A ordem da história só aparece quando ela é diferente da ordem dos cartões.
 const reordered = !short && inStory.some((game, index) => game !== games.filter(({ story }) => story !== null)[index]);
-// O jogo da série que só existe no PS5 não tem ficha aqui. A página do console mostra as caixas à venda.
-const onlyPs5 = (texts as Record<string, { noPs5?: { titulo: string; texto: string } }>)[series.slug].noPs5;
-const checkedOn = checked.conferidoEm.split('-').reverse().join('/');
+const checkedOn = checkedAt.split('-').reverse().join('/');
 ---
 <Guia path={path} store={store} title={title} description={description} heading={heading} kicker="Séries de jogos" updatedAt={store ? updatedAt[store.key] : oldestUpdate}
-  parents={[['Listas de jogos', '/listas/']]} schema={listSchema(games.map(({ name, slug }) => ({ title: name, slug })))}>
+  parents={[['Listas de jogos', '/listas/']]} schema={games.length ? listSchema(games.map(({ name, slug }) => ({ title: name, slug }))) : null}>
   <p class="answer">{answer}</p>
+  {/* A série que só existe no PS5 não tem ficha nenhuma: os jogos em caixa abrem a página. */}
+  {!games.length && onlyPs5.map(game => <SoNoPs5 game={game} eager />)}
 
   {!short && <section aria-labelledby="comecar">
     <h2 id="comecar"><Icon name="star" size={26} />Por onde começar</h2>
     <ul class="cards three">{start.map(({ game, why, text }) => <li><CartaoSerie game={game} why={why} text={text} eager /></li>)}</ul>
   </section>}
 
-  <section aria-labelledby="todos">
+  {games.length > 0 && <section aria-labelledby="todos">
     <div class="title">
-      <h2 id="todos"><Icon name="pad" size={26} />{groups ? 'Todos os jogos, do mais novo ao mais antigo' : 'Todos os jogos, em ordem'}</h2>
+      <h2 id="todos"><Icon name="pad" size={26} />{games.length < 2 ? 'À venda hoje' : groups ? 'Todos os jogos, do mais novo ao mais antigo' : 'Todos os jogos, em ordem'}</h2>
       {reordered && <div class="list-tabs" role="group" aria-label="Ordem dos jogos" data-order>
         <button type="button" value="release" aria-pressed="true">Pelo lançamento</button>
         <button type="button" value="story" aria-pressed="false">Pela história</button>
@@ -50,47 +49,32 @@ const checkedOn = checked.conferidoEm.split('-').reverse().join('/');
       <button type="button" value="" aria-pressed="true">Todos</button>
       {groups.map(name => <button type="button" value={name} aria-pressed="false">{name}</button>)}
     </div>}
-    <ol class:list={['cards', short && (all.length === 2 ? 'two' : 'three')]} data-games>
+    <ol class:list={['cards', short && ['one', 'two', 'three'][all.length - 1]]} data-games>
       {all.map((game, position) => <li data-release={position} data-story={game.story ?? undefined} data-group={game.group ?? undefined}><CartaoSerie game={game} arrival={Boolean(groups)} eager={short} /></li>)}
     </ol>
-  </section>
-  {reordered && <section aria-labelledby="historia">
+  </section>}
+  {reordered && !timeline && <section aria-labelledby="historia">
     <h2 id="historia"><Icon name="clock" size={26} />A ordem da história, em resumo</h2>
     <ol class="story">{inStory.map(({ name, slug, when, year }) => <li><a href={`../../jogos/${slug}/index.html`}>{name}</a> <small>{when ? `se passa ${storyTime(when)}` : `lançado em ${year}`}</small></li>)}</ol>
   </section>}
-  {onlyPs5 && <section class="only-ps5" aria-labelledby="no-ps5">
-    <img src={assetLink('../../', ps5Art.src)} alt="" width={ps5Art.width} height={ps5Art.height} loading="lazy" decoding="async" />
-    <div>
-      <h2 id="no-ps5">{onlyPs5.titulo}, só no PS5</h2>
-      <p>{onlyPs5.texto}</p>
-      <a class="primary" href="../../consoles/ps5/index.html#jogos">Ver jogos de PS5</a>
-    </div>
+  {timeline && <section aria-labelledby="cronologia">
+    <h2 id="cronologia"><Icon name="clock" size={26} />{timeline.title}</h2>
+    <p class="about">{timeline.text}</p>
+    <Cronologia timeline={timeline} />
+    {timeline.questions.length > 0 && <div class="timeline-questions"><Perguntas questions={timeline.questions} /></div>}
   </section>}
+  {games.length > 0 && onlyPs5.map(game => <SoNoPs5 game={game} />)}
   {missing.length > 0 && <p class="missing">{missing.length > 1 ? 'Também fazem parte da série, mas não estão à venda' : 'Também faz parte da série, mas não está à venda'} nas lojas que o Zexy acompanha: {new Intl.ListFormat('pt-BR').format(missing)}.</p>}
 
   <section aria-labelledby="perguntas">
     <h2 id="perguntas"><Icon name="chat" size={26} />O que todo mundo pergunta</h2>
     <Perguntas questions={questions} />
   </section>
-  <p class="sources">Datas e ordem conferidas em {checkedOn}: {sources.map(({ name, url }, index) => <>{index > 0 && ', '}<a href={url} target="_blank" rel="noopener noreferrer">{name}</a></>)}. O preço em caixa é o menor visto na Shopee, sem frete, e o link da página do jogo é de afiliado. O Zexy Games não é ligado às empresas dos jogos.</p>
+  <p class="sources">Datas e ordem conferidas em {checkedOn}: {sources.map(({ name, url }, index) => <>{index > 0 && ', '}<a href={url} target="_blank" rel="noopener noreferrer">{name}</a></>)}. O preço em caixa é o menor visto na Shopee, sem frete, e o link de compra é de afiliado. O Zexy Games não é ligado às empresas dos jogos.</p>
   <Listas base="../../" current={path} />
 </Guia>
 <script is:inline>
   {
-    // A promoção pode acabar com a página aberta ou guardada: volta o preço cheio, e a caixa vencida sai.
-    const refresh = () => {
-      const now = Date.now();
-      for (const link of document.querySelectorAll('.serie-card [data-end]')) {
-        if (Number(link.dataset.end) > now) continue;
-        link.querySelector('strong').textContent = link.dataset.regular;
-        link.querySelector('em:last-of-type')?.remove();
-        link.removeAttribute('data-end');
-      }
-      for (const link of document.querySelectorAll('.serie-card [data-box]')) link.parentElement.hidden = Number(link.dataset.box) <= now;
-    };
-    refresh();
-    setInterval(refresh, 60000);
-
     const list = document.querySelector('[data-games]');
     const address = new URL(location.href);
     // A escolha fica no endereço, e a ficha do jogo volta para a lista do jeito que ela estava.
@@ -121,7 +105,7 @@ const checkedOn = checked.conferidoEm.split('-').reverse().join('/');
     });
     // Quem volta da ficha cai no cartão de onde saiu.
     const back = address.searchParams.get('voltar');
-    if (back) {
+    if (back && list) {
       address.searchParams.delete('voltar');
       history.replaceState(history.state, '', address);
       const card = [...list.querySelectorAll('a')].find(link => new URL(link.href).pathname.split('/')[2] === back)?.closest('li');
@@ -140,23 +124,22 @@ const checkedOn = checked.conferidoEm.split('-').reverse().join('/');
   .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 16px; margin: 0; padding: 0; list-style: none; }
   .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .one { grid-template-columns: minmax(0, 1fr); }
   .story { columns: 3 280px; column-gap: 32px; margin: 0; padding: 0 0 0 26px; }
   .story li { break-inside: avoid; border-bottom: 1px solid var(--rule); line-height: 1.4; }
   .story li::marker { color: var(--lime); font-weight: 700; }
   .story a { display: inline-block; padding: 10px 0; }
   .story a:hover { color: var(--lime); }
   .story small { color: var(--muted); font-size: 13px; }
-  .only-ps5 { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); align-items: center; overflow: hidden; border: 1px solid var(--card-line); border-radius: 12px; background: var(--panel); box-shadow: 0 4px 0 #090510; }
-  .only-ps5 img { display: block; width: 100%; height: 100%; min-height: 200px; object-fit: cover; object-position: 60% 50%; }
-  .only-ps5 div { padding: 22px 28px; }
-  .only-ps5 h2 { margin: 0 0 8px; }
-  .only-ps5 p { max-width: 62ch; margin: 0 0 16px; color: #d5c9e9; font-size: 17px; line-height: 1.55; }
+  .about { max-width: 80ch; margin: -6px 0 18px; color: #d5c9e9; font-size: 16px; line-height: 1.55; }
+  .timeline-questions { margin-top: 18px; }
+  /* Com um jogo só, o cartão deita e ocupa a linha. */
+  @media (min-width: 701px) { .one :global(.serie-card) { flex-direction: row; } .one :global(.serie-cover) { flex: 0 0 46%; } .one :global(.serie-cover img) { height: 100%; } .one :global(.serie-body) { padding: 22px 24px; } }
   .missing { max-width: 90ch; margin: 26px 0 0; color: #cbbfdd; font-size: 15px; line-height: 1.6; }
   .sources { max-width: 110ch; margin: 28px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
   .sources a { text-decoration: underline; text-underline-offset: 3px; }
-  @media (max-width: 1280px) { .cards:not(.two) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 920px) { .cards:not(.two) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .three li:last-child { grid-column: 1 / -1; } }
-  @media (max-width: 700px) { .only-ps5 { grid-template-columns: minmax(0, 1fr); } .only-ps5 img { height: auto; min-height: 0; aspect-ratio: 16/8; } .only-ps5 div { padding: 18px; } .only-ps5 p { font-size: 16px; } }
-  @media (max-width: 600px) { .cards:is(*, .two) { grid-template-columns: minmax(0, 1fr); gap: 16px; } section { margin-top: 36px; } .answer { font-size: 17px; } .list-tabs { margin-inline: 0; padding-inline: 0; } }
+  @media (max-width: 1280px) { .cards:not(.two, .one) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 920px) { .cards:not(.two, .one) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .three li:last-child { grid-column: 1 / -1; } }
+  @media (max-width: 600px) { .cards:is(*, .two, .one) { grid-template-columns: minmax(0, 1fr); gap: 16px; } section { margin-top: 36px; } .answer { font-size: 17px; } .list-tabs { margin-inline: 0; padding-inline: 0; } }
   :global(.guide article .game-lists) { width: auto; margin-top: 44px; padding: 0; }
 </style>

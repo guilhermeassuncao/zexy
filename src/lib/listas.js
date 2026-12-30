@@ -282,7 +282,7 @@ export const lists = [
     questions: [questions.conferida, questions.semSwitch, questions.pacote, questions.original],
   },
   best('nintendo', 'Switch', {
-    heading: 'Os melhores jogos de Switch e Switch 2', title: 'Os 100 melhores jogos de Nintendo Switch',
+    heading: 'Os melhores jogos de Switch e Switch 2', title: 'Top 10 e os 100 melhores jogos de Switch',
     description: 'Os jogos de Nintendo Switch e Switch 2 com as maiores notas da crítica, em ordem, com o preço em reais na eShop Brasil e o que está em promoção.',
     lead: count => `Os ${count} jogos com as maiores notas da crítica no Switch e no Switch 2.`,
     source: { text: 'Notas do Metacritic', url: 'https://www.metacritic.com/browse/game/nintendo-switch/all/all-time/metascore/' },
@@ -290,14 +290,14 @@ export const lists = [
       rule('Pela nota', 'No empate, vem antes o jogo que teve mais análises. Quando ele tem edição de Switch e de Switch 2, aparece uma vez só.'), questions.faltou, questions.caixa],
   }),
   best('xbox', 'Xbox', {
-    heading: 'Os melhores jogos de Xbox', title: 'Os 100 melhores jogos de Xbox',
+    heading: 'Os melhores jogos de Xbox', title: 'Top 10 e os 100 melhores jogos de Xbox',
     description: 'Os jogos de Xbox com as maiores notas de quem jogou, em ordem, com o preço em reais na loja Xbox Brasil e o que está em promoção.',
     lead: count => `Os ${count} jogos mais bem avaliados por quem jogou, na loja Xbox.`,
     questions: [source('De quem jogou', 'É a nota de 1 a 5 que os jogadores dão na loja Xbox. Os preços mudam todo dia, e as notas são relidas a cada mês e meio.'),
       rule('Nota e número de votos', 'Só entra jogo com 500 avaliações ou mais. Entre notas parecidas, vale mais a que tem mais votos.'), questions.faltou, questions.caixa],
   }),
   best('steam', 'Steam', {
-    heading: 'Os melhores jogos da Steam', title: 'Os 100 melhores jogos da Steam', label: 'Melhores jogos da Steam',
+    heading: 'Os melhores jogos da Steam', title: 'Top 10 e os 100 melhores jogos da Steam', label: 'Melhores jogos da Steam',
     description: 'Os jogos da Steam com mais aprovação de quem jogou, em ordem, com o preço em reais e o que está em promoção agora.',
     lead: count => `Os ${count} jogos com mais aprovação de quem jogou na Steam.`,
     questions: [source('De quem jogou', 'É a parte das análises da Steam que recomenda o jogo. Os preços mudam todo dia, e as notas são relidas a cada mês e meio.'),
