@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-30",
-  "checkedAt": 1798652428146,
+  "checkedAt": 1798665086513,
   "games": [
     {
       "id": "70010000105851",
@@ -14368,6 +14368,22 @@
       "category": "game"
     },
     {
+      "id": "70010000046238",
+      "title": "Panmorphia",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 30,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/panmorphia-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000046238/6b89597497efd8754522b3bf6bcc6ba820d94b5181d12f98bddca005ba3ec1bf",
+      "publisher": "LKMAD",
+      "genres": [
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000034953",
       "title": "A Good Snowman is Hard to Build",
       "platform": "Switch",
@@ -14541,6 +14557,22 @@
       "publisher": "Ratalaika Games",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000047588",
+      "title": "Kosmonavtes: Academy Escape",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 30,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/kosmonavtes-academy-escape-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000047588/24e9352db52009de1a72ebf36263204d95e66c42269b08aee129592eb88a22e5",
+      "publisher": "LKMAD",
+      "genres": [
+        "Aventura"
       ],
       "category": "game"
     },
@@ -14738,6 +14770,22 @@
       "category": "game"
     },
     {
+      "id": "70010000061402",
+      "title": "DobbyxEscape: Spooky Adventure",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 20,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/dobbyxescape-spooky-adventure-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000061402/7bf7440e5bef48a476d764eb74c4e6c4303930bb4a35404c6eaf8dd21a757541",
+      "publisher": "LKMAD",
+      "genres": [
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000116623",
       "title": "Cats and Seek : Tokyo",
       "platform": "Switch",
@@ -14929,6 +14977,22 @@
       "publisher": "Baltoro Minis",
       "genres": [
         "Jogos de mesa"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000046947",
+      "title": "Panmorphia: Enchanted",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 19,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/panmorphia-enchanted-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000046947/f1cd5fa76ee9452ef452e5f98caf2f00beb19f1ba91525c9f975f51b9c682f3d",
+      "publisher": "LKMAD",
+      "genres": [
+        "Aventura"
       ],
       "category": "game"
     },
@@ -15204,6 +15268,22 @@
       "publisher": "Silesia Games",
       "genres": [
         "Quebra-cabeça"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000043560",
+      "title": "Kosmonavtes: Escape Reality",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 22.9,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/kosmonavtes-escape-reality-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000043560/0d2e662bec5144be384a402b6619c2406d1d2913f24ab225661d277fc21518e6",
+      "publisher": "LKMAD",
+      "genres": [
+        "Aventura"
       ],
       "category": "game"
     },
@@ -23456,6 +23536,22 @@
       "category": "game"
     },
     {
+      "id": "70010000066542",
+      "title": "DobbyxEscape: Pirate Adventure",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 20,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/dobbyxescape-pirate-adventure-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000066542/a44fa4a1eead826089ebea7df8100a294e8e7158a6c34bc8bc8104dcf99678c0",
+      "publisher": "LKMAD",
+      "genres": [
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000064944",
       "title": "Light of Life",
       "platform": "Switch",
@@ -25344,6 +25440,22 @@
       "publisher": "Silesia Games",
       "genres": [
         "Quebra-cabeça"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000053017",
+      "title": "Panmorphia: Awakened",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 29.99,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/panmorphia-awakened-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000053017/a7baff6842aa2b560c6000dae89c411821b444db02d3d99265313042662f12ae",
+      "publisher": "LKMAD",
+      "genres": [
+        "Aventura"
       ],
       "category": "game"
     },
@@ -35632,6 +35744,22 @@
       "category": "game"
     },
     {
+      "id": "70010000082009",
+      "title": "Nimbusfall",
+      "platform": "Switch",
+      "price": 12.29,
+      "regularPrice": 20.49,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/nimbusfall-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000082009/2d7394a7be90653445bd48c4cc7987c5d516a3ac6abc551e534b070233b0d2d4",
+      "publisher": "DevilishGames",
+      "genres": [
+        "Luta"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000062369",
       "title": "Deadliest Catch: The Game",
       "platform": "Switch",
@@ -42657,6 +42785,22 @@
       "category": "game"
     },
     {
+      "id": "70010000091570",
+      "title": "Bambas!",
+      "platform": "Switch",
+      "price": 14.09,
+      "regularPrice": 46.99,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/bambas-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000091570/f073dfcb9fee170bef553e1ffc0298aca94fb56c0a13a6908295d1d8f31a1d3c",
+      "publisher": "DevilishGames",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000099894",
       "title": "A Bibelot: Y-Break",
       "platform": "Switch",
@@ -43636,6 +43780,22 @@
       "url": "https://www.nintendo.com/pt-br/store/products/the-last-shot-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000075478/818b14a9561aa472c5ada0a501e5fa9c1210b26e66c43510ad57eea14313db6e",
       "publisher": "Sometimes You",
+      "genres": [
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000083598",
+      "title": "Deep Beyond",
+      "platform": "Switch",
+      "price": 14.3,
+      "regularPrice": 57.23,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-13T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/deep-beyond-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000083598/d6feacb6d1d8414e7549a98abdde82021eb0d282f52672048a93671332ea03b5",
+      "publisher": "Purple Play",
       "genres": [
         "Aventura"
       ],
@@ -51898,6 +52058,22 @@
       "genres": [
         "Corrida",
         "Esporte"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000064546",
+      "title": "BookyPets Legends",
+      "platform": "Switch",
+      "price": 17.99,
+      "regularPrice": 59.99,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/bookypets-legends-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000064546/e869727742d9432ebe88cd10997164e6b1b3d80c4fbbd3a0c399c7d2a8174c32",
+      "publisher": "DevilishGames",
+      "genres": [
+        "Aventura"
       ],
       "category": "game"
     },
@@ -70792,6 +70968,23 @@
       "category": "game"
     },
     {
+      "id": "70010000038052",
+      "title": "Onirike",
+      "platform": "Switch",
+      "price": 22.93,
+      "regularPrice": 76.45,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/onirike-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000038052/6360f8269e6467c1bd0414cd0bede9e69fb9517d0929570ec1bb8b39ec10caa5",
+      "publisher": "DevilishGames",
+      "genres": [
+        "Ação",
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000034750",
       "title": "Animais para Crianças",
       "platform": "Switch",
@@ -74084,6 +74277,20 @@
       "category": "game"
     },
     {
+      "id": "70010000068402",
+      "title": "The Trotties Adventure",
+      "platform": "Switch",
+      "price": 22.2,
+      "regularPrice": 74,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-20T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/the-trotties-adventure-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000068402/8085be80e96869d4d34dace65d709c8fc54e0c5f92fc82adb691a266c34510e6",
+      "publisher": "DevilishGames",
+      "genres": [],
+      "category": "game"
+    },
+    {
       "id": "70010000070613",
       "title": "Pixel Game Maker Series Storm Swordsman",
       "platform": "Switch",
@@ -77181,6 +77388,22 @@
       "category": "game"
     },
     {
+      "id": "70070000036317",
+      "title": "Kabuto Park + Minami Lane - Bundle",
+      "platform": "Switch",
+      "price": 29.39,
+      "regularPrice": 41.99,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-07T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/kabuto-park-plus-minami-lane-bundle-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000036317/c1e6109112e0adfdd3b12e5eed5231089f9baf28ae7c87f7b54db1638c405aa7",
+      "publisher": "Seaven Studio",
+      "genres": [
+        "Simulação"
+      ],
+      "category": "bundle"
+    },
+    {
       "id": "70010000040561",
       "title": "Are You Smarter than a 5th Grader?",
       "platform": "Switch",
@@ -77493,6 +77716,24 @@
       "category": "game"
     },
     {
+      "id": "70010000090724",
+      "title": "Desvelado",
+      "platform": "Switch",
+      "price": 28.49,
+      "regularPrice": 56.99,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-13T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/desvelado-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000090724/b65e52f09e4e901da749467fe0aa7024569605c8d9cc75f9046e12c4d976d7bb",
+      "publisher": "Purple Play",
+      "genres": [
+        "Ação",
+        "Aventura",
+        "Quebra-cabeça"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000072200",
       "title": "stitch.",
       "platform": "Switch",
@@ -77523,6 +77764,22 @@
         "Estratégia"
       ],
       "category": "game"
+    },
+    {
+      "id": "70070000018579",
+      "title": "Brotato + Space Gladiators Bundle",
+      "platform": "Switch",
+      "price": 26.28,
+      "regularPrice": 45.99,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-07T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/brotato-plus-space-gladiators-bundle-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000018579/2e276d2981feef3871dfee098952310862d1d1781791a7b7c959289c87bfb8bd",
+      "publisher": "Seaven Studio",
+      "genres": [
+        "Ação"
+      ],
+      "category": "bundle"
     },
     {
       "id": "70010000017434",
@@ -78899,6 +79156,23 @@
         "Aventura"
       ],
       "category": "game"
+    },
+    {
+      "id": "70070000019843",
+      "title": "Toasterball + Buissons Bundle",
+      "platform": "Switch",
+      "price": 25.99,
+      "regularPrice": 69,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-07T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/toasterball-plus-buissons-bundle-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000019843/bc7f0873d29903bf4bf08857150f3be80735d53f2d5836b03fee91a40babe9e6",
+      "publisher": "Seaven Studio",
+      "genres": [
+        "Ação",
+        "Grupo"
+      ],
+      "category": "bundle"
     },
     {
       "id": "70010000115252",
@@ -86245,6 +86519,20 @@
       "publisher": "Bandai Namco Entertainment",
       "genres": [],
       "category": "dlc"
+    },
+    {
+      "id": "70070000025331",
+      "title": "Brotato & Abyssal Terrors DLC - Bundle",
+      "platform": "Switch",
+      "price": 29.75,
+      "regularPrice": 35,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-07T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/brotato-and-abyssal-terrors-dlc-bundle-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000025331/9a3e620137fc7405ad7099642a58e00a5de987896fc0bf1dac7ea3599b999c26",
+      "publisher": "Seaven Studio",
+      "genres": [],
+      "category": "bundle"
     },
     {
       "id": "70070000030105",
@@ -100535,6 +100823,22 @@
       "category": "game"
     },
     {
+      "id": "70070000028099",
+      "title": "How 2 Escape Collection",
+      "platform": "Switch",
+      "price": 46.57,
+      "regularPrice": 103.49,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-14T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/how-2-escape-collection-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000028099/cc22b4ae7c0375c504ed37ff4be6fd289cd4958271dc9aea0f9df9bf53b9e93d",
+      "publisher": "MAXIMUM ENT FRANCE",
+      "genres": [
+        "Aventura"
+      ],
+      "category": "bundle"
+    },
+    {
       "id": "70010000095676",
       "title": "Strange Hunting Grounds",
       "platform": "Switch",
@@ -108775,6 +109079,23 @@
       "category": "game"
     },
     {
+      "id": "70010000106801",
+      "title": "Beat The Champions",
+      "platform": "Switch",
+      "price": 59.99,
+      "regularPrice": 99.99,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-13T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/beat-the-champions-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000106801/ecfa5c499b6a26152245993e29c5133e71f13ba51a5de33886b46a30ea35f610",
+      "publisher": "Purple Play",
+      "genres": [
+        "Ação",
+        "Esporte"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70070000030674",
       "title": "Puzzle Adventures Bundle - 4 in 1",
       "platform": "Switch",
@@ -110450,6 +110771,22 @@
       "genres": [
         "Aventura",
         "RPG"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000116095",
+      "title": "PUPU's Adventure Park",
+      "platform": "Switch",
+      "price": 53.48,
+      "regularPrice": 76.4,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-21T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pupus-adventure-park-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000116095/3f576ea1e6b62893cc761e227da5d811a4f08c709d410b0ba92de3c9a1df206b",
+      "publisher": "Happy Player",
+      "genres": [
+        "Simulação"
       ],
       "category": "game"
     },
@@ -117939,6 +118276,22 @@
       "category": "game"
     },
     {
+      "id": "70010000091345",
+      "title": "Baki Hanma: Blood Arena",
+      "platform": "Switch",
+      "price": 83.49,
+      "regularPrice": 166.99,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-13T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/baki-hanma-blood-arena-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000091345/d9052c91f5767a9c1c379bd076408a7adf8a3f9b263a05bbc0ddc84006cdbec3",
+      "publisher": "Purple Play",
+      "genres": [
+        "Luta"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000083050",
       "title": "Viractal: Will You Trust Your Party?",
       "platform": "Switch",
@@ -120579,6 +120932,20 @@
       "publisher": "2K",
       "genres": [],
       "category": "dlc"
+    },
+    {
+      "id": "70070000036988",
+      "title": "Until Then: Deluxe Edition",
+      "platform": "Switch",
+      "price": 86.44,
+      "regularPrice": 132.99,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-13T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/until-then-deluxe-edition-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000036988/52e1b0b2c0ea570463485cc910eea2dd290c2de79008089f87e250830a708b03",
+      "publisher": "MAXIMUM ENT FRANCE",
+      "genres": [],
+      "category": "bundle"
     },
     {
       "id": "70070000036601",
@@ -123879,6 +124246,22 @@
       "category": "game"
     },
     {
+      "id": "70010000131893",
+      "title": "Samurai Love Ballad Song of Radiance",
+      "platform": "Switch",
+      "price": 161.25,
+      "regularPrice": 215,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-14T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/samurai-love-ballad-song-of-radiance-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000131893/55a1342645cf342c3151c2d4d87fffdceef9c385c68556cc716ce0f9a7ecf4b2",
+      "publisher": "Voltage",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000090109",
       "title": "The Legend of Heroes: Trails beyond the Horizon",
       "platform": "Switch",
@@ -124648,6 +125031,42 @@
         "Ação",
         "Aventura",
         "RPG"
+      ],
+      "category": "bundle"
+    },
+    {
+      "id": "70070000036061",
+      "title": "Instant Family Fun Bundle",
+      "platform": "Switch",
+      "price": 102.56,
+      "regularPrice": 186.49,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-14T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/instant-family-fun-bundle-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000036061/d44ac2331e9e16611b09d708b1d19247bb49243aae6b2b0500904edda20a829b",
+      "publisher": "MAXIMUM ENT FRANCE",
+      "genres": [
+        "Ação",
+        "Esporte",
+        "Grupo",
+        "Jogos de mesa"
+      ],
+      "category": "bundle"
+    },
+    {
+      "id": "70070000037050",
+      "title": " Maximum Sports Silver Collection",
+      "platform": "Switch",
+      "price": 146.56,
+      "regularPrice": 266.49,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-14T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/maximum-sports-silver-collection-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000037050/28ed833a96176973d86c62a1eeefd9ea9b816f86d7970212623a18ca8d47882e",
+      "publisher": "MAXIMUM ENT FRANCE",
+      "genres": [
+        "Ação",
+        "Esporte"
       ],
       "category": "bundle"
     },
@@ -125873,6 +126292,26 @@
         "Ação"
       ],
       "category": "game"
+    },
+    {
+      "id": "70070000036062",
+      "title": "Maximum Sports Gold Collection",
+      "platform": "Switch",
+      "price": 205.14,
+      "regularPrice": 372.99,
+      "startsAt": "2026-12-30T17:00:00Z",
+      "endsAt": "2027-01-14T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/maximum-sports-gold-collection-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000036062/4f6e513d9be355bc4c607685225fafd49d637155ae7edfdfc1b27a5f5f3edad4",
+      "publisher": "MAXIMUM ENT FRANCE",
+      "genres": [
+        "Ação",
+        "Aventura",
+        "Corrida",
+        "Esporte",
+        "Jogos de mesa"
+      ],
+      "category": "bundle"
     },
     {
       "id": "70010000127473",
