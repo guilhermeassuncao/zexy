@@ -11,14 +11,14 @@ import Rodape from './Rodape.astro';
 import Seo from './Seo.astro';
 import Topo from './Topo.astro';
 import { pageSize } from '../lib/busca.js';
-import { boxConsoles, boxFilters, boxPath } from '../lib/midia-fisica.js';
+import { boxCards, boxConsoles, boxFilters, boxPath } from '../lib/midia-fisica.js';
 import { getBoxGames } from '../lib/montar-midia-fisica';
 import type { Question } from '../lib/perguntas-eshop.js';
 import { breadcrumbSchema, siteTitle } from '../lib/seo.js';
 import { versioned } from '../lib/versao.js';
 
 // A lista de jogos em mídia física, de todos os consoles ou de um só, com os cartões e os filtros da página inicial.
-// A lista de lá é das lojas digitais, com promoção e prazo. Esta tem duas lojas por caixa, e por isso tem roteiro próprio.
+// A lista de lá é das lojas digitais, com promoção e prazo. Esta é de caixas, da Shopee e da KaBuM!, e por isso tem roteiro próprio.
 interface Props { /** O `slug` de um dos consoles de lib/midia-fisica.js. */ only?: string }
 const { only } = Astro.props;
 const everyGame = await getBoxGames();
@@ -34,7 +34,9 @@ const path = boxPath(only);
 const lead = games.length ? `${count} com a caixa à venda hoje na Shopee ou na KaBuM!, a partir de ${lowest}.` : 'Nenhuma caixa de loja confiável hoje. A gente procura de novo todo dia.';
 const description = games.length ? `${count} ${device ? `de ${device.long} ` : 'de PS5, PS4, Switch e Xbox '}em mídia física à venda hoje, a partir de ${lowest}. Compare o preço na Shopee e na KaBuM!.` : `${heading}: compare o preço na Shopee e na KaBuM!.`;
 const groups = boxFilters(games);
-const first = games.slice(0, pageSize);
+const cards = boxCards(games);
+const total = `${number(cards.length)} ${cards.length === 1 ? 'oferta' : 'ofertas'}`;
+const first = cards.slice(0, pageSize);
 const seen = games.length ? date.format(Math.min(...games.flatMap(({ offers }) => offers.map(({ seenAt }) => seenAt)))) : null;
 // O arquivo muda a cada publicação, e o endereço também.
 const source = `/midia-fisica/lista.json?v=${Date.now().toString(36)}`;
@@ -73,7 +75,7 @@ const steps: [string, string][] = [['Mídia física', boxPath()], ...(device ? [
   <a class="skip" href="#ofertas">Ir para a lista</a>
   <Topo><a href="/#ofertas">Ofertas digitais</a></Topo>
   <main>
-    <section class="frame offers" id="ofertas" aria-labelledby="offers-title" data-source={source} data-console={device?.name} data-size={pageSize} data-total={games.length}>
+    <section class="frame offers" id="ofertas" aria-labelledby="offers-title" data-source={source} data-console={device?.name} data-size={pageSize} data-total={cards.length}>
       <div class="offer-heading">
         <h1 id="offers-title"><Icon name="disc" size={34} /><span>{heading}</span></h1>
         <form role="search" id="search-form" aria-label="Jogos em mídia física">
@@ -89,7 +91,7 @@ const steps: [string, string][] = [['Mídia física', boxPath()], ...(device ? [
       </nav>
       <div class="offer-toolbar">
         <button type="button" id="open-filters" class="filter-toggle" aria-haspopup="dialog" aria-controls="offer-filter-drawer"><Icon name="filter" size={15} />Filtros<b id="filter-count" hidden></b></button>
-        <p id="summary" role="status">{count}</p>
+        <p id="summary" role="status">{total}</p>
         <label class="sort filter-select">
           <Icon name="sort" size={14} />
           <span aria-hidden="true">Ordenar:</span>
@@ -102,7 +104,7 @@ const steps: [string, string][] = [['Mídia física', boxPath()], ...(device ? [
         <div class="offer-results">
           <div id="empty" hidden>
             <img src="/favicon.png" width="64" height="64" alt="" />
-            <h3>Nenhum jogo encontrado</h3>
+            <h3>Nenhuma oferta encontrada</h3>
             <p>Tente outro nome ou limpe os filtros.</p>
             <button type="button" class="primary" id="reset">Limpar tudo</button>
           </div>
@@ -119,7 +121,7 @@ const steps: [string, string][] = [['Mídia física', boxPath()], ...(device ? [
       <dialog id="offer-filter-drawer" aria-labelledby="filter-drawer-title">
         <div class="filter-drawer-heading"><h2 id="filter-drawer-title">Filtrar jogos</h2><button type="button" id="close-filters" aria-label="Fechar filtros"><Icon name="close" size={17} /></button></div>
         <div class="filter-drawer-body"><OfferFilters groups={groups} chosen={{}} location="drawer" /></div>
-        <div class="filter-drawer-actions"><button type="button" id="clear-draft-filters">Limpar</button><button type="button" id="apply-filters">Ver jogos</button></div>
+        <div class="filter-drawer-actions"><button type="button" id="clear-draft-filters">Limpar</button><button type="button" id="apply-filters">Ver ofertas</button></div>
       </dialog>
     </section>
     <section class="frame about-list" aria-labelledby="antes">

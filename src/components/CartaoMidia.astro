@@ -1,13 +1,13 @@
 ---
 import Icon from './Icon.astro';
-import type { BoxGame } from '../lib/midia-fisica.js';
+import type { BoxCard } from '../lib/midia-fisica.js';
 import { soldBy } from '../lib/shopee.js';
 
-// Um jogo em mídia física, com o menor preço e o da outra loja. Sem o jogo, é o modelo que src/scripts/midia-fisica.js preenche.
-interface Props { game?: BoxGame; eager?: boolean }
+// Um jogo em mídia física, com o preço de uma loja. Sem o jogo, é o modelo que src/scripts/midia-fisica.js preenche.
+interface Props { game?: BoxCard; eager?: boolean }
 const { game, eager = false } = Astro.props;
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-const [best, rival] = game?.offers ?? [];
+const offer = game?.offer;
 const picture = (src: string) => src.replace(/^\.\//, '/');
 ---
 <article class="card" data-platform={game?.console}>
@@ -18,13 +18,12 @@ const picture = (src: string) => src.replace(/^\.\//, '/');
   </div>
   <div class="card-body">
     <div class="meta"><span class="console-name">{game?.console}</span></div>
-    <h3><a class="card-game" href={game && (game.slug ? `/jogos/${game.slug}/` : best.url)} target={game && !game.slug ? '_blank' : undefined} rel={game && !game.slug ? 'sponsored noopener' : undefined}>{game?.title}</a></h3>
-    <p class="fact" hidden={!game?.note}>{game?.note}</p>
+    <h3><a class="card-game" href={game && (game.slug ? `/jogos/${game.slug}/` : offer!.url)} target={game && !game.slug ? '_blank' : undefined} rel={game && !game.slug ? 'sponsored noopener' : undefined}>{game?.title}</a></h3>
+    <p class="fact" hidden={!offer?.note}>{offer?.note}</p>
     <div class="buy">
-      <div class="prices"><strong>{best && money.format(best.price)}</strong></div>
-      <small class="seller">{best && soldBy(best)}</small>
-      <a class="go" href={best?.url} target="_blank" rel="sponsored noopener" aria-label={game && `Ver ${game.title} para ${game.console} na ${best.store}`}><span>{best && `Ver na ${best.store}`}</span><Icon name="link" size={16} /></a>
-      <a class="rival" href={rival?.url} target="_blank" rel="sponsored noopener" hidden={!rival} aria-label={rival && `Ver ${game!.title} para ${game!.console} na ${rival.store} por ${money.format(rival.price)}`}><span>{rival?.store}</span><b>{rival && money.format(rival.price)}</b><Icon name="link" size={14} /></a>
+      <div class="prices"><strong>{offer && money.format(offer.price)}</strong></div>
+      <small class="seller">{offer && soldBy(offer)}</small>
+      <a class="go" href={offer?.url} target="_blank" rel="sponsored noopener" aria-label={game && `Ver ${game.title} para ${game.console} na ${offer!.store}`}><span>{offer && `Ver na ${offer.store}`}</span><Icon name="link" size={16} /></a>
     </div>
   </div>
 </article>

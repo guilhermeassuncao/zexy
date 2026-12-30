@@ -2,7 +2,7 @@ import { boxOffer } from './consoles.js';
 import { platformOf } from './lojas.js';
 import { boxFinder, oncePerSeller } from './shopee.js';
 
-// A lista das páginas de mídia física: só o que tem caixa à venda hoje, na Shopee ou na KaBuM!. Um cartão por jogo em cada console.
+// A lista das páginas de mídia física: só o que tem caixa à venda hoje, na Shopee ou na KaBuM!. Um cartão por oferta: o jogo que está nas duas lojas tem dois, um do lado do outro.
 
 /** Os consoles com página, na ordem das abas. */
 export const boxConsoles = [
@@ -12,9 +12,10 @@ export const boxConsoles = [
 export const boxPath = (slug = '') => slug ? `/midia-fisica/${slug}/` : '/midia-fisica/';
 
 /** @typedef {import('./shopee.js').Box} Box */
-/** @typedef {{ store: import('./shopee.js').Store, seller: string, price: number, card: number | null, url: string, expiresAt: number, seenAt: number }} BoxPrice */
+/** @typedef {{ store: import('./shopee.js').Store, seller: string, price: number, card: number | null, url: string, expiresAt: number, seenAt: number, note: string }} BoxPrice */
+/** @typedef {Omit<BoxGame, 'offers'> & { offer: BoxPrice }} BoxCard */
 /**
- * @typedef {{ title: string, console: string, slug: string | null, cover: string, smallCover: string, photo: boolean, genres: string[], note: string,
+ * @typedef {{ title: string, console: string, slug: string | null, cover: string, smallCover: string, photo: boolean, genres: string[],
  *   score: number, offers: BoxPrice[] }} BoxGame
  *   `offers` vem da mais barata para a mais cara, uma por loja; `photo` diz que a imagem é a foto do anúncio, do jogo sem página no site
  */
@@ -24,7 +25,7 @@ const noteOf = ({ format, notes }) => [format === 'Cartão-chave' && 'Cartão-ch
 
 /** @param {Box[]} boxes @returns {BoxPrice[]} */
 const pricesOf = boxes => oncePerSeller(boxes).filter((box, index, all) => all.findIndex(({ store }) => store === box.store) === index)
-  .map(({ store, seller, price, card, url, expiresAt, seenAt }) => ({ store, seller, price, card, url, expiresAt, seenAt }));
+  .map(box => ({ store: box.store, seller: box.seller, price: box.price, card: box.card, url: box.url, expiresAt: box.expiresAt, seenAt: box.seenAt, note: noteOf(box) }));
 
 /**
  * @param {{ found: any, guides: any, now: number, editions: Record<string, { title: string, category: string }>,
@@ -62,17 +63,16 @@ export function boxGames({ found, guides, now, editions, sheets, exclusives = []
     const [slug] = slugs.toSorted((a, b) => Number(platformOf(b) === name) - Number(platformOf(a) === name) || editions[a].title.length - editions[b].title.length);
     const sheet = /** @type {{ title: string, cover: string, smallCover: string, genres: string[] }} */ (sheets.get(slug));
     const offers = pricesOf(list);
-    const cheapest = /** @type {Box} */ (list.find(({ url }) => url === offers[0].url));
     return { title: sheet.title.replace(/[™®]/g, '').trim(), console: name, slug, cover: sheet.cover, smallCover: sheet.smallCover, photo: false,
-      genres: [...new Set(slugs.flatMap(other => sheets.get(other)?.genres ?? []))], note: noteOf(cheapest),
+      genres: [...new Set(slugs.flatMap(other => sheets.get(other)?.genres ?? []))],
       score: Math.max(...slugs.map(other => scoreOf(other, editions[other].title))), offers };
   });
   for (const { key, title } of exclusives) {
     const offer = boxOffer(guides, 'ps5', key, now);
     if (!offer?.photo || boxes.ofGuide('ps5', key) && byAd.has(`PS5 ${boxes.ofGuide('ps5', key)?.url}`)) continue;
     const { store, seller, price, card, url, expiresAt, seenAt, photo, notes } = offer;
-    games.push({ title, console: 'PS5', slug: null, cover: photo, smallCover: photo, photo: true, genres: [], note: notes.join(' · '), score: Infinity,
-      offers: [{ store, seller, price, card, url, expiresAt, seenAt }] });
+    games.push({ title, console: 'PS5', slug: null, cover: photo, smallCover: photo, photo: true, genres: [], score: Infinity,
+      offers: [{ store, seller, price, card, url, expiresAt, seenAt, note: notes.join(' · ') }] });
   }
   return games;
 }
@@ -103,6 +103,9 @@ export function boxOrder(games) {
   }
   return [...first, ...repeated];
 }
+
+/** Um cartão por oferta. As duas do mesmo jogo ficam juntas, a mais barata antes. @param {BoxGame[]} games @returns {BoxCard[]} */
+export const boxCards = games => games.flatMap(({ offers, ...game }) => offers.map(offer => ({ ...game, offer })));
 
 /** O que a Nintendo faz não está na Steam, que é de onde sai a fama dos outros: aqui os mais procurados são ditos à mão. */
 const famous = /\b(?:mario|zelda|pok[ée]mon)\b/i;

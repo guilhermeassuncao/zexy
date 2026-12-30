@@ -8,37 +8,26 @@ const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL
 const number = new Intl.NumberFormat('pt-BR');
 const params = { store: 'loja', price: 'preco', genre: 'genero' };
 const none = { store: '', price: '', genre: '' };
-const countOf = total => total === 0 ? 'Nenhum jogo' : `${number.format(total)} ${total === 1 ? 'jogo' : 'jogos'}`;
+const countOf = total => total === 0 ? 'Nenhuma oferta' : `${number.format(total)} ${total === 1 ? 'oferta' : 'ofertas'}`;
 let filters = { ...none };
 let draft = { ...none };
 let page = 0;
 let games = null;
 let loading = null;
 
-/** A oferta vencida sai, e o jogo sem nenhuma sai junto. */
-const open = now => games.flatMap(game => {
-  const offers = game.offers.filter(offer => offer.expiresAt > now);
-  return offers.length ? [{ ...game, offers }] : [];
-});
+const open = now => games.filter(game => game.expiresAt > now);
 
 function matching(chosen, now = Date.now()) {
   const words = fullName(searchText(search.value)).split(' ').filter(Boolean);
-  return open(now).flatMap(game => {
-    if (words.length && !words.every(word => ` ${game.search}`.includes(` ${word}`))) return [];
-    if (chosen.genre && !game.genres.includes(chosen.genre)) return [];
-    // Com uma loja escolhida, o preço dela vem na frente.
-    const offers = chosen.store ? game.offers.toSorted((a, b) => Number(b.store === chosen.store) - Number(a.store === chosen.store)) : game.offers;
-    const [{ store, price }] = offers;
-    if (chosen.store && store !== chosen.store) return [];
-    if (chosen.price && !(chosen.price.endsWith('+') ? price > Number.parseInt(chosen.price, 10) : price <= Number(chosen.price))) return [];
-    return [{ ...game, offers }];
-  });
+  return open(now).filter(game => words.every(word => ` ${game.search}`.includes(` ${word}`))
+    && (!chosen.genre || game.genres.includes(chosen.genre))
+    && (!chosen.store || game.store === chosen.store)
+    && (!chosen.price || (chosen.price.endsWith('+') ? game.price > Number.parseInt(chosen.price, 10) : game.price <= Number(chosen.price))));
 }
 
 function createCard(game) {
   const card = template.content.firstElementChild.cloneNode(true);
   const get = selector => card.querySelector(selector);
-  const [best, rival] = game.offers;
   card.dataset.platform = game.console;
   get('.cover').classList.toggle('photo', game.photo);
   const image = get('img');
@@ -48,26 +37,19 @@ function createCard(game) {
   get('.console-name').textContent = game.console;
   const title = get('.card-game');
   title.textContent = game.title;
-  title.href = game.slug ? `/jogos/${game.slug}/` : best.url;
+  title.href = game.slug ? `/jogos/${game.slug}/` : game.url;
   if (!game.slug) {
     title.target = '_blank';
     title.rel = 'sponsored noopener';
   }
   get('.fact').textContent = game.note;
   get('.fact').hidden = !game.note;
-  get('.prices strong').textContent = money.format(best.price);
-  get('.seller').textContent = best.by;
+  get('.prices strong').textContent = money.format(game.price);
+  get('.seller').textContent = game.by;
   const go = get('.go');
-  go.href = best.url;
-  go.setAttribute('aria-label', `Ver ${game.title} para ${game.console} na ${best.store}`);
-  go.querySelector('span').textContent = `Ver na ${best.store}`;
-  if (rival) {
-    get('.rival').hidden = false;
-    get('.rival').href = rival.url;
-    get('.rival').setAttribute('aria-label', `Ver ${game.title} para ${game.console} na ${rival.store} por ${money.format(rival.price)}`);
-    get('.rival span').textContent = rival.store;
-    get('.rival b').textContent = money.format(rival.price);
-  }
+  go.href = game.url;
+  go.setAttribute('aria-label', `Ver ${game.title} para ${game.console} na ${game.store}`);
+  go.querySelector('span').textContent = `Ver na ${game.store}`;
   return card;
 }
 
@@ -114,7 +96,7 @@ const byName = new Intl.Collator('pt-BR', { numeric: true });
 function update() {
   if (!games) return;
   const found = matching(filters);
-  if (sort.value === 'preco') found.sort((a, b) => a.offers[0].price - b.offers[0].price);
+  if (sort.value === 'preco') found.sort((a, b) => a.price - b.price);
   if (sort.value === 'nome') found.sort((a, b) => byName.compare(a.title, b.title));
   const count = Math.ceil(found.length / pageSize);
   page = Math.max(0, Math.min(page, count - 1));
@@ -186,7 +168,7 @@ find('#reset').addEventListener('click', () => {
 
 const showDraft = () => {
   sync(drawer, draft);
-  find('#apply-filters').textContent = games ? `Ver ${countOf(matching(draft).length).toLowerCase()}` : 'Ver jogos';
+  find('#apply-filters').textContent = games ? `Ver ${countOf(matching(draft).length).toLowerCase()}` : 'Ver ofertas';
 };
 find('#open-filters').addEventListener('click', () => {
   draft = { ...filters };
@@ -223,7 +205,7 @@ pages.addEventListener('click', ({ target }) => {
 });
 // A página aberta por muitas horas tira as ofertas que venceram.
 setInterval(() => {
-  if (games?.some(game => game.offers.some(offer => offer.expiresAt <= Date.now()))) {
+  if (games?.some(game => game.expiresAt <= Date.now())) {
     games = open(Date.now());
     update();
   }
