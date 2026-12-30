@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+import { assetLink, pageLink } from '../lib/enderecos.js';
+import { storeOf } from '../lib/lojas.js';
+import { needsGame } from '../lib/tipos.js';
+import type { ListedGame } from '../lib/vitrine';
+
+/** Os conteúdos extras de um jogo, em linhas com foto. Na ficha de um extra, são os outros do mesmo jogo. */
+interface Props { games: ListedGame[]; title: string }
+const { games, title } = Astro.props;
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+// A primeira parte sempre fecha a linha, e o resto fica guardado: um jogo tem 52 extras.
+const shown = games.length <= 4 ? games.length : games.length >= 6 ? 6 : 3;
+const columns = shown === 4 ? 2 : Math.min(shown, 3);
+const parts = [games.slice(0, shown), games.slice(shown)];
+const rest = parts[1].length;
+---
+<section class="game-section" id="extras" aria-labelledby="extras-title">
+  <h2 id="extras-title"><Icon name="plus" size={26} />{title}</h2>
+  <p class="extras-why">{games.length > 1 ? 'Eles só funcionam para quem tem o jogo.' : 'Ele só funciona para quem tem o jogo.'}</p>
+  {parts.filter(part => part.length).map((part, index) => {
+    const list = <ul style={`--columns:${index ? 3 : columns}`}>
+      {part.map(game => <li><a href={pageLink('../../', `jogos/${game.slug}/`)}>
+        <img src={assetLink("../../", game.smallCover)} alt="" width="128" height="72" loading="lazy" decoding="async" />
+        <span><small><Icon name={storeOf(game.slug).icon} size={13} />{needsGame[game.category] ?? game.platform}</small><b>{game.title}</b>
+          <span class="extra-price" data-extra-end={game.endsAt ? Date.parse(game.endsAt) : undefined} data-regular={game.endsAt ? money.format(game.regularPrice) : undefined}><strong>{money.format(game.price)}</strong>{game.price < game.regularPrice && <em>-{game.discount}%</em>}</span></span>
+      </a></li>)}
+    </ul>;
+    return index ? <details><summary>{rest === 1 ? 'Ver mais 1 extra' : `Ver mais ${rest} extras`}</summary>{list}</details> : list;
+  })}
+</section>
+<script is:inline>
+  // A página pode ficar aberta ou guardada depois que a promoção acaba.
+  for (const price of document.querySelectorAll('[data-extra-end]')) {
+    if (Number(price.dataset.extraEnd) > Date.now()) continue;
+    price.querySelector('strong').textContent = price.dataset.regular;
+    price.querySelector('em')?.remove();
+  }
+</script>
+<style>
+  .extras-why { margin: 6px 0 16px; color: #c8bbdb; }
+  ul { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  a { display: flex; gap: 13px; height: 100%; padding: 9px; border: 1px solid var(--line); border-radius: 10px; background: #1c152d; box-shadow: 0 4px 0 #090510; }
+  a:hover { border-color: #9653e3; }
+  a:hover b { color: #e3caff; }
+  img { flex: none; align-self: flex-start; width: 128px; height: auto; aspect-ratio: 16/9; border-radius: 6px; object-fit: cover; background: #291943; }
+  a > span { display: flex; flex: 1; flex-direction: column; min-width: 0; gap: 3px; }
+  small { display: flex; align-items: center; gap: 5px; color: #ffd27a; font-size: 12px; font-weight: 700; }
+  b { font-size: 15px; line-height: 1.25; overflow-wrap: anywhere; }
+  .extra-price { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+  strong { color: var(--lime); }
+  em { padding: 1px 6px; border-radius: 5px; color: #192900; background: var(--lime); font-size: 12px; font-style: normal; font-weight: 800; }
+  details { margin-top: 14px; }
+  summary { width: fit-content; padding: 10px 15px; border: 1px solid var(--line); border-radius: 8px; color: #e3caff; font-weight: 700; cursor: pointer; }
+  details ul { margin-top: 14px; }
+  @media (max-width: 899px) { ul { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 580px) { img { width: 104px; } }
+</style>

@@ -56,12 +56,15 @@ export function genresOf(slug, { title, category = 'game', genres = [] }) {
   return [...new Set([...genres, ...markGenres.get(slug) ?? []])];
 }
 
+/** "Jogos de RPG", "Jogos clássicos", "Aplicativos". @param {string} genre */
+export const genrePhrase = genre => phrases[/** @type {keyof typeof phrases} */ (genre)] ?? `Jogos de ${genre.toLowerCase()}`;
+
 /** @param {string} genre @param {import('./lojas.js').Store} store @returns {Theme} */
 function genreTheme(genre, store) {
   const name = genre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const slug = store === stores.nintendo ? name : `${store.key}-${name}`;
   return { slug, path: `/promocoes/${slug}/`, label: genre, store, genre,
-    title: `${phrases[/** @type {keyof typeof phrases} */ (genre)] ?? `Jogos de ${genre.toLowerCase()}`} em promoção no ${store.console}`,
+    title: `${genrePhrase(genre)} em promoção no ${store.console}`,
     search: new URLSearchParams({ console: store.filter, genero: filterGenres([genre])[0] }).toString() };
 }
 

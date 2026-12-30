@@ -14,6 +14,7 @@ import BuscaJogos from '../../components/BuscaJogos.astro';
 import Conta from '../../components/Conta.astro';
 import GameGallery from '../../components/GameGallery.astro';
 import GameDetails from '../../components/GameDetails.astro';
+import Extras from '../../components/Extras.astro';
 import SobreJogo from '../../components/SobreJogo.astro';
 import ListaPromocoes from '../../components/ListaPromocoes.astro';
 import OutrasLojas from '../../components/OutrasLojas.astro';
@@ -49,9 +50,10 @@ import { requirementRows, type Requirements } from '../../lib/requisitos.js';
 import { headingName, plainName, publicOf, summaryName, worthOf, type Public } from '../../lib/vale-a-pena.js';
 import { breadcrumbSchema, gameSeo, pickHighlights, priceAnswer, productSchema } from '../../lib/seo.js';
 import { boxFinder } from '../../lib/shopee.js';
-import { filterGenres, genresOf, saleThemes } from '../../lib/temas.js';
+import { filterGenres, genrePhrase, genresOf, saleThemes } from '../../lib/temas.js';
 import { seriesOf } from '../../lib/series';
-import { getGames, getOffers } from '../../lib/vitrine';
+import { getGames, getOffers, type ListedGame } from '../../lib/vitrine';
+import { neighboursIn } from '../../lib/vizinhos.js';
 import { relatedGames } from '../../../scripts/relacionados.mjs';
 import { store } from '../../../scripts/eshop.mjs';
 import { assetLink } from '../../lib/enderecos.js';
@@ -189,6 +191,20 @@ export async function getStaticPaths() {
     slug, title, platform: platformOf(slug), page: Boolean(editions[slug]),
     ...(editions[slug] && { cover: smallCovers.get(slug) ?? (sheets[slug]?.cover ?? editions[slug].cover)?.replace(/\bw_768\b/, 'w_384'), ...priceNow(slug) }),
   }));
+  // O jogo que saiu de venda não é indicado em outra ficha.
+  const neighboursOf = neighboursIn(withRaw.filter(({ slug }) => !missing(slug)).map(({ slug, title, name, age }) => ({ slug, title, name, age,
+    platform: platformOf(slug), genres: genresOf(slug, editions[slug]), publisher: editions[slug].publisher })));
+  /** O jogo de cada conteúdo extra. */
+  const basesOf = (slug: string) => {
+    const base = sheets[slug]?.id === editions[slug].id ? sheets[slug].base ?? [] : [];
+    return (base.length ? base.map(game => game.slug) : owners[slug] ?? []).filter(other => editions[other]);
+  };
+  /** Os extras de cada jogo, com ficha e à venda, na ordem do catálogo. */
+  const extrasOf = new Map<string, ListedGame[]>();
+  for (const { slug, edition } of pages) {
+    if (['game', 'bundle'].includes(edition.category) || missing(slug)) continue;
+    for (const base of basesOf(slug)) extrasOf.set(base, [...extrasOf.get(base) ?? [], allGames.get(slug)!]);
+  }
   return pages.map(({ slug, edition, extra, fields, official, preorder, offer }) => {
     const platform = platformOf(slug);
     const listed = genresOf(slug, edition);
@@ -206,6 +222,15 @@ export async function getStaticPaths() {
     const mainArt = steam ? edition.cover || art : art;
     const details = edition.details as StoreDetails | undefined;
     const owned = official?.base?.length ? official.base : (owners[slug] ?? []).filter(other => editions[other]).map(other => ({ slug: other, title: editions[other].title }));
+    const suggested = similar.length >= 4 ? similar : pickHighlights((highlights[platform] ?? []).filter(fits(slug)), edition.id);
+    const already = new Set(suggested.map(game => game.slug));
+    const allowed = fits(slug);
+    const near = neighboursOf(slug, other => !already.has(other.slug) && allowed(other));
+    // No extra, os outros do mesmo jogo começam depois dele, para todos aparecerem em alguma ficha.
+    const mainGame = isGame ? slug : basesOf(slug).find(base => extrasOf.get(base)?.some(game => game.slug === slug));
+    const family = mainGame ? extrasOf.get(mainGame) ?? [] : [];
+    const place = family.findIndex(game => game.slug === slug);
+    const extras = isGame ? family : [...family.slice(place + 1), ...family.slice(0, Math.max(place, 0))].slice(0, 6);
     return {
     params: { slug },
     props: {
@@ -221,7 +246,10 @@ export async function getStaticPaths() {
       elsewhere: elsewhere(slug),
       otherEditions: isGame ? otherEditions(slug) : [],
       // Boa parte dos conteúdos extras vem sem gênero. Nesse caso entram os destaques do console.
-      similar: similar.length >= 4 ? similar : pickHighlights((highlights[platform] ?? []).filter(fits(slug)), edition.id),
+      similar: suggested,
+      neighbours: { title: `Mais ${near.genre ? genrePhrase(near.genre).replace(/^./, letter => letter.toLowerCase()) : 'jogos'} no ${platform === 'Steam' ? 'PC' : platform}`,
+        games: near.slugs.map(other => allGames.get(other)!) },
+      extras, mainTitle: mainGame && editions[mainGame].title,
       // `close` são parecidos de verdade, com ou sem promoção; `genre`, promoções do mesmo gênero.
       alikeBy: close.length ? 'close' : similar.length === 4 ? 'genre' : null,
       screenshots: official?.screenshots ?? [],
@@ -249,7 +277,7 @@ export async function getStaticPaths() {
   }; });
 }
 
-const { edition, base, forAll, physical, included, extra, worth, needs, summary, facts, details, cover, largeCover, newestCheck, missing, picture, screenshots, logo, igdb, offer, preorder, themes, similar, alikeBy, elsewhere, otherEditions, members } = Astro.props;
+const { edition, base, forAll, physical, included, extra, worth, needs, summary, facts, details, cover, largeCover, newestCheck, missing, picture, screenshots, logo, igdb, offer, preorder, themes, similar, alikeBy, elsewhere, otherEditions, members, neighbours, extras, mainTitle } = Astro.props;
 const { slug } = Astro.params;
 const shop = storeOf(slug!);
 const platform = platformOf(slug!);
@@ -436,6 +464,7 @@ const gameScript = `../../${versioned('jogo.js')}`;
         <PriceHistory points={timeline} checkedAt={edition.checkedAt} corrections={corrections} store={shop} answer={answer} />
         <GameDetails product={product} store={shop} platform={edition.consoles?.join(', ') ?? consoleName} productType={productType} facts={facts} themes={themes} series={series} igdb={igdb} details={rest} />
         {needs && <Requisitos game={needs} name={heading} product={product} />}
+        {extras.length > 0 && <Extras games={extras} title={base.length ? `Outros extras de ${mainTitle}` : `Extras de ${mainTitle}`} />}
         {similar.length > 0 && <section class="game-section" id="outros-jogos" aria-labelledby="similar-title">
           <div class="similar-heading">
             <h2 id="similar-title"><Icon name="pad" size={26} />{similarTitle}</h2>
@@ -443,6 +472,10 @@ const gameScript = `../../${versioned('jogo.js')}`;
           </div>
           {alikeBy === 'close' && <p class="similar-why">Embaixo de cada nome está o que ele tem em comum com {heading ?? 'este jogo'}.</p>}
           <ListaPromocoes games={similar} keep={alikeBy === 'close'} />
+        </section>}
+        {neighbours.games.length > 0 && <section class="game-section" id="mais-jogos" aria-labelledby="more-title">
+          <div class="similar-heading"><h2 id="more-title"><Icon name="rocket" size={26} />{neighbours.title}</h2></div>
+          <ListaPromocoes games={neighbours.games} keep />
         </section>}
       </div>
     </main>
