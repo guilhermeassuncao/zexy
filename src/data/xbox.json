@@ -1,4 +1,4 @@
-{"updatedAt":"2026-12-29","checkedAt":1798569669811,"games":[
+{"updatedAt":"2026-12-29","checkedAt":1798591333333,"games":[
   {"id":"9NNFX161JGRJ","slug":"edicao-standard-do-ea-sports-fc-27-xbox","price":139.6,"regularPrice":349,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9NJ6F163VF8C","slug":"ea-sports-madden-nfl-27-xbox","price":139.6,"regularPrice":349,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9P36PB4N42GW","slug":"call-of-duty-modern-warfare-4-xbox","price":244.93,"regularPrice":349.9,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
@@ -1555,6 +1555,7 @@
   {"id":"9P3040H9B3FM","slug":"strike-mission-xbox","price":6.19,"regularPrice":30.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9PF2Q5NMRDQF","slug":"shin-megami-tensei-v-vengeance-xbox","price":89.97,"regularPrice":299.9,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9PJNWTFPK0VQ","slug":"monster-hunter-stories-deluxe-collection-xbox","price":120,"regularPrice":400,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
+  {"id":"9N33SPBXBPC7","slug":"super-pixel-kid-2-xbox","price":3.45,"regularPrice":19.45,"startsAt":"2026-12-30T00:42:13.333Z","endsAt":"2027-01-11T23:59:59.000Z"},
   {"id":"9MSVVM5NS9L6","slug":"dredge-xbox","price":53.56,"regularPrice":133.9,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z","plans":["Game Pass Ultimate","Game Pass Premium","PC Game Pass"]},
   {"id":"9NSCJVM7D76S","slug":"assassin-s-creed-mirage-edicao-deluxe-xbox","price":89.98,"regularPrice":299.95,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
   {"id":"9PL1TCJM65LG","slug":"wasteland-3-colorado-collection-xbox","price":74.85,"regularPrice":249.5,"startsAt":"2026-12-23T01:16:36.753Z","endsAt":"2027-01-07T09:59:59.000Z"},
