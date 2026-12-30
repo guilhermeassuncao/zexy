@@ -19,10 +19,9 @@ import Rodape from '../../components/Rodape.astro';
 import Seo from '../../components/Seo.astro';
 import Temas from '../../components/Temas.astro';
 import Topo from '../../components/Topo.astro';
-import offerData from '../../data/consoles.json';
-import { boxOffer } from '../../lib/consoles.js';
 import { summaryKey } from '../../lib/detalhes.js';
-import { guides } from '../../lib/guias';
+import { boxPath } from '../../lib/midia-fisica.js';
+import { getBoxGames } from '../../lib/montar-midia-fisica';
 import { getListCards } from '../../lib/montar-listas';
 import { breadcrumbSchema } from '../../lib/seo.js';
 import { versioned } from '../../lib/versao.js';
@@ -31,21 +30,19 @@ import { getOffers, type Offer } from '../../lib/vitrine';
 // A porta de entrada dos jogos: escolher pelo aparelho, pelo preço ou por uma lista. A lista de ofertas inteira fica na página inicial.
 const number = (value: number) => value.toLocaleString('pt-BR');
 const offers = await getOffers();
-const now = Date.now();
 
 // O DLC não entra na conta de quem procura um jogo.
 const complete = offers.filter(({ category }) => category === 'game');
 const deviceOf = (platform: string, name: string, art: ImageMetadata, path: string, text: string) =>
   ({ name, art, path, text, label: 'Em promoção hoje', total: complete.filter(game => game.platform === platform).length });
-const boxes = (guides.find(({ slug }) => slug === 'ps5')?.boxes ?? []).flatMap(({ list }) => list)
-  .flatMap(({ key }) => boxOffer(offerData, 'ps5', key, now) ?? []);
+const boxes = (await getBoxGames()).filter(game => game.console === 'PS5').length;
 const devices = [
   deviceOf('Switch 2', 'Switch 2', switch2, '/promocoes/switch-2/', 'Os descontos da eShop. Ele também roda a maioria dos jogos do Switch.'),
   deviceOf('Switch', 'Switch', switch1, '/promocoes/switch/', 'Os descontos da eShop, a loja da Nintendo.'),
   deviceOf('Xbox', 'Xbox', xbox, '/promocoes/xbox/', 'Os descontos da loja do Xbox.'),
   deviceOf('Steam', 'PC', computer, '/promocoes/steam/', 'Os descontos da Steam.'),
   // O PS5 só tem jogo em caixa, e só entra enquanto houver oferta de pé.
-  { name: 'PS5', art: ps5, path: '/consoles/ps5/#jogos', text: 'Jogos em caixa, de lojas de confiança.', label: 'Com oferta hoje', total: boxes.length },
+  { name: 'PS5', art: ps5, path: boxPath('ps5'), text: 'Jogos em mídia física, da Shopee e da KaBuM!.', label: 'Com oferta hoje', total: boxes },
 ].filter(({ total }) => total > 0);
 
 // O mesmo jogo pode estar em promoção em mais de uma loja. Aqui ele aparece uma vez.
@@ -75,7 +72,7 @@ const questions: [string, string][] = [
   ['Preciso de assinatura para jogar?', 'Para jogar sozinho, não. Para jogar online no console, muitos jogos pagos pedem uma. No PC, não.'],
 ];
 const title = 'Jogos em promoção para Switch, Xbox, PC e PS5 | Zexy Games';
-const description = `Escolha pelo seu console: ${number(offers.length)} ofertas de Nintendo Switch, Xbox e Steam com preço em reais, jogos de PS5 em caixa, listas e séries.`;
+const description = `Escolha pelo seu console: ${number(offers.length)} ofertas de Nintendo Switch, Xbox e Steam com preço em reais, jogos em mídia física, listas e séries.`;
 ---
 <!doctype html>
 <html lang="pt-BR">

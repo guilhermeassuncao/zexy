@@ -1,0 +1,34 @@
+/* A lista de mídia física. O resto do cartão e dos filtros é o da página inicial, em public/portal.css. */
+.pagina-midia #offers-title .i-disc { color: #70dffd }
+.pagina-midia .offer-toolbar { justify-content: flex-start }
+.pagina-midia #summary { flex: 1 }
+.pagina-midia .cover.photo { background: #fff }
+.pagina-midia .cover.photo img { padding: 8px; object-fit: contain }
+/* O portal.css não conhece o PlayStation, que não tem loja digital no site. */
+[data-platform]:not([data-platform^=PS]) .i-playstation { display: none }
+[data-platform^=PS] .system-flag { background: #00439c }
+[data-platform^=PS] .system-flag b { display: inline }
+.pagina-midia .card h3 { margin-bottom: 14px }
+.pagina-midia .buy { grid-template-columns: minmax(0, 1fr); gap: 0 }
+.pagina-midia .prices strong { color: var(--lime) }
+.seller { margin-top: 4px; font-size: 13px; color: #cbbfdd; overflow-wrap: anywhere }
+.pagina-midia .buy .go { margin-top: 12px; padding-inline: 8px }
+.pagina-midia .buy .rival { min-height: 44px; margin-bottom: -10px; padding: 0; background: none; color: #d9c4f7; font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px }
+.pagina-midia .buy .rival:hover { color: var(--lime) }
+.pagina-midia .buy [hidden] { display: none }
+.pagina-midia #empty .primary { min-height: 46px; margin-top: 14px; padding-inline: 20px }
+.pagina-midia .about-list { padding-bottom: 44px }
+.pagina-midia .about-list h2 { margin: 0 0 16px; font-size: clamp(28px, 3vw, 36px) }
+@media (max-width: 760px) {
+  .pagina-midia .offer-toolbar { justify-content: space-between }
+  .pagina-midia .search input { font-size: 16px }
+}
+@media (max-width: 580px) {
+  .seller { font-size: 12px }
+  .pagina-midia .buy .go { font-size: 13px }
+}
+/* A busca desta página já está na lista. A do cabeçalho, igual e logo acima, confundiria. */
+.pagina-midia .topo-busca { display: none }
+.pagina-midia .top > .brand { margin-right: auto }
+/* No celular, o cartão da página inicial esconde o nome da loja. Aqui o botão ocupa a largura toda, e o nome cabe. */
+.pagina-midia .buy .go span { display: inline }

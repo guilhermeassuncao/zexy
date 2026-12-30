@@ -1,0 +1,7 @@
+---
+import MidiaFisica from '../../components/MidiaFisica.astro';
+import { boxConsoles } from '../../lib/midia-fisica.js';
+
+export const getStaticPaths = () => boxConsoles.map(({ slug }) => ({ params: { console: slug } }));
+---
+<MidiaFisica only={Astro.params.console} />

@@ -39,7 +39,9 @@ const playstation = ['ps5', 'playstation', 'playstation 5'];
 interface Shortcut { path: string; icon: 'bag' | 'pad' | 'star'; label: string; art: ImageMetadata; words: string[]; more?: string[] }
 const pages: Shortcut[] = [
   { path: 'consoles/ps5/', icon: 'pad', label: 'PS5: qual comprar', art: ps5, words: ['ps5 slim', 'ps5 pro', 'console ps5'], more: playstation },
-  { path: 'consoles/ps5/#jogos', icon: 'bag', label: 'Jogos de PS5 em caixa', art: box, words: [...playstation, ...boxes] },
+  { path: 'midia-fisica/ps5/', icon: 'bag', label: 'Jogos de PS5 em mídia física', art: box, words: [...playstation, ...boxes] },
+  { path: 'midia-fisica/ps4/', icon: 'bag', label: 'Jogos de PS4 em mídia física', art: box, words: ['ps4', 'playstation 4'] },
+  { path: 'midia-fisica/', icon: 'bag', label: 'Mídia física', art: box, words: ['midia fisica', 'jogo fisico', 'jogos fisicos', 'em caixa', 'disco', 'cartucho', 'blu ray'] },
   { path: 'controles/ps5/', icon: 'pad', label: 'Controles de PS5', art: dualSense, words: ['controle ps5', 'controle de ps5', 'dualsense'], more: playstation },
   { path: 'acessorios/ps5/', icon: 'bag', label: 'Acessórios de PS5', art: ssd, words: ['ssd ps5', 'headset ps5'], more: playstation },
   { path: 'assinaturas/ps-plus/', icon: 'star', label: 'PS Plus: jogos do mês', art: pass, words: ['ps plus', 'psn plus', 'playstation plus'], more: [...playstation, 'ps4', 'playstation 4'] },

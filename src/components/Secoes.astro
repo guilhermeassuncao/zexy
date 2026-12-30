@@ -1,4 +1,5 @@
 ---
+import box from '../assets/jogos/caixa.webp';
 import cards from '../assets/secoes/gift-cards.webp';
 import consoles from '../assets/consoles/lista/familia.webp';
 import controls from '../assets/controles/controle-pro.webp';
@@ -12,7 +13,7 @@ import { sections } from '../lib/secoes.js';
 // Os cards logo abaixo do destaque da página inicial: um para cada parte do site.
 interface Props { base?: string }
 const { base = './' } = Astro.props;
-const art: Record<string, ImageMetadata> = { jogos: games, consoles, controles: controls, 'gift-cards': cards, acessorios: gear, assinaturas: passes };
+const art: Record<string, ImageMetadata> = { jogos: games, 'midia-fisica': box, consoles, controles: controls, 'gift-cards': cards, acessorios: gear, assinaturas: passes };
 const tiles = await Promise.all(sections.map(async section => {
   const src = art[section.key];
   const image = await getImage({ src, height: 190, format: 'webp', quality: 86 });
@@ -26,8 +27,9 @@ const tiles = await Promise.all(sections.map(async section => {
 </nav>
 <style>
   .secoes { display: block; background: linear-gradient(#1f0f45, #140c26); border-bottom: 1px solid #35234f; font-weight: 500; }
-  ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-block: 0; padding: 20px 0 22px; list-style: none; }
+  ul { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; margin-block: 0; padding: 20px 0 22px; list-style: none; }
   .secao-jogos { --tom: #7f35e8; }
+  .secao-midia-fisica { --tom: #1c7fb8; }
   .secao-consoles { --tom: #3a63e0; }
   .secao-controles { --tom: #c0338d; }
   .secao-gift-cards { --tom: #1f9a63; }
@@ -50,7 +52,13 @@ const tiles = await Promise.all(sections.map(async section => {
     small { display: none; }
   }
   @media (max-width: 760px) {
-    ul { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 14px 17px; }
+    /* Sete cards em três linhas: os quatro primeiros, de dois em dois, deitados, e os três últimos em pé. */
+    ul { grid-template-columns: repeat(6, minmax(0, 1fr)); padding-block: 14px 17px; }
+    li { grid-column: span 2; }
+    li:nth-child(-n+4) { grid-column: span 3; }
+    li:nth-child(-n+4) a { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 7px 10px; text-align: left; }
+    li:nth-child(-n+4) :is(img, b) { margin: 0; }
+    li:nth-child(-n+4) img { width: 52px; height: 44px; }
     a { padding: 9px 4px 10px; border-radius: 10px; }
     img { height: 52px; }
     b { margin-top: 6px; font-size: 24px; }

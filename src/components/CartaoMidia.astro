@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import type { BoxGame } from '../lib/midia-fisica.js';
+import { soldBy } from '../lib/shopee.js';
+
+// Um jogo em mídia física, com o menor preço e o da outra loja. Sem o jogo, é o modelo que src/scripts/midia-fisica.js preenche.
+interface Props { game?: BoxGame; eager?: boolean }
+const { game, eager = false } = Astro.props;
+const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+const [best, rival] = game?.offers ?? [];
+const picture = (src: string) => src.replace(/^\.\//, '/');
+---
+<article class="card" data-platform={game?.console}>
+  <div class:list={['cover', { photo: game?.photo }]}>
+    <img src={game && picture(game.smallCover)} srcset={game && !game.photo && game.smallCover !== game.cover ? `${picture(game.smallCover)} 384w, ${picture(game.cover)} 768w` : undefined}
+      sizes="(max-width: 349px) 92vw, (max-width: 760px) 48vw, 360px" alt="" width="768" height="432" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <span class="system-flag" aria-hidden="true"><Icon name="switch" size={24} /><Icon name="xbox" size={24} /><Icon name="playstation" size={24} /><b>{game?.console.match(/\d$/)?.[0]}</b></span>
+  </div>
+  <div class="card-body">
+    <div class="meta"><span class="console-name">{game?.console}</span></div>
+    <h3><a class="card-game" href={game && (game.slug ? `/jogos/${game.slug}/` : best.url)} target={game && !game.slug ? '_blank' : undefined} rel={game && !game.slug ? 'sponsored noopener' : undefined}>{game?.title}</a></h3>
+    <p class="fact" hidden={!game?.note}>{game?.note}</p>
+    <div class="buy">
+      <div class="prices"><strong>{best && money.format(best.price)}</strong></div>
+      <small class="seller">{best && soldBy(best)}</small>
+      <a class="go" href={best?.url} target="_blank" rel="sponsored noopener" aria-label={game && `Ver ${game.title} para ${game.console} na ${best.store}`}><span>{best && `Ver na ${best.store}`}</span><Icon name="link" size={16} /></a>
+      <a class="rival" href={rival?.url} target="_blank" rel="sponsored noopener" hidden={!rival}>{rival && `Na ${rival.store}: `}<b>{rival && money.format(rival.price)}</b></a>
+    </div>
+  </div>
+</article>
