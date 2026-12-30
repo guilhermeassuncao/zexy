@@ -4065,6 +4065,8 @@ call-of-glory-critical-warfare-and-airjet-fighter-sky-assault-bundle-collection-
 call-of-glory-critical-warfare-elite-combat-bundle-switch
 call-of-glory-critical-warfare-elite-combat-weapon-pack-70050000085230-switch
 call-of-glory-critical-warfare-switch
+call-of-glory-critical-warfare-tactical-assault-bundle-switch
+call-of-glory-critical-warfare-tactical-assault-weapon-pack-70050000085993-switch
 call-of-sentinels-switch
 call-of-sniper-combat-ww2-switch
 call-of-the-elder-gods-switch
@@ -7370,6 +7372,7 @@ dig-out-prison-escape-simulator-switch
 dig-to-escape-obby-switch
 digdigdrill-switch
 digger-simulator-gold-rush-switch
+digging-a-hole-2025-coin-fortune-70050000086169-switch
 digging-a-hole-2025-day-and-night-70050000082554-switch
 digging-a-hole-2025-deep-gold-switch
 digging-a-hole-2025-hidden-treasures-switch
@@ -7377,6 +7380,7 @@ digging-a-hole-2025-power-start-70050000070595-switch
 digging-a-hole-2025-premium-edition-switch
 digging-a-hole-2025-skybox-overhaul-70050000065406-switch
 digging-a-hole-2025-switch
+digging-a-hole-2025-the-lost-depths-switch
 digging-a-hole-gold-fever-switch
 digging-a-hole-simulator-switch
 digging-adventure-simulator-2025-switch
@@ -7473,9 +7477,11 @@ dinosaur-rpg-dino-survival-simulator-survivor-predator-skin-70050000070262-switc
 dinosaur-rpg-dino-survival-simulator-survivor-sky-hunter-70050000084966-switch
 dinosaur-rpg-dino-survival-simulator-survivor-survivors-treasure-70050000072921-switch
 dinosaur-rpg-dino-survival-simulator-survivor-switch
+dinosaur-survival-simulator-prehistoric-rpg-age-of-giants-switch
 dinosaur-survival-simulator-prehistoric-rpg-ancient-survival-switch
 dinosaur-survival-simulator-prehistoric-rpg-hunter-balance-70050000074690-switch
 dinosaur-survival-simulator-prehistoric-rpg-jurassic-style-70050000079348-switch
+dinosaur-survival-simulator-prehistoric-rpg-primal-world-70050000086161-switch
 dinosaur-survival-simulator-prehistoric-rpg-savage-hunter-switch
 dinosaur-survival-simulator-prehistoric-rpg-switch
 dinosaurs-and-animal-friends-to-the-rescue-switch
