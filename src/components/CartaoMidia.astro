@@ -24,7 +24,7 @@ const picture = (src: string) => src.replace(/^\.\//, '/');
       <div class="prices"><strong>{best && money.format(best.price)}</strong></div>
       <small class="seller">{best && soldBy(best)}</small>
       <a class="go" href={best?.url} target="_blank" rel="sponsored noopener" aria-label={game && `Ver ${game.title} para ${game.console} na ${best.store}`}><span>{best && `Ver na ${best.store}`}</span><Icon name="link" size={16} /></a>
-      <a class="rival" href={rival?.url} target="_blank" rel="sponsored noopener" hidden={!rival}>{rival && `Na ${rival.store}: `}<b>{rival && money.format(rival.price)}</b></a>
+      <a class="rival" href={rival?.url} target="_blank" rel="sponsored noopener" hidden={!rival} aria-label={rival && `Ver ${game!.title} para ${game!.console} na ${rival.store} por ${money.format(rival.price)}`}><span>{rival?.store}</span><b>{rival && money.format(rival.price)}</b><Icon name="link" size={14} /></a>
     </div>
   </div>
 </article>

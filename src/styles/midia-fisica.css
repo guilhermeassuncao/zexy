@@ -13,8 +13,11 @@
 .pagina-midia .prices strong { color: var(--lime) }
 .seller { margin-top: 4px; font-size: 13px; color: #cbbfdd; overflow-wrap: anywhere }
 .pagina-midia .buy .go { margin-top: 12px; padding-inline: 8px }
-.pagina-midia .buy .rival { min-height: 44px; margin-bottom: -10px; padding: 0; background: none; color: #d9c4f7; font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px }
-.pagina-midia .buy .rival:hover { color: var(--lime) }
+/* A outra loja, mais cara: uma linha discreta, com o nome de um lado e o preço do outro. Só ela acende com o mouse nela. */
+.pagina-midia .card .buy .rival { justify-content: flex-start; gap: 7px; margin-top: 8px; padding-inline: 13px; border: 1px solid #4d3a69; background: none; color: #cbbfdd; font-size: 13px; font-weight: 500 }
+.pagina-midia .buy .rival span { display: inline; margin-right: auto }
+.pagina-midia .buy .rival b { color: #fcfaff; font-size: 15px; white-space: nowrap }
+.pagina-midia .card .buy .rival:hover { border-color: var(--lime); color: white }
 .pagina-midia .buy [hidden] { display: none }
 .pagina-midia #empty .primary { min-height: 46px; margin-top: 14px; padding-inline: 20px }
 .pagina-midia .about-list { padding-bottom: 44px }
@@ -32,3 +35,22 @@
 .pagina-midia .top > .brand { margin-right: auto }
 /* No celular, o cartão da página inicial esconde o nome da loja. Aqui o botão ocupa a largura toda, e o nome cabe. */
 .pagina-midia .buy .go span { display: inline }
+/* As partes dos cartões da mesma linha ficam na mesma altura, mesmo quando só um tem aviso ou a segunda loja. */
+@supports (grid-template-rows: subgrid) {
+  .pagina-midia #grid { row-gap: 0 }
+  .pagina-midia .card { display: grid; grid-row: span 5; grid-template-rows: subgrid; margin-bottom: 23px }
+  .pagina-midia .card-body { display: grid; grid-row: 2 / span 4; grid-template-rows: subgrid }
+  .pagina-midia .card h3 { grid-row: 2 }
+  .pagina-midia .fact { grid-row: 3 }
+  .pagina-midia .buy { grid-row: 4; margin-top: 0; align-content: start }
+}
+@media (max-width: 580px) {
+  .pagina-midia .card .buy .rival { padding-inline: 9px; font-size: 12px }
+  .pagina-midia .buy .rival b { font-size: 13px }
+  .pagina-midia .rival .i-link { display: none }
+}
+/* Nos celulares mais estreitos, o atalho não cabe ao lado da conta. A parte Jogos, no menu logo abaixo, leva às mesmas ofertas. */
+@media (max-width: 360px) {
+  .pagina-midia header .top > a:not(.brand, .conta) { display: none }
+  .pagina-midia .sort { flex-shrink: 1; width: 138px }
+}

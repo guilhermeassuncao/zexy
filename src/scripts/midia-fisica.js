@@ -64,7 +64,8 @@ function createCard(game) {
   if (rival) {
     get('.rival').hidden = false;
     get('.rival').href = rival.url;
-    get('.rival').prepend(`Na ${rival.store}: `);
+    get('.rival').setAttribute('aria-label', `Ver ${game.title} para ${game.console} na ${rival.store} por ${money.format(rival.price)}`);
+    get('.rival span').textContent = rival.store;
     get('.rival b').textContent = money.format(rival.price);
   }
   return card;
