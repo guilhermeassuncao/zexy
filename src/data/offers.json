@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-30",
-  "checkedAt": 1798629112543,
+  "checkedAt": 1798652428146,
   "games": [
     {
       "id": "70010000105851",
@@ -56818,6 +56818,22 @@
       "category": "game"
     },
     {
+      "id": "70010000043795",
+      "title": "Brain Meltdown - Into Despair",
+      "platform": "Switch",
+      "price": 16.3,
+      "regularPrice": 40.75,
+      "startsAt": "2026-12-17T17:00:00Z",
+      "endsAt": "2027-01-12T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/brain-meltdown-into-despair-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000043795/b8129f6c22cdac2f916ba6eaf122742681fe8ea4c3005f90ba6215a6fb0e28be",
+      "publisher": "CFK",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70070000012790",
       "title": "Lovixsama Sokoban Bundle (Nyakamon Adventures + ReactorX)",
       "platform": "Switch",
@@ -66407,38 +66423,6 @@
       "category": "game"
     },
     {
-      "id": "70010000020122",
-      "title": "March to a Million",
-      "platform": "Switch",
-      "price": 19.8,
-      "regularPrice": 60,
-      "startsAt": "2026-12-10T17:00:00Z",
-      "endsAt": "2026-12-30T16:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/march-to-a-million-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000020122/6c228dda7113fea0d936dd05e2a5f5b5d22a2b5a8d22679b3dfd995c32617a6d",
-      "publisher": "Kairosoft",
-      "genres": [
-        "Simulação"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000015670",
-      "title": "Venture Towns",
-      "platform": "Switch",
-      "price": 19.8,
-      "regularPrice": 60,
-      "startsAt": "2026-12-10T17:00:00Z",
-      "endsAt": "2026-12-30T16:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/venture-towns-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000015670/35af7388e381348a496184d0856a26f975317d2f547974ceb2b36253830ef238",
-      "publisher": "Kairosoft",
-      "genres": [
-        "Simulação"
-      ],
-      "category": "game"
-    },
-    {
       "id": "70010000067615",
       "title": "Sacred Zodongga Defense",
       "platform": "Switch",
@@ -66529,38 +66513,6 @@
       "url": "https://www.nintendo.com/pt-br/store/products/my-fantastic-ranch-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000055546/00fef6c0a2b7955d1260065e86cffea7d773c3219c775de8747ffbcdd2bb5797",
       "publisher": "Nacon",
-      "genres": [
-        "Simulação"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000015952",
-      "title": "Pocket Academy",
-      "platform": "Switch",
-      "price": 19.8,
-      "regularPrice": 60,
-      "startsAt": "2026-12-10T17:00:00Z",
-      "endsAt": "2026-12-30T16:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/pocket-academy-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000015952/ae7440e72e6fd9746f483a5cc373604fd15bf4b7eced86b4eeaa934d193dcb7b",
-      "publisher": "Kairosoft",
-      "genres": [
-        "Simulação"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000015509",
-      "title": "Mega Mall Story",
-      "platform": "Switch",
-      "price": 19.8,
-      "regularPrice": 60,
-      "startsAt": "2026-12-10T17:00:00Z",
-      "endsAt": "2026-12-30T16:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/mega-mall-story-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000015509/932bcf9b2b360d545c91662ca4119a96529c8cbc35abf5e4f81c1471316fd792",
-      "publisher": "Kairosoft",
       "genres": [
         "Simulação"
       ],
@@ -72358,38 +72310,6 @@
       "category": "game"
     },
     {
-      "id": "70010000021624",
-      "title": "Shiny Ski Resort",
-      "platform": "Switch",
-      "price": 23.1,
-      "regularPrice": 70,
-      "startsAt": "2026-12-10T17:00:00Z",
-      "endsAt": "2026-12-30T16:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/shiny-ski-resort-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000021624/12e9c95ca1d9adf9766eb7903bbed0dbcf7ef31039eb242bc0dd3b2f1cd36172",
-      "publisher": "Kairosoft",
-      "genres": [
-        "Simulação"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000021250",
-      "title": "Anime Studio Story",
-      "platform": "Switch",
-      "price": 23.1,
-      "regularPrice": 70,
-      "startsAt": "2026-12-10T17:00:00Z",
-      "endsAt": "2026-12-30T16:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/anime-studio-story-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000021250/ba491c37e8aeb4ba90237a3684b0c72365d744ba90e2cf44aef3cf2da85c4235",
-      "publisher": "Kairosoft",
-      "genres": [
-        "Simulação"
-      ],
-      "category": "game"
-    },
-    {
       "id": "70050000071406",
       "title": "Atelier Yumia: The Alchemist of Memories & the Envisioned Land – Nintendo Switch 2 Edition Upgrade Pack",
       "platform": "Switch 2",
@@ -77372,6 +77292,23 @@
       "publisher": "HAMSTER",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000061048",
+      "title": "Escape Academy: Edição Completa",
+      "platform": "Switch",
+      "price": 28.11,
+      "regularPrice": 112.45,
+      "startsAt": "2026-12-21T17:00:00Z",
+      "endsAt": "2027-01-04T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/escape-academy-the-complete-edition-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000061048/9c9b8154e6ac1103e398e41dbb1b48e9e3266a4034b54f54b517cab8307e44bd",
+      "publisher": "iam8bit",
+      "genres": [
+        "Aventura",
+        "Simulação"
       ],
       "category": "game"
     },
@@ -82726,22 +82663,6 @@
       "category": "game"
     },
     {
-      "id": "70010000087449",
-      "title": "Heian City Story",
-      "platform": "Switch",
-      "price": 30,
-      "regularPrice": 60,
-      "startsAt": "2026-12-10T17:00:00Z",
-      "endsAt": "2026-12-30T16:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/heian-city-story-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000087449/6b50d8151c4e1028cf81c89cec3ec959333ba7c0c007a1e624c0b9f55c62627f",
-      "publisher": "Kairosoft",
-      "genres": [
-        "Simulação"
-      ],
-      "category": "game"
-    },
-    {
       "id": "70010000086960",
       "title": "TOKYO PSYCHODEMIC",
       "platform": "Switch",
@@ -83889,22 +83810,6 @@
       "genres": [
         "Esporte",
         "Grupo"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000067962",
-      "title": "Cafe Master Story",
-      "platform": "Switch",
-      "price": 30,
-      "regularPrice": 60,
-      "startsAt": "2026-12-10T17:00:00Z",
-      "endsAt": "2026-12-30T16:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/cafe-master-story-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000067962/c8e527515cdbde3321778f0395100fcac520debb4c6a5dc0078d321c112668b3",
-      "publisher": "Kairosoft",
-      "genres": [
-        "Simulação"
       ],
       "category": "game"
     },
@@ -91992,22 +91897,6 @@
       "category": "game"
     },
     {
-      "id": "70010000060811",
-      "title": "Jumbo Airport Story",
-      "platform": "Switch",
-      "price": 35,
-      "regularPrice": 70,
-      "startsAt": "2026-12-10T17:00:00Z",
-      "endsAt": "2026-12-30T16:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/jumbo-airport-story-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000060811/c26474a4ffcae3c141ded5a12b6742b96810246dde7e5d16e3ee90a598f54108",
-      "publisher": "Kairosoft",
-      "genres": [
-        "Simulação"
-      ],
-      "category": "game"
-    },
-    {
       "id": "70010000053685",
       "title": "Pixel Game Maker Series Pentacore",
       "platform": "Switch",
@@ -92503,22 +92392,6 @@
       "category": "game"
     },
     {
-      "id": "70010000033819",
-      "title": "Beastie Bay DX",
-      "platform": "Switch",
-      "price": 35,
-      "regularPrice": 70,
-      "startsAt": "2026-12-10T17:00:00Z",
-      "endsAt": "2026-12-30T16:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/beastie-bay-dx-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000033819/b93940eaa887af8cd6a35d656a11d6325fa3615d0d56b68f37cbf5ea2a0846c5",
-      "publisher": "Kairosoft",
-      "genres": [
-        "Simulação"
-      ],
-      "category": "game"
-    },
-    {
       "id": "70010000017459",
       "title": "The Letter: A Horror Visual Novel",
       "platform": "Switch",
@@ -92628,23 +92501,6 @@
       "publisher": "Gotcha Gotcha Games",
       "genres": [
         "Tiro"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000028592",
-      "title": "Basketball Club Story",
-      "platform": "Switch",
-      "price": 35,
-      "regularPrice": 70,
-      "startsAt": "2026-12-10T17:00:00Z",
-      "endsAt": "2026-12-30T16:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/basketball-club-story-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000028592/b341d2a818e7c12f81266460ec49225dff423eb60ed6c4ed242ab793d7eb4da8",
-      "publisher": "Kairosoft",
-      "genres": [
-        "Esporte",
-        "Simulação"
       ],
       "category": "game"
     },
@@ -99367,22 +99223,6 @@
       "publisher": "FULLSET",
       "genres": [
         "Tiro"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000133617",
-      "title": "Jumbo Airport Story – Nintendo Switch 2 Edition",
-      "platform": "Switch 2",
-      "price": 45,
-      "regularPrice": 90,
-      "startsAt": "2026-12-10T17:00:00Z",
-      "endsAt": "2026-12-30T16:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/jumbo-airport-story-nintendo-switch-2-edition-switch-2/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch2/70010000133617/78be6603c23868d74352fd608ab31ae4b340a191be432ba4d573939eca1e08a6",
-      "publisher": "Kairosoft",
-      "genres": [
-        "Simulação"
       ],
       "category": "game"
     },
@@ -119988,22 +119828,6 @@
         "Aventura"
       ],
       "category": "bundle"
-    },
-    {
-      "id": "70010000078675",
-      "title": "Doraemon Dorayaki Shop Story",
-      "platform": "Switch",
-      "price": 76,
-      "regularPrice": 100,
-      "startsAt": "2026-12-10T17:00:00Z",
-      "endsAt": "2026-12-30T16:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/doraemon-dorayaki-shop-story-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000078675/6c90c9f1564ea9d3a722d4ad153224f0b2fdb694af344af0a8b0e3265a0b33a3",
-      "publisher": "Kairosoft",
-      "genres": [
-        "Simulação"
-      ],
-      "category": "game"
     },
     {
       "id": "70070000023045",
