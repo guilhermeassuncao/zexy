@@ -70,7 +70,7 @@ const checkedOn = checkedAt.split('-').reverse().join('/');
     <h2 id="perguntas"><Icon name="chat" size={26} />O que todo mundo pergunta</h2>
     <Perguntas questions={questions} />
   </section>
-  <p class="sources">Datas e ordem conferidas em {checkedOn}: {sources.map(({ name, url }, index) => <>{index > 0 && ', '}<a href={url} target="_blank" rel="noopener noreferrer">{name}</a></>)}. O preço em caixa é o menor visto na Shopee, sem frete, e o link de compra é de afiliado. O Zexy Games não é ligado às empresas dos jogos.</p>
+  <p class="sources">Datas e ordem conferidas em {checkedOn}: {sources.map(({ name, url }, index) => <>{index > 0 && ', '}<a href={url} target="_blank" rel="noopener noreferrer">{name}</a></>)}. O preço em caixa é o menor visto na Shopee e na KaBuM!, sem frete, e o link de compra é de afiliado. O Zexy Games não é ligado às empresas dos jogos.</p>
   <Listas base="../../" current={path} />
 </Guia>
 <script is:inline>

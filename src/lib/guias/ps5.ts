@@ -7,7 +7,7 @@ export const guide = consoleGuide({
   platform: 'PS5',
   seo: {
     title: 'PS5 vale a pena? Prós, contras e versões | Zexy Games',
-    description: 'Com leitor, Digital ou Pro? Veja qual PS5 escolher, o que pesa contra, quanto custam os jogos e o online, e as ofertas de lojas confiáveis na Shopee.',
+    description: 'Com leitor, Digital ou Pro? Veja qual PS5 escolher, o que pesa contra, quanto custam os jogos e o online, e as ofertas de lojas confiáveis.',
   },
   answer: 'Vale, se você quer os jogos da PlayStation ou já tem discos de PS4. Mas o gasto não acaba no console: os jogos novos e o online também custam caro.',
   suggested: { 'PS5 com leitor de disco': 5099.9, 'PS5 Digital': 4599.9, 'PS5 Pro': 7499.9 },
@@ -41,11 +41,11 @@ export const guide = consoleGuide({
     'Você quer usar discos de PS1, PS2 ou PS3: nenhum PS5 roda.',
     'Você já tem um PS5 funcionando: o modelo atual tem a mesma força.',
   ],
-  // A loja digital da PlayStation não entra no site. Os jogos daqui são os em caixa, com o preço e a foto da Shopee.
+  // A loja digital da PlayStation não entra no site. Os jogos daqui são os em caixa, com o preço e a foto da loja.
   games: [],
   boxes: [
     // Conferidos em 25/12/2026: nenhum aparece na loja do Xbox nem na eShop do Brasil. Stellar Blade saiu da lista porque chegou ao Switch 2 em 05/11/2026.
-    { title: 'Jogos que só a PlayStation tem', text: 'Nenhum destes existe em Xbox nem em Nintendo. Quando o jogo também saiu para PC, a gente avisa. O preço é o da caixa, na Shopee.', list: [
+    { title: 'Jogos que só a PlayStation tem', text: 'Nenhum destes existe em Xbox nem em Nintendo. Quando o jogo também saiu para PC, a gente avisa. O preço é o da caixa, na loja mais barata.', list: [
       { key: 'marvels-wolverine', title: 'Marvel’s Wolverine', note: 'Ação violenta, dublada em português' },
       { key: 'ghost-of-yotei', title: 'Ghost of Yōtei', note: 'Aventura no Japão antigo, dublada em português' },
       { key: 'saros', title: 'Saros', note: 'Tiro e ação difícil, dublado em português' },

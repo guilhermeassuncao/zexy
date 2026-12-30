@@ -1,0 +1,38 @@
+{
+  "cartoes": {
+    "playstation": {
+      "60": "https://www.awin1.com/pclick.php?p=44642229690&a=3192553&m=17729",
+      "100": "https://www.awin1.com/pclick.php?p=44642229692&a=3192553&m=17729",
+      "150": "https://www.awin1.com/pclick.php?p=44642229730&a=3192553&m=17729",
+      "300": "https://www.awin1.com/pclick.php?p=44642229729&a=3192553&m=17729",
+      "360": "https://www.awin1.com/pclick.php?p=44642229728&a=3192553&m=17729",
+      "450": "https://www.awin1.com/pclick.php?p=45366868807&a=3192553&m=17729",
+      "550": "https://www.awin1.com/pclick.php?p=45366868808&a=3192553&m=17729",
+      "700": "https://www.awin1.com/pclick.php?p=45366868809&a=3192553&m=17729",
+      "1000": "https://www.awin1.com/pclick.php?p=47172528213&a=3192553&m=17729"
+    },
+    "xbox": {
+      "10": "https://www.awin1.com/pclick.php?p=33809032443&a=3192553&m=17729",
+      "15": "https://www.awin1.com/pclick.php?p=33809032451&a=3192553&m=17729",
+      "20": "https://www.awin1.com/pclick.php?p=33809032453&a=3192553&m=17729",
+      "25": "https://www.awin1.com/pclick.php?p=33809032455&a=3192553&m=17729",
+      "40": "https://www.awin1.com/pclick.php?p=33809032457&a=3192553&m=17729",
+      "50": "https://www.awin1.com/pclick.php?p=33809032431&a=3192553&m=17729",
+      "60": "https://www.awin1.com/pclick.php?p=33809032459&a=3192553&m=17729",
+      "70": "https://www.awin1.com/pclick.php?p=33809032461&a=3192553&m=17729",
+      "100": "https://www.awin1.com/pclick.php?p=33809032427&a=3192553&m=17729",
+      "200": "https://www.awin1.com/pclick.php?p=33809032429&a=3192553&m=17729"
+    },
+    "nintendo": {
+      "50": "https://www.awin1.com/pclick.php?p=39095693057&a=3192553&m=17729",
+      "100": "https://www.awin1.com/pclick.php?p=39096553944&a=3192553&m=17729",
+      "150": "https://www.awin1.com/pclick.php?p=39096553948&a=3192553&m=17729",
+      "250": "https://www.awin1.com/pclick.php?p=39096553945&a=3192553&m=17729",
+      "300": "https://www.awin1.com/pclick.php?p=39096553947&a=3192553&m=17729",
+      "400": "https://www.awin1.com/pclick.php?p=39096553946&a=3192553&m=17729",
+      "500": "https://www.awin1.com/pclick.php?p=39096553949&a=3192553&m=17729"
+    }
+  },
+  "visto_em": "2026-12-30T17:27:57+00:00",
+  "vence_em": "2027-01-01T05:27:57+00:00"
+}

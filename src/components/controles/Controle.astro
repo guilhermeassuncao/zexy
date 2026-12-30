@@ -3,8 +3,9 @@ import Icon from '../Icon.astro';
 import { padArt } from '../../lib/controles/artes';
 import type { Device, DeviceSlug, Pad } from '../../lib/controles/tipos';
 import { joined, type PadOffer } from '../../lib/controle.js';
+import { soldBy } from '../../lib/shopee.js';
 
-// Um controle, com a foto e o preço da Shopee. Quando a oferta vence, src/scripts/controles.js troca o preço pelo aviso.
+// Um controle, com a foto e o preço da loja mais barata. Quando a oferta vence, src/scripts/controles.js troca o preço pelo aviso.
 interface Props { id: string; pad: Pad; offer: PadOffer | null; device: Device; text: string; level?: string; small?: boolean }
 const { id, pad, offer, device, text, level, small } = Astro.props;
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -34,8 +35,9 @@ const art = padArt(id, pad);
     </div>
     <div class="buy">
       {offer && <div class="com-oferta">
-        <div class="prices">{offer.from && <small>A partir de</small>}<strong>{money.format(offer.price)}</strong><small>na {offer.seller}{offer.abroad && ', pode vir de fora do Brasil'}</small></div>
-        <a class="primary" href={offer.url} target="_blank" rel="sponsored noopener" aria-label={`Ver o ${pad.name} na Shopee`}>Ver na Shopee <Icon name="link" size={16} /></a>
+        <div class="prices">{offer.from && <small>A partir de</small>}<strong>{money.format(offer.price)}</strong><small>{soldBy(offer)}{offer.abroad && ', pode vir de fora do Brasil'}</small></div>
+        <a class="primary" href={offer.url} target="_blank" rel="sponsored noopener" aria-label={`Ver o ${pad.name} na ${offer.store}`}>Ver na {offer.store} <Icon name="link" size={16} /></a>
+        {offer.rival && <a class="de-fora" href={offer.rival.url} target="_blank" rel="sponsored noopener" data-some={offer.rival.expiresAt}>Na {offer.rival.store}{offer.rival.from ? ', a partir de' : ':'} <b>{money.format(offer.rival.price)}</b></a>}
         {offer.other && <a class="de-fora" href={offer.other.url} target="_blank" rel="sponsored noopener" data-some={offer.other.expiresAt}>De fora do Brasil{offer.other.from ? ', a partir de' : ':'} <b>{money.format(offer.other.price)}</b></a>}
       </div>}
       <p class="falta" hidden={Boolean(offer)}>{pad.suggested && <strong>{money.format(pad.suggested)}<small>preço sugerido</small></strong>}Sem oferta de loja de confiança agora.</p>

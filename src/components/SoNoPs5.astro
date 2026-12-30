@@ -3,8 +3,9 @@ import art from '../assets/consoles/lista/cartao-ps5.webp';
 import Icon from './Icon.astro';
 import { assetLink, pageLink } from '../lib/enderecos.js';
 import type { OnlyPs5 } from '../lib/series';
+import { soldBy } from '../lib/shopee.js';
 
-// O jogo da série que só existe no PS5. Ele não tem ficha no site: com oferta em caixa, mostra a foto e o preço da Shopee, e sem ela, leva à página do console.
+// O jogo da série que só existe no PS5. Ele não tem ficha no site: com oferta em caixa, mostra a foto e o preço da loja, e sem ela, leva à página do console.
 // Quem tira a oferta vencida é src/scripts/precos-jogo.js.
 interface Props { game: OnlyPs5; base?: string; /** Já aparece na primeira tela. */ eager?: boolean }
 const { game: { title, text, offer }, base = '../../', eager = false } = Astro.props;
@@ -19,9 +20,9 @@ const id = `so-no-ps5-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   <div class="body">
     <h2 id={id}>{title}, só no PS5</h2>
     <p>{text}</p>
-    {offer && <p class="price" data-some={offer.expiresAt}><strong>{money.format(offer.price)}</strong><small>em caixa, {['na ' + offer.seller, ...offer.notes].join(' · ')}</small></p>}
+    {offer && <p class="price" data-some={offer.expiresAt}><strong>{money.format(offer.price)}</strong><small>em caixa, {[soldBy(offer), ...offer.notes].join(' · ')}</small></p>}
     <div class="acts">
-      {offer && <a class="primary" href={offer.url} target="_blank" rel="sponsored noopener" data-some={offer.expiresAt}>Ver na Shopee <Icon name="link" size={16} /></a>}
+      {offer && <a class="primary" href={offer.url} target="_blank" rel="sponsored noopener" data-some={offer.expiresAt}>Ver na {offer.store} <Icon name="link" size={16} /></a>}
       <a class:list={[offer ? 'other' : 'primary']} href={`${pageLink(base, 'consoles/ps5/')}#jogos`}>Ver jogos de PS5</a>
     </div>
   </div>

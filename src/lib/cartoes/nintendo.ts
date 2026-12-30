@@ -50,7 +50,7 @@ export const card = giftCard({
     ['Compre só cartão do Brasil', 'O cartão de outro país não entra na conta brasileira, e a Nintendo não troca nem devolve o dinheiro.'],
     ['Não mostre o código', 'Quem tem o código gasta o saldo. Não mande foto dele e não poste em rede social.'],
     ['Ninguém cobra com gift card', 'Dívida, frete, imposto ou prêmio que se paga com cartão-presente é golpe. A Nintendo também nunca pede a sua senha por telefone, e-mail ou mensagem.'],
-    ['Pense antes de pagar', 'Depois do pagamento, a Shopee e o Mercado Livre não devolvem o dinheiro, nem do cartão que você não usou. A Nintendo só devolve se a lei obrigar.'],
+    ['Pense antes de pagar', 'Depois do pagamento, a Shopee, o Mercado Livre e a KaBuM! não devolvem o dinheiro, nem do cartão que você não usou. A Nintendo só devolve se a lei obrigar.'],
     ['Guarde o comprovante', 'Se o código não funcionar, quem resolve é a loja que vendeu.'],
   ],
   questions: [
@@ -60,7 +60,7 @@ export const card = giftCard({
     ['Serve para pagar o Nintendo Switch Online?', 'Sim. O plano individual custa R$ 21,90 por 30 dias ou R$ 109,90 por ano. Um cartão de R$ 100 não cobre o ano inteiro. A renovação automática fica ligada: desligue até 48 horas antes se não quiser continuar.'],
     ['Serve para comprar na pré-venda?', 'Sim, mas a Nintendo só cobra na semana antes do lançamento. Se o saldo não bastar nesse dia, o pedido é cancelado.'],
     ['Dá para pagar menos no cartão?', 'Às vezes. O desconto vem de cupom com poucas unidades. Em setembro de 2026, por exemplo, a Shopee teve 12% em cartões da Nintendo.'],
-    ['Comprei o cartão errado. Dá para devolver?', 'Na Shopee e no Mercado Livre, não. Na loja da Nintendo, só se a lei obrigar. A lei dá 7 dias para desistir de compra pela internet, mas não fala de código que já apareceu.'],
+    ['Comprei o cartão errado. Dá para devolver?', 'Na Shopee, no Mercado Livre e na KaBuM!, não. Na loja da Nintendo, só se a lei obrigar. A lei dá 7 dias para desistir de compra pela internet, mas não fala de código que já apareceu.'],
     ['Vou mudar de país. O que acontece com o saldo?', 'Gaste antes. A Nintendo não deixa trocar o país da conta enquanto houver saldo.'],
     ['O cartão ainda dá Pontos de Ouro?', 'Não, desde março de 2025. Alguns anúncios antigos ainda prometem.'],
   ],

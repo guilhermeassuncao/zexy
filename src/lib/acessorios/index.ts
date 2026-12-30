@@ -23,7 +23,7 @@ const pages: GearPage[] = [
     slug: 'ps5', name: 'PlayStation 5', short: 'PS5', on: 'no PS5', summary: 'SSD, base, headset, volante e Portal.', heading: ['Acessórios para', 'PS5'],
     seo: {
       title: 'Acessórios para PS5: o que vale a pena | Zexy Games',
-      description: 'SSD, base com cooler, headset, volante e PlayStation Portal: veja quais acessórios servem no PS5, quais não servem e o preço de hoje na Shopee.',
+      description: 'SSD, base com cooler, headset, volante e PlayStation Portal: veja quais acessórios servem no PS5, quais não servem e o preço de hoje em cada loja.',
     },
     answer: 'Comece pelo espaço: o PS5 enche rápido. Depois vêm a base para carregar os controles e um headset com cabo.',
     facts: [['Mais procurado', 'SSD de 1 TB'], ['Fone com cabo', 'Liga no controle'], ['Fone Bluetooth', 'Não serve'], ['HD externo', 'Só jogo de PS4'], ['Controle de PS4', 'Base é outra']],
@@ -199,7 +199,7 @@ const pages: GearPage[] = [
     slug: 'xbox', name: 'Xbox', short: 'Xbox', on: 'no Xbox', summary: 'Bateria, HD externo, headset e volante.', heading: ['Acessórios para', 'Xbox'],
     seo: {
       title: 'Acessórios para Xbox Series e Xbox One | Zexy Games',
-      description: 'Bateria para o controle, HD externo, headset e volante: veja o que serve no Xbox Series X, no Series S e no Xbox One e o preço de hoje na Shopee.',
+      description: 'Bateria para o controle, HD externo, headset e volante: veja o que serve no Xbox Series X, no Series S e no Xbox One e o preço de hoje em cada loja.',
     },
     answer: 'A primeira compra é a bateria recarregável, porque o controle vem com pilhas. Depois, um HD externo para os jogos antigos.',
     facts: [['Controle', 'Usa pilhas AA'], ['HD externo', 'Jogos até o One'], ['Jogo de Series', 'Só no interno'], ['Fone com cabo', 'Liga no controle'], ['Fone Bluetooth', 'Não serve']],
@@ -212,7 +212,7 @@ const pages: GearPage[] = [
           ['xbox-series-s-cooler', 'Apoio com ventoinha e lugar para carregar os controles. Só para o Series S.'],
         ] },
       { id: 'espaco', icon: 'copy', title: 'Mais espaço para jogos', text: 'O HD externo roda os jogos de Xbox One, 360 e do primeiro Xbox. Os de Series só ficam guardados nele.',
-        tip: 'Para <strong>rodar</strong> jogos de Series fora do espaço interno, só o cartão de expansão da Seagate ou da WD. Hoje não achamos nenhum em loja de confiança na Shopee.',
+        tip: 'Para <strong>rodar</strong> jogos de Series fora do espaço interno, só o cartão de expansão da Seagate ou da WD. Hoje não achamos nenhum em loja de confiança.',
         picks: [
           ['hd-toshiba-2tb', 'Costuma ser o de 2 TB mais barato.'],
           ['hd-seagate-2tb', 'Pequeno, liga só com o cabo USB.'],
@@ -306,7 +306,7 @@ const pages: GearPage[] = [
     slug: 'switch', name: 'Nintendo Switch', short: 'Switch', on: 'no Switch', summary: 'Cartão, película, estojo e volante.', heading: ['Acessórios para', 'Switch'],
     seo: {
       title: 'Acessórios para Nintendo Switch e OLED | Zexy Games',
-      description: 'Cartão de memória, película, estojo e volante para Mario Kart: veja o que serve no Switch comum, no Lite e no OLED e o preço de hoje na Shopee.',
+      description: 'Cartão de memória, película, estojo e volante para Mario Kart: veja o que serve no Switch comum, no Lite e no OLED e o preço de hoje em cada loja.',
     },
     answer: 'Película, estojo e cartão de memória, nessa ordem. Veja antes se o seu é o comum, o Lite ou o OLED: as telas são diferentes.',
     facts: [['Cartão', 'microSD comum'], ['Tamanho', 'Até 2 TB'], ['Tela comum', '6,2 polegadas'], ['Tela do OLED', '7 polegadas'], ['Tela do Lite', '5,5 polegadas']],

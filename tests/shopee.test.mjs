@@ -7,7 +7,7 @@ const offer = { titulo: 'Jogo', loja: 'Loja', formato: 'Mídia física', preco_c
   afiliado: 'https://s.shopee.com.br/abc', visto_em: '2027-01-10T08:00:00+00:00', vence_em: '2027-01-11T20:00:00+00:00' };
 
 test('a ficha só mostra uma oferta aprovada, com formato combinado, link da Shopee e dentro do prazo', () => {
-  assert.deepEqual(physicalOffer(offer, now), { format: 'Mídia física', seller: 'Loja', price: 229.9, url: offer.afiliado,
+  assert.deepEqual(physicalOffer(offer, now), { format: 'Mídia física', seller: 'Loja', price: 229.9, url: offer.afiliado, store: 'Shopee', card: null,
     notes: ['Importado'], seenAt: Date.parse(offer.visto_em), expiresAt: Date.parse(offer.vence_em), console: null });
   for (const change of [{ formato: 'Digital' }, { formato: undefined }, { preco_centavos: 0 }, { loja: '' }, { vence_em: undefined },
     { vence_em: '2027-01-10T11:00:00Z' }, { afiliado: 'https://shopee.com.br.exemplo.com/a' }, { afiliado: 'javascript:alert(1)' }]) {

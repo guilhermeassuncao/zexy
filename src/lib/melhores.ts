@@ -13,7 +13,7 @@ import { gameBuilder, type SeriesGame } from './series';
 interface Entry { titulo: string; nota: number; plataforma: string; ano: number; slugs: string[]; chave: string | null; genero: string; texto: string }
 
 export interface TopGame extends Pick<SeriesGame, 'name' | 'text' | 'versions' | 'box'> { /** Sem ficha no site, o nome não é link. */ slug: string | null; cover: string | null;
-  /** A foto do anúncio da Shopee, para o jogo sem ficha, e quando ela vence. */ photo: { src: string; expiresAt: number } | null; /** "97", "4,9 de 5" ou "98% gostaram". */ score: string; facts: string[]; /** Na lista do PS5, os outros aparelhos em que o jogo existe. */ also?: string[] }
+  /** A foto do anúncio, para o jogo sem ficha, e quando ela vence. */ photo: { src: string; expiresAt: number } | null; /** "97", "4,9 de 5" ou "98% gostaram". */ score: string; facts: string[]; /** Na lista do PS5, os outros aparelhos em que o jogo existe. */ also?: string[] }
 export interface Top { slug: string; path: string; label: string; short: string; heading: string; title: string; description: string; answer: string; /** O nome do quadro com os dez primeiros. */ first: string; rest: string; questions: Question[] }
 
 const how = (note: string): Question => ({ icon: 'star', question: 'De onde vem a nota?', answer: 'Da crítica', note: `É a média das análises da imprensa reunida pelo Metacritic, de 0 a 100. ${note}` });
@@ -22,7 +22,7 @@ const missing: Question = { icon: 'chat', question: 'E o jogo que eu esperava ve
 export const tops: (Top & { key: keyof typeof data.listas })[] = [
   { key: 'ps5', slug: 'melhores-jogos-ps5', path: '/listas/melhores-jogos-ps5/', label: 'Melhores jogos de PS5', short: 'PS5', heading: 'Os melhores jogos de PS5',
     title: 'Top 10 jogos de PS5: os melhores em disco', description: 'Os jogos de PS5 com as maiores notas da crítica, em ordem, só com os que existem em disco. Veja como é cada um e quanto custa a caixa.',
-    answer: 'Só entram jogos que existem em disco, para você poder emprestar, trocar ou vender depois. Quando há oferta de loja de confiança na Shopee, o preço da caixa aparece no cartão.',
+    answer: 'Só entram jogos que existem em disco, para você poder emprestar, trocar ou vender depois. Quando há oferta de loja de confiança, o preço da caixa aparece no cartão.',
     first: 'Top 10 jogos de PS5', rest: 'Mais dez que valem a pena',
     questions: [how('Vale a nota da versão de PS5, e só entra jogo com 20 análises ou mais.'),
       { icon: 'pad', question: 'Jogo de PS4 roda no PS5?', answer: 'Quase todos rodam', note: 'O PS5 com leitor de disco aceita o disco de PS4. O contrário não funciona: jogo de PS5 não abre no PS4.' },

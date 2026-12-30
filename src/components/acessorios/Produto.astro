@@ -3,6 +3,7 @@ import Icon from '../Icon.astro';
 import { gearArt } from '../../lib/acessorios/artes';
 import type { Product } from '../../lib/acessorios/tipos';
 import type { ShopOffer } from '../../lib/controle.js';
+import { soldBy } from '../../lib/shopee.js';
 
 // Um acessório, no mesmo cartão dos controles. Quando a oferta vence, src/scripts/controles.js troca o preço pelo aviso.
 interface Props { id: string; product: Product; offer: ShopOffer | null; text: string }
@@ -11,7 +12,7 @@ const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL
 const round = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
 const sold = (count: number) => `${new Intl.NumberFormat('pt-BR').format(count)} ${count === 1 ? 'vendido' : 'vendidos'}`;
 const art = gearArt[product.art];
-const details = offer && [`na ${offer.seller}`, offer.sold ? sold(offer.sold) : null, product.tb && product.tb !== 1 ? `${round.format(offer.price / product.tb)} por TB` : null].filter(Boolean).join(' · ');
+const details = offer && [soldBy(offer), offer.sold ? sold(offer.sold) : null, product.tb && product.tb !== 1 ? `${round.format(offer.price / product.tb)} por TB` : null].filter(Boolean).join(' · ');
 ---
 <article id={id} class:list={['card', 'controle', 'pequeno', { 'sem-oferta': !offer }]} data-vence={offer?.expiresAt}>
   <div class="foto">
@@ -26,7 +27,8 @@ const details = offer && [`na ${offer.seller}`, offer.sold ? sold(offer.sold) : 
     <div class="buy">
       {offer && <div class="com-oferta">
         <div class="prices">{offer.from && <small>A partir de</small>}<strong>{money.format(offer.price)}</strong><small>{details}{offer.abroad && ', pode vir de fora do Brasil'}</small></div>
-        <a class="primary" href={offer.url} target="_blank" rel="sponsored noopener" aria-label={`Ver ${product.name} na Shopee`}>Ver na Shopee <Icon name="link" size={16} /></a>
+        <a class="primary" href={offer.url} target="_blank" rel="sponsored noopener" aria-label={`Ver ${product.name} na ${offer.store}`}>Ver na {offer.store} <Icon name="link" size={16} /></a>
+        {offer.rival && <a class="de-fora" href={offer.rival.url} target="_blank" rel="sponsored noopener" data-some={offer.rival.expiresAt}>Na {offer.rival.store}{offer.rival.from ? ', a partir de' : ':'} <b>{money.format(offer.rival.price)}</b></a>}
         {offer.other && <a class="de-fora" href={offer.other.url} target="_blank" rel="sponsored noopener" data-some={offer.other.expiresAt}>{offer.other.abroad ? 'De fora do Brasil' : 'Outro, mais em conta'}{offer.other.from ? ', a partir de' : ':'} <b>{money.format(offer.other.price)}</b></a>}
       </div>}
       <p class="falta" hidden={Boolean(offer)}>Sem oferta de loja de confiança agora.</p>

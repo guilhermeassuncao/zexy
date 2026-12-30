@@ -237,7 +237,7 @@ const questions = {
   original: { icon: 'chat', question: 'Dá para usar a voz original?', answer: 'Quase sempre', note: 'A maioria dos jogos deixa escolher a voz e a legenda em separado, no menu de idioma ou de áudio.' },
   siga: { icon: 'clock', question: 'Está caro agora?', answer: 'Siga o jogo', note: 'Toque em Seguir no cartão, entre com o Google e conecte o Telegram. O Zexy avisa quando o jogo entrar em promoção.' },
   faltou: { icon: 'pad', question: 'Faltou algum jogo?', answer: 'Pode faltar', note: 'Só entra jogo pago à venda no Brasil que já tem página no Zexy: os que passaram por uma promoção e os mais famosos.' },
-  caixa: { icon: 'bag', question: 'Tem em caixa?', answer: 'Vários têm', note: 'Quando o Zexy acha a mídia física na Shopee, a página do jogo mostra o preço dela ao lado do digital.' },
+  caixa: { icon: 'bag', question: 'Tem em caixa?', answer: 'Vários têm', note: 'Quando o Zexy acha a mídia física à venda, a página do jogo mostra o preço dela ao lado do digital.' },
 };
 /** @param {string} answer @param {string} note @returns {Question} */
 const source = (answer, note) => ({ icon: 'star', question: 'De onde vem a nota?', answer, note });

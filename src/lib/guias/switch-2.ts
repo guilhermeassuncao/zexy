@@ -8,7 +8,7 @@ export const guide = consoleGuide({
   platform: 'Switch 2',
   seo: {
     title: 'Nintendo Switch 2 vale a pena? Prós e contras | Zexy Games',
-    description: 'Veja como o Switch 2 funciona, prós e contras de verdade, os jogos que só ele tem, quanto custa ao todo e as ofertas de lojas oficiais na Shopee.',
+    description: 'Veja como o Switch 2 funciona, prós e contras de verdade, os jogos que só ele tem, quanto custa ao todo e as ofertas de lojas de confiança.',
   },
   answer: 'Vale, se você quer os jogos novos da Nintendo e quer jogar na TV e fora de casa. Só faça a conta dos jogos antes: eles são caros.',
   suggested: { 'Switch 2': 4599.9 },

@@ -47,11 +47,11 @@ const questions: [string, string][] = [
   ['Fone Bluetooth de celular serve no videogame?', 'Só no Switch 1 e no Switch 2, e só para ouvir. PlayStation e Xbox não aceitam.'],
   ['Um HD externo serve em mais de um console?', 'Serve em um de cada vez. Cada console formata o HD do jeito dele, e isso apaga o que estava lá.'],
   ['Acessório de outra marca estraga o console?', 'Base de controle, estojo e película, não. O cuidado maior é com base de TV e carregador do Switch: prefira os originais.'],
-  ['Como o Zexy escolhe as ofertas?', 'Mostramos loja oficial, loja com selo da Shopee e anúncio com muitas vendas e nota alta. SSD, HD e cartão de memória só entram de loja de confiança, porque há muita falsificação.'],
+  ['Como o Zexy escolhe as ofertas?', 'Mostramos a KaBuM!, loja oficial ou com selo da Shopee e anúncio com muitas vendas e nota alta. SSD, HD e cartão de memória só entram de loja de confiança, porque há muita falsificação.'],
 ];
 const checked = gearCheckedOn.split('-').reverse().join('/');
 const title = 'Acessórios para PS5, PS4, Xbox e Switch | Zexy Games';
-const description = 'SSD, HD externo, headset, volante, base e cartão de memória: veja o que serve em cada console, o que não serve e o preço de hoje na Shopee.';
+const description = 'SSD, HD externo, headset, volante, base e cartão de memória: veja o que serve em cada console, o que não serve e o preço de hoje em cada loja.';
 const arts = [gearArt.headset, gearArt.volante, gearArt['hd-externo']];
 ---
 <!doctype html>
@@ -77,7 +77,7 @@ const arts = [gearArt.headset, gearArt.volante, gearArt['hd-externo']];
       <div class="frame">
         <div class="capa-texto">
           <h1 id="titulo">Acessórios para <em>o seu console</em></h1>
-          <p>Escolha o console. Você vê só o que funciona nele, com o preço de hoje na Shopee.</p>
+          <p>Escolha o console. Você vê só o que funciona nele, com o preço de hoje.</p>
         </div>
         <div class="capa-arte" aria-hidden="true"><div class="float trio">{arts.map(art => <img src={art.src} alt="" width={art.width} height={art.height} />)}<i></i><i></i><i></i><i></i></div></div>
         <div class="capa-preco"><div class="acoes"><a class="primary" href="#aparelhos">Ver consoles <Icon name="down" size={18} /></a><a class="botao" href="#tabela">Ver o que funciona</a></div></div>
@@ -89,7 +89,7 @@ const arts = [gearArt.headset, gearArt.volante, gearArt['hd-externo']];
       <h2><Icon name="tv" size={36} /><span>Qual é o seu console?</span></h2>
       <Paginas />
       <Ssd />
-      <p class="aviso">Preços da Shopee, sem frete. Eles mudam todo dia. Os links são de afiliado: o Zexy pode receber uma comissão, e você não paga mais por isso.</p>
+      <p class="aviso">Preços da Shopee e da KaBuM! (no Pix), sem frete. Eles mudam todo dia e valem enquanto durar o estoque. Os links são de afiliado: o Zexy pode receber uma comissão, e você não paga mais por isso.</p>
     </section>
 
     <div class="faixa"><section id="tabela" class="frame bloco" style="--cor: #ffd34a">

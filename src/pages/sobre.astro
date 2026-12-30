@@ -32,9 +32,9 @@ const { numbers, rows, words, shops, questions } = glue({
   ] as [string, string][],
   rows: [
     ['Jogos digitais', 'Nintendo eShop, loja Xbox e Steam, no Brasil', '4 vezes por dia', 'Não'],
-    ['Jogos em caixa', 'Shopee', '1 vez por dia', 'Sim'],
-    ['Consoles, controles e acessórios', 'Shopee', '1 vez por dia', 'Sim'],
-    ['Gift cards', 'Shopee e Mercado Livre', 'À mão, com a data na página', 'Sim'],
+    ['Jogos em caixa', 'Shopee e KaBuM!', 'Todo dia', 'Sim'],
+    ['Consoles, controles e acessórios', 'Shopee e KaBuM!', 'Todo dia', 'Sim'],
+    ['Gift cards', 'Shopee, Mercado Livre e KaBuM!', 'À mão, com a data na página', 'Sim'],
     ['Assinaturas', 'Sites da Microsoft, da Sony e da Nintendo', 'À mão, com a data na página', 'Não'],
   ] as [string, ...string[]][],
   words: [
@@ -111,13 +111,13 @@ const description = 'O Zexy Games mostra promoções e histórico de preços de 
 
     <div class="faixa"><section id="lojas" class="frame bloco" style="--cor: #ff73a4">
       <h2><Icon name="check" size={36} /><span>Quais anúncios da Shopee entram</span></h2>
-      <p class="chamada">O Zexy não mostra qualquer anúncio. Ele precisa passar em uma destas regras. Para console, só vale a primeira.</p>
+      <p class="chamada">O Zexy não mostra qualquer anúncio. Ele precisa passar em uma destas regras. Para console, só vale a primeira. Da KaBuM! entram os produtos da lista que a própria loja publica, com o preço à vista no Pix.</p>
       <dl class="biblioteca">{shops.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
     </section></div>
 
     <section id="dinheiro" class="frame bloco" style="--cor: var(--lime)">
       <h2><Icon name="heart" size={36} /><span>Como o Zexy ganha dinheiro</span></h2>
-      <p class="chamada">Com comissão. Os links da Shopee e do Mercado Livre são de afiliado: se você comprar por eles, a loja pode pagar uma comissão ao Zexy. Você não paga mais por isso. Os links da Nintendo, do Xbox e da Steam não pagam nada ao Zexy.</p>
+      <p class="chamada">Com comissão. Os links da Shopee, da KaBuM! e do Mercado Livre são de afiliado: se você comprar por eles, a loja pode pagar uma comissão ao Zexy. Você não paga mais por isso. Os links da Nintendo, do Xbox e da Steam não pagam nada ao Zexy.</p>
     </section>
 
     <div class="faixa"><section id="duvidas" class="frame bloco">

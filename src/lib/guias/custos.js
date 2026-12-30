@@ -1,4 +1,5 @@
 import { cheapestFirst, gearOffer, padOffer } from '../controle.js';
+import { soldAt } from '../shopee.js';
 
 /**
  * O que a conta do console mostra em um gasto. Vale o preço que o site tem hoje; sem ele, vale o escrito no guia (`price`), que fica como
@@ -18,8 +19,8 @@ export function costToday(cost, { pads, gear, game }, now) {
   // Com chave de oferta, o preço escrito é de uma loja, e não da fabricante: a pessoa precisa saber disso.
   const later = cost.offers ? 'Preço visto em loja brasileira' : '';
   if (best) {
-    const { price, seller, from, expiresAt } = best.offer;
-    return { price, reserve: cost.price, until: expiresAt, source: `${from ? 'A partir desse preço na' : 'Na'} ${seller}, pela Shopee`, later,
+    const { price, from, expiresAt } = best.offer;
+    return { price, reserve: cost.price, until: expiresAt, source: `${from ? 'A partir desse preço n' : 'N'}${soldAt(best.offer).slice(1)}`, later,
       href: `${cost.page}#${best.key}`, action: 'Ver oferta' };
   }
   const reserve = game?.full ?? cost.price;

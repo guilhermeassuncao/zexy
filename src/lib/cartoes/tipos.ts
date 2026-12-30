@@ -1,4 +1,5 @@
 import { glue } from '../guias/tipos.ts';
+import { storeLink } from '../shopee.js';
 
 /** Uma loja que vende o cartão. `values` são os valores que ela mostrava em `checkedOn`, todos pelo preço do cartão.
  * No Mercado Livre, são os valores dos links de afiliado: o preço de cada anúncio não foi lido. */
@@ -51,6 +52,20 @@ export const mercadoLivre = (links: Record<number, string>): CardShop => ({ name
   values: Object.keys(links).map(Number), links, affiliate: true,
   pay: 'Pix ou cartão, com parcelas', code: 'Na sua conta, após o pagamento', refund: 'Não aceita',
   watch: 'No Mercado Livre, a mesma página pode trocar de vendedor. Antes de pagar, veja se o preço é o valor do cartão.' });
+/**
+ * O cartão com a KaBuM! entre as lojas. Os links vêm da lista de produtos dela, que o Zexy Engine lê todo dia (src/data/kabum.json).
+ * Sem a lista, ou com ela vencida, o cartão sai como estava.
+ * @param data o arquivo src/data/kabum.json
+ */
+export function withKabum(card: GiftCard, data: { cartoes?: Record<string, Record<string, string>>; vence_em?: string }, now: number): GiftCard {
+  const links = Object.fromEntries(Object.entries(data.cartoes?.[card.slug] ?? {}).filter(([, link]) => storeLink(link)?.store === 'KaBuM!').map(([value, link]) => [Number(value), link]));
+  const values = Object.keys(links).map(Number);
+  if (!values.length || !(Date.parse(data.vence_em ?? '') > now)) return card;
+  const list = [...card.shops.list];
+  // Logo antes do Mercado Livre, que é a única em que outra pessoa pode vender.
+  list.splice(list.findIndex(({ name }) => name === 'Mercado Livre'), 0, { name: 'KaBuM!', trust: 'Vendido pela própria KaBuM!', values, links, affiliate: true, pay: 'Pix', code: 'Por e-mail', refund: 'Só se a lei obrigar' });
+  return { ...card, shops: { ...card.shops, list }, sources: [...card.sources, ['KaBuM!: cartões e regra de devolução', 'https://www.kabum.com.br/produto/648325']] };
+}
 export const mercadoLivreSources: GiftCard['sources'] = [
   ['Mercado Livre: devolução de produto digital', 'https://www.mercadolivre.com.br/eletronicos/digital-goods/devolucao-e-reembolso'],
   ['Canaltech: como chega o cartão do Mercado Livre', 'https://canaltech.com.br/games/playstation-gift-card-de-r-530-sai-por-r-470-e-garante-resident-evil-requiem/'],

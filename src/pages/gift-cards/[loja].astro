@@ -13,9 +13,10 @@ import ListaPromocoes from '../../components/ListaPromocoes.astro';
 import Rodape from '../../components/Rodape.astro';
 import Seo from '../../components/Seo.astro';
 import Topo from '../../components/Topo.astro';
+import kabum from '../../data/kabum.json';
 import { giftCards } from '../../lib/cartoes';
 import { artOf, smallScenery } from '../../lib/cartoes/artes';
-import type { CardShop, GiftCard } from '../../lib/cartoes/tipos';
+import { withKabum, type CardShop, type GiftCard } from '../../lib/cartoes/tipos';
 import { summaryKey } from '../../lib/detalhes.js';
 import { stores } from '../../lib/lojas.js';
 import { breadcrumbSchema } from '../../lib/seo.js';
@@ -24,7 +25,7 @@ import { versioned } from '../../lib/versao.js';
 import { getOffers } from '../../lib/vitrine';
 
 // A página de um gift card. O texto vem de src/lib/cartoes/, e os jogos que cabem no cartão, das ofertas do dia.
-export const getStaticPaths = () => giftCards.map(card => ({ params: { loja: card.slug }, props: { card } }));
+export const getStaticPaths = () => giftCards.map(card => ({ params: { loja: card.slug }, props: { card: withKabum(card, kabum, Date.now()) } }));
 interface Props { card: GiftCard }
 const { card } = Astro.props;
 const path = `/gift-cards/${card.slug}/`;
@@ -51,7 +52,7 @@ const picks = card.sum.picks?.map(([name, price]) => ({ name, price, ends: null 
 const firstPrice = picks[0]?.price ?? 99.9;
 const counted = card.shops.list.filter(shop => !shop.forFriend);
 const answers = bestShops(firstPrice, counted);
-const others = await Promise.all(giftCards.filter(other => other !== card).map(async other => ({ ...other, scenery: await smallScenery(other.slug) })));
+const others = await Promise.all(giftCards.filter(other => other.slug !== card.slug).map(async other => ({ ...other, scenery: await smallScenery(other.slug) })));
 const range = (values: number[]) => [values[0], values.at(-1)!];
 // As lojas que dão comissão abrem a seção, com um botão por valor em cada uma. A da própria marca vem depois.
 const partners = card.shops.list.filter(shop => shop.affiliate);

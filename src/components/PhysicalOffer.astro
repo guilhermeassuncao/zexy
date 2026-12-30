@@ -7,7 +7,7 @@ interface Props { offers: Box[]; own: string | null }
 const { offers, own } = Astro.props;
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
-// Todo console usa o mesmo cartão, e o da página vem primeiro.
+// Todo console usa o mesmo cartão, e o da página vem primeiro. Num console, a loja mais barata vem na frente.
 const boxes = offers.toSorted((a, b) => Number(b.console === own) - Number(a.console === own));
 // O que o visitante precisa saber antes de clicar. Sem o formato, a ficha não afirma cartucho nem cartão-chave. O aviso da
 // edição comum e o da versão de Switch vêm em `notes` (src/lib/shopee.js).
@@ -27,20 +27,20 @@ const seen = `${many ? 'Preços' : 'Preço'} sem frete, ${many ? 'vistos' : 'vis
 const affiliate = `${many ? 'Links' : 'Link'} de afiliado. O Zexy pode receber uma comissão se você comprar por ${many ? 'eles' : 'ele'}.`;
 ---
 {boxes.length > 0 && <section class="physical-offers" aria-labelledby="physical-title" data-physical-group>
-  {/* A sacola genérica é de propósito: os termos do programa de afiliados da Shopee (2.3 a) não deixam o site cadastrado usar o logotipo dela. */}
-  <h2 id="physical-title"><Icon name="bag" size={19} /> Mídia física na Shopee</h2>
-  <ul class:list={{ pairs: boxes.length === 4 }}>
+  {/* Sem o logotipo das lojas: os termos do programa de afiliados da Shopee (2.3 a) não deixam o site cadastrado usar o dela. */}
+  <h2 id="physical-title"><Icon name="bag" size={19} /> Mídia física: onde comprar</h2>
+  <ul class:list={{ pairs: boxes.length % 4 === 0 }}>
     {boxes.map(box => <li data-physical-expires={box.expiresAt} data-physical-seen={date.format(box.seenAt)} data-physical-drive={noDrive[box.console]}>
       <a href={box.url} target="_blank" rel="sponsored noopener">
         <span class:list={['store-mark', marks[box.console].key]}><Icon name={marks[box.console].icon} size={17} /></span>
-        <span class="physical-console">Para {box.console}<small>{box.seller}</small></span>
+        <span class="physical-console">Para {box.console}<small>{box.store === 'Shopee' ? `${box.seller}, na Shopee` : 'KaBuM!, à vista no Pix'}{box.card && ` (${money.format(box.card)} no cartão)`}</small></span>
         <strong>{money.format(box.price)}</strong>
         <Icon name="link" size={16} />
         {warnings(box) && <small class="physical-warning">{warnings(box)}</small>}
       </a>
     </li>)}
   </ul>
-  <p><span data-physical-seen-note>{seen}</span>{own === null && ' A caixa é do console: não roda no PC.'} <span data-physical-drive-note>{driveNote(boxes.flatMap(box => noDrive[box.console] ?? []))}</span> <span data-physical-affiliate>{affiliate}</span></p>
+  <p><span data-physical-seen-note>{seen}</span> Valem enquanto durar o estoque.{own === null && ' A caixa é do console: não roda no PC.'} <span data-physical-drive-note>{driveNote(boxes.flatMap(box => noDrive[box.console] ?? []))}</span> <span data-physical-affiliate>{affiliate}</span></p>
 </section>}
 <style>
   /* Na largura toda, embaixo da galeria e do preço, com os mesmos cartões da mídia digital (OutrasLojas.astro), que vêm em seguida. */

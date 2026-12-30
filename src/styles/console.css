@@ -77,6 +77,11 @@ html:not(.parado) #pausar .i-play, .parado #pausar .i-pause { display: none }
 #ofertas { --cor: #ffab40 }
 .vitrine-console { background: radial-gradient(ellipse at 50% 0, #46207a, transparent 70%), #180e2b }
 .lojas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px }
+/* Com 5 ou 6 ofertas, a segunda linha ficaria quase vazia. */
+@media (min-width: 1200px) {
+  .lojas:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px }
+  .lojas:has(> :nth-child(6):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+}
 .lojas > li { display: flex; flex-direction: column; max-width: 420px; border: 1px solid #6d4c98; border-radius: 11px; background: var(--panel); box-shadow: 0 4px #080511 }
 .lojas > li:first-child { border-color: var(--lime) }
 .loja-arte { position: relative; display: grid; place-items: center; aspect-ratio: 1.8; overflow: hidden; border-radius: 10px 10px 0 0; background: var(--cenario-cartao) right center/cover #2a1152 }

@@ -2,8 +2,9 @@
 import Icon from '../Icon.astro';
 import type { boxOffer } from '../../lib/consoles.js';
 import type { GuideBox } from '../../lib/guias/tipos';
+import { soldBy } from '../../lib/shopee.js';
 
-// Um jogo em caixa, com a foto e o preço da Shopee. Ele some quando a oferta vence (src/scripts/console.js).
+// Um jogo em caixa, com a foto e o preço da loja mais barata. Ele some quando a oferta vence (src/scripts/console.js).
 interface Props { game: GuideBox; offer: NonNullable<ReturnType<typeof boxOffer>> }
 const { game, offer } = Astro.props;
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -14,8 +15,8 @@ const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL
     <h3><a class="card-game" href={offer.url} target="_blank" rel="sponsored noopener">{game.title}</a></h3>
     <p>{game.note}</p>
     <div class="buy">
-      <div class="prices"><strong>{money.format(offer.price)}</strong><small>{['na ' + offer.seller, ...offer.notes].join(' · ')}</small></div>
-      <span class="card-open">Ver na Shopee <Icon name="link" size={16} /></span>
+      <div class="prices"><strong>{money.format(offer.price)}</strong><small>{[soldBy(offer), ...offer.notes].join(' · ')}</small></div>
+      <span class="card-open">Ver na {offer.store} <Icon name="link" size={16} /></span>
     </div>
   </div>
 </article>

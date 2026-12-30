@@ -83,7 +83,7 @@ const sources = [...new Map([...device.sources, ...[...device.originals.pads.map
       <h2><Icon name="star" size={36} /><span>{device.originals.title}</span></h2>
       <p class="chamada">{device.originals.text}</p>
       <div class="controles" data-quantos={device.originals.pads.length}>{device.originals.pads.map(([id, text]) => <Controle id={id} pad={pads[id]} offer={offerOf(id)} device={device} text={text} small />)}</div>
-      <p class="aviso">Os links da Shopee são de afiliado: o Zexy pode receber uma comissão se você comprar por eles, e você não paga mais por isso.</p>
+      <p class="aviso">Os preços da KaBuM! são no Pix e valem enquanto durar o estoque. Os links são de afiliado: o Zexy pode receber uma comissão se você comprar por eles, e você não paga mais por isso.</p>
     </section>
 
     {brands.map((brand, index) => <div class:list={[index % 2 ? 'sem-faixa' : 'faixa']}><section id={`marca-${index}`} class="frame bloco">

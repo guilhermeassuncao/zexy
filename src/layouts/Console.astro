@@ -21,7 +21,7 @@ import type { ConsoleGuide } from '../lib/guias/tipos';
 import { summaryKey } from '../lib/detalhes.js';
 import { breadcrumbSchema } from '../lib/seo.js';
 import { versioned } from '../lib/versao.js';
-import { boxFinder } from '../lib/shopee.js';
+import { boxFinder, soldAt } from '../lib/shopee.js';
 import { getOffers } from '../lib/vitrine';
 
 // A página de um console. O texto vem do guia (src/lib/guias/). O desenho do aparelho e as cenas animadas vêm da página:
@@ -101,7 +101,7 @@ const versus = [{ name: guide.compare.ours, prices: currentOffers(oursModel ? of
 const names = new Intl.ListFormat('pt-BR');
 /** Em reais inteiros e sempre para baixo, para não anunciar desconto maior que o de verdade. */
 const saving = (offer: { model: string; price: number }) => Math.floor((guide.suggested[offer.model] ?? 0) - offer.price + .005);
-const detail = (offer: typeof offers[number]) => `na ${offer.seller}, pela Shopee${saving(offer) >= 10 ? `, ${round.format(saving(offer))} abaixo do preço sugerido` : ''}`;
+const detail = (offer: typeof offers[number]) => `${soldAt(offer)}${saving(offer) >= 10 ? `, ${round.format(saving(offer))} abaixo do preço sugerido` : ''}`;
 /** Os modelos com a etiqueta "a menos", para o aviso dizer com que preço ela compara. */
 const compared = Object.entries(guide.suggested).filter(([name]) => offers.some(offer => offer.model === name && saving(offer) >= 100));
 const comparison = guide.suggestedNote ?? (Object.keys(guide.suggested).length > 1
@@ -163,7 +163,7 @@ const covers = new Map(games.flatMap(({ list }) => list).map(game => [game.title
           {without.length > 0 && <span>Hoje sem boa oferta: {names.format(without)}.</span>}
         </p>}
       </div>)}
-      {boxes.length > 0 && <p class="aviso" data-some={boxesEnd}>Preços sem frete, vistos em {seen.format(Math.min(...boxes.flatMap(({ list }) => list.map(({ offer }) => offer.seenAt))))}, só de lojas de confiança ou com o selo de loja indicada da Shopee. Links de afiliado: o Zexy pode receber uma comissão se você comprar por eles.</p>}
+      {boxes.length > 0 && <p class="aviso" data-some={boxesEnd}>Preços sem frete, vistos em {seen.format(Math.min(...boxes.flatMap(({ list }) => list.map(({ offer }) => offer.seenAt))))}, da KaBuM! e de lojas de confiança ou indicadas na Shopee. Valem enquanto durar o estoque. Links de afiliado: o Zexy pode receber uma comissão se você comprar por eles.</p>}
     </section></div>}
 
     <slot name="cenas-2" />
@@ -185,8 +185,8 @@ const covers = new Map(games.flatMap(({ list }) => list).map(game => [game.title
 
     <div class="faixa vitrine-console"><section id="ofertas" class="frame bloco">
       <h2><Icon name="bag" size={36} /><span>Ofertas do {guide.name}</span></h2>
-      <p class="chamada" data-com-oferta hidden={!cheapest}>Só entra console novo e de loja de confiança na Shopee. O mais barato vem primeiro.</p>
-      <p class="chamada" data-sem-oferta hidden={Boolean(cheapest)}>Só entra console novo e de loja de confiança na Shopee. A gente procura de novo todo dia.</p>
+      <p class="chamada" data-com-oferta hidden={!cheapest}>Só entra console novo, da KaBuM! ou de loja de confiança na Shopee. O mais barato vem primeiro.</p>
+      <p class="chamada" data-sem-oferta hidden={Boolean(cheapest)}>Só entra console novo, da KaBuM! ou de loja de confiança na Shopee. A gente procura de novo todo dia.</p>
       <ul class="lojas" data-sem-oferta hidden={Boolean(cheapest)}><li class="sem-oferta">
         <div class="loja-arte" aria-hidden="true"><Fragment set:html={products.get('')} /></div>
         <div class="loja-texto">
@@ -205,12 +205,12 @@ const covers = new Map(games.flatMap(({ list }) => list).map(game => [game.title
           <div class="loja-texto">
             <h3>{offer.seller}</h3>
             <p>{offer.model}{offer.bundle && ` ${offer.bundle}`}{offer.notes.length > 0 && <small>{offer.notes.join(' · ')}</small>}</p>
-            <strong>{money.format(offer.price)}</strong>
-            <a class="primary" href={offer.url} target="_blank" rel="sponsored noopener">Ver na Shopee <Icon name="link" size={17} /></a>
+            <strong>{money.format(offer.price)}</strong><small>{offer.store === 'KaBuM!' ? `À vista no Pix${offer.card ? `. No cartão, ${money.format(offer.card)}` : ''}` : 'Pela Shopee'}</small>
+            <a class="primary" href={offer.url} target="_blank" rel="sponsored noopener">Ver na {offer.store} <Icon name="link" size={17} /></a>
           </div>
         </li>)}
       </ul>
-      {cheapest && <p class="aviso" data-com-oferta>Preços sem frete, vistos em {seen.format(Math.min(...offers.map(offer => offer.seenAt)))}. {compared.length > 0 && `${comparison} `}Links de afiliado: o Zexy pode receber uma comissão se você comprar por eles.</p>}
+      {cheapest && <p class="aviso" data-com-oferta>Preços sem frete, vistos em {seen.format(Math.min(...offers.map(offer => offer.seenAt)))}. Valem enquanto durar o estoque. {compared.length > 0 && `${comparison} `}Links de afiliado: o Zexy pode receber uma comissão se você comprar por eles.</p>}
     </section></div>
 
     <section id="custos" class="frame bloco lado-a-lado">
@@ -229,7 +229,7 @@ const covers = new Map(games.flatMap(({ list }) => list).map(game => [game.title
             <div class="parte" aria-hidden="true"><i data-parte style={`width:${100 * base / (base + chosen)}%`}></i></div>
           </div>
         </form>
-        <p class="aviso">As ofertas da Shopee e as promoções são de hoje, sem frete. Os outros preços foram vistos em {checked}. Eles mudam: confira antes de comprar.</p>
+        <p class="aviso">As ofertas das lojas e as promoções são de hoje, sem frete. Os outros preços foram vistos em {checked}. Eles mudam: confira antes de comprar.</p>
         <p class="aviso mais-caixas"><a href={`/gift-cards/${guide.store?.key ?? 'playstation'}/`}>Pagar os jogos com gift card</a><a href={`/controles/${pads}/`}>Controles para {pads === 'switch' ? 'Switch' : pads === 'ps5' ? 'PS5' : 'Xbox'}</a><a href={`/acessorios/${gear}/`}>Acessórios que servem nele</a><a href={`/assinaturas/${subs[0]}/`}>Vale assinar o {subs[1]}?</a></p>
       </div>
       {digital ? <div class="promocoes">

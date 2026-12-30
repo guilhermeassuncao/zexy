@@ -50,7 +50,7 @@ export const card = giftCard({
     ['Compre só cartão do Brasil', 'O cartão em reais só entra em conta do Brasil. O de outro país dá erro, e o saldo não é convertido.'],
     ['Não mostre o código', 'Quem tem o código gasta o saldo. Não mande foto dele e não poste em rede social.'],
     ['Ninguém cobra com gift card', 'Dívida, frete, imposto ou prêmio que se paga com cartão-presente é golpe. A Microsoft diz que nunca cobra suporte assim.'],
-    ['Pense antes de pagar', 'Depois do pagamento, a Shopee e o Mercado Livre não devolvem o dinheiro, nem do cartão que você não usou. A Microsoft só devolve se a lei obrigar.'],
+    ['Pense antes de pagar', 'Depois do pagamento, a Shopee, o Mercado Livre e a KaBuM! não devolvem o dinheiro, nem do cartão que você não usou. A Microsoft só devolve se a lei obrigar.'],
     ['Guarde o comprovante', 'Se o código não funcionar em 24 horas, quem resolve é a loja que vendeu.'],
   ],
   questions: [
@@ -60,7 +60,7 @@ export const card = giftCard({
     ['Posso juntar o saldo com o cartão de crédito?', 'Sim. A loja usa o saldo primeiro e cobra o resto na outra forma de pagamento da conta.'],
     ['Serve para comprar na pré-venda?', 'Sim. Com saldo, o dinheiro sai na hora. Com cartão de crédito, a cobrança vem cerca de 10 dias antes do lançamento.'],
     ['Dá para pagar menos no cartão?', 'Às vezes. O desconto vem de cupom com poucas unidades. Em setembro de 2026, por exemplo, a Shopee teve 10% em cartões do Xbox.'],
-    ['Comprei o cartão errado. Dá para devolver?', 'Na Shopee e no Mercado Livre, não. Na loja da Microsoft, só se a lei obrigar. A lei dá 7 dias para desistir de compra pela internet, mas não fala de código que já apareceu.'],
+    ['Comprei o cartão errado. Dá para devolver?', 'Na Shopee, no Mercado Livre e na KaBuM!, não. Na loja da Microsoft, só se a lei obrigar. A lei dá 7 dias para desistir de compra pela internet, mas não fala de código que já apareceu.'],
     ['Vou mudar de país. O que acontece com o saldo?', 'Gaste antes. Quem muda o país da conta Microsoft não leva o saldo junto.'],
     ['Funciona no Xbox 360?', 'A loja do Xbox 360 fechou em julho de 2024. O saldo vale para comprar no Xbox One, no Series X, no Series S, no PC e no site.'],
   ],

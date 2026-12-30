@@ -1,4 +1,4 @@
-import { shopeeLink } from './shopee.js';
+import { cardPrice, oncePerSeller, soldAt, storeLink } from './shopee.js';
 
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 
@@ -10,13 +10,13 @@ export const kebab = name => name.normalize('NFD').replace(/\p{M}/gu, '').toLowe
 
 /** Uma oferta do Zexy Engine com os campos combinados e no prazo, ou nada. @param {any} offer @param {number} now */
 export function valid(offer, now) {
-  const url = shopeeLink(offer?.afiliado);
+  const link = storeLink(offer?.afiliado);
   const seenAt = Date.parse(offer?.visto_em);
   const expiresAt = Date.parse(offer?.vence_em);
-  if (!url || !(seenAt <= now) || !(expiresAt > now) || typeof offer.loja !== 'string' || !offer.loja.trim()
+  if (!link || !(seenAt <= now) || !(expiresAt > now) || typeof offer.loja !== 'string' || !offer.loja.trim()
     || !Number.isSafeInteger(offer.preco_centavos) || offer.preco_centavos <= 0) return null;
   return {
-    seller: /** @type {string} */ (offer.loja.trim()), price: offer.preco_centavos / 100, url, seenAt, expiresAt,
+    seller: /** @type {string} */ (offer.loja.trim()), price: offer.preco_centavos / 100, ...link, card: cardPrice(offer, link.store), seenAt, expiresAt,
     notes: /** @type {string[]} */ (Array.isArray(offer.avisos) ? offer.avisos.filter((/** @type {unknown} */ note) => typeof note === 'string') : []),
   };
 }
@@ -31,7 +31,7 @@ export function valid(offer, now) {
 export function consoleOffers(data, slug, now) {
   const list = data?.consoles?.[slug];
   if (!Array.isArray(list)) return [];
-  return list.flatMap(offer => {
+  return oncePerSeller(list.flatMap(offer => {
     const checked = valid(offer, now);
     if (!checked || typeof offer.modelo !== 'string') return [];
     // O Engine manda "A confirmar" quando há um pacote e o título não diz qual é o jogo.
@@ -39,15 +39,16 @@ export function consoleOffers(data, slug, now) {
     const game = typeof offer.jogo === 'string' && !unknown ? /** @type {string} */ (offer.jogo) : null;
     const bundle = game ? `com ${game}` : unknown ? 'em pacote (veja no anúncio o que vem junto)' : null;
     return [{ ...checked, model: /** @type {string} */ (offer.modelo), game, bundle }];
-  }).sort((a, b) => a.price - b.price);
+  }), ({ model, bundle }) => `${model} ${bundle}`);
 }
 
 const photo = /^https:\/\/cf\.shopee\.com\.br\/file\/[A-Za-z0-9_-]+$/;
-/** A foto do anúncio, no tamanho do cartão. @param {unknown} url */
-export const shopeePhoto = url => typeof url === 'string' && photo.test(url) ? `${url}@resize_w450_nl.webp` : null;
+const kabumPhoto = /^https:\/\/images\d{0,2}\.kabum\.com\.br\/produtos\/fotos\/[\w./-]+\.(?:jpe?g|png|webp)$/;
+/** A foto do anúncio, no tamanho do cartão. A KaBuM! só tem um tamanho. @param {unknown} url */
+export const storePhoto = url => typeof url !== 'string' ? null : photo.test(url) ? `${url}@resize_w450_nl.webp` : kabumPhoto.test(url) ? url : null;
 
 /**
- * A oferta de um jogo em caixa, com a foto da Shopee, para o console que não tem loja digital no site.
+ * A oferta de um jogo em caixa, com a foto da loja, para o console que não tem loja digital no site.
  * @param {any} data o arquivo src/data/consoles.json
  * @param {string} slug
  * @param {string} key a chave do jogo no Zexy Engine (engine/caixas.py)
@@ -56,7 +57,7 @@ export const shopeePhoto = url => typeof url === 'string' && photo.test(url) ? `
 export function boxOffer(data, slug, key, now) {
   const offer = data?.caixas?.[slug]?.[key];
   const checked = valid(offer, now);
-  const picture = shopeePhoto(offer?.foto);
+  const picture = storePhoto(offer?.foto);
   return checked && picture ? { ...checked, photo: picture } : null;
 }
 
@@ -67,8 +68,8 @@ export function boxOffer(data, slug, key, now) {
  * @returns {[number | null, string, string, string][]}
  */
 export const currentOffers = (offers, fallback) => [
-  ...offers.map(({ expiresAt, game, bundle, price, seller }) => /** @type {[number, string, string, string]} */ (
-    [expiresAt, game ? 'Com jogo, a partir de' : bundle ? 'Em pacote, a partir de' : 'A partir de', money.format(price), `na ${seller}, pela Shopee`])),
+  ...offers.map(({ expiresAt, game, bundle, price, seller, store }) => /** @type {[number, string, string, string]} */ (
+    [expiresAt, game ? 'Com jogo, a partir de' : bundle ? 'Em pacote, a partir de' : 'A partir de', money.format(price), soldAt({ seller, store })])),
   [null, fallback.label, money.format(fallback.price), fallback.detail]];
 
 /**

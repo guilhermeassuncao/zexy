@@ -22,7 +22,7 @@ const questions = {
   switch2: { icon: 'link', question: 'Jogo de Switch roda no Switch 2?', answer: 'Quase sempre',
     note: 'A Nintendo avisa que alguns podem não funcionar, ou funcionar só em parte. O contrário não vale: jogo de Switch 2 não abre no Switch.' },
   caixa: { icon: 'heart', question: 'Digital ou caixa?', answer: 'Compare os dois preços',
-    note: 'A caixa pode ser revendida e emprestada a qualquer pessoa, não só à família, e às vezes sai mais barata. Quando o Zexy acha a caixa na Shopee, a página do jogo mostra os dois preços.' },
+    note: 'A caixa pode ser revendida e emprestada a qualquer pessoa, não só à família, e às vezes sai mais barata. Quando o Zexy acha a caixa à venda, a página do jogo mostra os dois preços.' },
   prazo: { icon: 'clock', question: 'Quanto dura uma promoção?', answer: 'Cerca de duas semanas',
     note: 'É o tempo das grandes promoções da loja. Cada jogo tem a própria data final, que aparece no cartão dele aqui no Zexy.' },
 };

@@ -20,12 +20,12 @@ export const card = giftCard({
     note: 'Preços do PS Plus na loja oficial. Confira o preço na loja antes de pagar.', link: ['Ver jogos de PS5 em caixa', '/consoles/ps5/'],
   },
   shops: {
-    text: 'Escolha o valor e a loja. O preço normal é o mesmo nas duas: o valor do cartão.',
+    text: 'Escolha o valor e a loja. O preço normal é o mesmo em todas: o valor do cartão.',
     list: [
       shopee({ 60: 'https://s.shopee.com.br/8fUydagRp1', 100: 'https://s.shopee.com.br/6fjuFv0urT', 150: 'https://s.shopee.com.br/7pvre45ge4', 300: 'https://s.shopee.com.br/4fypsepZVA', 360: 'https://s.shopee.com.br/20y4hl8f1F', 450: 'https://s.shopee.com.br/1gLEIjbxlK', 550: 'https://s.shopee.com.br/3g6IgpB2ve', 700: 'https://s.shopee.com.br/2VuLIgSkus', 1000: 'https://s.shopee.com.br/9V45dYAlk8' }),
       mercadoLivre({ 60: 'https://meli.la/24y2LkU', 100: 'https://meli.la/1ZM79ro', 150: 'https://meli.la/2EJzx3c', 300: 'https://meli.la/1HYvMtu', 360: 'https://meli.la/12vC6qa', 450: 'https://meli.la/2fAQbow', 550: 'https://meli.la/1Q5L85K', 700: 'https://meli.la/1ezsnSw', 1000: 'https://meli.la/2oLfhp8' }),
     ],
-    note: 'A Shopee e o Mercado Livre não estão na lista de lojas que a Sony indica.',
+    note: 'Nenhuma destas lojas está na lista que a Sony indica.',
   },
   sum: {
     title: 'Para sobrar menos',
@@ -60,7 +60,7 @@ export const card = giftCard({
     ['A PlayStation Store aceita Pix?', 'Em novembro de 2026, sites de jogos mostraram o Pix aparecendo aos poucos, só no navegador. A ajuda da Sony ainda não fala nele. Se não aparecer para você, compre o cartão com Pix.'],
     ['Posso dar o cartão para uma criança?', 'Sim. O responsável usa o código na conta dele e depois libera um limite de gasto por mês para a criança. Esse limite começa em zero.'],
     ['Dá para pagar menos no cartão?', 'Às vezes. O desconto vem de cupom com poucas unidades. Em setembro de 2026, por exemplo, a Shopee teve 7% em cartões da PlayStation. Em dezembro de 2025, o Mercado Livre teve o de R$ 300 por R$ 240.'],
-    ['Comprei o cartão errado. Dá para devolver?', 'A Shopee e o Mercado Livre não aceitam devolução de gift card. A Sony não devolve cartão comprado em outra loja nem o dinheiro que já virou saldo.'],
+    ['Comprei o cartão errado. Dá para devolver?', 'A Shopee, o Mercado Livre e a KaBuM! não aceitam devolução de gift card. A Sony não devolve cartão comprado em outra loja nem o dinheiro que já virou saldo.'],
     ['Existe um saldo máximo?', 'Sim, mas a Sony não diz o valor em reais. Se o cartão passar do limite, ele só entra depois que você gastar uma parte do saldo.'],
     ['O saldo vence?', 'Não achamos prazo para o saldo nas regras da Sony. Quem encerra a conta perde o que sobrou.'],
   ],

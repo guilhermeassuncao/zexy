@@ -45,7 +45,7 @@ const devices = [
   deviceOf('Xbox', 'Xbox', xbox, '/promocoes/xbox/', 'Os descontos da loja do Xbox.'),
   deviceOf('Steam', 'PC', computer, '/promocoes/steam/', 'Os descontos da Steam.'),
   // O PS5 só tem jogo em caixa, e só entra enquanto houver oferta de pé.
-  { name: 'PS5', art: ps5, path: '/consoles/ps5/#jogos', text: 'Jogos em caixa, de lojas de confiança na Shopee.', label: 'Com oferta hoje', total: boxes.length },
+  { name: 'PS5', art: ps5, path: '/consoles/ps5/#jogos', text: 'Jogos em caixa, de lojas de confiança.', label: 'Com oferta hoje', total: boxes.length },
 ].filter(({ total }) => total > 0);
 
 // O mesmo jogo pode estar em promoção em mais de uma loja. Aqui ele aparece uma vez.
