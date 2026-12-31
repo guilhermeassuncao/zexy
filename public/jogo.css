@@ -42,15 +42,14 @@
 .placeholder-cover { display: grid; place-items: center; color: #b57ee9; background: radial-gradient(ellipse at center,#42225a,#1d142b 80%) }
 .game-image-stage.has-trailer :is(.game-slides, .game-cover, .placeholder-cover) { height: 100% }
 .game-image-stage.has-trailer .game-slides { grid-template-rows: minmax(0,1fr) }
-.game-image-stage.has-trailer .game-cover { object-fit: contain }
-/* Em duas colunas, a galeria e o preço terminam na mesma linha. A moldura da galeria cresce até lá sem esticar a
-   imagem: o que sobra em cima e embaixo mostra a capa desfocada. */
-.stage-backdrop { display: none }
+/* Em duas colunas, a galeria e o preço terminam na mesma linha. A imagem fica inteira, em 16:9, e quem
+   cresce até lá são as miniaturas: em uma fila ou, quando sobra altura, em duas. */
 @media (min-width: 701px) {
   .game-art { align-self: stretch; display: flex; flex-direction: column }
-  .game-image-stage { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; background: #0d0915 }
-  .stage-backdrop { display: block; position: absolute; inset: -30px; width: calc(100% + 60px); height: calc(100% + 60px); object-fit: cover; filter: blur(22px) brightness(.55) saturate(1.3); pointer-events: none }
-  .game-media-images { position: relative }
+  .game-gallery-toolbar { flex: 1 0 56px; container-type: size }
+  .game-page .game-thumbs { --thumb: 100cqh; align-self: stretch; display: grid; grid-auto-flow: column; grid-template-rows: var(--thumb); grid-auto-columns: calc(var(--thumb) * 16 / 9) }
+  .game-page .game-thumbs button img { height: 100%; aspect-ratio: auto }
+  @container (min-height: 112px) { .game-page .game-thumbs { --thumb: calc(50cqh - 3.5px); grid-template-rows: repeat(2,var(--thumb)) } }
   .game-purchase { align-self: stretch; display: flex; flex-direction: column }
   .game-purchase > .shop-panel { flex: 1 0 auto }
 }
