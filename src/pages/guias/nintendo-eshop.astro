@@ -23,10 +23,15 @@ const steps = [
 ];
 const short = (value: string) => value.slice(5).split('-').reverse().join('/');
 const calendar = eshopCalendar(Date.now());
+// Quase todo mundo que vê esta página no Google procurou só por "eshop": 1.164 vezes até 29/12/2026, sem nenhum clique. O texto do
+// resultado começa pelas ofertas, que é o que a pessoa quer da loja.
+const description = offers.length > 0
+  ? `${count} ofertas na eShop hoje, a partir de ${money.format(Math.min(...offers.map(({ price }) => price)))}. Veja como comprar no Brasil, se aceita Pix e quando tem promoção.`
+  : 'A loja digital do Switch e do Switch 2: como comprar no Brasil, se aceita Pix, se tem cupom e quando voltam as promoções da eShop.';
 ---
-<Guia path={eshopGuide} store={store} title="O que é a Nintendo eShop e como funciona no Brasil" updatedAt={updatedAt.nintendo}
+<Guia path={eshopGuide} store={store} title="Nintendo eShop Brasil: ofertas de hoje e como comprar | Zexy" updatedAt={updatedAt.nintendo}
   heading="O que é a Nintendo eShop"
-  description="A loja digital do Switch e do Switch 2: como comprar no Brasil, se aceita Pix, se tem cupom e quando voltam as promoções da eShop. Veja as ofertas de agora.">
+  description={description}>
   <div class="opening">
     <div>
       <p class="answer">A Nintendo eShop é a loja de jogos digitais do Switch e do Switch 2. Você compra pelo console ou pelo site, o jogo baixa direto no aparelho e não precisa de cartucho. No Brasil, os preços são em reais.</p>
