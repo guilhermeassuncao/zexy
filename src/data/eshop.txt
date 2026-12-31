@@ -1107,6 +1107,7 @@ alone-musc-switch
 aloof-switch
 alpaca-ball-allstars-switch
 alpha-particle-switch
+alpha-squad-tactical-shooter-switch
 alphadia-f-nintendo-switch-2-edition-switch-2
 alphadia-f-nintendo-switch-2-edition-upgrade-pack-switch-2
 alphadia-f-switch
@@ -3272,6 +3273,8 @@ bmw-m6-white-curve-gear-club-unlimited-2-70050000019835-switch
 bmx-city-run-bike-styles-70050000071635-switch
 bmx-city-run-cash-surge-70050000067241-switch
 bmx-city-run-pro-rider-switch
+bmx-city-run-street-velocity-switch
+bmx-city-run-stunt-rush-70050000086136-switch
 bmx-city-run-switch
 bmx-city-run-urban-stunts-switch
 bmx-wild-run-switch
@@ -3949,6 +3952,7 @@ bunny-girl-costume-in-2-color-varieties-partially-usable-by-either-machine-girl-
 bunny-must-die-chelsea-and-the-7-devils-switch
 bunny-park-switch
 bunny-pit-stop-switch
+bunny-pit-stop-vegas-rush-switch
 bunny-zoo-animal-battle-royale-switch
 burger-bistro-story-nintendo-switch-2-edition-switch-2
 burger-bistro-story-nintendo-switch-2-edition-upgrade-pack-switch-2
@@ -4123,6 +4127,7 @@ candivity-winter-edition-switch
 candivity-xmas-edition-switch
 candle-making-enhance-your-space-with-fragrance-switch
 candlebook-island-switch
+candlemates-switch
 candy-70050000073200-switch
 candy-bricks-70050000005905-switch
 candy-country-sweet-wonder-switch
@@ -8804,6 +8809,7 @@ endless-monday-dreams-and-deadlines-switch
 endless-ocean-luminous-switch
 endless-puzzle-fun-collection-switch
 endless-summer-splash-costume-set-70050000039464-switch
+endless-turn-switch
 endling-extinction-is-forever-switch
 endocrisis-switch
 endoparasitic-switch
@@ -12310,6 +12316,7 @@ hidden-paws-mystery-switch
 hidden-paws-switch
 hidden-photo-mysteries-the-truth-gets-scary-switch
 hidden-shy-cats-and-dogs-bundle-switch
+hidden-squirrels-switch
 hidden-theft-switch
 hidden-through-time-2-discovery-switch
 hidden-through-time-2-myths-and-magic-switch
@@ -17466,6 +17473,7 @@ neon-blood-switch
 neon-city-70050000058652-switch
 neon-clash-echoes-of-the-lost-switch
 neon-cop-switch
+neon-depth-switch
 neon-doctrines-greatest-hits-vol-1-switch
 neon-drifter-cyber-racing-capital-boost-70050000070530-switch
 neon-drifter-cyber-racing-cyber-reign-switch
@@ -18027,6 +18035,7 @@ obakeidoro-switch
 obby-battlegrounds-switch
 obby-build-a-3d-amusement-park-switch
 obby-kingdom-switch
+obby-parkour-pet-collector-3d-switch
 obby-parkour-squid-escape-switch
 obby-sword-master-switch
 object-factory-switch
@@ -18415,6 +18424,7 @@ operation-zeta-switch
 operative-pack-70050000070439-switch-2
 operius-dx-switch
 oppidum-switch
+opposite-cubes-switch
 opscam-body-cam-shooter-battlefront-switch
 opscam-body-cam-shooter-switch
 opscam-body-cam-shooter-tactical-ops-switch
@@ -19792,6 +19802,7 @@ platforming-bundle-switch
 platonica-space-switch
 platypus-reclayed-expansion-pack-70050000068022-switch
 platypus-reclayed-switch
+platypus-steps-switch
 play-and-learn-kids-mini-game-collection-switch
 play-and-learn-my-first-english-switch
 play-and-learn-my-first-hiragana-switch
@@ -24313,6 +24324,7 @@ sticker-pack-2-70050000045151-switch
 sticker-pack-3-70050000045152-switch
 sticker-pack-4-70050000045153-switch
 sticker-pack-5-70050000045154-switch
+sticker-picker-switch
 sticker-set-avis-unit-70050000078332-switch-2
 sticker-set-avis-unit-greetings-70050000078610-switch-2
 sticker-set-blossomdance-70050000078378-switch-2
@@ -24519,6 +24531,7 @@ stuff-it-extended-edition-switch
 stuff-it-fruits-pack-switch
 stuff-it-platinum-edition-switch
 stuff-it-special-edition-switch
+stuff-it-sushi-pack-switch
 stuff-it-switch
 stuff-it-ultimate-sorting-pack-switch
 stuff-it-ultra-edition-switch
@@ -24589,6 +24602,7 @@ subnautica-switch
 subnet-escape-room-adventure-switch
 subocto-switch
 subpar-pool-switch
+subway-0-percent-escape-switch
 subway-midnight-switch
 subway-simulator-2025-city-train-new-style-70050000072587-switch
 subway-simulator-2025-city-train-switch
@@ -25093,6 +25107,7 @@ survivor-legion-switch
 survivors-of-the-void-70050000034995-switch
 sushi-70050000038226-switch
 sushi-70050000085661-switch
+sushi-70050000085872-switch
 sushi-assortment-recipe-and-ingredients-set-70050000041700-switch
 sushi-bar-express-switch
 sushi-bar-moebius-for-nintendo-switch-2-switch-2
@@ -27752,8 +27767,10 @@ truck-simulator-city-delivery-european-box-van-car-dlc-70050000049015-switch
 truck-simulator-city-delivery-switch
 truck-simulator-collection-switch
 truck-simulator-delivery-in-city-switch
+truck-simulator-driver-2026-deluxe-edition-switch
 truck-simulator-driver-2026-heavy-duty-pack-70050000083894-switch
 truck-simulator-driver-2026-switch
+truck-simulator-driver-2026-ultimate-cargo-pack-70050000085996-switch
 truck-simulator-driver-2026-ultimate-trucking-edition-switch
 truck-simulator-european-roads-switch
 truck-simulator-heavy-cargo-driver-2023-switch
