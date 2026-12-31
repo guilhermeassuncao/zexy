@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-31",
-  "checkedAt": 1798715482053,
+  "checkedAt": 1798742495536,
   "games": [
     {
       "id": "70010000105851",
@@ -3862,20 +3862,6 @@
       "url": "https://www.nintendo.com/pt-br/store/products/mini-madness-speed-surge-70050000056978-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000056978/a863e86c6c271e034b5d24bbf16c5a9bf37663bd9cec7e75f5f92086fd720121",
       "publisher": "Drageus Games",
-      "genres": [],
-      "category": "dlc"
-    },
-    {
-      "id": "70050000055803",
-      "title": "DAVE THE DIVER - Ichiban's Holiday Content Pack",
-      "platform": "Switch",
-      "price": 3.29,
-      "regularPrice": 23.5,
-      "startsAt": "2026-12-22T10:00:00Z",
-      "endsAt": "2026-12-31T14:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/dave-the-diver-ichibans-holiday-content-pack-70050000055803-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70050000055803/c1c0baa4eb4fc118ca6ae5e8c35d02066460b8388c6048d25ea0eaa26caacad7",
-      "publisher": "Mintrocket",
       "genres": [],
       "category": "dlc"
     },
@@ -20243,22 +20229,6 @@
       "url": "https://www.nintendo.com/pt-br/store/products/sparking-beam-strike-1000-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000088669/99f8ab34aed42b76c8acced7840a7e9971c3ad83d7cf623cb84e780243e7d748",
       "publisher": "SUCCESS",
-      "genres": [
-        "Quebra-cabeça"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000081727",
-      "title": "Dot Piece Puzzle",
-      "platform": "Switch",
-      "price": 11.99,
-      "regularPrice": 14.43,
-      "startsAt": "2026-12-24T08:00:00Z",
-      "endsAt": "2027-01-15T07:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/dot-piece-puzzle-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000081727/4892f6fa9e98bbd2db6498382d252055e7c939dd33963181fdc93e33ae8c90a1",
-      "publisher": "neon",
       "genres": [
         "Quebra-cabeça"
       ],
@@ -43030,22 +43000,6 @@
       "category": "game"
     },
     {
-      "id": "70010000099899",
-      "title": "Shopkeeper Simulator",
-      "platform": "Switch",
-      "price": 15.43,
-      "regularPrice": 44.11,
-      "startsAt": "2026-12-21T17:00:00Z",
-      "endsAt": "2027-01-05T07:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/shopkeeper-simulator-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000099899/f9a46c0c452d03a30acd18c845a252c7a33e88bb3bda01c15d7e7c96739cf106",
-      "publisher": "Digital Melody",
-      "genres": [
-        "Simulação"
-      ],
-      "category": "game"
-    },
-    {
       "id": "70010000100923",
       "title": "Lush Season",
       "platform": "Switch",
@@ -54769,22 +54723,6 @@
       "publisher": "Upscale Studio",
       "genres": [
         "Aplicativo"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000016113",
-      "title": "Secrets of Magic 2 - Witches & Wizards",
-      "platform": "Switch",
-      "price": 17.99,
-      "regularPrice": 59.99,
-      "startsAt": "2026-12-21T17:00:00Z",
-      "endsAt": "2027-01-04T07:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/secrets-of-magic-2-witches-and-wizards-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000016113/9d5282691eda6c47dc9100df13e2b8de9772fd4fe204547164907a66e1137f34",
-      "publisher": "Joindots",
-      "genres": [
-        "Quebra-cabeça"
       ],
       "category": "game"
     },
@@ -87995,7 +87933,7 @@
       "price": 32.99,
       "regularPrice": 219.95,
       "startsAt": "2026-12-21T17:00:00Z",
-      "endsAt": "2027-01-04T07:59:59Z",
+      "endsAt": "2027-01-02T07:59:59Z",
       "url": "https://www.nintendo.com/pt-br/store/products/funko-fusion-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000078762/e79609d69369dd773385486a62f82a9c6ab2f1a912ef0fd164a320e4a56a3834",
       "publisher": "10:10 Games",
@@ -89597,22 +89535,6 @@
       "genres": [
         "Aventura",
         "RPG"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000128877",
-      "title": "THE FIRST ZOMBIE",
-      "platform": "Switch",
-      "price": 31.99,
-      "regularPrice": 39.99,
-      "startsAt": "2026-12-16T15:00:00Z",
-      "endsAt": "2026-12-31T14:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/the-first-zombie-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000128877/4f544b89a5306c0589ce74b5f6044fc5ea9b7491d58b7dbd4cc40fa7080f5801",
-      "publisher": "Phoenixx",
-      "genres": [
-        "Ação"
       ],
       "category": "game"
     },
@@ -93114,7 +93036,7 @@
       "price": 35.25,
       "regularPrice": 235,
       "startsAt": "2026-12-21T17:00:00Z",
-      "endsAt": "2027-01-04T07:59:59Z",
+      "endsAt": "2027-01-02T07:59:59Z",
       "url": "https://www.nintendo.com/pt-br/store/products/funko-fusion-and-mega-man-pack-bundle-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000028286/e9f1fdd3124e1801cc2ab2e0c08ac6c97346a131eb1297e9da16bc93ae6ce1ab",
       "publisher": "10:10 Games",
@@ -93128,7 +93050,7 @@
       "price": 33.75,
       "regularPrice": 225,
       "startsAt": "2026-12-21T17:00:00Z",
-      "endsAt": "2027-01-04T07:59:59Z",
+      "endsAt": "2027-01-02T07:59:59Z",
       "url": "https://www.nintendo.com/pt-br/store/products/funko-fusion-and-bob-ross-bundle-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000025659/4db4f257a22269eb542ae72d86bebe56d2d4ec7dfafe0eb0c0217c7b387c43d5",
       "publisher": "10:10 Games",
@@ -129617,20 +129539,6 @@
       "publisher": "KOEI TECMO AMERICA",
       "genres": [],
       "category": "dlc"
-    },
-    {
-      "id": "70070000013738",
-      "title": "Atelier Sophie 2: The Alchemist of the Mysterious Dream Digital Deluxe Edition",
-      "platform": "Switch",
-      "price": 186,
-      "regularPrice": 372,
-      "startsAt": "2026-12-18T08:00:00Z",
-      "endsAt": "2027-01-05T07:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/atelier-sophie-2-the-alchemist-of-the-mysterious-dream-digital-deluxe-edition-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000013738/6f4feeb77dc8324807b10dc7630e24a2e61a7ef84de12d2b35d089291c1e97d4",
-      "publisher": "KOEI TECMO AMERICA",
-      "genres": [],
-      "category": "bundle"
     },
     {
       "id": "70070000013694",
