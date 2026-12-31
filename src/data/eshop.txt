@@ -312,6 +312,7 @@ aaa-pro-clock-2023-switch
 aarik-and-the-ruined-kingdom-switch
 aaron-the-little-detective-switch
 abandon-ship-switch
+abandoned-places-mystery-traces-of-memory-switch
 abarenbo-tengu-and-zombie-nation-switch
 abathor-switch
 abbies-farm-for-kids-and-toddlers-switch
@@ -1054,6 +1055,7 @@ alien-war-2-dogfight-switch
 alien-war-switch
 aliens-drive-me-crazy-switch
 aliens-strike-switch
+align-them-uniform-hunks-puzzle-switch
 aliisha-the-oblivion-of-twin-goddesses-switch
 alina-of-the-arena-switch
 alisa-developers-cut-switch
@@ -1540,6 +1542,7 @@ arcade-archives-2-gee-bee-switch-2
 arcade-archives-2-hyper-crash-switch-2
 arcade-archives-2-karnov-switch-2
 arcade-archives-2-konami-gt-switch-2
+arcade-archives-2-kung-fu-taikun-switch-2
 arcade-archives-2-labyrinth-runner-switch-2
 arcade-archives-2-lady-bug-switch-2
 arcade-archives-2-mach-breakers-switch-2
@@ -1700,6 +1703,7 @@ arcade-archives-king-and-balloon-switch
 arcade-archives-kitten-kaboodle-switch
 arcade-archives-konami-gt-switch
 arcade-archives-konamis-table-tennis-switch
+arcade-archives-kung-fu-taikun-switch
 arcade-archives-labyrinth-runner-switch
 arcade-archives-lady-bug-switch
 arcade-archives-land-sea-air-squad-switch
@@ -2187,6 +2191,7 @@ astrosmash-switch
 astrune-academy-switch
 asylum-switch
 asymmetric-cut-hairstyle-70050000040622-switch
+at-home-with-someone-special-photo-rotation-puzzle-switch
 at-sundown-shots-in-the-dark-switch
 ataraxie-switch
 atari-50-dlc-bundle-70070000031822-switch
@@ -3576,6 +3581,8 @@ brain-memory-memorize-edition-switch
 brain-memory-switch
 brain-memory-training-academy-switch
 brain-on-dot-physics-switch
+brain-rot-rehab-chemistry-test-switch
+brain-rot-rehab-math-test-switch
 brain-show-switch
 brain-teaser-spin-and-build-castle-switch
 brain-training-art-puzzle-switch
@@ -5143,6 +5150,7 @@ cinderella-princess-of-the-magic-kingdom-switch
 cinders-switch
 cinema-70050000071004-switch
 cinnabunny-switch
+cipher-investigation-files-can-you-crack-the-code-switch
 cipher-monk-ancient-calculus-switch
 cipher-monk-switch
 cipheur-last-words-2-70050000074090-switch
@@ -6866,7 +6874,6 @@ datejournal-switch
 daughter-of-fate-70050000076225-switch
 dave-the-diver-dredge-content-pack-70050000046206-switch
 dave-the-diver-godzilla-content-pack-70050000049100-switch
-dave-the-diver-ichibans-holiday-content-pack-70050000055803-switch
 dave-the-diver-in-the-jungle-content-pack-70050000074835-switch
 dave-the-diver-nintendo-switch-2-edition-switch-2
 dave-the-diver-nintendo-switch-2-edition-upgrade-pack-switch-2
@@ -8310,6 +8317,7 @@ drone-simulator-smash-zombies-switch
 drone-world-tour-flight-simulator-switch
 droneridge-switch
 drones-attack-switch
+drop-dead-delicious-poison-mystery-switch
 drop-duchy-complete-edition-switch
 drop-pop-switch
 drop-system-breach-switch
@@ -9344,6 +9352,7 @@ fairy-tale-fighters-switch
 fairytale-theatre-momotaros-adventure-switch
 fairywood-survivors-switch
 faith-the-unholy-trinity-switch
+fake-word-master-contrarian-quiz-switch
 fakin-it-xl-switch
 fall-buddies-luck-skin-pack-70050000085263-switch
 fall-buddies-st-patricks-day-edition-switch
@@ -11730,6 +11739,7 @@ ground-divers-switch
 ground-zero-hero-switch-2
 grounded-switch
 groundskeeper2-switch
+group-up-brain-sorting-puzzle-switch
 grow-song-of-the-evertree-switch
 grow-your-self-esteem-switch
 growbot-switch
@@ -11765,6 +11775,7 @@ guest-demons-pack-70050000054035-switch
 guest-demons-pack-70050000056742-switch-2
 guided-meditations-calm-mind-switch
 guided-meditations-drift-to-sleep-switch
+guided-meditations-full-body-relax-switch
 guided-meditations-good-morning-switch
 guided-meditations-love-yourself-switch
 guidus-zero-switch
@@ -11979,6 +11990,7 @@ happy-clock-70050000035028-switch
 happy-easter-70050000056648-switch
 happy-family-70050000053707-switch
 happy-game-switch
+happy-handshake-party-whose-hand-will-you-hold-switch
 happy-happy-pack-70050000043518-switch
 happy-hike-switch
 happy-hoarder-switch
@@ -13029,6 +13041,8 @@ i-love-finding-furbabies-collectors-edition-switch
 i-love-finding-more-cats-collectors-edition-switch
 i-love-finding-more-pups-collectors-edition-switch
 i-love-finding-wild-friends-collectors-edition-switch
+i-married-a-dragon-tame-evolve-and-date-anime-boys-switch
+i-married-a-dragon-tame-evolve-and-date-anime-girls-switch
 i-robot-switch
 i-see-red-switch
 i-seek-where-is-picto-san-switch
@@ -13387,6 +13401,7 @@ italian-language-pack-70050000057595-switch
 italian-language-pack-70050000070311-switch-2
 italian-language-pack-70050000071684-switch-2
 italian-voice-pack-70050000061650-switch-2
+item-dress-up-happy-story-switch
 item-frenzy-switch
 item-tower-switch
 iter-70050000028375-switch
@@ -15673,6 +15688,7 @@ masters-tennis-switch
 mastery-points-pack-plus-helix-credits-large-pack-4-200-70050000066532-switch-2
 mastho-is-together-switch
 match-3-adventure-collection-switch
+match-and-howl-wild-furry-montage-puzzle-switch
 match-quest-numbers-switch
 match-three-pack-switch
 match-three-pirates-ii-switch
@@ -15684,6 +15700,7 @@ matches-puzzle-2-classic-logic-arcade-switch
 matches-puzzle-classic-logic-arcade-switch
 matchmaker-agency-switch
 matchpoint-tennis-championships-switch
+matchstick-iq-puzzles-think-outside-the-box-switch
 matemorphosis-switch
 material-evidence-switch
 math-bff-and-notes-switch
@@ -17808,6 +17825,7 @@ no-more-heroes-switch
 no-more-slimes-catgirl-survivor-characters-unlocked-akane-koro-70050000076778-switch
 no-more-slimes-switch
 no-one-lives-under-the-lighthouse-switch
+no-one-should-live-here-the-curse-of-empty-rooms-the-curse-of-empty-rooms-switch
 no-place-for-bravery-switch
 no-place-like-home-switch
 no-skill-cost-akuma-rise-70050000071399-switch
@@ -18090,6 +18108,7 @@ octopath-traveler-switch
 octopath-traveler-switch-2
 octos-balloon-challenge-switch
 odd-hue-out-switch
+odd-one-out-challenge-everyday-mind-workout-switch
 odd-shape-out-switch
 oddball-car-pack-70050000030436-switch
 oddballers-switch
@@ -18722,6 +18741,7 @@ palia-switch
 palia-switch-2
 palico-makeup-70050000039045-switch
 palindrome-syndrome-escape-room-switch
+palisade-provisions-switch
 palland-new-outfit-70050000082440-switch
 palland-suit-customization-70050000068110-switch
 palland-switch
@@ -18804,6 +18824,7 @@ paradiso-series-bundle-switch
 paradox-error-switch
 paralily-switch
 paranormal-observation-switch
+paranormal-photo-lab-can-you-see-them-switch
 paranormal-watcher-switch
 paranormasight-the-mermaids-curse-switch
 paranormasight-the-seven-mysteries-of-honjo-switch
@@ -19317,6 +19338,7 @@ picbit-skin-plus-uzboross-skinanimal-set-70070000015065-switch
 picbit-skincat-70050000036222-switch
 picbit-skinpanda-70050000036223-switch
 picbit-skinpenguin-70050000036224-switch
+pick-and-learn-hiragana-switch
 pick-and-place-switch
 pick-my-heart-chapter-1-switch
 pick-my-heart-chapter-2-deluxe-edition-switch
@@ -20047,6 +20069,7 @@ pool-with-me-switch
 pools-switch
 poolside-boys-kiss-passion-fruits-hotel-dating-sim-switch
 poolside-girls-kiss-passion-fruits-hotel-dating-sim-switch
+poolside-start-with-swimsuit-beauties-summer-spot-the-difference-switch
 poop-and-scoop-just-crow-things-plus-cleaning-up-switch
 poopy-time-switch
 poosh-xl-switch
@@ -20651,6 +20674,7 @@ quest-hunter-deluxe-edition-switch
 quest-hunter-strangewood-70050000035551-switch
 quest-hunter-switch
 quest-of-dungeons-switch-2
+quick-and-fun-world-flag-quiz-pick-letters-and-train-your-brain-switch
 quick-brain-letter-hunt-switch
 quick-brain-number-hunt-switch
 quick-deduction-short-mysteries-switch
@@ -20670,6 +20694,7 @@ quiz-brain-workout-switch
 quiz-cat-proverbs-around-the-world-switch
 quiz-challenge-multiplayer-switch
 quiz-dont-lose-to-a-kid-switch
+quiz-unbelievable-war-history-switch
 r-type-delta-hd-boosted-switch
 r-type-dimensions-iii-switch
 r-type-dimensions-iii-switch-2
@@ -21023,6 +21048,7 @@ real-estate-simulator-from-bum-to-millionaire-office-redesign-70050000080809-swi
 real-estate-simulator-from-bum-to-millionaire-street-survival-switch
 real-estate-simulator-from-bum-to-millionaire-switch
 real-farm-premium-edition-switch
+real-or-fake-spot-the-real-gem-switch
 real-time-battle-shogi-online-switch
 real-truck-simulator-usa-and-ultimate-4x4-offroad-and-real-car-driving-simulator-bundle-switch
 real-truck-simulator-usa-car-games-cash-infusion-pack-70050000051766-switch
@@ -21044,6 +21070,8 @@ rebel-transmute-switch
 rebirth-blossom-the-spirit-chronicles-switch
 rebirth-project-70050000038044-switch
 reborn-and-you-still-want-me-to-date-switch
+reborn-as-a-traffic-cone-road-to-love-boys-switch
+reborn-as-a-traffic-cone-road-to-love-girls-switch
 rebus-rush-switch
 recall-empty-wishes-switch
 recipe-and-blueprint-expansion-pack-the-art-of-aladiss-70050000054197-switch
@@ -23042,6 +23070,7 @@ slot-and-learn-hiragana-switch
 slot-and-learn-kanji-switch
 slot-and-learn-katakana-switch
 slot-and-learn-my-faves-hangul-switch
+slot-and-learn-world-country-shapes-switch
 slot-and-learn-world-flags-switch
 slots-and-daggers-switch
 slots-royale-777-casino-games-switch
@@ -23375,6 +23404,7 @@ solitaire-crime-stories-chapter-5-switch
 solitaire-crime-stories-chapter-6-switch
 solitaire-deluxe-bundle-3-in-1-switch
 solitaire-dreams-lofi-cozy-coffee-switch
+solitaire-dreams-magical-girl-academy-switch
 solitaire-dreams-modern-princesses-switch
 solitaire-dreamscapes-switch
 solitaire-legends-card-masters-switch
@@ -24825,6 +24855,7 @@ super-clown-lost-diamonds-switch
 super-crazy-rhythm-castle-switch
 super-cute-aliens-adventure-switch
 super-cute-beach-memories-costume-for-isla-70050000054185-switch
+super-cute-midsummer-beach-girls-puzzle-switch
 super-cyborg-switch
 super-dark-deception-switch
 super-destronaut-dx-2-switch
@@ -26244,6 +26275,7 @@ the-hand-of-merlin-switch
 the-harmony-chronicles-cat-out-of-the-bag-collectors-edition-switch
 the-harmony-chronicles-chaos-realm-collectors-edition-switch
 the-harmony-chronicles-demon-of-the-void-collectors-edition-switch
+the-haunted-building-switch
 the-hero-of-destiny-was-killed-by-the-final-boss-switch
 the-hero-with-a-thousand-arms-switch
 the-hidden-treasure-of-area-zero-dlc-for-pokemon-scarlet-70070000016943-switch
@@ -29036,6 +29068,7 @@ wheres-the-octopus-switch
 wheres-the-tuna-switch
 wheretheskyis-switch
 which-country-is-larger-switch
+which-country-is-this-around-the-world-city-quiz-switch
 which-era-is-this-japanese-history-era-guess-quiz-switch
 which-era-is-this-world-history-era-guess-quiz-switch
 which-kanji-so-fancy-switch
