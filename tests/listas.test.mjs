@@ -6,7 +6,7 @@ import { compactList } from '../src/lib/busca.js';
 import { gameKey } from '../src/lib/comparar.js';
 import { summaryKey } from '../src/lib/detalhes.js';
 import { filterGroups } from '../src/lib/filtros.js';
-import { bestGames, byFame, dubbedGames, inPortuguese, letterOrder, lists, mostBest, playModes, playTogether, waitingFor } from '../src/lib/listas.js';
+import { bestGames, byFame, dubbedGames, inGamePass, inPortuguese, letterOrder, lightGames, lists, listTabs, mostBest, playModes, playTogether, waitingFor } from '../src/lib/listas.js';
 import { platformOf } from '../src/lib/lojas.js';
 import { descriptionLimit, siteTitle, titleLimit } from '../src/lib/seo.js';
 
@@ -118,8 +118,28 @@ test('a página e o navegador leem a mesma lista', () => {
 
 test('o filtro de jogar junto só existe na lista dele', () => {
   assert.ok(!filterGroups().some(({ key }) => key === 'mode'));
-  assert.deepEqual(filterGroups({ modes: playModes }).find(({ key }) => key === 'mode').options.slice(1), playModes);
+  assert.deepEqual(filterGroups({ tabs: listTabs.together }).find(({ key }) => key === 'mode').options.slice(1), playModes);
   assert.equal(filterGroups().find(({ key }) => key === 'discount').options[1][0], '25', 'na vitrine, tudo já está em promoção');
+});
+
+test('Game Pass: todo jogo diz o plano, e o que só vem em outra assinatura fica fora', () => {
+  const games = catalog({ 'a-xbox': ['A', {}], 'b-xbox': ['B', {}], 'c-xbox': ['C', {}], 'd-xbox': ['D', {}], 'e-xbox': ['E', {}, { category: 'dlc' }] }, { plans: {
+    'a-xbox': ['Game Pass Ultimate', 'Game Pass Premium', 'PC Game Pass'], 'b-xbox': ['Game Pass Ultimate', 'EA Play'], 'c-xbox': ['Ubisoft+'], 'e-xbox': ['Game Pass Ultimate'] } });
+  assert.deepEqual(inGamePass(games).map(({ slug, note, modes }) => [slug, note, modes]), [
+    ['a-xbox', 'No Ultimate, Premium e PC', ['Game Pass Premium', 'PC Game Pass']], ['b-xbox', 'Só no Ultimate', []]]);
+});
+
+test('PC fraco: até 4 GB, sem placa separada, e só com o que o estúdio informou', () => {
+  const needs = {
+    'intel-steam': ['4 GB', 'Intel HD 4000 ou GeForce GTX 560'], 'simples-steam': ['512 MB', 'Placa compatível com DirectX 9'], 'antiga-steam': ['2 GB', 'ATI Radeon X800, Nvidia 6600'],
+    'placa-steam': ['4 GB', 'Nvidia GeForce GTX 660'], 'radeon-steam': ['4 GB', 'ATI Radeon HD 7750'], 'nova-steam': ['4 GB', 'Intel Iris Xe G7'], 'pesada-steam': ['8 GB', 'Intel HD 4000'],
+    'video-steam': ['4 GB', '2 GB de memória de vídeo'], 'separada-steam': ['4 GB', 'Placa dedicada'], 'nada-steam': ['2 GB'],
+  };
+  const games = catalog(Object.fromEntries(Object.keys(needs).map(slug => [slug, [slug, {}]])),
+    { needs: Object.fromEntries(Object.entries(needs).map(([id, [ram, video]]) => [id, { id, min: { ram, video } }])) });
+  assert.deepEqual(Object.fromEntries(lightGames(games).map(({ slug, note, modes }) => [slug, [note, modes.join(' ')]])), {
+    'intel-steam': ['Pede 4 GB de memória', ''], 'simples-steam': ['Pede 1 GB de memória', '1 2'], 'antiga-steam': ['Pede 2 GB de memória', '2'],
+  });
 });
 
 test('os textos das listas cabem no resultado da busca', () => {

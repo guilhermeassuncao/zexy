@@ -12,13 +12,13 @@ export function genrePlatforms(games) {
 }
 
 /**
- * @param {{ genres?: string[], categories?: string[][], plans?: string[], modes?: string[][], fullPrice?: boolean, memberOffers?: number }} lists
- *   as opções que mudam com as ofertas do dia; `modes` só vai na lista de jogar junto, `fullPrice` diz que a lista traz jogos fora de
+ * @param {{ genres?: string[], categories?: string[][], plans?: string[], tabs?: import('./listas.js').Tabs, fullPrice?: boolean, memberOffers?: number }} lists
+ *   as opções que mudam com as ofertas do dia; `tabs` são os botões próprios de uma lista, `fullPrice` diz que a lista traz jogos fora de
  *   promoção, e `memberOffers` conta as ofertas que só quem assina paga
  */
-export const filterGroups = ({ genres = [], categories = [], plans = [], modes = [], fullPrice = false, memberOffers = 0 } = {}) => [
+export const filterGroups = ({ genres = [], categories = [], plans = [], tabs, fullPrice = false, memberOffers = 0 } = {}) => [
   { key: 'platform', param: 'console', label: 'Plataforma', options: [['all', 'Todas as plataformas'], ['Nintendo', 'Switch e Switch 2'], ['Switch', 'Nintendo Switch'], ['Switch 2', 'Nintendo Switch 2'], ['Xbox', 'Xbox'], ['Steam', 'PC (Steam)']] },
-  ...(modes.length ? [{ key: 'mode', param: 'modo', label: 'Como jogar', options: [['', 'De qualquer jeito'], ...modes] }] : []),
+  ...(tabs ? [{ key: 'mode', param: 'modo', label: tabs.label, options: [['', tabs.any], ...tabs.options] }] : []),
   { key: 'discount', param: 'desconto', label: 'Desconto', options: [...(fullPrice ? [['', 'Com ou sem desconto'], ['1', 'Só em promoção']] : [['', 'Qualquer desconto']]), ['25', '25% ou mais'], ['50', '50% ou mais'], ['75', '75% ou mais'], ['90', '90% ou mais']] },
   { key: 'genre', param: 'genero', label: 'Gênero', options: [['', 'Todos os gêneros'], ...genres.map(genre => [genre, genre])] },
   { key: 'plan', param: 'assinatura', label: 'Assinatura no Xbox', options: [['', 'Sem assinatura'], ...plans.map(plan => [plan, plan])],

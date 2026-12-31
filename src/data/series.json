@@ -10922,5 +10922,1414 @@
    }
   ],
   "conferidoEm": "2026-12-29"
+ },
+ "battlefield": {
+  "resposta": "Há seis jogos de Battlefield à venda para Xbox ou PC, e todos têm campanha, menos Battlefield 2042. Comece por Battlefield 6, o mais novo, se você quer partidas online e tem um Xbox Series ou um PC. Se prefere jogar sozinho, vá de Battlefield 1, que conta histórias curtas da Primeira Guerra e não depende de nenhum outro.",
+  "comecar": [
+   {
+    "slug": "battlefield-6-xbox",
+    "para": "Para quem quer jogar online",
+    "texto": "É o mais recente e ainda recebe temporadas com mapas novos. Também tem uma campanha para uma pessoa."
+   },
+   {
+    "slug": "battlefield-1-xbox",
+    "para": "Para quem quer uma campanha",
+    "texto": "São histórias curtas e separadas, cada uma com um soldado, sem ligação com os outros jogos."
+   },
+   {
+    "slug": "battlefield-4-xbox",
+    "para": "Para quem quer guerra moderna no Xbox One",
+    "texto": "Battlefield 6 não saiu para esse console. Este tem campanha e partidas online de até 64 pessoas."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Battlefield 3",
+    "slugs": [
+     "battlefield-3-steam"
+    ],
+    "ano": 2011,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 3,
+    "quando": "2014",
+    "texto": "Guerra moderna com campanha para uma pessoa e partidas online, só para PC e sem português."
+   },
+   {
+    "titulo": "Battlefield 4",
+    "slugs": [
+     "battlefield-4-xbox",
+     "battlefield-4-premium-edition-xbox",
+     "battlefield-4-steam"
+    ],
+    "ano": 2013,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 4,
+    "quando": "2020",
+    "texto": "Continua Battlefield 3 seis anos depois, com campanha e mapas grandes em que prédios inteiros caem."
+   },
+   {
+    "titulo": "Battlefield 1",
+    "slugs": [
+     "battlefield-1-xbox",
+     "battlefield-1-revolution-xbox",
+     "battlefield-1-steam"
+    ],
+    "ano": 2016,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 1,
+    "quando": "1915 a 1918",
+    "texto": "Primeira Guerra Mundial com tanques, cavalos e aviões antigos, e uma campanha dividida em histórias curtas."
+   },
+   {
+    "titulo": "Battlefield V",
+    "slugs": [
+     "battlefield-v-edicao-padrao-xbox",
+     "battlefield-v-edicao-definitiva-xbox",
+     "battlefield-v-steam"
+    ],
+    "ano": 2018,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 2,
+    "quando": "1942 a 1945",
+    "texto": "Segunda Guerra Mundial com histórias separadas para uma pessoa e missões para até quatro pela internet."
+   },
+   {
+    "titulo": "Battlefield 2042",
+    "slugs": [
+     "battlefield-2042-xbox",
+     "battlefield-2042-9pd5bfnz4v7k-xbox",
+     "battlefield-2042-edicao-elite-xbox",
+     "battlefield-2042-steam"
+    ],
+    "ano": 2021,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 6,
+    "quando": "2042",
+    "texto": "Não tem campanha. São partidas online em um futuro próximo, com personagens de habilidades próprias."
+   },
+   {
+    "titulo": "Battlefield 6",
+    "slugs": [
+     "battlefield-6-xbox",
+     "battlefield-6-edicao-game-of-the-year-xbox",
+     "battlefield-6-steam"
+    ],
+    "ano": 2025,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 5,
+    "quando": "2027 e 2028",
+    "texto": "Volta à guerra moderna, com campanha para uma pessoa e partidas online entre Xbox Series, PS5 e PC."
+   }
+  ],
+  "pacotes": [
+   {
+    "titulo": "Battlefield 1 e Titanfall 2: Conjunto Ultimate",
+    "slugs": [
+     "battlefield-1-e-titanfall-2-conjunto-ultimate-xbox"
+    ],
+    "jogos": [
+     "Battlefield 1",
+     "Titanfall 2"
+    ]
+   }
+  ],
+  "faltam": [
+   "Battlefield 1942 (2002)",
+   "Battlefield Vietnam (2004)",
+   "Battlefield 2 (2005)",
+   "Battlefield 2: Modern Combat (2005)",
+   "Battlefield 2142 (2006)",
+   "Battlefield: Bad Company (2008)",
+   "Battlefield 1943 (2009)",
+   "Battlefield: Bad Company 2 (2010)",
+   "Battlefield Hardline (2015)"
+  ],
+  "perguntas": [
+   {
+    "pergunta": "Qual é a ordem dos jogos de Battlefield?",
+    "resposta": "1, V, 3, 4, 6 e 2042",
+    "nota": "Essa é a ordem da época em que cada um se passa. Só vale seguir a ordem entre Battlefield 3 e 4, porque o segundo continua o primeiro. Battlefield 1 e Battlefield V têm histórias separadas."
+   },
+   {
+    "pergunta": "Battlefield tem português?",
+    "resposta": "Sim, menos Battlefield 3",
+    "nota": "Na Steam, os outros cinco têm menus e vozes em português do Brasil. No Xbox, a loja confirma o idioma em Battlefield 4, 2042 e 6, mas não em Battlefield 1 e Battlefield V."
+   },
+   {
+    "pergunta": "Dá para jogar Battlefield 6 offline?",
+    "resposta": "Não, ele pede internet",
+    "nota": "A EA diz que é preciso ter conexão para jogar, mesmo com uma campanha feita para uma pessoa. Battlefield 2042 também é só online e nem tem campanha, mas aceita partidas com soldados controlados pelo jogo."
+   },
+   {
+    "pergunta": "Quando sai o próximo Battlefield?",
+    "resposta": "Ainda não tem data",
+    "nota": "A EA não anunciou nome nem data. Em outubro de 2026, o jornalista Tom Henderson disse que o jogo está no começo e pode não sair antes do fim de 2028, sem confirmação da empresa. Battlefield 6 segue com temporadas em 2027."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "EA, perguntas frequentes de Battlefield 6",
+    "url": "https://www.ea.com/pt-br/games/battlefield/battlefield-6/faq"
+   },
+   {
+    "nome": "EA, campanha de Battlefield 6",
+    "url": "https://www.ea.com/pt-br/games/battlefield/battlefield-6/news/single-player-campaign"
+   },
+   {
+    "nome": "Steam, Battlefield 6",
+    "url": "https://store.steampowered.com/app/2807960/"
+   },
+   {
+    "nome": "Steam, Battlefield 3",
+    "url": "https://store.steampowered.com/app/1238820/"
+   },
+   {
+    "nome": "Wikipedia, série Battlefield",
+    "url": "https://en.wikipedia.org/wiki/Battlefield_(video_game_series)"
+   },
+   {
+    "nome": "Wikipedia, Battlefield 1",
+    "url": "https://en.wikipedia.org/wiki/Battlefield_1"
+   },
+   {
+    "nome": "Wikipedia, Battlefield V",
+    "url": "https://en.wikipedia.org/wiki/Battlefield_V"
+   },
+   {
+    "nome": "Wikipedia, Battlefield 3",
+    "url": "https://en.wikipedia.org/wiki/Battlefield_3"
+   },
+   {
+    "nome": "Wikipedia, Battlefield 4",
+    "url": "https://en.wikipedia.org/wiki/Battlefield_4"
+   },
+   {
+    "nome": "Wikipedia, Battlefield 2042",
+    "url": "https://en.wikipedia.org/wiki/Battlefield_2042"
+   },
+   {
+    "nome": "Wikipedia, Battlefield 6",
+    "url": "https://en.wikipedia.org/wiki/Battlefield_6"
+   },
+   {
+    "nome": "Gfinity, temporadas de Battlefield 6 em 2027",
+    "url": "https://www.gfinityesports.com/article/battlefield-6-year-2-support-confirmed-new-seasons-and-2027-plans"
+   },
+   {
+    "nome": "VGTimes, o próximo Battlefield",
+    "url": "https://vgtimes.com/gaming-news/171947-next-battlefield-is-in-early-development-may-not-arrive-before-late-2028.html"
+   }
+  ],
+  "conferidoEm": "2026-12-31"
+ },
+ "cuphead": {
+  "resposta": "Por enquanto, Cuphead é um jogo só, de 2017, com uma expansão de 2022 chamada The Delicious Last Course. No Switch e no Xbox, dá para comprar o jogo sozinho ou o pacote com os dois. Comece pelo jogo comum se não sabe se vai gostar da dificuldade, porque a expansão pode ser comprada depois.",
+  "comecar": [
+   {
+    "slug": "cuphead-switch",
+    "para": "Para quem nunca jogou",
+    "texto": "O jogo comum já traz a história principal inteira, e a expansão pode ser comprada depois."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Cuphead",
+    "slugs": [
+     "cuphead-switch",
+     "cuphead-xbox",
+     "cuphead-steam"
+    ],
+    "ano": 2017,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Uma batalha de chefe atrás da outra, com visual de desenho dos anos 1930, para quem aceita perder e tentar de novo."
+   }
+  ],
+  "pacotes": [
+   {
+    "titulo": "Cuphead & The Delicious Last Course",
+    "slugs": [
+     "cuphead-and-the-delicious-last-course-switch",
+     "cuphead-the-delicious-last-course-xbox"
+    ],
+    "jogos": [
+     "Cuphead",
+     "a expansão The Delicious Last Course"
+    ]
+   }
+  ],
+  "faltam": [],
+  "perguntas": [
+   {
+    "pergunta": "Dá para jogar Cuphead de dois?",
+    "resposta": "Sim, no mesmo console ou PC",
+    "nota": "São até duas pessoas na mesma tela, uma com Cuphead e outra com Mugman. O jogo não tem modo online próprio. Na Steam, o Remote Play Together permite chamar um amigo pela internet."
+   },
+   {
+    "pergunta": "Precisa terminar Cuphead para jogar a expansão?",
+    "resposta": "Não, mas precisa ter o jogo",
+    "nota": "The Delicious Last Course abre pouco depois do começo do jogo. Ela traz uma ilha nova, mais chefes e a personagem Ms. Chalice, que depois pode ser usada também nas fases do jogo original."
+   },
+   {
+    "pergunta": "Cuphead tem português?",
+    "resposta": "Sim, nos textos",
+    "nota": "As lojas da Nintendo, do Xbox e da Steam listam português do Brasil. A Steam não marca vozes em português."
+   },
+   {
+    "pergunta": "Vai ter Cuphead 2?",
+    "resposta": "Sim, mas ainda sem data",
+    "nota": "Em junho de 2026, o Studio MDHR anunciou um novo jogo principal, ainda no começo e sem nome oficial. Mostrou também Mighty Cuphead Adventure, uma aventura com visual de 8 bits para Switch 2, Xbox Series, PS5 e PC, que também não tem data."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Nintendo Brasil, Cuphead",
+    "url": "https://www.nintendo.com/pt-br/store/products/cuphead-switch/"
+   },
+   {
+    "nome": "Steam, Cuphead",
+    "url": "https://store.steampowered.com/app/268910/Cuphead/"
+   },
+   {
+    "nome": "Xbox, Cuphead & The Delicious Last Course",
+    "url": "https://www.xbox.com/pt-BR/games/store/cuphead-the-delicious-last-course/9NB0115C9WNM"
+   },
+   {
+    "nome": "Wikipedia, Cuphead",
+    "url": "https://en.wikipedia.org/wiki/Cuphead"
+   },
+   {
+    "nome": "Distractify, Cuphead não tem modo online",
+    "url": "https://www.distractify.com/p/is-cuphead-online-multiplayer"
+   },
+   {
+    "nome": "Worthplaying, anúncio de Mighty Cuphead Adventure",
+    "url": "https://worthplaying.com/article/2026/6/5/news/150121-mighty-cuphead-adventure-is-an-8-bit-action-platformer-coming-to-pc-and-console/"
+   },
+   {
+    "nome": "AllThings.How, o novo Cuphead",
+    "url": "https://allthings.how/cuphead-2-confirmed-studio-mdhrs-new-hand-animated-sequel-explained/"
+   }
+  ],
+  "conferidoEm": "2026-12-31"
+ },
+ "devil-may-cry": {
+  "resposta": "A ordem da história de Devil May Cry é 3, 1, 2, 4 e 5. Comece pelo 3, que mostra Dante jovem e se passa antes de todos. No Switch ele é vendido sozinho, e no Xbox e na Steam vem na HD Collection, com os dois primeiros. Se você quer visual moderno e legendas em português, vá direto ao 5.",
+  "comecar": [
+   {
+    "slug": "devil-may-cry-3-special-edition-switch",
+    "para": "Para seguir a história",
+    "texto": "É o começo de tudo e apresenta a rivalidade entre Dante e Vergil. No Xbox e na Steam, vem na HD Collection."
+   },
+   {
+    "slug": "devil-may-cry-5-steam",
+    "para": "Para quem quer o mais moderno",
+    "texto": "Tem legendas em português e três heróis com jeitos de lutar bem diferentes."
+   },
+   {
+    "slug": "dmc-devil-may-cry-steam",
+    "para": "Para quem não quer seguir a série",
+    "texto": "Reconta a origem de Dante em outro universo, então não depende de nenhum outro jogo."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Devil May Cry",
+    "slugs": [
+     "devil-may-cry-switch"
+    ],
+    "ano": 2001,
+    "ano_versao": 2019,
+    "tipo": "principal",
+    "historia": 2,
+    "quando": null,
+    "texto": "Dante enfrenta demônios no castelo de uma ilha, com ritmo e controles de 2001, para quem quer ver como a série nasceu."
+   },
+   {
+    "titulo": "Devil May Cry 2",
+    "slugs": [
+     "devil-may-cry-2-switch"
+    ],
+    "ano": 2003,
+    "ano_versao": 2019,
+    "tipo": "principal",
+    "historia": 3,
+    "quando": null,
+    "texto": "Traz Dante e Lucia em campanhas separadas, mas dividiu a crítica por ser fácil, então deixe para o fim."
+   },
+   {
+    "titulo": "Devil May Cry 3: Special Edition",
+    "slugs": [
+     "devil-may-cry-3-special-edition-switch"
+    ],
+    "ano": 2005,
+    "ano_versao": 2020,
+    "tipo": "principal",
+    "historia": 1,
+    "quando": null,
+    "texto": "Dante jovem contra o irmão Vergil, com troca de estilos no meio da luta e um modo para dois no mesmo Switch."
+   },
+   {
+    "titulo": "Devil May Cry 4: Special Edition",
+    "slugs": [
+     "devil-may-cry-4-special-edition-xbox",
+     "devil-may-cry-4-special-edition-steam",
+     "dmc4se-demon-hunter-bundle-xbox"
+    ],
+    "ano": 2008,
+    "ano_versao": 2015,
+    "tipo": "remaster",
+    "historia": 4,
+    "quando": null,
+    "texto": "Apresenta Nero, que luta com um braço demoníaco, e deixa jogar também com Vergil, Lady e Trish."
+   },
+   {
+    "titulo": "DmC: Devil May Cry",
+    "slugs": [
+     "dmc-devil-may-cry-definitive-edition-xbox",
+     "dmc-devil-may-cry-steam"
+    ],
+    "ano": 2013,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": null,
+    "quando": null,
+    "texto": "Outra versão de Dante, em um cenário atual e com armas de anjo e de demônio, para quem quer uma história separada."
+   },
+   {
+    "titulo": "Devil May Cry 5",
+    "slugs": [
+     "devil-may-cry-5-devil-hunter-edition-switch-2",
+     "devil-may-cry-5-special-edition-xbox",
+     "devil-may-cry-5-vergil-xbox",
+     "devil-may-cry-5-deluxe-vergil-xbox",
+     "devil-may-cry-5-steam"
+    ],
+    "ano": 2019,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 5,
+    "quando": null,
+    "texto": "Nero, Dante e V lutam cada um do seu jeito, e Vergil já vem nas edições de Xbox e Switch 2."
+   }
+  ],
+  "pacotes": [
+   {
+    "titulo": "Devil May Cry HD Collection",
+    "slugs": [
+     "devil-may-cry-hd-collection-xbox",
+     "devil-may-cry-hd-collection-steam"
+    ],
+    "jogos": [
+     "Devil May Cry",
+     "Devil May Cry 2",
+     "Devil May Cry 3: Special Edition"
+    ]
+   },
+   {
+    "titulo": "Devil May Cry HD Collection & 4SE Bundle",
+    "slugs": [
+     "devil-may-cry-hd-collection-4se-bundle-xbox"
+    ],
+    "jogos": [
+     "Devil May Cry",
+     "Devil May Cry 2",
+     "Devil May Cry 3: Special Edition",
+     "Devil May Cry 4: Special Edition"
+    ]
+   }
+  ],
+  "cronologia": {
+   "titulo": "Devil May Cry na ordem da história",
+   "texto": "O terceiro jogo se passa antes do primeiro. O segundo já foi o último da fila, mas a Capcom mudou a ordem na época de Devil May Cry 5, e hoje ele vem antes do quarto.",
+   "ramos": [
+    {
+     "nome": "Linha principal",
+     "texto": "São cinco jogos com o mesmo Dante. A partir do quarto, Nero divide a história com ele.",
+     "jogos": [
+      {
+       "nome": "Devil May Cry 3: Dante's Awakening",
+       "ano": 2005,
+       "onde": "PlayStation 2, hoje no Switch e na HD Collection",
+       "slug": "devil-may-cry-3-special-edition-switch"
+      },
+      {
+       "nome": "Devil May Cry",
+       "ano": 2001,
+       "onde": "PlayStation 2, hoje no Switch e na HD Collection",
+       "slug": "devil-may-cry-switch"
+      },
+      {
+       "nome": "Devil May Cry 2",
+       "ano": 2003,
+       "onde": "PlayStation 2, hoje no Switch e na HD Collection",
+       "slug": "devil-may-cry-2-switch"
+      },
+      {
+       "nome": "Devil May Cry 4",
+       "ano": 2008,
+       "onde": "PS3, Xbox 360 e PC, hoje na Special Edition",
+       "slug": "devil-may-cry-4-special-edition-xbox"
+      },
+      {
+       "nome": "Devil May Cry 5",
+       "ano": 2019,
+       "onde": "Switch 2, Xbox, PlayStation e PC",
+       "slug": "devil-may-cry-5-steam"
+      }
+     ]
+    },
+    {
+     "nome": "Universo separado",
+     "texto": "DmC foi feito pelo estúdio Ninja Theory e recomeça a história do zero. Nada do que acontece nele vale para os outros jogos.",
+     "jogos": [
+      {
+       "nome": "DmC: Devil May Cry",
+       "ano": 2013,
+       "onde": "PS3, Xbox 360 e PC, hoje no Xbox atual e na Steam",
+       "slug": "dmc-devil-may-cry-steam"
+      }
+     ]
+    }
+   ]
+  },
+  "perguntas": [
+   {
+    "pergunta": "Qual Devil May Cry jogar primeiro?",
+    "resposta": "O 3, para seguir a história",
+    "nota": "Ele se passa antes de todos e não exige conhecer nenhum outro. Depois, siga com 1, 2, 4 e 5. Se jogo antigo não é para você, comece pelo 5, que tem visual atual e legendas em português."
+   },
+   {
+    "pergunta": "Devil May Cry tem português?",
+    "resposta": "Sim, no 5 e no DmC",
+    "nota": "Na Steam, os dois têm menus e legendas em português do Brasil. O 5 também tem no Switch 2 e na Special Edition do Xbox. A HD Collection e o 4 na Steam não têm, e os três primeiros no Switch também não. Nenhum é dublado."
+   },
+   {
+    "pergunta": "O anime da Netflix segue os jogos?",
+    "resposta": "Não, tem história própria",
+    "nota": "A série usa Dante, Vergil e Lady, mas se passa em um universo separado, então dá para ver sem ter jogado. A primeira temporada saiu em abril de 2025 e a segunda, em maio de 2026. A terceira será a última e ainda não tem data."
+   },
+   {
+    "pergunta": "Vai ter Devil May Cry 6?",
+    "resposta": "A Capcom não anunciou",
+    "nota": "Até o fim de dezembro de 2026, só havia rumores de um novo jogo ou de um remake. Em 2026, a Capcom citou Devil May Cry entre as séries que quer expandir, sem dizer com qual jogo. O mais recente é a edição do 5 para Switch 2, de junho de 2026."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Wikipedia, série Devil May Cry",
+    "url": "https://en.wikipedia.org/wiki/Devil_May_Cry"
+   },
+   {
+    "nome": "Wikipedia, Devil May Cry 2",
+    "url": "https://en.wikipedia.org/wiki/Devil_May_Cry_2"
+   },
+   {
+    "nome": "Wikipedia, Devil May Cry 3",
+    "url": "https://en.wikipedia.org/wiki/Devil_May_Cry_3:_Dante%27s_Awakening"
+   },
+   {
+    "nome": "Wikipedia, Devil May Cry 4",
+    "url": "https://en.wikipedia.org/wiki/Devil_May_Cry_4"
+   },
+   {
+    "nome": "Wikipedia, Devil May Cry 5",
+    "url": "https://en.wikipedia.org/wiki/Devil_May_Cry_5"
+   },
+   {
+    "nome": "Wikipedia, DmC: Devil May Cry",
+    "url": "https://en.wikipedia.org/wiki/DmC:_Devil_May_Cry"
+   },
+   {
+    "nome": "Critical Hits, ordem cronológica dos jogos",
+    "url": "https://criticalhits.com.br/games/devil-may-cry-ordem-cronologica-dos-jogos/"
+   },
+   {
+    "nome": "Nintendo Brasil, Devil May Cry 5 Devil Hunter Edition",
+    "url": "https://www.nintendo.com/pt-br/store/products/devil-may-cry-5-devil-hunter-edition-switch-2/"
+   },
+   {
+    "nome": "Steam, Devil May Cry 5",
+    "url": "https://store.steampowered.com/app/601150/"
+   },
+   {
+    "nome": "Steam, Devil May Cry HD Collection",
+    "url": "https://store.steampowered.com/app/631510/"
+   },
+   {
+    "nome": "Steam, Devil May Cry 4 Special Edition",
+    "url": "https://store.steampowered.com/app/329050/"
+   },
+   {
+    "nome": "Steam, DmC: Devil May Cry",
+    "url": "https://store.steampowered.com/app/220440/"
+   },
+   {
+    "nome": "Wikipedia, série da Netflix",
+    "url": "https://en.wikipedia.org/wiki/Devil_May_Cry_(TV_series)"
+   },
+   {
+    "nome": "Pocket Gamer, universo da série da Netflix",
+    "url": "https://www.pocketgamer.com/news/devil-may-cry-netflix"
+   },
+   {
+    "nome": "Netflix, terceira e última temporada",
+    "url": "https://www.netflix.com/tudum/articles/devil-may-cry-release-date-photos"
+   },
+   {
+    "nome": "Anime News Network, Vergil na edição do Switch 2",
+    "url": "https://www.animenewsnetwork.com/review/game/nintendo-switch-2/devil-may-cry-5/devil-hunter-edition/.238911"
+   },
+   {
+    "nome": "Vice, planos da Capcom para a série",
+    "url": "https://www.vice.com/en/article/capcom-confirms-future-devil-may-cry-plans-amid-remake-rumors/"
+   }
+  ],
+  "conferidoEm": "2026-12-31"
+ },
+ "castlevania": {
+  "resposta": "Comece por Castlevania: Belmont's Curse, de outubro de 2026, que tem história fácil de acompanhar e textos em português. Para conhecer os clássicos, há três coletâneas: Anniversary, com os primeiros jogos, Advance, com os do Game Boy Advance, e Dominus, com os do Nintendo DS. A trilogia Lords of Shadow conta uma história separada.",
+  "comecar": [
+   {
+    "slug": "castlevania-belmonts-curse-switch",
+    "para": "Para quem nunca jogou",
+    "texto": "É o mais novo, tem textos em português e uma heroína estreante, Rose Belmont."
+   },
+   {
+    "slug": "castlevania-dominus-collection-switch",
+    "para": "Para quem gosta de explorar",
+    "texto": "Reúne três aventuras do Nintendo DS, com castelos grandes e personagens que ficam mais fortes, mas sem português."
+   },
+   {
+    "slug": "castlevania-anniversary-collection-xbox",
+    "para": "Para conhecer os clássicos",
+    "texto": "Traz o primeiro jogo, de 1986, e mais sete da fase antiga, difíceis e sem português."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Castlevania Anniversary Collection",
+    "slugs": [
+     "castlevania-anniversary-collection-switch",
+     "castlevania-anniversary-collection-xbox",
+     "castlevania-anniversary-collection-steam"
+    ],
+    "ano": 1986,
+    "ano_versao": 2019,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Oito jogos lançados entre 1986 e 1994, de ação e plataforma, para quem gosta de desafio à moda antiga."
+   },
+   {
+    "titulo": "Castlevania: Symphony of the Night",
+    "slugs": [
+     "castlevania-symphony-of-the-night-xbox"
+    ],
+    "ano": 1997,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Alucard, o filho de Drácula, explora um castelo enorme e fica mais forte no caminho. É um dos mais queridos da série e não tem português."
+   },
+   {
+    "titulo": "Castlevania Advance Collection",
+    "slugs": [
+     "castlevania-advance-collection-switch",
+     "castlevania-advance-collection-xbox",
+     "castlevania-advance-collection-steam"
+    ],
+    "ano": 2001,
+    "ano_versao": 2021,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Três jogos de exploração do Game Boy Advance e Dracula X, do Super Nintendo, com opção de voltar no tempo quando você erra."
+   },
+   {
+    "titulo": "Castlevania Dominus Collection",
+    "slugs": [
+     "castlevania-dominus-collection-switch",
+     "castlevania-dominus-collection-xbox",
+     "castlevania-dominus-collection-steam"
+    ],
+    "ano": 2005,
+    "ano_versao": 2024,
+    "tipo": "principal",
+    "historia": null,
+    "quando": null,
+    "texto": "Três jogos do Nintendo DS e Haunted Castle, do fliperama, também em versão refeita, para quem gosta de explorar castelos."
+   },
+   {
+    "titulo": "Castlevania: Lords of Shadow",
+    "slugs": [
+     "castlevania-lords-of-shadow-xbox",
+     "castlevania-lords-of-shadow-ultimate-edition-steam"
+    ],
+    "ano": 2010,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": "1047",
+    "texto": "Ação em 3D com Gabriel Belmont, que recomeça a série do zero e abre uma trilogia separada."
+   },
+   {
+    "titulo": "Castlevania: Lords of Shadow – Mirror of Fate HD",
+    "slugs": [
+     "castlevania-lords-of-shadow-mirror-of-fate-hd-xbox",
+     "castlevania-lords-of-shadow-mirror-of-fate-hd-steam"
+    ],
+    "ano": 2013,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": "1073 a 1103",
+    "texto": "Aventura vista de lado que liga os dois Lords of Shadow e troca de personagem ao longo da história."
+   },
+   {
+    "titulo": "Castlevania: Lords of Shadow 2",
+    "slugs": [
+     "castlevania-lords-of-shadow-2-xbox",
+     "castlevania-lords-of-shadow-2-steam"
+    ],
+    "ano": 2014,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": "1547 a 2057",
+    "texto": "Você joga como o próprio Drácula, que acorda enfraquecido no mundo moderno, no fim da trilogia."
+   },
+   {
+    "titulo": "Castlevania: Belmont's Curse",
+    "slugs": [
+     "castlevania-belmont-s-curse-steam",
+     "castlevania-belmonts-curse-switch",
+     "castlevania-belmonts-curse-midnight-edition-switch",
+     "castlevania-belmont-s-curse-midnight-edition-xbox"
+    ],
+    "ano": 2026,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": null,
+    "quando": "1499",
+    "texto": "Rose Belmont usa o chicote para lutar e se balançar por uma Paris tomada por monstros, com mapa grande para explorar."
+   }
+  ],
+  "pacotes": [
+   {
+    "titulo": "Castlevania Collections Bundle",
+    "slugs": [
+     "castlevania-collections-bundle-switch"
+    ],
+    "jogos": [
+     "Castlevania Anniversary Collection",
+     "Castlevania Advance Collection",
+     "Castlevania Dominus Collection"
+    ]
+   },
+   {
+    "titulo": "Contra x Castlevania Bundle",
+    "slugs": [
+     "contra-x-castlevania-bundle-switch"
+    ],
+    "jogos": [
+     "Castlevania Dominus Collection",
+     "Contra: Operation Galuga"
+    ]
+   }
+  ],
+  "cronologia": {
+   "titulo": "Castlevania na ordem da história",
+   "texto": "São duas histórias que não se misturam. Legends, Circle of the Moon e os dois jogos do Nintendo 64 não aparecem na lista, porque a Konami os tirou da linha do tempo oficial em 2002.",
+   "ramos": [
+    {
+     "nome": "Linha do tempo original",
+     "texto": "Vai de 1094 a 2036 e acompanha a luta da família Belmont e de seus aliados contra Drácula. Cada jogo tem começo e fim, então dá para jogar fora de ordem.",
+     "jogos": [
+      {
+       "nome": "Castlevania: Lament of Innocence",
+       "ano": 2003,
+       "onde": "História em 1094. PlayStation 2",
+       "slug": null
+      },
+      {
+       "nome": "Castlevania III: Dracula's Curse",
+       "ano": 1989,
+       "onde": "História em 1476. NES, hoje na Anniversary Collection",
+       "slug": "castlevania-anniversary-collection-xbox"
+      },
+      {
+       "nome": "Castlevania: Curse of Darkness",
+       "ano": 2005,
+       "onde": "História em 1479. PlayStation 2 e Xbox",
+       "slug": null
+      },
+      {
+       "nome": "Castlevania: Belmont's Curse",
+       "ano": 2026,
+       "onde": "História em 1499. Switch, Xbox Series, PS5 e PC",
+       "slug": "castlevania-belmonts-curse-switch"
+      },
+      {
+       "nome": "Castlevania: The Adventure",
+       "ano": 1989,
+       "onde": "História em 1576. Game Boy, hoje na Anniversary Collection",
+       "slug": "castlevania-anniversary-collection-xbox"
+      },
+      {
+       "nome": "Castlevania II: Belmont's Revenge",
+       "ano": 1991,
+       "onde": "História em 1591. Game Boy, hoje na Anniversary Collection",
+       "slug": "castlevania-anniversary-collection-xbox"
+      },
+      {
+       "nome": "Castlevania",
+       "ano": 1986,
+       "onde": "História em 1691. NES, hoje na Anniversary Collection",
+       "slug": "castlevania-anniversary-collection-xbox"
+      },
+      {
+       "nome": "Castlevania II: Simon's Quest",
+       "ano": 1987,
+       "onde": "História em 1698. NES, hoje na Anniversary Collection",
+       "slug": "castlevania-anniversary-collection-xbox"
+      },
+      {
+       "nome": "Castlevania: Harmony of Dissonance",
+       "ano": 2002,
+       "onde": "História em 1748. Game Boy Advance, na Advance Collection",
+       "slug": "castlevania-advance-collection-xbox"
+      },
+      {
+       "nome": "Castlevania: Rondo of Blood",
+       "ano": 1993,
+       "onde": "História em 1792. PC Engine, e no PS4 na coletânea Requiem",
+       "slug": null
+      },
+      {
+       "nome": "Castlevania: Symphony of the Night",
+       "ano": 1997,
+       "onde": "História em 1797. PlayStation, hoje também na loja do Xbox",
+       "slug": "castlevania-symphony-of-the-night-xbox"
+      },
+      {
+       "nome": "Castlevania: Order of Ecclesia",
+       "ano": 2008,
+       "onde": "História no século 19. Nintendo DS, na Dominus Collection",
+       "slug": "castlevania-dominus-collection-switch"
+      },
+      {
+       "nome": "Castlevania: Bloodlines",
+       "ano": 1994,
+       "onde": "História em 1917. Mega Drive, hoje na Anniversary Collection",
+       "slug": "castlevania-anniversary-collection-xbox"
+      },
+      {
+       "nome": "Castlevania: Portrait of Ruin",
+       "ano": 2006,
+       "onde": "História em 1944. Nintendo DS, hoje na Dominus Collection",
+       "slug": "castlevania-dominus-collection-switch"
+      },
+      {
+       "nome": "Castlevania: Aria of Sorrow",
+       "ano": 2003,
+       "onde": "História em 2035. Game Boy Advance, na Advance Collection",
+       "slug": "castlevania-advance-collection-xbox"
+      },
+      {
+       "nome": "Castlevania: Dawn of Sorrow",
+       "ano": 2005,
+       "onde": "História em 2036. Nintendo DS, hoje na Dominus Collection",
+       "slug": "castlevania-dominus-collection-switch"
+      }
+     ]
+    },
+    {
+     "nome": "Trilogia Lords of Shadow",
+     "texto": "Recomeça a série com outra origem para Drácula. Aqui a ordem importa: jogue os três na sequência em que saíram.",
+     "jogos": [
+      {
+       "nome": "Castlevania: Lords of Shadow",
+       "ano": 2010,
+       "onde": "História em 1047. PS3 e Xbox 360, hoje no Xbox e na Steam",
+       "slug": "castlevania-lords-of-shadow-xbox"
+      },
+      {
+       "nome": "Castlevania: Lords of Shadow – Mirror of Fate",
+       "ano": 2013,
+       "onde": "História de 1073 a 1103. Nintendo 3DS, hoje em HD",
+       "slug": "castlevania-lords-of-shadow-mirror-of-fate-hd-xbox"
+      },
+      {
+       "nome": "Castlevania: Lords of Shadow 2",
+       "ano": 2014,
+       "onde": "História de 1547 a 2057. PS3, Xbox 360 e PC",
+       "slug": "castlevania-lords-of-shadow-2-xbox"
+      }
+     ]
+    }
+   ]
+  },
+  "perguntas": [
+   {
+    "pergunta": "Qual Castlevania jogar primeiro?",
+    "resposta": "Belmont's Curse",
+    "nota": "Ele tem heroína nova e história completa, sem exigir os anteriores. Se você prefere os antigos, comece pela Dominus Collection, para explorar castelos, ou pela Anniversary Collection, para ver o início da série."
+   },
+   {
+    "pergunta": "Castlevania tem português?",
+    "resposta": "Sim, em Belmont's Curse",
+    "nota": "Ele tem textos em português do Brasil e vozes em inglês ou japonês. Na Steam, os três Lords of Shadow também têm português nos textos. As coletâneas Anniversary, Advance e Dominus não têm."
+   },
+   {
+    "pergunta": "O anime da Netflix é baseado em qual jogo?",
+    "resposta": "Em Castlevania III, no começo",
+    "nota": "As duas primeiras temporadas adaptam Dracula's Curse, com Trevor Belmont, e as seguintes usam ideias de Curse of Darkness e Symphony of the Night. A continuação, Castlevania: Nocturne, adapta Rondo of Blood."
+   },
+   {
+    "pergunta": "Vai ter um novo Castlevania?",
+    "resposta": "Nenhum outro com nome ainda",
+    "nota": "O mais novo é Belmont's Curse, lançado em 15 de outubro de 2026 para Switch, Xbox Series, PS5 e PC. Ao anunciar o jogo, a Konami disse que ele era o começo de vários produtos da série, mas não contou quais."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Konami, Castlevania: Belmont's Curse",
+    "url": "https://www.konami.com/games/castlevania/belmonts_curse/us/en-us/"
+   },
+   {
+    "nome": "Nintendo Brasil, Belmont's Curse Midnight Edition",
+    "url": "https://www.nintendo.com/pt-br/store/products/castlevania-belmonts-curse-midnight-edition-switch/"
+   },
+   {
+    "nome": "Nintendo Brasil, Castlevania Collections Bundle",
+    "url": "https://www.nintendo.com/pt-br/store/products/castlevania-collections-bundle-switch/"
+   },
+   {
+    "nome": "Nintendo Brasil, Contra x Castlevania Bundle",
+    "url": "https://www.nintendo.com/pt-br/store/products/contra-x-castlevania-bundle-switch/"
+   },
+   {
+    "nome": "Steam, Castlevania Anniversary Collection",
+    "url": "https://store.steampowered.com/app/1018010/"
+   },
+   {
+    "nome": "Steam, Castlevania Advance Collection",
+    "url": "https://store.steampowered.com/app/1552550/"
+   },
+   {
+    "nome": "Steam, Castlevania Dominus Collection",
+    "url": "https://store.steampowered.com/app/2369900/"
+   },
+   {
+    "nome": "Steam, Lords of Shadow Ultimate Edition",
+    "url": "https://store.steampowered.com/app/234080/"
+   },
+   {
+    "nome": "Steam, Lords of Shadow 2",
+    "url": "https://store.steampowered.com/app/239250/"
+   },
+   {
+    "nome": "Wikipedia, série Castlevania",
+    "url": "https://en.wikipedia.org/wiki/Castlevania"
+   },
+   {
+    "nome": "Wikipedia, lista de jogos de Castlevania",
+    "url": "https://en.wikipedia.org/wiki/List_of_Castlevania_media"
+   },
+   {
+    "nome": "Wikipedia, Belmont's Curse",
+    "url": "https://en.wikipedia.org/wiki/Castlevania:_Belmont%27s_Curse"
+   },
+   {
+    "nome": "Wikipedia, Mirror of Fate",
+    "url": "https://en.wikipedia.org/wiki/Castlevania:_Lords_of_Shadow_%E2%80%93_Mirror_of_Fate"
+   },
+   {
+    "nome": "Wikipedia, Lords of Shadow",
+    "url": "https://en.wikipedia.org/wiki/Castlevania:_Lords_of_Shadow"
+   },
+   {
+    "nome": "Wikipedia, Symphony of the Night",
+    "url": "https://en.wikipedia.org/wiki/Castlevania:_Symphony_of_the_Night"
+   },
+   {
+    "nome": "Wikipedia, Order of Ecclesia",
+    "url": "https://en.wikipedia.org/wiki/Castlevania:_Order_of_Ecclesia"
+   },
+   {
+    "nome": "Wikipedia, Bloodlines",
+    "url": "https://en.wikipedia.org/wiki/Castlevania:_Bloodlines"
+   },
+   {
+    "nome": "Wikipedia, Aria of Sorrow",
+    "url": "https://en.wikipedia.org/wiki/Castlevania:_Aria_of_Sorrow"
+   },
+   {
+    "nome": "TheGamer, linha do tempo de Castlevania",
+    "url": "https://www.thegamer.com/castlevania-timeline-games-chronological-order/"
+   },
+   {
+    "nome": "Wikipedia, Castlevania: Nocturne",
+    "url": "https://en.wikipedia.org/wiki/Castlevania:_Nocturne"
+   },
+   {
+    "nome": "PC Gamer, planos da Konami para a série",
+    "url": "https://www.pcgamer.com/games/action/brace-for-more-belmont-konami-says-castlevania-belmonts-curse-is-just-the-beginning-of-numerous-new-products-around-castlevania"
+   }
+  ],
+  "conferidoEm": "2026-12-31"
+ },
+ "yakuza": {
+  "resposta": "Somando Switch, Switch 2, Xbox e Steam, há 14 jogos da série Yakuza, que hoje também se chama Like a Dragon. Comece por Yakuza 0 Director's Cut, que abre a história e tem legendas em português no Xbox e no PC. Se você prefere batalhas por turnos, comece por Yakuza: Like a Dragon, que tem um herói novo.",
+  "comecar": [
+   {
+    "slug": "yakuza-0-director-s-cut-xbox",
+    "para": "Para quem nunca jogou",
+    "texto": "É o começo da história, em 1988, e não pede que você conheça os outros. No Switch 2, não tem português."
+   },
+   {
+    "slug": "yakuza-like-a-dragon-steam",
+    "para": "Para quem gosta de RPG",
+    "texto": "Tem herói novo, batalhas por turnos e legendas em português, sem precisar dos jogos de Kiryu."
+   },
+   {
+    "slug": "yakuza-kiwami-switch-2",
+    "para": "Para seguir a ordem de lançamento",
+    "texto": "É o jogo de 2005 refeito, com lutas de ação e legendas em português no Switch 2 e no PC."
+   }
+  ],
+  "jogos": [
+   {
+    "titulo": "Yakuza 0 Director's Cut",
+    "slugs": [
+     "yakuza-0-directors-cut-switch-2",
+     "yakuza-0-director-s-cut-xbox",
+     "yakuza-0-director-s-cut-steam"
+    ],
+    "ano": 2015,
+    "ano_versao": 2025,
+    "tipo": "remaster",
+    "historia": 1,
+    "quando": "1988",
+    "texto": "Mostra Kiryu e Majima jovens, com brigas de rua e muita atividade extra. No Switch 2, não tem português.",
+    "grupo": "Fase de Kiryu"
+   },
+   {
+    "titulo": "Yakuza Kiwami",
+    "slugs": [
+     "yakuza-kiwami-switch-2",
+     "yakuza-kiwami-switch",
+     "yakuza-kiwami-steam"
+    ],
+    "ano": 2005,
+    "ano_versao": 2016,
+    "tipo": "remake",
+    "historia": 2,
+    "quando": "2005",
+    "texto": "O primeiro jogo refeito, sobre o sumiço de 10 bilhões de ienes. A versão do primeiro Switch não tem português.",
+    "grupo": "Fase de Kiryu"
+   },
+   {
+    "titulo": "Yakuza Kiwami 2",
+    "slugs": [
+     "yakuza-kiwami-2-switch-2",
+     "yakuza-kiwami-2-steam"
+    ],
+    "ano": 2006,
+    "ano_versao": 2017,
+    "tipo": "remake",
+    "historia": 3,
+    "quando": "2006",
+    "texto": "Kiryu enfrenta um rival da região de Kansai em uma guerra entre clãs, com legendas em português, logo depois do primeiro.",
+    "grupo": "Fase de Kiryu"
+   },
+   {
+    "titulo": "Yakuza Kiwami 3 & Dark Ties",
+    "slugs": [
+     "yakuza-kiwami-3-and-dark-ties-switch-2",
+     "yakuza-kiwami-3-dark-ties-xbox",
+     "yakuza-kiwami-3-dark-ties-steam"
+    ],
+    "ano": 2009,
+    "ano_versao": 2026,
+    "tipo": "remake",
+    "historia": 4,
+    "quando": "2007 a 2009",
+    "texto": "Kiryu cuida de um orfanato em Okinawa, no terceiro jogo refeito, que vem com uma história nova sobre Mine.",
+    "grupo": "Fase de Kiryu"
+   },
+   {
+    "titulo": "Yakuza 4 Remastered",
+    "slugs": [
+     "yakuza-4-remastered-xbox",
+     "yakuza-4-remastered-steam"
+    ],
+    "ano": 2010,
+    "ano_versao": 2019,
+    "tipo": "remaster",
+    "historia": 5,
+    "quando": "2010",
+    "texto": "Divide a história entre quatro personagens, cada um com seu jeito de lutar, para quem entende inglês.",
+    "grupo": "Fase de Kiryu"
+   },
+   {
+    "titulo": "Yakuza 5 Remastered",
+    "slugs": [
+     "yakuza-5-remastered-xbox",
+     "yakuza-5-remastered-steam"
+    ],
+    "ano": 2012,
+    "ano_versao": 2019,
+    "tipo": "remaster",
+    "historia": 6,
+    "quando": "2012",
+    "texto": "Aventura grande, com cinco personagens em cinco cidades do Japão, melhor para quem já jogou os anteriores. Sem português.",
+    "grupo": "Fase de Kiryu"
+   },
+   {
+    "titulo": "Yakuza 6: The Song of Life",
+    "slugs": [
+     "yakuza-6-the-song-of-life-xbox",
+     "yakuza-6-the-song-of-life-steam"
+    ],
+    "ano": 2016,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 7,
+    "quando": "2016",
+    "texto": "Kiryu investiga o acidente que deixou Haruka em coma, em uma história de despedida e sem português.",
+    "grupo": "Fase de Kiryu"
+   },
+   {
+    "titulo": "Like a Dragon Gaiden: The Man Who Erased His Name",
+    "slugs": [
+     "like-a-dragon-gaiden-the-man-who-erased-his-name-deluxe-edition-xbox",
+     "like-a-dragon-gaiden-the-man-who-erased-his-name-steam"
+    ],
+    "ano": 2023,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": 9,
+    "quando": "2019",
+    "texto": "Conta o que Kiryu fez depois do 6, com lutas de ação e legendas em português, e prepara Infinite Wealth.",
+    "grupo": "Fase de Kiryu"
+   },
+   {
+    "titulo": "Yakuza: Like a Dragon",
+    "slugs": [
+     "yakuza-like-a-dragon-xbox",
+     "yakuza-like-a-dragon-steam"
+    ],
+    "ano": 2020,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 8,
+    "quando": "2019",
+    "texto": "Apresenta Ichiban Kasuga, um novo herói, e troca a pancadaria por batalhas em turnos, com legendas em português.",
+    "grupo": "Fase de Ichiban"
+   },
+   {
+    "titulo": "Like a Dragon: Infinite Wealth",
+    "slugs": [
+     "like-a-dragon-infinite-wealth-xbox",
+     "like-a-dragon-infinite-wealth-steam",
+     "like-a-dragon-infinite-wealth-deluxe-edition-xbox",
+     "like-a-dragon-infinite-wealth-ultimate-edition-xbox"
+    ],
+    "ano": 2024,
+    "ano_versao": null,
+    "tipo": "principal",
+    "historia": 10,
+    "quando": "2023",
+    "texto": "Ichiban e Kiryu viajam ao Havaí em um RPG por turnos com legendas em português, para depois de Like a Dragon.",
+    "grupo": "Fase de Ichiban"
+   },
+   {
+    "titulo": "Like a Dragon: Pirate Yakuza in Hawaii",
+    "slugs": [
+     "like-a-dragon-pirate-yakuza-in-hawaii-xbox",
+     "like-a-dragon-pirate-yakuza-in-hawaii-steam",
+     "like-a-dragon-pirate-yakuza-in-hawaii-edicao-de-luxo-xbox"
+    ],
+    "ano": 2025,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": 11,
+    "quando": "2024",
+    "texto": "Majima perde a memória e vira pirata, com lutas de ação, batalhas de navio e legendas em português.",
+    "grupo": "Fase de Ichiban"
+   },
+   {
+    "titulo": "Judgment",
+    "slugs": [
+     "judgment-xbox",
+     "judgment-steam"
+    ],
+    "ano": 2018,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": null,
+    "quando": "2018",
+    "texto": "O detetive Yagami investiga crimes no mesmo bairro de Yakuza, com história própria e lutas de ação. Sem português.",
+    "grupo": "Histórias à parte"
+   },
+   {
+    "titulo": "Lost Judgment",
+    "slugs": [
+     "lost-judgment-xbox",
+     "lost-judgment-steam"
+    ],
+    "ano": 2021,
+    "ano_versao": null,
+    "tipo": "derivado",
+    "historia": null,
+    "quando": "2021",
+    "texto": "Yagami se infiltra em uma escola de Yokohama, na continuação de Judgment, boa para quem entende inglês.",
+    "grupo": "Histórias à parte"
+   },
+   {
+    "titulo": "Like a Dragon: Ishin!",
+    "slugs": [
+     "like-a-dragon-ishin-xbox",
+     "like-a-dragon-ishin-steam"
+    ],
+    "ano": 2014,
+    "ano_versao": 2023,
+    "tipo": "remake",
+    "historia": null,
+    "quando": "1866 a 1869",
+    "texto": "Aventura de samurai com espada e arma de fogo no Japão antigo, separada dos outros jogos e sem português.",
+    "grupo": "Histórias à parte"
+   }
+  ],
+  "pacotes": [
+   {
+    "titulo": "Yakuza Kiwami e Yakuza Kiwami 2",
+    "slugs": [
+     "conjunto-yakuza-kiwami-e-yakuza-kiwami-2-xbox"
+    ],
+    "jogos": [
+     "Yakuza Kiwami",
+     "Yakuza Kiwami 2"
+    ]
+   }
+  ],
+  "faltam": [
+   "Ryu ga Gotoku Kenzan! (2008)",
+   "Kurohyo: Ryu ga Gotoku Shinsho (2010)",
+   "Yakuza: Dead Souls (2011)",
+   "Kurohyo 2: Ryu ga Gotoku Ashura hen (2012)"
+  ],
+  "cronologia": {
+   "titulo": "Yakuza na ordem da história",
+   "texto": "A história de Kiryu começa em 1988, com Yakuza 0, e a de Ichiban, em 2019. As duas se juntam em Infinite Wealth. Os jogos estão com o nome e o ano do original.",
+   "ramos": [
+    {
+     "nome": "História principal",
+     "texto": "Siga esta ordem para acompanhar Kiryu e, depois, Ichiban.",
+     "jogos": [
+      {
+       "nome": "Yakuza 0",
+       "ano": 2015,
+       "onde": "PS3 e PS4, hoje como Director's Cut",
+       "slug": "yakuza-0-director-s-cut-xbox"
+      },
+      {
+       "nome": "Yakuza",
+       "ano": 2005,
+       "onde": "PlayStation 2, hoje no remake Kiwami",
+       "slug": "yakuza-kiwami-switch-2"
+      },
+      {
+       "nome": "Yakuza 2",
+       "ano": 2006,
+       "onde": "PlayStation 2, hoje no remake Kiwami 2",
+       "slug": "yakuza-kiwami-2-switch-2"
+      },
+      {
+       "nome": "Yakuza 3",
+       "ano": 2009,
+       "onde": "PlayStation 3, hoje no remake Kiwami 3",
+       "slug": "yakuza-kiwami-3-and-dark-ties-switch-2"
+      },
+      {
+       "nome": "Yakuza 4",
+       "ano": 2010,
+       "onde": "PlayStation 3, hoje remasterizado",
+       "slug": "yakuza-4-remastered-steam"
+      },
+      {
+       "nome": "Yakuza 5",
+       "ano": 2012,
+       "onde": "PlayStation 3, hoje remasterizado",
+       "slug": "yakuza-5-remastered-steam"
+      },
+      {
+       "nome": "Yakuza 6: The Song of Life",
+       "ano": 2016,
+       "onde": "PlayStation 4, hoje também no Xbox e no PC",
+       "slug": "yakuza-6-the-song-of-life-steam"
+      },
+      {
+       "nome": "Yakuza: Like a Dragon",
+       "ano": 2020,
+       "onde": "Xbox, PlayStation e PC",
+       "slug": "yakuza-like-a-dragon-steam"
+      },
+      {
+       "nome": "Like a Dragon Gaiden: The Man Who Erased His Name",
+       "ano": 2023,
+       "onde": "Xbox, PlayStation e PC",
+       "slug": "like-a-dragon-gaiden-the-man-who-erased-his-name-steam"
+      },
+      {
+       "nome": "Like a Dragon: Infinite Wealth",
+       "ano": 2024,
+       "onde": "Xbox, PlayStation e PC",
+       "slug": "like-a-dragon-infinite-wealth-xbox"
+      },
+      {
+       "nome": "Like a Dragon: Pirate Yakuza in Hawaii",
+       "ano": 2025,
+       "onde": "Xbox, PlayStation e PC",
+       "slug": "like-a-dragon-pirate-yakuza-in-hawaii-xbox"
+      }
+     ]
+    },
+    {
+     "nome": "Histórias à parte",
+     "texto": "Kenzan e Ishin são aventuras de época. Judgment e Lost Judgment se passam no mesmo mundo, com outro herói.",
+     "jogos": [
+      {
+       "nome": "Ryu ga Gotoku Kenzan!",
+       "ano": 2008,
+       "onde": "PlayStation 3, só na Ásia",
+       "slug": null
+      },
+      {
+       "nome": "Like a Dragon: Ishin!",
+       "ano": 2014,
+       "onde": "PS3 e PS4, hoje no remake de 2023",
+       "slug": "like-a-dragon-ishin-steam"
+      },
+      {
+       "nome": "Judgment",
+       "ano": 2018,
+       "onde": "PlayStation 4, hoje também no Xbox e no PC",
+       "slug": "judgment-steam"
+      },
+      {
+       "nome": "Lost Judgment",
+       "ano": 2021,
+       "onde": "Xbox, PlayStation e PC",
+       "slug": "lost-judgment-steam"
+      }
+     ]
+    }
+   ]
+  },
+  "perguntas": [
+   {
+    "pergunta": "Yakuza e Like a Dragon são a mesma coisa?",
+    "resposta": "Sim, é a mesma série",
+    "nota": "No Japão, a série sempre teve um nome que significa \"como um dragão\". No resto do mundo ela se chamava Yakuza, e a Sega passou a usar Like a Dragon a partir de Ishin, em 2023. Os jogos antigos continuam com o nome Yakuza."
+   },
+   {
+    "pergunta": "Qual Yakuza jogar primeiro?",
+    "resposta": "Yakuza 0",
+    "nota": "Ele se passa antes de todos os outros da história principal. Depois, siga por Kiwami, Kiwami 2, Kiwami 3, 4, 5 e 6. Se quiser ir direto para a fase nova, comece por Yakuza: Like a Dragon e siga para Gaiden e Infinite Wealth."
+   },
+   {
+    "pergunta": "Quais jogos de Yakuza têm português?",
+    "resposta": "Oito dos 14 jogos",
+    "nota": "Yakuza 0, Kiwami, Kiwami 2, Kiwami 3, Like a Dragon, Gaiden, Infinite Wealth e Pirate Yakuza têm legendas em português. As exceções são Yakuza 0 no Switch 2 e Kiwami no primeiro Switch. Yakuza 4, 5 e 6, Ishin e os dois Judgment não têm."
+   },
+   {
+    "pergunta": "Qual é o próximo jogo da série?",
+    "resposta": "Stranger Than Heaven",
+    "nota": "Sai em 15/01/2027 para Xbox Series, PS5 e PC, com legendas em português. Ele mostra a origem do Clã Tojo, entre 1915 e 1965, mas o estúdio o trata como uma série separada. Não é preciso conhecer Yakuza para jogar."
+   }
+  ],
+  "fontes": [
+   {
+    "nome": "Wikipedia, série Like a Dragon",
+    "url": "https://en.wikipedia.org/wiki/Like_a_Dragon"
+   },
+   {
+    "nome": "TechRadar, ordem dos jogos",
+    "url": "https://www.techradar.com/news/yakuza-games-in-order-by-release-date-in-chronological-order-and-ranked"
+   },
+   {
+    "nome": "Wikipedia, Yakuza Kiwami 3 & Dark Ties",
+    "url": "https://en.wikipedia.org/wiki/Yakuza_Kiwami_3_%26_Dark_Ties"
+   },
+   {
+    "nome": "Wikipedia, Yakuza: Like a Dragon",
+    "url": "https://en.wikipedia.org/wiki/Yakuza:_Like_a_Dragon"
+   },
+   {
+    "nome": "Wikipedia, Like a Dragon Gaiden",
+    "url": "https://en.wikipedia.org/wiki/Like_a_Dragon_Gaiden:_The_Man_Who_Erased_His_Name"
+   },
+   {
+    "nome": "Wikipedia, Infinite Wealth",
+    "url": "https://en.wikipedia.org/wiki/Like_a_Dragon:_Infinite_Wealth"
+   },
+   {
+    "nome": "Wikipedia, Pirate Yakuza in Hawaii",
+    "url": "https://en.wikipedia.org/wiki/Like_a_Dragon:_Pirate_Yakuza_in_Hawaii"
+   },
+   {
+    "nome": "Wikipedia, Judgment",
+    "url": "https://en.wikipedia.org/wiki/Judgment_(video_game)"
+   },
+   {
+    "nome": "Wikipedia, Lost Judgment",
+    "url": "https://en.wikipedia.org/wiki/Lost_Judgment"
+   },
+   {
+    "nome": "Wikipedia, Like a Dragon: Ishin!",
+    "url": "https://en.wikipedia.org/wiki/Like_a_Dragon:_Ishin!"
+   },
+   {
+    "nome": "Xbox Wire, novas versões com português",
+    "url": "https://news.xbox.com/en-us/2025/12/08/like-a-dragon-yakuza-20th-anniversary-new-games/"
+   },
+   {
+    "nome": "Nintendo, Yakuza 0 Director's Cut",
+    "url": "https://www.nintendo.com/pt-br/store/products/yakuza-0-directors-cut-switch-2/"
+   },
+   {
+    "nome": "Nintendo, Yakuza Kiwami no Switch 2",
+    "url": "https://www.nintendo.com/pt-br/store/products/yakuza-kiwami-switch-2/"
+   },
+   {
+    "nome": "Steam, Yakuza: Like a Dragon",
+    "url": "https://store.steampowered.com/app/1235140/"
+   },
+   {
+    "nome": "Steam, Stranger Than Heaven",
+    "url": "https://store.steampowered.com/app/4260840/"
+   },
+   {
+    "nome": "Wikipedia, Stranger Than Heaven",
+    "url": "https://en.wikipedia.org/wiki/Stranger_Than_Heaven"
+   },
+   {
+    "nome": "Game Informer, data de Stranger Than Heaven",
+    "url": "https://gameinformer.com/sgf-2026/2026/06/05/stranger-than-heaven-gets-january-release-date-in-new-trailer-that-features-in"
+   }
+  ],
+  "conferidoEm": "2026-12-31"
  }
 }

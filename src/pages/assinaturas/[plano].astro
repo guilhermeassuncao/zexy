@@ -110,7 +110,7 @@ const games = sub.slug === 'game-pass' ? [...Map.groupBy((await getOffers()).fil
       <h2><Icon name="pad" size={36} /><span>Antes de comprar, veja se já vem</span></h2>
       <p class="chamada">Estes jogos estão em promoção no Xbox hoje e já fazem parte do Game Pass. Assinando, você não precisa comprar.</p>
       <ListaPromocoes games={games} />
-      <p class="aviso mais-caixas"><a href="/?assinatura=Game+Pass+Ultimate#ofertas">Ver as ofertas de quem assina</a><a href="/promocoes/xbox/">Todas as promoções de Xbox</a></p>
+      <p class="aviso mais-caixas"><a href="/listas/jogos-game-pass/">Todos os jogos do Game Pass</a><a href="/?assinatura=Game+Pass+Ultimate#ofertas">Ver as ofertas de quem assina</a><a href="/promocoes/xbox/">Todas as promoções de Xbox</a></p>
     </section></div>}
 
     {sub.library && <div class="faixa"><section id="jogos" class="frame bloco" style="--cor: #70dffd">

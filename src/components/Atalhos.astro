@@ -28,7 +28,7 @@ import { definitions } from '../lib/series';
 interface Props { base?: string }
 const { base = './' } = Astro.props;
 const boxes = (guides.find(({ slug }) => slug === 'ps5')?.boxes ?? []).flatMap(({ list }) => list).map(({ title }) => title);
-const extra: Record<string, string[]> = { 'dark-souls': ['Elden Ring', 'Sekiro', 'Bloodborne'], 'red-dead': ['RDR'], 'the-witcher': ['Witcher'],
+const extra: Record<string, string[]> = { 'dark-souls': ['Elden Ring', 'Sekiro', 'Bloodborne'], 'red-dead': ['RDR'], 'the-witcher': ['Witcher'], 'yakuza': ['Like a Dragon', 'Judgment'], 'devil-may-cry': ['DMC'],
   fnaf: ['five nights at freddys', 'freddy'], 'ea-fc': ['fifa', 'ea sports fc', 'fc 26', 'fc 27'], 'elder-scrolls': ['skyrim', 'oblivion', 'morrowind'], 'harry-potter': ['hogwarts legacy'],
   'ghost-of-tsushima': ['ghost of yotei', 'yotei'], cyberpunk: ['cyberpunk 2077'], 'metal-gear': ['mgs', 'solid snake'], 'the-sims': ['sims'], batman: ['arkham'], 'tomb-raider': ['lara croft'], 'donkey-kong': ['dk bananza'],
   'final-fantasy': ['ff7', 'ff16'], 'hollow-knight': ['silksong'] };
@@ -56,6 +56,8 @@ const pages: Shortcut[] = [
   { path: 'listas/jogos-coop/', icon: 'star', label: 'Jogos coop', art: games, words: ['coop', 'cooperativo', 'multiplayer', 'tela dividida'] },
   { path: 'listas/jogos-dublados/', icon: 'star', label: 'Jogos dublados', art: games, words: ['dublado', 'dublados'] },
   { path: 'listas/jogos-em-portugues/', icon: 'star', label: 'Jogos em português', art: games, words: ['portugues', 'pt br', 'legendado'] },
+  { path: 'listas/jogos-game-pass/', icon: 'star', label: 'Jogos do Game Pass', art: games, words: ['game pass', 'gamepass', 'jogos do game pass', 'catalogo game pass'] },
+  { path: 'listas/jogos-para-pc-fraco/', icon: 'star', label: 'Jogos para PC fraco', art: games, words: ['pc fraco', 'notebook', 'pc simples', 'sem placa de video', 'jogos leves', 'leve'] },
   { path: 'listas/melhores-jogos-switch/', icon: 'star', label: 'Top 10 de Switch', art: games, words: ['top 10', 'top 100', 'melhores jogos', 'melhores jogos de switch', 'top 10 switch', 'top 10 nintendo'] },
   { path: 'listas/melhores-jogos-xbox/', icon: 'star', label: 'Top 10 de Xbox', art: games, words: ['top 10', 'melhores jogos', 'melhores jogos de xbox', 'top 10 xbox'] },
   { path: 'listas/melhores-jogos-steam/', icon: 'star', label: 'Top 10 da Steam', art: games, words: ['top 10', 'melhores jogos', 'melhores jogos de pc', 'top 10 steam', 'top 10 pc'] },

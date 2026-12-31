@@ -1,10 +1,13 @@
 import checked from '../data/listas.json';
+import needs from '../data/requisitos-steam.json';
+import xbox from '../data/xbox.json';
 import nintendoFacts from '../data/detalhes-nintendo.json';
 import steamFacts from '../data/detalhes-steam.json';
 import xboxFacts from '../data/detalhes-xbox.json';
 import type { Facts } from './detalhes.js';
 import { editions } from './edicoes';
 import { letterOrder, lists as definitions, nameOf, waitingFor, type Catalog, type List } from './listas.js';
+import type { Requirements } from './requisitos.js';
 import { getTops, tops } from './melhores';
 import { getSeries } from './series';
 import { getGames, getLetters, type ListedGame } from './vitrine';
@@ -14,6 +17,8 @@ import { getGames, getLetters, type ListedGame } from './vitrine';
 export type FullList = List & { games: ListedGame[]; total: number; onSale: number };
 
 const catalog: Catalog = {
+  plans: { ...Object.fromEntries((xbox.games as { slug: string; plans?: string[] }[]).flatMap(({ slug, plans }) => plans ? [[slug, plans]] : [])), ...xbox.included },
+  needs: needs as Record<string, Requirements>,
   editions, facts: { ...nintendoFacts, ...xboxFacts, ...steamFacts } as Record<string, Facts>, scores: checked.notasSwitch,
   dubbed: new Set(checked.dublados), coop: new Set(checked.coopSwitch), today: new Date().toISOString().slice(0, 10),
   voiced: new Set(checked.dubladosSwitch), coopPeople: checked.pessoasNoCoop, sameAs: checked.mesmoJogo,
@@ -27,7 +32,7 @@ async function buildLists(): Promise<FullList[]> {
       if (!known.has(slug)) return [];
       // Quem ainda não pode jogar precisa saber disso antes de qualquer outra coisa.
       const release = waitingFor(catalog, slug)?.split('-').reverse().join('/');
-      return [{ ...known.get(slug)!, note: release ? `Pré-venda, sai em ${release}` : note, ...(list.modes && { modes }) }];
+      return [{ ...known.get(slug)!, note: release ? `Pré-venda, sai em ${release}` : note, ...(list.tabs && { modes }) }];
     });
     const count = (some: ListedGame[]) => new Set(some.map(({ slug }) => nameOf(catalog, slug))).size;
     return { ...list, games, total: count(games), onSale: count(games.filter(game => game.price < game.regularPrice)) };

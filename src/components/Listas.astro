@@ -5,7 +5,7 @@ import { assetLink, pageLink } from '../lib/enderecos.js';
 import { getListCards } from '../lib/montar-listas';
 
 // Os cartões que levam às listas de jogos e às séries, com três capas cada um. Fora da página que reúne tudo são quinze, três linhas
-// cheias na tela larga: as listas e seis séries.
+// cheias na tela larga: as listas e algumas séries.
 interface Props { base?: string; /** O endereço da página aberta, como "/listas/jogos-coop/". */ current?: string;
   /** Só um dos tipos, em cartões maiores, na página que reúne as listas. */ only?: 'listas' | 'series';
   /** Cartões já escolhidos, no lugar de todos os do tipo. */ chosen?: { path: string; label: string; total: number; covers: string[] }[]; /** O que o número conta. */ unit?: string }
@@ -13,9 +13,9 @@ const { base = './', current, only, chosen, unit = 'jogos' } = Astro.props;
 const all = await getListCards();
 const lists = all.filter(({ path }) => path.startsWith('/listas/'));
 const series = all.filter(({ path }) => path.startsWith('/series/'));
-// Cada página mostra seis séries diferentes, a partir de onde ela está na fila. Assim, toda série ganha link de várias páginas.
+// Cada página mostra séries diferentes, a partir de onde ela está na fila. Assim, toda série ganha link de várias páginas.
 const here = series.findIndex(({ path }) => path === current);
-const side = 6;
+const side = 15 - lists.length;
 const from = here >= 0 ? here + 1 : Math.max(0, lists.findIndex(({ path }) => path === current)) * side;
 const cards = chosen ?? (only ? { listas: lists, series }[only] : [...lists, ...Array.from({ length: side }, (_, index) => series[(from + index) % series.length])]);
 ---

@@ -47,3 +47,21 @@ export function requirementText({ min, rec, mac, linux }) {
     other.length && `Também tem versão para ${list.format(other)}.`,
   ].filter(Boolean).join(' ');
 }
+
+// O vídeo que já vem no processador. O Iris Xe e o Vega ficam de fora: são de PC recente, que não é fraco.
+const integrated = /\bintel\b[^,;/]*?\bu?hd\b|\bu?hd graphics\b|integrad|on-?board/i;
+const oldCard = /(?:geforce|nvidia|gf)\s*(?:fx|[5-7]\d{3})|(?:radeon|ati)\s*(?:x\d{3,4}|9\d{3})/i;
+const separateCard = /dedicad|discre|\b(?:gtx?|rtx|gts|rx|r[579]|arc)\s*\d|geforce|nvidia|radeon|\bamd\b|\bati\b|\bhd\s*\d{4}|iris|vega/i;
+
+/**
+ * A memória, em GB, que o jogo pede quando ele é leve: até 4 GB e sem placa de vídeo separada, pelo mínimo que o estúdio
+ * informa. Zero é o jogo que pede mais que isso ou que não diz o bastante.
+ * @param {Requirements} entry
+ */
+export function lightMemory({ min }) {
+  const memory = giga(forToday(min?.ram));
+  if (!min?.video || !memory || memory > 4 || min.ssd === 'obrigatorio' || /\bi[79]\b|\bi[35]-1\d{4}|ryzen\s*[579]/i.test(min.cpu ?? '') || /podem não funcionar/i.test(min.video)) return 0;
+  // Sem o nome de uma placa, vale o tanto de memória de vídeo: até 1 GB, o vídeo do processador empresta do PC.
+  const simple = integrated.test(min.video) || oldCard.test(min.video) || (!separateCard.test(min.video) && giga(min.video) <= 1 && !/quatro núcleos/i.test(min.cpu ?? ''));
+  return simple ? memory : 0;
+}

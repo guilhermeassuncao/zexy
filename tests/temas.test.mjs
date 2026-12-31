@@ -59,7 +59,7 @@ test('os grupos do menu trazem todos os links, uma vez cada, na mesma ordem', ()
 test('o link para a vitrine usa os mesmos nomes e valores de filtro que ela lê', () => {
   const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
   const portal = read('../public/portal.js');
-  const groups = filterGroups({ genres: ['Ação'], modes: [['tela', 'Na mesma tela']] });
+  const groups = filterGroups({ genres: ['Ação'], tabs: { label: 'Como jogar', any: 'De qualquer jeito', options: [['tela', 'Na mesma tela']] } });
   const label = (key, value) => groups.find(group => group.key === key).options.find(([option]) => option === value)?.[1];
   const themes = saleThemes(Object.fromEntries(history('-xbox', ['Ação'])));
   const search = slug => new URLSearchParams(find(themes, slug).search);

@@ -2,6 +2,7 @@ import { gameKey } from './comparar.js';
 import { mostOnSofa, summaryKey } from './detalhes.js';
 import { platformOf, storeOf, stores } from './lojas.js';
 import { own } from './parecidos.js';
+import { lightMemory } from './requisitos.js';
 
 // As listas de jogos que não dependem de promoção: jogar junto, português, dublados e melhores. Cada uma sai sozinha dos
 // dados da coleta. O que as lojas não dizem, ou dizem errado, foi conferido à mão e fica em src/data/listas.json.
@@ -10,15 +11,31 @@ import { own } from './parecidos.js';
  * @typedef {{ id: string, title: string, category: string, chosen?: boolean, released?: string, details?: { released?: string } }} Edition
  * @typedef {{ editions: Record<string, Edition>, facts: Record<string, Facts | undefined>, scores: Record<string, { nota: number, analises?: number }>,
  *   dubbed: Set<string>, coop: Set<string>, today: string,
+ *   plans?: Record<string, string[]>, needs?: Record<string, import('./requisitos.js').Requirements>,
  *   voiced?: Set<string>, coopPeople?: Record<string, number>, sameAs?: Record<string, string>, packs?: Set<string>, hidden?: Set<string>, mixed?: Set<string> }} Catalog
  *   `scores` são as notas da crítica no Switch; `dubbed`, os jogos de Xbox e Steam com a voz conferida (`summaryKey`), e `voiced`, os do Switch (endereço);
  *   `coop`, os do Switch com modo cooperativo, e `coopPeople`, quantos jogam nele quando a loja só dá o total; `sameAs` leva a edição com nome próprio ao
- *   nome do jogo; `packs` são os pacotes que valem como um jogo; `hidden` fica fora de todas as listas, e `mixed`, só da dos melhores
+ *   nome do jogo; `plans` são as assinaturas que já trazem cada jogo de Xbox, e `needs`, o que o PC precisa ter; `packs` são os pacotes que valem como um jogo; `hidden` fica fora de todas as listas, e `mixed`, só da dos melhores
  * @typedef {{ slug: string, note: string, modes?: string[], weight?: number }} Pick `note` é a linha do cartão que diz por que o jogo está ali
  */
 
 /** Como dá para jogar junto. As opções do filtro **Como jogar**, na ordem da tela. */
 export const playModes = [['coop-tela', 'Coop na mesma tela'], ['coop-online', 'Coop pela internet'], ['tela', 'Na mesma tela'], ['tela-4', '4 ou mais na mesma tela']];
+/** Os planos do Game Pass, pelo nome que a loja usa. O Ultimate traz tudo o que está nos outros, e por isso é a lista inteira. */
+export const passPlans = [['Game Pass Premium', 'Premium'], ['Game Pass Essential', 'Essential'], ['PC Game Pass', 'PC Game Pass']];
+/** Quanto de memória o PC tem, em GB. */
+export const lightSizes = [['1', 'PC com 1 GB'], ['2', 'PC com 2 GB']];
+
+/**
+ * Os botões do alto de uma lista, que também entram nos filtros. `any` é a opção que não escolhe nada.
+ * @typedef {{ label: string, any: string, options: string[][] }} Tabs
+ * @type {Record<'together' | 'pass' | 'light', Tabs>}
+ */
+export const listTabs = {
+  together: { label: 'Como jogar', any: 'De qualquer jeito', options: playModes },
+  pass: { label: 'Plano do Game Pass', any: 'Todos os planos', options: passPlans },
+  light: { label: 'Memória do PC', any: 'Até 4 GB', options: lightSizes },
+};
 
 /** Os detalhes só valem para o produto de que foram lidos. @param {Catalog} catalog @param {string} slug */
 const factsOf = ({ editions, facts }, slug) => facts[slug]?.id === editions[slug].id ? facts[slug] : undefined;
@@ -48,7 +65,8 @@ export function fame(catalog) {
     const count = factsOf(catalog, slug)?.rating?.count ?? 0;
     const score = catalog.scores[slug]?.nota ?? 0;
     // No Xbox, um jogo recebe por volta de um décimo das avaliações que recebe na Steam.
-    const value = Math.max(storeOf(slug) === stores.xbox ? count * 10 : count, score > 80 ? (score - 80) * 2e4 : 0, catalog.editions[slug].chosen ? 6e4 : 0);
+    const picked = catalog.editions[slug].chosen && storeOf(slug) === stores.nintendo;
+    const value = Math.max(storeOf(slug) === stores.xbox ? count * 10 : count, score > 80 ? (score - 80) * 2e4 : 0, picked ? 6e4 : 0);
     const name = nameOf(catalog, slug);
     known.set(name, Math.max(known.get(name) ?? 0, value));
   }
@@ -177,6 +195,23 @@ export const inPortuguese = catalog => byFame(gamesIn(catalog).filter(slug => ha
 export const dubbedGames = catalog => byFame(gamesIn(catalog).filter(slug => isDubbed(catalog, slug))
   .map(slug => ({ slug, note: hasText(factsOf(catalog, slug)) ? 'Voz e textos em português' : 'Voz em português' })), catalog);
 
+/** Os jogos que já vêm no Game Pass. @param {Catalog} catalog @returns {Pick[]} */
+export const inGamePass = catalog => byFame(gamesIn(catalog).flatMap(slug => {
+  const plans = own(catalog.plans ?? {}, slug) ?? [];
+  if (!plans.some(plan => plan.includes('Game Pass'))) return [];
+  const modes = passPlans.map(([plan]) => plan).filter(plan => plans.includes(plan));
+  const names = ['Ultimate', ...modes.map(plan => plan.replace(/ ?Game Pass ?/, ''))];
+  return [{ slug, modes, note: names.length > 1 ? `No ${new Intl.ListFormat('pt-BR').format(names)}` : 'Só no Ultimate' }];
+}), catalog);
+
+/** Os jogos da Steam que rodam em computador simples. @param {Catalog} catalog @returns {Pick[]} */
+export const lightGames = catalog => byFame(gamesIn(catalog).flatMap(slug => {
+  const needs = own(catalog.needs ?? {}, slug);
+  const memory = needs?.id === catalog.editions[slug].id && !waitingFor(catalog, slug) ? lightMemory(needs) : 0;
+  if (!memory) return [];
+  return [{ slug, modes: lightSizes.map(([size]) => size).filter(size => memory <= Number(size)), note: `Pede ${Math.max(1, Math.ceil(memory))} GB de memória` }];
+}), catalog);
+
 /** Quantos jogos entram em cada lista de melhores. */
 export const mostBest = 100;
 const number = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1 });
@@ -237,6 +272,14 @@ const questions = {
   original: { icon: 'chat', question: 'Dá para usar a voz original?', answer: 'Quase sempre', note: 'A maioria dos jogos deixa escolher a voz e a legenda em separado, no menu de idioma ou de áudio.' },
   siga: { icon: 'clock', question: 'Está caro agora?', answer: 'Siga o jogo', note: 'Toque em Seguir no cartão, entre com o Google e conecte o Telegram. O Zexy avisa quando o jogo entrar em promoção.' },
   faltou: { icon: 'pad', question: 'Faltou algum jogo?', answer: 'Pode faltar', note: 'Só entra jogo pago à venda no Brasil que já tem página no Zexy: os que passaram por uma promoção e os mais famosos.' },
+  ultimate: { icon: 'bag', question: 'Qual plano tem mais jogos?', answer: 'O Ultimate', note: 'Ele traz todos os jogos desta lista. O Premium e o Essential têm só uma parte, e o PC Game Pass vale só no computador.' },
+  saem: { icon: 'clock', question: 'Os jogos ficam para sempre?', answer: 'Não', note: 'Todo mês entram e saem jogos. Quando um sai, só continua jogando quem comprou. O Zexy confere a lista todo dia.' },
+  desconto: { icon: 'heart', question: 'Vale comprar um jogo da lista?', answer: 'Se você quer guardar', note: 'O jogo comprado é seu mesmo sem a assinatura. Quem assina ainda tem desconto em parte deles.' },
+  gratuitos: { icon: 'pad', question: 'Faltou algum jogo?', answer: 'Pode faltar', note: 'Ficam de fora os jogos gratuitos, os que só rodam no PC e os que a loja do Brasil não vende separados.' },
+  regraLeve: { icon: 'chart', question: 'Como a lista foi feita?', answer: 'Pelo mínimo do estúdio', note: 'Entra o jogo que pede até 4 GB de memória e roda com o vídeo do próprio processador, pelo que o estúdio escreve na Steam.' },
+  meuPc: { icon: 'search', question: 'Como saber o que meu PC tem?', answer: 'Windows + R', note: 'Digite dxdiag e aperte Enter. A primeira tela mostra a memória e o processador, e a aba de vídeo mostra a placa.' },
+  travando: { icon: 'handheld', question: 'O jogo está travando?', answer: 'Baixe os gráficos', note: 'No menu de vídeo do jogo, escolha a qualidade baixa e uma resolução menor. Fechar o navegador também libera memória.' },
+  devolver: { icon: 'again', question: 'E se não rodar?', answer: 'Peça o dinheiro de volta', note: 'A Steam devolve em até 14 dias depois da compra, se você jogou menos de 2 horas.' },
   caixa: { icon: 'bag', question: 'Tem em caixa?', answer: 'Vários têm', note: 'Quando o Zexy acha a mídia física à venda, a página do jogo mostra o preço dela ao lado do digital.' },
 };
 /** @param {string} answer @param {string} note @returns {Question} */
@@ -248,7 +291,7 @@ const rule = (answer, note) => ({ icon: 'chart', question: 'Como é a ordem?', a
  * `label` vai nos menus, `heading` na página e `title` na busca; `lead` recebe o número de jogos já escrito.
  * `start` é o filtro com que a lista abre, e `group` junta as listas que se apontam no alto da página.
  * @typedef {{ slug: string, path: string, label: string, short: string, heading: string, title: string, description: string, group: string, order: string,
- *   store?: import('./lojas.js').Store, start?: string, modes?: boolean, picks: (catalog: Catalog) => Pick[], lead: (count: string) => string,
+ *   store?: import('./lojas.js').Store, start?: string, tabs?: Tabs, picks: (catalog: Catalog) => Pick[], lead: (count: string) => string,
  *   source?: { text: string, url: string }, questions: Question[] }} List
  */
 
@@ -261,7 +304,7 @@ const best = (key, name, rest) => /** @type {List} */ ({
 /** @type {List[]} */
 export const lists = [
   {
-    slug: 'jogos-coop', path: '/listas/jogos-coop/', label: 'Jogos coop', short: 'Coop', group: 'coop', order: 'Mais conhecidos', modes: true, picks: playTogether,
+    slug: 'jogos-coop', path: '/listas/jogos-coop/', label: 'Jogos coop', short: 'Coop', group: 'coop', order: 'Mais conhecidos', tabs: listTabs.together, picks: playTogether,
     heading: 'Jogos coop para jogar junto', title: 'Jogos coop e multiplayer local: Switch, Xbox e PC',
     description: 'Jogos para jogar em dois, em quatro ou pela internet no Switch, no Xbox e no PC. Veja quantos jogam na mesma tela, o preço em reais e o que está em promoção.',
     lead: count => `${count} jogos para jogar com alguém, no sofá ou pela internet.`,
@@ -280,6 +323,22 @@ export const lists = [
     description: 'Jogos com voz em português do Brasil no Switch, no Xbox e no PC, conferidos um por um. Veja o preço em reais, o desconto e até quando vai a promoção.',
     lead: count => `${count} jogos em que os personagens falam português do Brasil, conferidos um por um.`,
     questions: [questions.conferida, questions.semSwitch, questions.pacote, questions.original],
+  },
+  {
+    slug: 'jogos-game-pass', path: '/listas/jogos-game-pass/', label: 'Jogos do Game Pass', short: 'Game Pass', group: 'game-pass', order: 'Mais conhecidos', tabs: listTabs.pass,
+    store: stores.xbox, start: 'console=Xbox', picks: inGamePass,
+    heading: 'Jogos do Game Pass', title: 'Jogos do Game Pass: a lista de cada plano',
+    description: 'Veja os jogos que já vêm no Game Pass Ultimate, Premium, Essential e PC, com o preço de cada um sem a assinatura. A lista é conferida todo dia.',
+    lead: count => `${count} jogos de Xbox que já vêm no Game Pass, com o preço de quem compra sem assinar.`,
+    questions: [questions.ultimate, questions.saem, questions.desconto, questions.gratuitos],
+  },
+  {
+    slug: 'jogos-para-pc-fraco', path: '/listas/jogos-para-pc-fraco/', label: 'Jogos para PC fraco', short: 'PC fraco', group: 'pc-fraco', order: 'Mais conhecidos', tabs: listTabs.light,
+    store: stores.steam, start: 'console=Steam', picks: lightGames,
+    heading: 'Jogos para PC fraco', title: 'Jogos para PC fraco: 1, 2 e 4 GB, sem placa',
+    description: 'Jogos da Steam que rodam em PC fraco ou notebook simples, com até 4 GB de memória e sem placa de vídeo. Veja o preço em reais e as promoções.',
+    lead: count => `${count} jogos da Steam que pedem até 4 GB de memória e nenhuma placa de vídeo separada.`,
+    questions: [questions.regraLeve, questions.meuPc, questions.travando, questions.devolver],
   },
   best('nintendo', 'Switch', {
     heading: 'Os melhores jogos de Switch e Switch 2', title: 'Top 10 e os 100 melhores jogos de Switch',

@@ -7,7 +7,7 @@ import PlatformBadge from './PlatformBadge.astro';
 import { pageSize } from '../lib/busca.js';
 import { assetLink, pageLink } from '../lib/enderecos.js';
 import { chosenFilters, filterGroups, fitsChosen, genrePlatforms } from '../lib/filtros.js';
-import { playModes } from '../lib/listas.js';
+import type { Tabs } from '../lib/listas.js';
 import { categoryOptions } from '../lib/tipos.js';
 import { checkedAt, oldestUpdate, release, type ListedGame } from '../lib/vitrine';
 import { planOrder } from '../../scripts/xbox.mjs';
@@ -22,21 +22,21 @@ interface Props {
   /** O arquivo com a lista inteira, como "catalogo/a", quando ela traz também jogos fora de promoção. */ source?: string;
   /** O nome da ordem em que a lista abre. */ order?: string;
   /** Deixa pôr a lista de A a Z. */ byName?: boolean;
-  /** Mostra o filtro de jogar junto. */ modes?: boolean;
+  /** Os botões próprios da lista, que também viram filtro. */ tabs?: Tabs;
   /** Quantos cartões por página. */ size?: number;
   /** O mesmo jogo tem um cartão para cada loja e edição: a conta é de opções, e não de jogos. */ perStore?: boolean;
   /** Primeiro quem mais baixou em reais. */ bySaving?: boolean;
   /** O dia dos preços, em AAAA-MM-DD. */ updatedAt?: string;
 }
-const { base = './', title, games, filtersFrom = games, search = '', source, order = 'Destaques', byName = false, modes = false, size = pageSize, perStore = false, bySaving, updatedAt = oldestUpdate } = Astro.props;
+const { base = './', title, games, filtersFrom = games, search = '', source, order = 'Destaques', byName = false, tabs: own, size = pageSize, perStore = false, bySaving, updatedAt = oldestUpdate } = Astro.props;
 const home = base === './';
 const Title = home ? 'h2' : 'h1';
 const platformsOf = genrePlatforms(filtersFrom);
 const lists = {
   genres: Object.keys(platformsOf).sort((a, b) => a.localeCompare(b, 'pt-BR')),
-  plans: planOrder.filter(plan => filtersFrom.some(game => game.plans.includes(plan))),
+  plans: own?.options.some(([value]) => planOrder.includes(value)) ? [] : planOrder.filter(plan => filtersFrom.some(game => game.plans.includes(plan))),
   categories: categoryOptions(filtersFrom),
-  modes: modes ? playModes : [], fullPrice: Boolean(source),
+  tabs: own, fullPrice: Boolean(source),
 };
 const chosen = chosenFilters(search, filterGroups(lists));
 const everyGroup = filterGroups({ ...lists, memberOffers: filtersFrom.filter(game => game.memberOnly && fitsChosen(game, chosen)).length });

@@ -182,6 +182,32 @@ export const definitions: Series[] = [
   { slug: 'donkey-kong', path: '/series/donkey-kong/', label: 'Jogos de Donkey Kong', heading: 'Donkey Kong: todos os jogos, por qual começar e onde jogar', store: stores.nintendo,
     title: 'Donkey Kong: todos os jogos e onde jogar',
     description: 'Veja por qual Donkey Kong começar no Switch e no Switch 2, quais têm português, quais dá para jogar de dois e onde estão os clássicos.' },
+  {
+    slug: 'battlefield', path: '/series/battlefield/', label: 'Jogos de Battlefield', heading: 'Jogos de Battlefield: ordem da história e por onde começar',
+    title: 'Battlefield: ordem dos jogos e qual jogar primeiro',
+    description: 'Veja os jogos de Battlefield para Xbox e PC, a ordem da história, quais têm campanha e português, e o que se sabe sobre o próximo jogo.',
+  },
+  {
+    slug: 'cuphead', path: '/series/cuphead/', label: 'Jogos de Cuphead', heading: 'Cuphead: qual versão comprar e o que vem depois',
+    title: 'Cuphead: qual versão comprar e se dá para jogar de dois',
+    description: 'Veja se vale comprar Cuphead com a expansão The Delicious Last Course, se tem português, se dá para jogar de dois e o que se sabe de Cuphead 2.',
+  },
+  {
+    slug: 'devil-may-cry', path: '/series/devil-may-cry/', label: 'Jogos de Devil May Cry', heading: 'Devil May Cry: ordem dos jogos e por qual começar',
+    title: 'Devil May Cry: ordem e qual jogar primeiro',
+    description: 'Veja a ordem da história de Devil May Cry, por qual jogo começar, o que vem em cada pacote, quais têm português e a relação com o anime da Netflix.',
+  },
+  {
+    slug: 'castlevania', path: '/series/castlevania/', label: 'Jogos de Castlevania', heading: 'Castlevania: ordem dos jogos e por onde começar',
+    title: 'Castlevania: ordem dos jogos e por onde começar',
+    description: 'Veja a ordem da história de Castlevania, por qual jogo começar, o que vem em cada coletânea, quais têm português e em quais jogos o anime se baseia.',
+  },
+  {
+    slug: 'yakuza', path: '/series/yakuza/', label: 'Jogos de Yakuza', heading: 'Yakuza e Like a Dragon: ordem dos jogos e por onde começar',
+    title: 'Yakuza: ordem dos jogos e por onde começar',
+    description: 'Veja a ordem dos jogos de Yakuza e Like a Dragon, qual jogar primeiro, quais têm legendas em português e onde entram Judgment e Ishin.',
+    groups: ['Fase de Kiryu', 'Fase de Ichiban', 'Histórias à parte'],
+  },
 ];
 
 /** As caixas das páginas do jogo, da mais barata para a mais cara. A edição especial repete a caixa da comum, e a página da comum vem antes. No pacote, a da comum fica de fora: o cartão não teria como avisar que ela não traz tudo. */
