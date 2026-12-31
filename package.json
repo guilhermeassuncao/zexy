@@ -14,6 +14,7 @@
     "xbox": "node scripts/atualizar-loja.mjs xbox",
     "steam": "node scripts/atualizar-loja.mjs steam",
     "incluir": "node scripts/incluir.mjs",
+    "fisico": "node scripts/historico-fisico.mjs",
     "capas": "node scripts/capas-nintendo.mjs",
     "detalhes": "node scripts/detalhes.mjs",
     "requisitos": "node scripts/requisitos.mjs",

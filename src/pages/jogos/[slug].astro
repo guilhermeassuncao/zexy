@@ -49,7 +49,9 @@ import { ageOf, commonLabel, own, similarIn, suits, usefulTags } from '../../lib
 import { requirementRows, type Requirements } from '../../lib/requisitos.js';
 import { headingName, plainName, publicOf, summaryName, worthOf, type Public } from '../../lib/vale-a-pena.js';
 import { breadcrumbSchema, gameSeo, pickHighlights, priceAnswer, productSchema } from '../../lib/seo.js';
-import { boxFinder } from '../../lib/shopee.js';
+import boxHistory from '../../data/historico-fisico.json';
+import type { BoxHistory } from '../../lib/historico-fisico.js';
+import { boxFinder, boxKey } from '../../lib/shopee.js';
 import { filterGenres, genrePhrase, genresOf, saleThemes } from '../../lib/temas.js';
 import { seriesOf } from '../../lib/series';
 import { getGames, getOffers, type ListedGame } from '../../lib/vitrine';
@@ -259,6 +261,7 @@ export async function getStaticPaths() {
       // O pacote que traz extras de dois jogos. Nos outros com mais de um, qualquer um deles serve.
       forAll: !official?.base?.length && owned.length > 1,
       physical: boxes.ofPage(slug),
+      physicalHistory: (boxHistory as unknown as BoxHistory)[boxKey(slug, edition)],
       // A loja do Xbox diz as assinaturas de cada jogo em uma leitura à parte, uma vez por dia. Com oferta, elas vêm nela.
       included: collections.xbox.included?.[slug],
       members: memberDeals.get(slug)?.id === edition.id ? memberDeals.get(slug)!.offers : [],
@@ -277,7 +280,7 @@ export async function getStaticPaths() {
   }; });
 }
 
-const { edition, base, forAll, physical, included, extra, worth, needs, summary, facts, details, cover, largeCover, newestCheck, missing, picture, screenshots, logo, igdb, offer, preorder, themes, similar, alikeBy, elsewhere, otherEditions, members, neighbours, extras, mainTitle } = Astro.props;
+const { edition, base, forAll, physical, physicalHistory, included, extra, worth, needs, summary, facts, details, cover, largeCover, newestCheck, missing, picture, screenshots, logo, igdb, offer, preorder, themes, similar, alikeBy, elsewhere, otherEditions, members, neighbours, extras, mainTitle } = Astro.props;
 const { slug } = Astro.params;
 const shop = storeOf(slug!);
 const platform = platformOf(slug!);
@@ -454,7 +457,7 @@ const gameScript = `../../${versioned('jogo.js')}`;
               })()}
             </div>
           </div>
-          {physical.length > 0 && <PhysicalOffer offers={physical} own={shop === stores.steam ? null : platform} />}
+          {physical.length > 0 && <PhysicalOffer offers={physical} own={shop === stores.steam ? null : platform} history={physicalHistory} />}
           {(elsewhere.length > 0 || otherEditions.length > 0) && <OutrasLojas current={slug} games={elsewhere} editions={otherEditions} />}
         </div>
       </section>

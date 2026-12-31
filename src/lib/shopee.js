@@ -108,6 +108,14 @@ const editionKey = title => matchKey(title).replace(/ versao$/, '');
 const special = /\b(?:complet[ae]|deluxe|definitiv[ae]|gold|goty|game of the year|premium|ultimate)\b/i;
 const switch2Edition = /\bswitch 2 edition\b|\bedição (?:nintendo )?switch 2\b/i;
 
+/** O conteúdo extra e o nome que é de mais de um jogo ficam só com o que a busca achou para eles. @param {string} slug @param {{ title: string, category: string } | undefined} edition */
+const shares = (slug, edition) => Boolean(edition) && ['game', 'bundle'].includes(/** @type {any} */ (edition).category) && !standsAlone(slug, /** @type {any} */ (edition).title);
+/**
+ * A chave do jogo no histórico das caixas (src/data/historico-fisico.json). As fichas que mostram as mesmas caixas têm a mesma chave.
+ * @param {string} slug @param {{ title: string, category: string }} [edition]
+ */
+export const boxKey = (slug, edition) => edition && shares(slug, edition) ? editionKey(edition.title) : slug;
+
 /**
  * @typedef {NonNullable<ReturnType<typeof physicalOffer>> & { console: string, special?: boolean, common?: boolean }} Box
  *   `common` diz que a ficha é de uma edição especial, e a caixa, da edição comum
@@ -139,10 +147,13 @@ export function boxFinder(found, guides, editions, now) {
   /** A oferta sem console, do formato antigo, é do console da ficha. @param {string} slug @returns {Box[]} */
   const own = slug => physicalOffers(found?.ofertas?.[slug], now).map(offer => ({ ...offer, console: offer.console ?? platformOf(slug) }))
     .filter(box => consoles.includes(box.console));
-  /** O conteúdo extra e o nome que é de mais de um jogo ficam só com o que a busca achou para eles. @param {string} slug */
-  const shares = slug => ['game', 'bundle'].includes(editions[slug]?.category) && !standsAlone(slug, editions[slug].title);
 
-  for (const slug of Object.keys(found?.ofertas ?? {})) if (shares(slug)) add(editions[slug].title, own(slug), slug);
+  /** As que não dividem a caixa com ficha nenhuma. @type {Map<string, Box[]>} */
+  const alone = new Map();
+  for (const slug of Object.keys(found?.ofertas ?? {})) {
+    if (shares(slug, editions[slug])) add(editions[slug].title, own(slug), slug);
+    else alone.set(slug, own(slug));
+  }
   const titlesOf = (/** @type {string} */ key) => boxTitles[key] ?? [key.replaceAll('-', ' ')];
   for (const [page, name] of Object.entries(boxPages)) for (const [key, offer] of Object.entries(guides?.caixas?.[page] ?? {})) {
     // Essa busca não manda o formato nem o console: é sempre disco, e do console da página.
@@ -153,7 +164,7 @@ export function boxFinder(found, guides, editions, now) {
   return {
     /** As caixas de uma ficha: por console, uma de cada loja, com a mais barata na frente. @param {string} slug @returns {Box[]} */
     ofPage(slug) {
-      if (!shares(slug)) return cheapest(own(slug));
+      if (!shares(slug, editions[slug])) return cheapest(own(slug));
       const { title } = editions[slug];
       const [edition, game] = [editionKey(title), plainName(title, slug)];
       const same = cheapest(byEdition.get(edition));
@@ -165,6 +176,8 @@ export function boxFinder(found, guides, editions, now) {
         return note ? { ...box, notes: [...box.notes, note] } : box;
       });
     },
+    /** Todas as caixas de hoje, pela chave do jogo em `boxKey`. @returns {[string, Box[]][]} */
+    all: () => [...byEdition, ...alone].map(([key, boxes]) => [key, cheapest(boxes)]),
     /** A caixa de um jogo citado na página de um console. @param {string} page @param {string} key a chave do jogo em consoles.json @returns {Box | undefined} */
     ofGuide: (page, key) => cheapest(titlesOf(key).flatMap(title => byEdition.get(editionKey(title)) ?? [])).find(box => box.console === boxPages[page]),
   };

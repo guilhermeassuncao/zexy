@@ -5,11 +5,12 @@ import { createClient } from '@supabase/supabase-js';
 import { getPrice, indexPath } from './eshop.mjs';
 import { readPriceHistory } from './historico.mjs';
 import { collectTrackedPrices, readKnownGames, saveKnownGames } from './precos-nintendo.mjs';
-import { promotionSender, promotionTemplate } from './modelo-aviso-telegram.mjs';
+import { boxTemplate, promotionSender, promotionTemplate } from './modelo-aviso-telegram.mjs';
 import { offerCategory } from './promocoes.mjs';
 import { cents } from './loja.mjs';
 import { steam } from './steam.mjs';
 import { xbox } from './xbox.mjs';
+import { boxAlerts } from '../src/lib/avisos-fisicos.js';
 import { storeOf, stores } from '../src/lib/lojas.js';
 
 const { PUBLIC_SUPABASE_URL, SUPABASE_SECRET_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_DONO, TELEGRAM_WEBHOOK_SECRET, ZEXY_JOGOS_SEGUIDOS } = process.env;
@@ -178,30 +179,25 @@ let sent = 0;
 let rejected = 0;
 let uncertain = 0;
 
-for (const [slug, game] of watches) {
-  if (!game || game.price >= game.regularPrice) continue;
-  const end = Date.parse(game.endsAt);
-  const start = Date.parse(game.startsAt);
-  if (!(end > Date.now()) || start > Date.now()) continue;
-  const promotion = new Date(Number.isFinite(start) ? start : end).toISOString();
-  if (promotion < expired) longRunning.push(slug);
-  const { category = offerCategory(game.id) } = categories[slug] ?? {};
-  const sendPromotion = promotionSender(telegram, promotionTemplate(slug, { ...game, category }), game);
-
+/**
+ * Manda um aviso a quem segue a ficha, uma vez para cada pessoa.
+ * `jogo` e `promocao_em` dizem qual é o aviso: quem já o recebeu, mesmo por outra ficha, não recebe de novo.
+ */
+async function deliver({ slug, jogo = slug, promocao_em, end, send }) {
   for (let offset = 0; end > Date.now(); offset += 500) {
     const { data: subscribers, error } = await db.from('telegram_seguimentos').select('user_id,chat_id')
       .eq('jogo', slug).order('user_id').range(offset, offset + 499);
     if (error) throw new Error('Falha ao carregar os destinatários dos avisos.');
     for (const { user_id, chat_id } of subscribers) {
       if (end <= Date.now()) break;
-      const notice = { user_id, jogo: slug, promocao_em: promotion };
+      const notice = { user_id, jogo, promocao_em };
       const { data, error: reserveError } = await notices.upsert(notice, {
         ignoreDuplicates: true, onConflict: 'user_id,jogo,promocao_em',
       }).select('user_id');
       if (reserveError) throw new Error('Falha ao reservar o aviso.');
       if (!data.length && !(retries.has(noticeKey(notice)) && await closeNotice(notice))) continue;
 
-      const result = await sendPromotion(chat_id);
+      const result = await send(chat_id);
       if (result?.ok) {
         const { error: markError } = await notices.update({ enviado_em: new Date().toISOString() }).match(notice);
         if (markError) throw new Error('Aviso enviado, mas a confirmação não pôde ser salva.');
@@ -229,6 +225,26 @@ for (const [slug, game] of watches) {
     if (subscribers.length < 500) break;
   }
   await unlinkBlocked();
+}
+
+for (const [slug, game] of watches) {
+  if (!game || game.price >= game.regularPrice) continue;
+  const end = Date.parse(game.endsAt);
+  const start = Date.parse(game.startsAt);
+  if (!(end > Date.now()) || start > Date.now()) continue;
+  const promotion = new Date(Number.isFinite(start) ? start : end).toISOString();
+  if (promotion < expired) longRunning.push(slug);
+  const { category = offerCategory(game.id) } = categories[slug] ?? {};
+  const sendPromotion = promotionSender(telegram, promotionTemplate(slug, { ...game, category }), game);
+  await deliver({ slug, promocao_em: promotion, end, send: sendPromotion });
+}
+
+// O menor preço da mídia física, com as ofertas e o histórico que a coleta publicou. Eles saem depois dos avisos das lojas.
+for (const { slug, title, box, record, key } of boxAlerts([...watches.keys()], { found: await readData('shopee.json'), guides: await readData('consoles.json'),
+  editions: categories, history: await readData('historico-fisico.json'), now: Date.now() })) {
+  const { id, cover } = categories[slug];
+  const game = { id, cover: others.map(({ sheets }) => sheets[slug]?.cover).find(Boolean) ?? cover };
+  await deliver({ slug, jogo: key, promocao_em: record.since, end: box.expiresAt, send: promotionSender(telegram, boxTemplate(slug, title, box, record), game) });
 }
 
 let cleanup = notices.delete().lt('promocao_em', expired).or(`enviado_em.is.null,enviado_em.lt."${expired}"`);

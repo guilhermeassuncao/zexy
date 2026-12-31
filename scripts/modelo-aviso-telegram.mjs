@@ -43,6 +43,38 @@ export function promotionTemplate(slug, game) {
   return { caption, buttons, store, platform, price, regular, percent, deadline };
 }
 
+// O símbolo do console em que a caixa roda, com as cores do cartão da ficha (PhysicalOffer.astro).
+const boxMark = name => name.startsWith('Switch') ? { icon: 'switch', color: stores.nintendo.color }
+  : name === 'Xbox' ? { icon: 'xbox', color: stores.xbox.color } : { icon: 'playstation', color: '#00439c' };
+
+/**
+ * O aviso de menor preço de uma caixa. O botão leva à ficha no Zexy, e nunca ao link de afiliado: os programas não deixam mandar o
+ * link por mensagem.
+ */
+export function boxTemplate(slug, title, box, { previous, lowest }) {
+  const price = money.format(box.price);
+  const regular = money.format(previous);
+  const percent = Math.min(99, Math.round(100 * (1 - box.price / previous)));
+  const platform = `Mídia física · ${box.console}`;
+  const caption = [
+    `<b>${markup(Array.from(title.trim()).slice(0, 350).join(''))}</b>`,
+    platform,
+    '',
+    '🏆 <b>Menor preço que já vimos</b>',
+    `<b>${price}</b>  ·  antes, o menor era ${money.format(lowest)}`,
+    markup(box.store === 'KaBuM!' ? 'Na KaBuM!, no Pix' : `Na ${box.seller}, pela Shopee`),
+    ...(box.format === 'Cartão-chave' ? ['⚠️ Cartão-chave: o jogo é baixado pela internet'] : []),
+    '',
+    'Preço sem frete. Vale enquanto durar o estoque.',
+  ].join('\n');
+  const buttons = { inline_keyboard: [
+    [{ text: 'Ver o jogo no Zexy ↗', url: `https://zexy.com.br/jogos/${slug}/#physical-title` }],
+    [{ text: 'Meus jogos no Zexy', url: 'https://zexy.com.br/#seguindo' }],
+  ] };
+  return { caption, buttons, store: storeOf(slug), mark: boxMark(box.console), platform, price, regular, percent,
+    heading: 'MENOR PREÇO QUE JÁ VIMOS', foot: 'Enquanto durar o estoque' };
+}
+
 // O endereço vem dos nossos dados, mas só vale nos servidores de imagem das lojas.
 function coverUrl(game, store) {
   if (!game.cover) return null;
@@ -85,12 +117,13 @@ export async function promotionImage(game, template) {
       .resize(896, 504, { fit: 'contain', background: '#0e0a18' })
       .composite([{ input: frame, blend: 'dest-in' }]).png().toBuffer();
     const logo = await sharp(await readFile(brand)).trim().resize({ height: 78 }).png().toBuffer();
+    const mark = template.mark ?? template.store;
     // O mesmo símbolo que o cartão do site mostra no canto da capa.
     const flag = Buffer.from(`<svg width="76" height="72" xmlns="http://www.w3.org/2000/svg">
-      <path d="M18 0H76V60a12 12 0 0 1-12 12H0V18A18 18 0 0 1 18 0Z" fill="${template.store.color}"/>
-      <svg x="16" y="14" width="44" height="44" viewBox="0 0 16 16" fill="#fff">${storeIcons[template.store.icon]}</svg>
+      <path d="M18 0H76V60a12 12 0 0 1-12 12H0V18A18 18 0 0 1 18 0Z" fill="${mark.color}"/>
+      <svg x="16" y="14" width="44" height="44" viewBox="0 0 16 16" fill="#fff">${storeIcons[mark.icon]}</svg>
     </svg>`);
-    const { store, platform, price, regular, percent, deadline } = template;
+    const { store, platform, price, regular, percent, deadline, heading = `OFERTA NA ${store.brief.toUpperCase()}`, foot = `Até ${deadline}` } = template;
     const background = Buffer.from(`<svg width="960" height="808" viewBox="0 0 960 808" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="background" x2="0.78" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#271440"/><stop offset="1" stop-color="#120c22"/></linearGradient>
@@ -102,13 +135,13 @@ export async function promotionImage(game, template) {
       <rect x="31" y="112" width="898" height="506" rx="19" fill="none" stroke="#74549e" stroke-width="2"/>
       <path d="M32 642H928" stroke="#5d457d" stroke-width="2"/>
       <g font-family="DejaVu Sans, sans-serif">
-        <text x="928" y="51" text-anchor="end" fill="#cbadf0" font-size="17" font-weight="bold" letter-spacing="2.2">OFERTA NA ${store.brief.toUpperCase()}</text>
+        <text x="928" y="51" text-anchor="end" fill="#cbadf0" font-size="17" font-weight="bold" letter-spacing="2.2">${heading}</text>
         <text x="928" y="80" text-anchor="end" fill="#fcfaff" font-size="24" font-weight="bold">${markup(platform)}</text>
         <text x="32" y="676" fill="#cab5e0" font-size="20">De <tspan text-decoration="line-through">${markup(regular)}</tspan></text>
         <text x="29" y="754" fill="#bdff00" font-size="68" font-weight="bold" letter-spacing="-2">${markup(price)}</text>
         <rect x="734" y="665" width="194" height="69" rx="11" fill="#bdff00"/>
         <text x="831" y="712" text-anchor="middle" fill="#182500" font-size="39" font-weight="bold">−${percent}%</text>
-        <text x="928" y="769" text-anchor="end" fill="#e2d1f3" font-size="21">Até ${markup(deadline)}</text>
+        <text x="928" y="769" text-anchor="end" fill="#e2d1f3" font-size="21">${markup(foot)}</text>
       </g>
     </svg>`);
     return await sharp(background).composite([

@@ -1,10 +1,12 @@
 ---
 import Icon from './Icon.astro';
+import { boxRecord, type BoxHistory } from '../lib/historico-fisico.js';
 import type { Box } from '../lib/shopee.js';
 
 // own: o console da página. A página da Steam não tem: jogo de PC em caixa, na Shopee, é cópia gravada em DVD.
-interface Props { offers: Box[]; own: string | null }
-const { offers, own } = Astro.props;
+// history: os preços já vistos de cada console (src/data/historico-fisico.json).
+interface Props { offers: Box[]; own: string | null; history?: BoxHistory[string] }
+const { offers, own, history = {} } = Astro.props;
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
 // Todo console usa o mesmo cartão, e o da página vem primeiro. Num console, a loja mais barata vem na frente.
@@ -13,6 +15,9 @@ const boxes = offers.toSorted((a, b) => Number(b.console === own) - Number(a.con
 // edição comum e o da versão de Switch vêm em `notes` (src/lib/shopee.js).
 const warnings = ({ format, notes }: Box) => [format === 'Cartão-chave' && 'Cartão-chave: o jogo é baixado pela internet',
   format === 'A confirmar' && 'Cartucho ou cartão-chave: confira no anúncio', ...notes].filter(Boolean).join(' · ');
+// Só no cartão mais barato de cada console. A caixa da edição comum tem o histórico na página dela.
+const shortDay = (day: string) => day.split('-').reverse().slice(0, 2).join('/');
+const recordOf = (box: Box) => box.common || boxes.find(other => other.console === box.console) !== box ? null : boxRecord(history[box.console], box.price);
 const marks: Record<string, { key: string; icon: 'switch' | 'xbox' | 'playstation' }> = {
   Switch: { key: 'nintendo', icon: 'switch' }, 'Switch 2': { key: 'nintendo', icon: 'switch' }, Xbox: { key: 'xbox', icon: 'xbox' },
   PS4: { key: 'playstation', icon: 'playstation' }, PS5: { key: 'playstation', icon: 'playstation' },
@@ -36,6 +41,9 @@ const affiliate = `${many ? 'Links' : 'Link'} de afiliado. O Zexy pode receber u
         <span class="physical-console">Para {box.console}<small>{box.store === 'Shopee' ? `${box.seller}, na Shopee` : 'KaBuM!, à vista no Pix'}{box.card && ` (${money.format(box.card)} no cartão)`}</small></span>
         <strong>{money.format(box.price)}</strong>
         <Icon name="link" size={16} />
+        {(record => record && <small class:list={['physical-record', record.kind]}>
+          {record.kind === 'lowest' ? <><Icon name="chart" size={14} /> Menor preço que já vimos</> : `Já vimos por ${money.format(record.price)}, em ${shortDay(record.day)}`}
+        </small>)(recordOf(box))}
         {warnings(box) && <small class="physical-warning">{warnings(box)}</small>}
       </a>
     </li>)}
@@ -61,6 +69,8 @@ const affiliate = `${many ? 'Links' : 'Link'} de afiliado. O Zexy pode receber u
   small { color: #bcaed2; font-size: 12px; font-weight: 500; overflow-wrap: anywhere; }
   .physical-console small { display: block; }
   .physical-warning { flex-basis: 100%; line-height: 1.4; }
+  .physical-record { display: flex; flex-basis: 100%; align-items: center; gap: 6px; line-height: 1.4; }
+  .physical-record.lowest { color: var(--lime); font-weight: 700; }
   strong { font-size: 17px; white-space: nowrap; }
   li :global(.i-link) { flex: none; color: #bcaed2; }
   p { margin: 0; color: #d5c9e9; font-size: 13px; line-height: 1.5; }
