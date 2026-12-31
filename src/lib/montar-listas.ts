@@ -6,7 +6,7 @@ import steamFacts from '../data/detalhes-steam.json';
 import xboxFacts from '../data/detalhes-xbox.json';
 import type { Facts } from './detalhes.js';
 import { editions } from './edicoes';
-import { letterOrder, lists as definitions, nameOf, waitingFor, type Catalog, type List } from './listas.js';
+import { letterOrder, listTabs, lists as definitions, nameOf, waitingFor, type Catalog, type List } from './listas.js';
 import type { Requirements } from './requisitos.js';
 import { getTops, tops } from './melhores';
 import { getSeries } from './series';
@@ -32,7 +32,9 @@ async function buildLists(): Promise<FullList[]> {
       if (!known.has(slug)) return [];
       // Quem ainda não pode jogar precisa saber disso antes de qualquer outra coisa.
       const release = waitingFor(catalog, slug)?.split('-').reverse().join('/');
-      return [{ ...known.get(slug)!, note: release ? `Pré-venda, sai em ${release}` : note, ...(list.tabs && { modes }) }];
+      return [{ ...known.get(slug)!, note: release ? `Pré-venda, sai em ${release}` : note, ...(list.tabs && { modes }),
+        // Nesta lista a nota já diz os planos, e o cartão repetiria "Incluído no Game Pass".
+        ...(list.tabs === listTabs.pass && { plans: [] }) }];
     });
     const count = (some: ListedGame[]) => new Set(some.map(({ slug }) => nameOf(catalog, slug))).size;
     return { ...list, games, total: count(games), onSale: count(games.filter(game => game.price < game.regularPrice)) };
