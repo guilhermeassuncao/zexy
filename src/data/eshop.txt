@@ -2339,7 +2339,6 @@ avatar-legends-the-fighting-game-tagah-character-pack-70050000085757-switch
 avatar-legends-the-fighting-game-tagah-character-pack-70050000085763-switch-2
 avatar-legends-the-fighting-game-winter-support-pack-70050000085745-switch
 avatar-legends-the-fighting-game-winter-support-pack-70050000085751-switch-2
-avatar-the-last-airbender-quest-for-balance-switch
 avenger-switch
 avenging-spirit-switch
 avenue-escape-switch
@@ -2393,7 +2392,6 @@ babba-yagga-woodboy-switch
 baby-boar-set-70050000014283-switch
 baby-puzzle-first-learning-shapes-for-toddlers-switch
 baby-shapes-for-kids-puzzle-animal-funny-parent-coloring-farm-simulator-games-switch
-baby-shark-sing-and-swim-party-switch
 baby-storm-switch
 bachelor-sweetheart-set-70050000073707-switch
 bachelorette-sweetheart-set-70050000073708-switch
@@ -5516,6 +5514,7 @@ color-set-70050000045146-switch
 color-snake-switch
 color-valley-the-lost-balloon-adventure-switch
 color-water-sort-calm-dlc-70050000049354-switch
+color-water-sort-challenge-edition-switch
 color-water-sort-chill-edition-switch
 color-water-sort-complete-edition-switch
 color-water-sort-fast-dlc-70050000049356-switch
@@ -5780,6 +5779,7 @@ cook-for-love-provence-pack-switch
 cook-for-love-rhone-alpes-pack-switch
 cook-for-love-special-edition-switch
 cook-for-love-switch
+cook-for-love-ultimate-edition-switch
 cook-for-love-ultra-deluxe-switch
 cook-serve-delicious-1-2-bundle-switch
 cook-serve-delicious-2-3-bundle-switch
@@ -7635,6 +7635,7 @@ diy-fashion-star-arts-and-crafts-70050000047625-switch
 diy-fashion-star-beauty-edition-switch
 diy-fashion-star-complete-edition-switch
 diy-fashion-star-creative-beauty-edition-switch
+diy-fashion-star-creative-edition-switch
 diy-fashion-star-glow-up-70050000047623-switch
 diy-fashion-star-gold-edition-switch
 diy-fashion-star-stylish-beauty-edition-switch
@@ -12347,6 +12348,7 @@ hiddenius-sorceress-journey-switch
 hide-and-hue-switch
 hide-n-seek-complete-edition-switch
 hide-n-seek-foes-dlc-70050000052333-switch
+hide-n-seek-friendly-edition-switch
 hide-n-seek-friends-dlc-70050000052331-switch
 hide-n-seek-scary-edition-switch
 hide-n-seek-switch
@@ -14762,6 +14764,7 @@ life-bubble-golden-suit-70050000048518-switch
 life-bubble-golden-tool-70050000048516-switch
 life-bubble-light-speed-70050000048520-switch
 life-bubble-speed-up-edition-switch
+life-bubble-suit-up-edition-switch
 life-bubble-switch
 life-bubble-winter-edition-switch
 life-in-terminal-simulator-airport-adventures-airport-life-switch
@@ -14795,6 +14798,7 @@ life-of-fly-3-switch
 life-of-slime-switch
 life-of-yolotli-70050000057835-switch
 life-on-the-farm-70050000038001-switch
+life-or-reach-switch
 life-purpose-reflection-70050000047875-switch
 life-sim-bundle-switch
 lifeless-planet-premiere-edition-switch
@@ -15503,7 +15507,9 @@ makeup-face-paint-flames-70050000078394-switch-2
 makeup-face-paint-hunters-kumadori-70050000078330-switch-2
 makeup-face-paint-monoblos-heart-70050000078354-switch-2
 makeup-face-paint-special-bloom-70050000078331-switch-2
+maki-aviator-70050000053902-switch
 maki-paw-of-fury-clawmaster-edition-switch
+maki-paw-of-fury-deluxe-edition-switch
 maki-paw-of-fury-extended-edition-switch
 maki-paw-of-fury-switch
 maki-paw-of-fury-ultimate-edition-switch
@@ -24506,17 +24512,6 @@ street-fighter-6-switch-2
 street-fighter-6-years-1-2-fighters-edition-switch-2
 street-food-restaurant-owner-switch
 street-food-simulator-switch
-street-outlaws-2-winner-takes-all-70s-car-bundle-70050000031903-switch
-street-outlaws-2-winner-takes-all-80s-car-bundle-70050000031905-switch
-street-outlaws-2-winner-takes-all-blazing-freedom-bundle-70050000031897-switch
-street-outlaws-2-winner-takes-all-digital-deluxe-70050000029899-switch
-street-outlaws-2-winner-takes-all-digital-deluxe-switch
-street-outlaws-2-winner-takes-all-lizzy-musi-bundle-70050000031901-switch
-street-outlaws-2-winner-takes-all-ryan-martin-bundle-70050000031900-switch
-street-outlaws-2-winner-takes-all-skull-noir-bundle-70050000031895-switch
-street-outlaws-2-winner-takes-all-stargazer-bundle-70050000031891-switch
-street-outlaws-2-winner-takes-all-steel-thunder-bundle-70050000031893-switch
-street-outlaws-2-winner-takes-all-switch
 street-power-soccer-switch
 street-racer-collection-qubyte-classics-switch
 street-racers-switch
@@ -26374,6 +26369,7 @@ the-legacy-of-robin-hood-switch
 the-legacy-prisoner-switch
 the-legacy-the-tree-of-might-switch
 the-legend-of-bum-bo-switch
+the-legend-of-cyber-cowboy-switch
 the-legend-of-dark-witch-episode-2-switch
 the-legend-of-dark-witch-episode-4-switch
 the-legend-of-dark-witch-switch
@@ -27083,6 +27079,7 @@ timore-redo-switch
 timothy-vs-the-aliens-switch
 tin-hearts-switch
 tincho-karateka-70050000053995-switch
+tincho-nerd-70050000053994-switch
 tingus-goose-switch
 tinhead-qubyte-classics-switch
 tinker-racers-switch
@@ -27425,6 +27422,7 @@ traditional-chinese-language-pack-70050000009585-switch
 traditional-chinese-language-pack-70050000070308-switch-2
 traditional-dance-gesture-set-70050000028305-switch
 traditional-pack-70050000053257-switch
+traffic-master-collection-switch
 traffic-race-3d-2-switch
 traffix-switch
 trails-and-traces-the-tomb-of-thomas-tew-switch
@@ -28646,6 +28644,7 @@ vocaloid-pack-6-70050000032670-switch
 vocaloid-pack-7-70050000037338-switch
 vocaloid-pack-8-70050000040056-switch
 vocaloid-pack-9-70050000046251-switch
+voice-love-on-air-switch
 voice-mimicry-show-switch
 voice-of-cards-the-beasts-of-burden-aid-table-70050000035816-switch
 voice-of-cards-the-beasts-of-burden-decoration-of-those-in-the-cage-70050000035806-switch
