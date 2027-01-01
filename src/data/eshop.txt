@@ -7758,6 +7758,7 @@ do-not-feed-the-monkeys-2099-switch
 do-you-even-forklift-switch
 do-you-really-know-about-soccer-switch
 do-you-really-know-switch
+dobbel-dungeon-switch
 dobbyxescape-pirate-adventure-switch
 dobbyxescape-spooky-adventure-switch
 doctor-cat-switch
@@ -21290,6 +21291,7 @@ resting-island-switch
 restless-soul-switch
 resume-hero-switch
 retrace-memories-of-death-switch
+retro-action-6-pack-vol-1-switch
 retro-asylum-switch
 retro-battle-switch
 retro-bowl-switch
@@ -23803,6 +23805,7 @@ speedway-legends-special-cars-70050000055337-switch
 speedway-turbo-car-racing-challenge-racing-capital-70050000077670-switch
 speedway-turbo-car-racing-challenge-switch
 speedway-turbo-car-racing-challenge-winning-line-switch
+speedy-bundle-grand-prix-and-hypercar-switch
 speedy-bundle-hypercar-and-speedway-switch
 speedy-bundle-speedway-and-grand-prix-switch
 spell-disk-switch

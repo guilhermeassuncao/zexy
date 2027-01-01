@@ -1,6 +1,6 @@
 {
   "updatedAt": "2027-01-01",
-  "checkedAt": 1798828886869,
+  "checkedAt": 1798837861276,
   "games": [
     {
       "id": "70010000105851",
@@ -13120,6 +13120,22 @@
       "category": "game"
     },
     {
+      "id": "70010000022046",
+      "title": "Just Black Jack",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 14.99,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-23T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/just-black-jack-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000022046/1e367cc5c37567a8a0a3837c83f05dfde186f4ebd00750a46b3b2651c7194e80",
+      "publisher": "Run-Down Games",
+      "genres": [
+        "Jogos de mesa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000086882",
       "title": "Jewel Fever 3",
       "platform": "Switch",
@@ -13411,6 +13427,39 @@
       "category": "game"
     },
     {
+      "id": "70010000031707",
+      "title": "Retro Game Pack",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 24.99,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-23T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/retro-game-pack-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000031707/9c7a8dd3ad34af6a595184316b3bfb1121425c55f18f75f783c6804d8a3e0583",
+      "publisher": "Run-Down Games",
+      "genres": [
+        "Ação",
+        "Estratégia"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000071572",
+      "title": "Airport",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 23,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-23T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/airport-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000071572/72065c0c6bf61bc7a94ed4ee848e66a4fe12a633daa6e559324410b0db631d93",
+      "publisher": "Run-Down Games",
+      "genres": [
+        "Simulação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000082972",
       "title": "Music Box",
       "platform": "Switch",
@@ -13472,6 +13521,20 @@
       "genres": [
         "Aplicativo"
       ],
+      "category": "game"
+    },
+    {
+      "id": "70010000037583",
+      "title": "Multi Quiz",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 23,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-23T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/multi-quiz-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000037583/3469659999013f09e9e88d85ae70be9eb8a5ae1e9c1734e0c0e62e8b8ca84f72",
+      "publisher": "Run-Down Games",
+      "genres": [],
       "category": "game"
     },
     {
@@ -13603,6 +13666,23 @@
       "publisher": "Piotr Rochala",
       "genres": [
         "Quebra-cabeça"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000065640",
+      "title": "Suicide Guy: The Lost Dreams",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 41.39,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-22T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/suicide-guy-the-lost-dreams-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000065640/5a1a68726d8969ff161f6a6cbedbbe8229a0fa5ca3cd77b05c3e548f8402a7b8",
+      "publisher": "ChubbyPixel",
+      "genres": [
+        "Ação",
+        "Aventura"
       ],
       "category": "game"
     },
@@ -13929,6 +14009,23 @@
       "category": "game"
     },
     {
+      "id": "70010000013965",
+      "title": "Suicide Guy: Sleepin' Deeply",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 31.62,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-22T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/suicide-guy-sleepin-deeply-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000013965/eac20abe04c1429d59d8af0580c5d5be0bdc755e9532346aa99fd444dae2f8e3",
+      "publisher": "ChubbyPixel",
+      "genres": [
+        "Ação",
+        "Quebra-cabeça"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000119351",
       "title": "A Bird Story",
       "platform": "Switch",
@@ -14053,6 +14150,22 @@
       "publisher": "TT",
       "genres": [
         "Aplicativo"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000049035",
+      "title": "Sit-Ups Workout",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 25.45,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-23T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/sit-ups-workout-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000049035/2d4b858fede59d785889d0f62b505b5ec454f18ab286ed6edc351df6bfc0579d",
+      "publisher": "Run-Down Games",
+      "genres": [
+        "Treino"
       ],
       "category": "game"
     },
@@ -14847,6 +14960,22 @@
       "genres": [
         "Ação",
         "Esporte"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000039749",
+      "title": "Push-Ups Workout",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 25.45,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-23T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/push-ups-workout-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000039749/655e813e622687cf3a8c5ce3faef88128cf6effe47df91df36ffe00a69714d0c",
+      "publisher": "Run-Down Games",
+      "genres": [
+        "Treino"
       ],
       "category": "game"
     },
@@ -15663,6 +15792,22 @@
         "Educativo"
       ],
       "category": "game"
+    },
+    {
+      "id": "70070000016205",
+      "title": "2 in 1 Workout",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 30,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-23T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/2-in-1-workout-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000016205/9d47747cf88f75e92ec071cef1dcee3b4df02c6a4f6a4f887bff693b4f5fd225",
+      "publisher": "Run-Down Games",
+      "genres": [
+        "Treino"
+      ],
+      "category": "bundle"
     },
     {
       "id": "70010000043457",
@@ -23712,6 +23857,22 @@
       "category": "game"
     },
     {
+      "id": "70010000008184",
+      "title": "Suicide Guy",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 40.92,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-22T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/suicide-guy-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000008184/bb1a252ab16070ade8d09b8389eb0381eba3a3fb4fe807bf19775a5352a2e77c",
+      "publisher": "ChubbyPixel",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000062301",
       "title": "Foxy's Coin Hunt",
       "platform": "Switch",
@@ -24263,6 +24424,23 @@
       "publisher": "CheckMate Publishing",
       "genres": [
         "Aventura"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000048332",
+      "title": "Pnevmo-Capsula",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 25.45,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-22T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/pnevmo-capsula-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000048332/98ac9ba621e90a21fc24f95b9d513c1ee49d738650aa8702fea8a6c147495f72",
+      "publisher": "Sometimes You",
+      "genres": [
+        "Aventura",
+        "Quebra-cabeça"
       ],
       "category": "game"
     },
@@ -26458,6 +26636,56 @@
       "category": "game"
     },
     {
+      "id": "70010000024668",
+      "title": "Super Loop Drive",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 19,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-23T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/super-loop-drive-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000024668/8fa401e64cde01149047c98297c7478aab5405e1078289f87f495746bcf8a031",
+      "publisher": "Run-Down Games",
+      "genres": [
+        "Ação",
+        "Esporte"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000021525",
+      "title": "Overlanders",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 22,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-23T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/overlanders-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000021525/53ebb78887b4c3345c4c8406acfc64af9a2ae3d4fb9072ef48b33f9601a3dba6",
+      "publisher": "Run-Down Games",
+      "genres": [
+        "Ação",
+        "Corrida"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000016498",
+      "title": "History 2048",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 24.99,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-23T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/history-2048-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000016498/b4fc5c515c8b719f975d6c1b3e58a4a8018873233b1edc39d7201ee0a59c6709",
+      "publisher": "Run-Down Games",
+      "genres": [
+        "Quebra-cabeça"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000009239",
       "title": "All-Star Fruit Racing",
       "platform": "Switch",
@@ -26783,6 +27011,24 @@
       "category": "game"
     },
     {
+      "id": "70010000035561",
+      "title": "Mind Maze",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 25.45,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-22T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/mind-maze-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000035561/e0841199fa114f7907d91b0652975a1c754b2c134e17af40d1e0acb892721687",
+      "publisher": "Sometimes You",
+      "genres": [
+        "Estratégia",
+        "Grupo",
+        "Quebra-cabeça"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000043419",
       "title": "Egg Up",
       "platform": "Switch",
@@ -26848,6 +27094,22 @@
       "category": "game"
     },
     {
+      "id": "70010000039382",
+      "title": "Arkan: The dog adventurer",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 25.45,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-22T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/arkan-the-dog-adventurer-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000039382/d7e4558513744fbbccb15198a3d62adddd761630779a36495a8c4d5d2f95adeb",
+      "publisher": "Sometimes You",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000033712",
       "title": "Mina & Michi",
       "platform": "Switch",
@@ -26893,6 +27155,22 @@
       "genres": [
         "Ação",
         "Quebra-cabeça"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000038046",
+      "title": "Bitmaster",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 25.45,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-22T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/bitmaster-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000038046/2a37418d2e93d14353c113c2c8c6fd44adf0adab84c0a596b939204534b5a478",
+      "publisher": "Sometimes You",
+      "genres": [
+        "Tiro"
       ],
       "category": "game"
     },
@@ -27125,6 +27403,22 @@
       "category": "game"
     },
     {
+      "id": "70010000038088",
+      "title": "Dull Grey",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 25.45,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-22T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/dull-grey-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000038088/1eab6d1cb32d28f120a4faf2b466d0f3786a243780340512d682275d6d6ba9f5",
+      "publisher": "Sometimes You",
+      "genres": [
+        "Aventura narrativa"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000033013",
       "title": "Bamerang",
       "platform": "Switch",
@@ -27298,6 +27592,22 @@
       "publisher": "eastasiasoft",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000037253",
+      "title": "GraviFire",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 25.45,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-22T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/gravifire-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000037253/c25d001dc771b5c9e040e17abee14d6336e759d2db024363bfa84d5a4187fc4e",
+      "publisher": "Sometimes You",
+      "genres": [
+        "Quebra-cabeça"
       ],
       "category": "game"
     },
@@ -31243,6 +31553,24 @@
       "category": "game"
     },
     {
+      "id": "70070000013592",
+      "title": "3 in 1 - Multiplayer Bundle",
+      "platform": "Switch",
+      "price": 11.99,
+      "regularPrice": 142.75,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-23T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/3-in-1-multiplayer-bundle-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000013592/ec55d426ec6bb412dc527aa90e001f005d18db23fbea3a3f15f716aaade3690c",
+      "publisher": "Run-Down Games",
+      "genres": [
+        "Ação",
+        "Corrida",
+        "Estratégia"
+      ],
+      "category": "bundle"
+    },
+    {
       "id": "70010000050732",
       "title": "Our After-School Playzone",
       "platform": "Switch",
@@ -32382,6 +32710,22 @@
       "category": "game"
     },
     {
+      "id": "70010000091306",
+      "title": "Dino Market",
+      "platform": "Switch",
+      "price": 12,
+      "regularPrice": 16.99,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-15T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/dino-market-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000091306/e33bb3b5617005f1d9e013ac4b9213cebb4475d49b5f02d51eefb06d16db6410",
+      "publisher": "Fuz Games",
+      "genres": [
+        "Simulação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000053012",
       "title": "Mad Experiments: Escape Room",
       "platform": "Switch",
@@ -32612,6 +32956,22 @@
       "category": "game"
     },
     {
+      "id": "70010000001782",
+      "title": "99Vidas - Definitive Edition",
+      "platform": "Switch",
+      "price": 12,
+      "regularPrice": 19.99,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-16T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/99vidas-definitive-edition-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000001782/48bad3496dfc91bd4e88a1ae4f52f2a601edab446f4581391fa5535904822876",
+      "publisher": "QUByte Interactive",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000082846",
       "title": "Cozy Jigsaw Puzzle",
       "platform": "Switch",
@@ -32707,6 +33067,22 @@
       "publisher": "Ultimate Games",
       "genres": [
         "Educativo"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000066633",
+      "title": "Beat 'Em Up Archives (QUByte Classics)",
+      "platform": "Switch",
+      "price": 12,
+      "regularPrice": 24.99,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-16T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/beat-em-up-archives-qubyte-classics-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000066633/7426dfbbe7171b31aa0195aec8bf378e551a5ba585ad7f840dfca32c61ad3449",
+      "publisher": "QUByte Interactive",
+      "genres": [
+        "Ação"
       ],
       "category": "game"
     },
@@ -32823,6 +33199,23 @@
       "publisher": "David Amado Fernández",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000088544",
+      "title": "Deep Deep Deep Nightmare",
+      "platform": "Switch",
+      "price": 12,
+      "regularPrice": 29.99,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-16T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/deep-deep-deep-nightmare-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000088544/2aa74e758a9557ee0304e88b168420d2bc955f42d21dbc230e6976db35b7b21e",
+      "publisher": "QUByte Interactive",
+      "genres": [
+        "Ação",
+        "Tiro"
       ],
       "category": "game"
     },
@@ -38114,6 +38507,22 @@
       "category": "game"
     },
     {
+      "id": "70010000101837",
+      "title": "The Organized Capy God",
+      "platform": "Switch",
+      "price": 13.5,
+      "regularPrice": 27,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-15T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/the-organized-capy-god-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000101837/b83fb41ffa48d59729149ea75b593f69ac75b18ba9458b1902d75d57c077ef23",
+      "publisher": "Fuz Games",
+      "genres": [
+        "Quebra-cabeça"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000130326",
       "title": "My Supermarket Simulator",
       "platform": "Switch",
@@ -38908,6 +39317,22 @@
       "category": "game"
     },
     {
+      "id": "70010000122905",
+      "title": "Distorted – Paranormal Activities",
+      "platform": "Switch",
+      "price": 12.5,
+      "regularPrice": 25,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-18T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/distorted-paranormal-activities-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000122905/f89c5f0f3358c54cb8c3c4acb6fe1ef4de6e238920becef62b991cfb13851643",
+      "publisher": "EpiXR Games",
+      "genres": [
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000125318",
       "title": "Waterpark Manager Simulator",
       "platform": "Switch",
@@ -38984,6 +39409,22 @@
       "publisher": "TREVA",
       "genres": [
         "Esporte"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000129457",
+      "title": "Zombie Bullets - Dead Zone",
+      "platform": "Switch",
+      "price": 12.5,
+      "regularPrice": 25,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-18T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/zombie-bullets-dead-zone-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000129457/b4478e5ef7c23896c7226930029b50faf13f098043b69b7c3b055f500b051ee3",
+      "publisher": "EpiXR Games",
+      "genres": [
+        "Tiro"
       ],
       "category": "game"
     },
@@ -39149,6 +39590,22 @@
       "genres": [
         "Ação",
         "Aventura"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000135273",
+      "title": "Solitaire Realms - Horror",
+      "platform": "Switch",
+      "price": 12.5,
+      "regularPrice": 25,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-18T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/solitaire-realms-horror-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000135273/4a3dfacb33df5b685ed3d0482e5086a422f28730a3589f04d78ce7142c5388ba",
+      "publisher": "TB Games",
+      "genres": [
+        "Jogos de mesa"
       ],
       "category": "game"
     },
@@ -39345,6 +39802,23 @@
       "publisher": "Upscale Studio",
       "genres": [
         "Simulação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000048322",
+      "title": "Tip Top: Don't fall!",
+      "platform": "Switch",
+      "price": 15.28,
+      "regularPrice": 50.95,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-22T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/tip-top-dont-fall-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000048322/4ba960cf2d8bdc67ad8138f5233cd760d575f4ca18afe373e2214f85c5fcbdf6",
+      "publisher": "Sometimes You",
+      "genres": [
+        "Ação",
+        "Esporte"
       ],
       "category": "game"
     },
@@ -40144,6 +40618,23 @@
       "category": "game"
     },
     {
+      "id": "70010000129519",
+      "title": "Exorcist - Guns of Heaven",
+      "platform": "Switch",
+      "price": 12.5,
+      "regularPrice": 25,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-18T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/exorcist-guns-of-heaven-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000129519/064a1054a027e00cbe43cb306e4c07b4ff6420cdf408ed2828fccf9a8da0fb60",
+      "publisher": "EpiXR Games",
+      "genres": [
+        "Ação",
+        "Tiro"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000131086",
       "title": "Frog Sqwad",
       "platform": "Switch 2",
@@ -40156,6 +40647,23 @@
       "publisher": "Panic Stations",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000099675",
+      "title": "Zumba - Monster Marble Madness",
+      "platform": "Switch",
+      "price": 12.5,
+      "regularPrice": 25,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-18T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/zumba-monster-marble-madness-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000099675/3edb827691337cd1c997512663071a93dd2114bb1daa178a6f27b48febf9a9e3",
+      "publisher": "EpiXR Games",
+      "genres": [
+        "Ação",
+        "Quebra-cabeça"
       ],
       "category": "game"
     },
@@ -47206,6 +47714,23 @@
       "category": "game"
     },
     {
+      "id": "70010000034802",
+      "title": "Escape from Life Inc",
+      "platform": "Switch",
+      "price": 15.28,
+      "regularPrice": 50.95,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-22T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/escape-from-life-inc-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000034802/db3f8dd81987a933a4a75d68d6da3dcfe1ad241c34613680d9e2789df8ce66cf",
+      "publisher": "Sometimes You",
+      "genres": [
+        "Ação",
+        "Aventura"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000037499",
       "title": "3D Arcade Fishing",
       "platform": "Switch",
@@ -49561,6 +50086,23 @@
       "category": "game"
     },
     {
+      "id": "70010000090622",
+      "title": "Piece by Piece",
+      "platform": "Switch",
+      "price": 17.99,
+      "regularPrice": 22.49,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-22T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/piece-by-piece-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000090622/eaf6625599dc3de9a3ef9bf833651e158cb7f486c7854a471ffad8bb24a00520",
+      "publisher": "No More Robots",
+      "genres": [
+        "Quebra-cabeça",
+        "Simulação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000124097",
       "title": "Hunter Desert Simulator: Sniper Rifle",
       "platform": "Switch",
@@ -50186,6 +50728,22 @@
       "publisher": "PlayForFun",
       "genres": [
         "Corrida"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000128889",
+      "title": "Piece by Piece",
+      "platform": "Switch",
+      "price": 17.59,
+      "regularPrice": 21.99,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-22T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/piece-by-piece-70010000128889-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000128889/82ac2b6a53c6a0b423c7ca899883bce50dadc2c3c47c3665e94473a65c6e7b67",
+      "publisher": "No More Robots",
+      "genres": [
+        "Quebra-cabeça"
       ],
       "category": "game"
     },
@@ -52388,6 +52946,23 @@
       "publisher": "Ruben Alcaniz",
       "genres": [
         "Corrida"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000126594",
+      "title": "Soccer Kick-ups",
+      "platform": "Switch",
+      "price": 15.99,
+      "regularPrice": 39.99,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-22T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/soccer-kick-ups-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000126594/fca6a62ba4b8a6565c48777891acf1ff176df4e4c175bcd3f88e7a60ec8ba3ac",
+      "publisher": "SuperPowerUpGames",
+      "genres": [
+        "Ação",
+        "Esporte"
       ],
       "category": "game"
     },
@@ -56565,6 +57140,20 @@
       "url": "https://www.nintendo.com/pt-br/store/products/police-officers-simulator-police-life-switch/",
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000042597/d8e11598a855be30467d5d20dbc508a838dc726489dbb7efcc026117343cc979",
       "publisher": "MORAHAN Studio Games",
+      "genres": [],
+      "category": "bundle"
+    },
+    {
+      "id": "70070000042593",
+      "title": "nGolf Guru Edition",
+      "platform": "Switch",
+      "price": 18.1,
+      "regularPrice": 164.61,
+      "startsAt": "2026-12-23T08:00:00Z",
+      "endsAt": "2027-01-13T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/ngolf-guru-edition-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000042593/62831add4eedd3c3f73207fb17b8ede9a7990392a718d6a4fbe0d8621d99b141",
+      "publisher": "REDDEER.GAMES",
       "genres": [],
       "category": "bundle"
     },
@@ -61857,6 +62446,22 @@
       "category": "game"
     },
     {
+      "id": "70010000063647",
+      "title": "FUR Squadron",
+      "platform": "Switch",
+      "price": 21.59,
+      "regularPrice": 35.99,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-22T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/fur-squadron-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000063647/c5ff406217e89e6f42db50401c21dfa94c7d0d38f2f247e801c65f9cfaee99eb",
+      "publisher": "Raptor Claw",
+      "genres": [
+        "Tiro"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000073892",
       "title": "Mad Experiments 2: Escape Room",
       "platform": "Switch",
@@ -62512,6 +63117,22 @@
       "category": "game"
     },
     {
+      "id": "70010000121290",
+      "title": "Soccer Kid Collection (QUByte Classics)",
+      "platform": "Switch",
+      "price": 19.49,
+      "regularPrice": 29.99,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-16T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/soccer-kid-collection-qubyte-classics-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000121290/6e54ffb3c7d966a70b718c877e93c35bdcdf138b2511512d98a7f617a607cfe2",
+      "publisher": "QUByte Interactive",
+      "genres": [
+        "Ação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000052137",
       "title": "Pixel Game Maker Series LAB",
       "platform": "Switch",
@@ -62608,6 +63229,23 @@
       "publisher": "Imagineer",
       "genres": [
         "Treino"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000123367",
+      "title": "Thunder Hoop Collection",
+      "platform": "Switch",
+      "price": 19.49,
+      "regularPrice": 29.99,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-16T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/thunder-hoop-collection-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000123367/88d5a76881520ded28aea2a45f4e4543fde4b4123eab3747f7d247a67947cbfb",
+      "publisher": "QUByte Interactive",
+      "genres": [
+        "Ação",
+        "Tiro"
       ],
       "category": "game"
     },
@@ -75535,6 +76173,25 @@
       "category": "game"
     },
     {
+      "id": "70010000074840",
+      "title": "Top Racer Collection",
+      "platform": "Switch",
+      "price": 27.49,
+      "regularPrice": 49.99,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-16T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/top-racer-collection-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000074840/627b56f5fc68ddc47a266ffeeeb1eefd31303a938228170cf92c2f1738f65fda",
+      "publisher": "QUByte Interactive",
+      "genres": [
+        "Ação",
+        "Corrida",
+        "Esporte",
+        "Simulação"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000060677",
       "title": "Kindergarten Buddy Edition",
       "platform": "Switch",
@@ -77080,6 +77737,22 @@
       "category": "game"
     },
     {
+      "id": "70010000053932",
+      "title": "Breakers Collection",
+      "platform": "Switch",
+      "price": 27.49,
+      "regularPrice": 49.99,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-16T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/breakers-collection-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000053932/ec59eaad19572f87df0a3b134a2d7a649b4991b70a655029dfe892e94ef65033",
+      "publisher": "QUByte Interactive",
+      "genres": [
+        "Luta"
+      ],
+      "category": "game"
+    },
+    {
       "id": "70010000027069",
       "title": "Shovel Knight Showdown",
       "platform": "Switch",
@@ -77275,6 +77948,22 @@
       "publisher": "Viridian Software",
       "genres": [
         "Ação"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000081474",
+      "title": "FROGGONIT",
+      "platform": "Switch",
+      "price": 26,
+      "regularPrice": 52,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-15T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/froggonit-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000081474/51abab995bc11a2d2a0f7b7a5dd774e28fa88823f85f0658b655657c742ac06a",
+      "publisher": "Fuz Games",
+      "genres": [
+        "Aventura"
       ],
       "category": "game"
     },
@@ -78893,6 +79582,22 @@
       "publisher": "TB Games",
       "genres": [
         "Aplicativo"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000127118",
+      "title": "Blades & Battles",
+      "platform": "Switch",
+      "price": 29.24,
+      "regularPrice": 44.99,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-16T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/blades-and-battles-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000127118/1043faff8fb6a2abe4c37de1655e169590ea70fd2649e9d2736b38e564cb3c40",
+      "publisher": "QUByte Interactive",
+      "genres": [
+        "Ação"
       ],
       "category": "game"
     },
@@ -85725,6 +86430,23 @@
         "Jogos de mesa"
       ],
       "category": "game"
+    },
+    {
+      "id": "70070000040490",
+      "title": "Piece by Piece Double Bundle",
+      "platform": "Switch",
+      "price": 34.02,
+      "regularPrice": 37.8,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-22T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/piece-by-piece-double-bundle-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000040490/24ee060b1c2c2a720064ce725c477c96c08e459f5a58dfd05dd0ad27e0c9a54f",
+      "publisher": "No More Robots",
+      "genres": [
+        "Quebra-cabeça",
+        "Simulação"
+      ],
+      "category": "bundle"
     },
     {
       "id": "70010000105249",
@@ -95736,6 +96458,22 @@
       "category": "game"
     },
     {
+      "id": "70070000025444",
+      "title": "Risky Business Bundle: Weedcraft Inc + Moonshine Inc",
+      "platform": "Switch",
+      "price": 38.49,
+      "regularPrice": 109.99,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-22T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/risky-business-bundle-weedcraft-inc-plus-moonshine-inc-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000025444/b4b6ba214c0732ab2f72ae6a1cdd0c1299120187f6c0af3f3f9a15d06706739f",
+      "publisher": "Klabater",
+      "genres": [
+        "Simulação"
+      ],
+      "category": "bundle"
+    },
+    {
       "id": "70010000085428",
       "title": "MR. ELEVATOR",
       "platform": "Switch",
@@ -99197,6 +99935,23 @@
         "Aventura"
       ],
       "category": "game"
+    },
+    {
+      "id": "70070000021890",
+      "title": "Doctors and Bartenders Bundle - Bio Inc. Redemption + Crossroads Inn",
+      "platform": "Switch",
+      "price": 39.59,
+      "regularPrice": 98.99,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-22T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/doctors-and-bartenders-bundle-bio-inc-redemption-plus-crossroads-inn-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70070000021890/b72fb07781c629d360270776a1df002b04bd5a3df9853d4702de463b36b4a66c",
+      "publisher": "Klabater",
+      "genres": [
+        "Ação",
+        "Simulação"
+      ],
+      "category": "bundle"
     },
     {
       "id": "70070000021888",
@@ -103482,6 +104237,22 @@
       "genres": [
         "Ação",
         "Esporte"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000128064",
+      "title": "Beyond the Dark: Nightwatch",
+      "platform": "Switch 2",
+      "price": 71.92,
+      "regularPrice": 89.9,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-11T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/beyond-the-dark-nightwatch-switch-2/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch2/70010000128064/ca89b23ec9b92b21fafcd6ea657731100c7bf85277e88719bc924b4e3457d271",
+      "publisher": "Atlantis Studio",
+      "genres": [
+        "Ação"
       ],
       "category": "game"
     },
@@ -108411,6 +109182,23 @@
       "publisher": "SOFT SOURCE",
       "genres": [
         "Aventura"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000116812",
+      "title": "FUR Squadron Phoenix",
+      "platform": "Switch",
+      "price": 59.99,
+      "regularPrice": 99.99,
+      "startsAt": "2027-01-01T17:00:00Z",
+      "endsAt": "2027-01-22T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/fur-squadron-phoenix-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000116812/1fd8a56829b17aab613819b623af5f33abec526114cacc1397ccf882f7f5d7a2",
+      "publisher": "Raptor Claw",
+      "genres": [
+        "Ação",
+        "Tiro"
       ],
       "category": "game"
     },
