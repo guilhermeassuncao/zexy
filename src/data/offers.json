@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-31",
-  "checkedAt": 1798752737427,
+  "checkedAt": 1798764041832,
   "games": [
     {
       "id": "70010000105851",
@@ -101953,6 +101953,22 @@
       "publisher": "Pix Arts",
       "genres": [
         "Ação",
+        "Tiro"
+      ],
+      "category": "game"
+    },
+    {
+      "id": "70010000099255",
+      "title": "BAROQUE SHOOTING: REVERSED",
+      "platform": "Switch",
+      "price": 48.29,
+      "regularPrice": 68.99,
+      "startsAt": "2026-12-21T17:00:00Z",
+      "endsAt": "2027-01-04T07:59:59Z",
+      "url": "https://www.nintendo.com/pt-br/store/products/baroque-shooting-reversed-switch/",
+      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000099255/f037fb7863e7bc410a1aa10490d7cad2e782e29f44cb62726cce665d378c67c9",
+      "publisher": "Sting",
+      "genres": [
         "Tiro"
       ],
       "category": "game"
