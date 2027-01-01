@@ -1420,6 +1420,8 @@ antispellant-x10-70050000052126-switch
 antonball-deluxe-switch
 antonblast-switch
 ants-empire-colony-ant-of-steel-switch
+ants-empire-colony-hidden-kingdom-switch
+ants-empire-colony-new-tune-70050000086236-switch
 ants-empire-colony-power-surge-70050000075420-switch
 ants-empire-colony-survival-boost-70050000069911-switch
 ants-empire-colony-switch
@@ -3852,6 +3854,8 @@ buggy-off-road-racing-custom-cruisers-2-70050000048373-switch
 buggy-off-road-racing-custom-cruisers-3-70050000051161-switch
 buggy-off-road-racing-custom-cruisers-4-70050000051385-switch
 buggy-off-road-racing-custom-cruisers-5-70050000061177-switch
+buggy-off-road-racing-custom-cruisers-6-70050000086121-switch
+buggy-off-road-racing-custom-cruisers-7-70050000086122-switch
 buggy-off-road-racing-definitive-edition-switch
 buggy-off-road-racing-deluxe-edition-switch
 buggy-off-road-racing-diamond-edition-switch
@@ -5512,7 +5516,6 @@ color-set-70050000045146-switch
 color-snake-switch
 color-valley-the-lost-balloon-adventure-switch
 color-water-sort-calm-dlc-70050000049354-switch
-color-water-sort-challenge-edition-switch
 color-water-sort-chill-edition-switch
 color-water-sort-complete-edition-switch
 color-water-sort-fast-dlc-70050000049356-switch
@@ -5777,7 +5780,6 @@ cook-for-love-provence-pack-switch
 cook-for-love-rhone-alpes-pack-switch
 cook-for-love-special-edition-switch
 cook-for-love-switch
-cook-for-love-ultimate-edition-switch
 cook-for-love-ultra-deluxe-switch
 cook-serve-delicious-1-2-bundle-switch
 cook-serve-delicious-2-3-bundle-switch
@@ -7633,7 +7635,6 @@ diy-fashion-star-arts-and-crafts-70050000047625-switch
 diy-fashion-star-beauty-edition-switch
 diy-fashion-star-complete-edition-switch
 diy-fashion-star-creative-beauty-edition-switch
-diy-fashion-star-creative-edition-switch
 diy-fashion-star-glow-up-70050000047623-switch
 diy-fashion-star-gold-edition-switch
 diy-fashion-star-stylish-beauty-edition-switch
@@ -8295,6 +8296,8 @@ drill-deal-oil-tycoon-switch
 drive-drift-x-switch
 drive-hard-switch
 drive-rally-switch
+drive-thru-fast-food-simulator-city-wheels-70050000086171-switch
+drive-thru-fast-food-simulator-food-and-wheels-switch
 drive-thru-fast-food-simulator-switch
 driving-games-triple-pack-car-racing-trucks-and-4x4-switch
 driving-is-hard-switch
@@ -10270,6 +10273,7 @@ football-legends-2025-switch
 football-legends-2025-team-pack-1-70050000068281-switch
 football-legends-2025-team-pack-2-70050000068283-switch
 football-legends-2025-team-pack-3-70050000068285-switch
+football-legends-2025-team-pack-4-70050000086141-switch
 football-legends-2026-expansion-pack-1-70050000084521-switch
 football-legends-2026-expansion-pack-2-70050000084522-switch
 football-legends-2026-expansion-pack-3-70050000084523-switch
@@ -12343,7 +12347,6 @@ hiddenius-sorceress-journey-switch
 hide-and-hue-switch
 hide-n-seek-complete-edition-switch
 hide-n-seek-foes-dlc-70050000052333-switch
-hide-n-seek-friendly-edition-switch
 hide-n-seek-friends-dlc-70050000052331-switch
 hide-n-seek-scary-edition-switch
 hide-n-seek-switch
@@ -13882,6 +13885,10 @@ kid-ball-adventure-switch
 kiddy-memory-switch
 kids-art-and-puzzle-switch
 kids-art-coloring-book-switch
+kids-corner-jigsaw-puzzle-expansion-pack-1-70050000084507-switch
+kids-corner-jigsaw-puzzle-expansion-pack-2-70050000084508-switch
+kids-corner-jigsaw-puzzle-expansion-pack-3-70050000084509-switch
+kids-corner-jigsaw-puzzle-expansion-pack-4-70050000084510-switch
 kids-corner-jigsaw-puzzle-switch
 kids-farm-coloring-switch
 kids-farm-puzzle-switch
@@ -14755,7 +14762,6 @@ life-bubble-golden-suit-70050000048518-switch
 life-bubble-golden-tool-70050000048516-switch
 life-bubble-light-speed-70050000048520-switch
 life-bubble-speed-up-edition-switch
-life-bubble-suit-up-edition-switch
 life-bubble-switch
 life-bubble-winter-edition-switch
 life-in-terminal-simulator-airport-adventures-airport-life-switch
@@ -14789,7 +14795,6 @@ life-of-fly-3-switch
 life-of-slime-switch
 life-of-yolotli-70050000057835-switch
 life-on-the-farm-70050000038001-switch
-life-or-reach-switch
 life-purpose-reflection-70050000047875-switch
 life-sim-bundle-switch
 lifeless-planet-premiere-edition-switch
@@ -15498,9 +15503,7 @@ makeup-face-paint-flames-70050000078394-switch-2
 makeup-face-paint-hunters-kumadori-70050000078330-switch-2
 makeup-face-paint-monoblos-heart-70050000078354-switch-2
 makeup-face-paint-special-bloom-70050000078331-switch-2
-maki-aviator-70050000053902-switch
 maki-paw-of-fury-clawmaster-edition-switch
-maki-paw-of-fury-deluxe-edition-switch
 maki-paw-of-fury-extended-edition-switch
 maki-paw-of-fury-switch
 maki-paw-of-fury-ultimate-edition-switch
@@ -26371,7 +26374,6 @@ the-legacy-of-robin-hood-switch
 the-legacy-prisoner-switch
 the-legacy-the-tree-of-might-switch
 the-legend-of-bum-bo-switch
-the-legend-of-cyber-cowboy-switch
 the-legend-of-dark-witch-episode-2-switch
 the-legend-of-dark-witch-episode-4-switch
 the-legend-of-dark-witch-switch
@@ -27081,7 +27083,6 @@ timore-redo-switch
 timothy-vs-the-aliens-switch
 tin-hearts-switch
 tincho-karateka-70050000053995-switch
-tincho-nerd-70050000053994-switch
 tingus-goose-switch
 tinhead-qubyte-classics-switch
 tinker-racers-switch
@@ -27424,7 +27425,6 @@ traditional-chinese-language-pack-70050000009585-switch
 traditional-chinese-language-pack-70050000070308-switch-2
 traditional-dance-gesture-set-70050000028305-switch
 traditional-pack-70050000053257-switch
-traffic-master-collection-switch
 traffic-race-3d-2-switch
 traffix-switch
 trails-and-traces-the-tomb-of-thomas-tew-switch
@@ -28646,7 +28646,6 @@ vocaloid-pack-6-70050000032670-switch
 vocaloid-pack-7-70050000037338-switch
 vocaloid-pack-8-70050000040056-switch
 vocaloid-pack-9-70050000046251-switch
-voice-love-on-air-switch
 voice-mimicry-show-switch
 voice-of-cards-the-beasts-of-burden-aid-table-70050000035816-switch
 voice-of-cards-the-beasts-of-burden-decoration-of-those-in-the-cage-70050000035806-switch
