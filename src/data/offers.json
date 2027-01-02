@@ -1,6 +1,6 @@
 {
   "updatedAt": "2027-01-01",
-  "checkedAt": 1798837861276,
+  "checkedAt": 1798850483068,
   "games": [
     {
       "id": "70010000105851",
@@ -29977,22 +29977,6 @@
       "category": "game"
     },
     {
-      "id": "70010000066192",
-      "title": "The Holy Gosh Darn",
-      "platform": "Switch",
-      "price": 11.99,
-      "regularPrice": 59.99,
-      "startsAt": "2026-12-10T23:00:00Z",
-      "endsAt": "2027-01-01T22:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/the-holy-gosh-darn-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000066192/2efa26dded52e0bca29d7470d0f24fa8814f87d4edfe4a2c22fdb32e795eb07e",
-      "publisher": "Yogscast Games",
-      "genres": [
-        "Aventura"
-      ],
-      "category": "game"
-    },
-    {
       "id": "70010000053837",
       "title": "Between Horizons",
       "platform": "Switch",
@@ -44771,24 +44755,6 @@
       "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000077927/04eaf4ea686c7f54c3d6d84589ea0ffb3dd21ebeacd4131bc1525731b80c58fd",
       "publisher": "SimulaMaker",
       "genres": [
-        "Simulação"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000063645",
-      "title": "PlateUp!",
-      "platform": "Switch",
-      "price": 14.99,
-      "regularPrice": 59.99,
-      "startsAt": "2026-12-10T23:00:00Z",
-      "endsAt": "2027-01-01T22:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/plateup-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000063645/651e137aa38f63f4e973d5881586a88fd9ee67b6410a7257428cba597e8b69ad",
-      "publisher": "Yogscast Games",
-      "genres": [
-        "Ação",
-        "Grupo",
         "Simulação"
       ],
       "category": "game"
@@ -97293,22 +97259,6 @@
       "category": "game"
     },
     {
-      "id": "70010000091048",
-      "title": "Dungeons & Degenerate Gamblers",
-      "platform": "Switch",
-      "price": 41.25,
-      "regularPrice": 55,
-      "startsAt": "2026-12-10T23:00:00Z",
-      "endsAt": "2027-01-01T22:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/dungeons-and-degenerate-gamblers-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000091048/916f75ca13b30eaff702110ae92f9fa96f7d6d011c7235df66878a5763648552",
-      "publisher": "Yogscast Games",
-      "genres": [
-        "Jogos de mesa"
-      ],
-      "category": "game"
-    },
-    {
       "id": "70010000111010",
       "title": "Keep Driving",
       "platform": "Switch",
@@ -97473,23 +97423,6 @@
       "publisher": "7Levels",
       "genres": [
         "Esporte"
-      ],
-      "category": "game"
-    },
-    {
-      "id": "70010000107505",
-      "title": "The Royal Writ",
-      "platform": "Switch",
-      "price": 41.25,
-      "regularPrice": 55,
-      "startsAt": "2026-12-10T23:00:00Z",
-      "endsAt": "2027-01-01T22:59:59Z",
-      "url": "https://www.nintendo.com/pt-br/store/products/the-royal-writ-switch/",
-      "cover": "https://assets.nintendo.com/image/upload/c_limit,w_768,q_auto,f_auto/store/software/switch/70010000107505/8442be4dca4f54794033ecb8f620b7470927c38629f6df225bb06bbae8fb6cf3",
-      "publisher": "Yogscast Games",
-      "genres": [
-        "Estratégia",
-        "Jogos de mesa"
       ],
       "category": "game"
     },
