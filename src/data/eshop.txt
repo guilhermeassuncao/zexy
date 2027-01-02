@@ -10138,6 +10138,7 @@ flipride-rush-switch
 float-survival-simulator-ocean-survivor-build-and-survive-switch
 float-survival-simulator-ocean-survivor-building-materials-expansion-70050000061090-switch
 float-survival-simulator-ocean-survivor-island-explorer-switch
+float-survival-simulator-ocean-survivor-lost-at-sea-switch
 float-survival-simulator-ocean-survivor-predator-rising-switch
 float-survival-simulator-ocean-survivor-raft-power-switch
 float-survival-simulator-ocean-survivor-sea-adventure-switch
@@ -24419,6 +24420,8 @@ stone-fence-and-tiles-70050000052681-switch
 stonefly-switch
 stones-keeper-switch
 stones-of-the-revenant-switch
+storage-hunter-bid-war-simulator-bidders-fortune-70050000086278-switch
+storage-hunter-bid-war-simulator-storage-tycoon-switch
 storage-hunter-bid-war-simulator-switch
 stories-from-sol-the-gun-dog-switch
 stories-from-the-outbreak-switch
