@@ -4,25 +4,24 @@ import Listas from '../../components/Listas.astro';
 import Perguntas from '../../components/Perguntas.astro';
 import TopDez from '../../components/TopDez.astro';
 import Guia from '../../layouts/Guia.astro';
-import checked from '../../data/melhores.json';
 import { pageLink } from '../../lib/enderecos.js';
 import { getTops } from '../../lib/melhores';
-import { bestPages } from '../../lib/montar-listas';
+import { bestTabs } from '../../lib/montar-listas';
 import { listSchema } from '../../lib/seo.js';
 import { oldestUpdate } from '../../lib/vitrine';
 
-// As três listas pela nota da crítica: PS5, o ano e todos os tempos. As dos 100 melhores de cada loja ficam em [lista].astro.
+// As listas pela nota da crítica: PS5, o ano, todos os tempos e os gêneros. As dos 100 melhores de cada loja ficam em [lista].astro.
 export async function getStaticPaths() {
   return (await getTops()).map(top => ({ params: { melhores: top.slug }, props: { top } }));
 }
 
 const { top } = Astro.props;
-const { path, heading, title, description, answer, first, rest, games, questions } = top;
+const { path, heading, title, description, answer, first, rest, games, questions, checkedAt } = top;
 const pages = games.flatMap(({ name, slug }) => slug ? [{ title: name, slug }] : []);
 ---
 <Guia path={path} title={title} description={description} heading={heading} kicker="Listas de jogos" updatedAt={oldestUpdate} parents={[['Listas de jogos', '/listas/']]} schema={listSchema(pages)}>
   <p class="answer">{answer}</p>
-  <nav class="list-tabs" aria-label="Os melhores de cada um">{bestPages.map(({ path: other, short }) => <a href={pageLink('../../', other.slice(1))} aria-current={other === path ? 'page' : undefined}>{short}</a>)}</nav>
+  <nav class="list-tabs" aria-label="Os melhores de cada um">{bestTabs(path).map(({ path: other, short, hash = '' }) => <a href={pageLink('../../', other.slice(1)) + hash} aria-current={other === path ? 'page' : undefined}>{short}</a>)}</nav>
 
   <section aria-labelledby="top-10">
     <h2 id="top-10"><Icon name="fire" size={28} />{first}</h2>
@@ -37,7 +36,7 @@ const pages = games.flatMap(({ name, slug }) => slug ? [{ title: name, slug }] :
     <h2 id="perguntas"><Icon name="chat" size={26} />Antes de escolher</h2>
     <Perguntas questions={questions} />
   </section>
-  <p class="sources">Notas do <a href="https://www.metacritic.com/" target="_blank" rel="noopener noreferrer">Metacritic</a>, lidas em {checked.conferidoEm.split('-').reverse().join('/')}. No empate, vem antes o jogo com mais análises. O preço em caixa é o menor visto na Shopee e na KaBuM!, sem frete, e o link de compra é de afiliado. O Zexy Games não é ligado às empresas dos jogos.</p>
+  <p class="sources">Notas do <a href="https://www.metacritic.com/" target="_blank" rel="noopener noreferrer">Metacritic</a>, lidas em {checkedAt.split('-').reverse().join('/')}. No empate, vem antes o jogo com mais análises. O preço em caixa é o menor visto na Shopee e na KaBuM!, sem frete, e o link de compra é de afiliado. O Zexy Games não é ligado às empresas dos jogos.</p>
   <Listas base="../../" current={path} />
 </Guia>
 <style>

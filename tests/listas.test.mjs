@@ -207,8 +207,8 @@ test('a linha do tempo leva a fichas que existem e cabe no quadro', () => {
 });
 
 test('os melhores pela nota da crítica vêm em ordem, e todo jogo leva a algum lugar', () => {
-  const { conferidoEm, listas } = read('melhores.json');
-  assert.match(conferidoEm, /^\d{4}-\d{2}-\d{2}$/);
+  const { conferidoEm, lidasDepois, listas } = read('melhores.json');
+  for (const day of [conferidoEm, ...Object.values(lidasDepois)]) assert.match(day, /^\d{4}-\d{2}-\d{2}$/);
   for (const [name, games] of Object.entries(listas)) {
     assert.ok(games.length >= 10, `${name}: ${games.length} jogos`);
     assert.equal(new Set(games.map(({ titulo }) => titulo)).size, games.length);

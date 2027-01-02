@@ -8,6 +8,12 @@ import { oldestUpdate } from '../../lib/vitrine';
   description="Listas para escolher o próximo jogo: os Top 10 de Switch, Xbox, PS5 e PC, Game Pass, PC fraco, coop, dublados e franquias, de GTA a Zelda.">
   <p class="intro">Não sabe o que jogar agora? Escolha por onde quer procurar. Toda lista mostra o preço de hoje em reais e o que está em promoção.</p>
   <Listas base="../" only="listas" />
+  <h2 id="generos"><Icon name="pad" size={26} />Os melhores por gênero</h2>
+  <p class="about">Os 20 jogos de maior nota de cada tipo, com uma explicação curta de cada um.</p>
+  <Listas base="../" only="generos" />
+  <h2 id="anos"><Icon name="clock" size={26} />Os melhores por ano</h2>
+  <p class="about">Os lançamentos mais bem avaliados de cada ano e qual foi o jogo do ano.</p>
+  <Listas base="../" only="anos" />
   <h2><Icon name="star" size={26} />Franquias, jogo a jogo</h2>
   <p class="about">Os jogos de cada franquia que estão à venda, com a ordem, por onde começar e o preço em cada loja.</p>
   <Listas base="../" only="series" />

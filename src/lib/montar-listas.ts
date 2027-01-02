@@ -41,8 +41,13 @@ async function buildLists(): Promise<FullList[]> {
   });
 }
 
-/** As páginas dos melhores jogos: as três de loja, a do PS5, a do ano e a de todos os tempos. */
-export const bestPages = [...definitions.filter(({ group }) => group === 'melhores'), ...tops].map(({ path, short }) => ({ path, short }));
+/** As abas no alto das páginas dos melhores. A de gênero mostra os gêneros, a de ano mostra os anos, e as outras levam aos dois grupos. */
+export function bestTabs(path: string): { path: string; short: string; hash?: string }[] {
+  const kind = tops.find(top => top.path === path)?.kind;
+  if (kind) return tops.filter(top => top.kind === kind).map(({ path, short }) => ({ path, short })).sort((a, b) => kind === 'ano' ? Number(b.short) - Number(a.short) : a.short.localeCompare(b.short, 'pt-BR'));
+  return [...[...definitions.filter(({ group }) => group === 'melhores'), ...tops.filter(top => !top.kind)].map(({ path, short }) => ({ path, short })),
+    { path: '/listas/', hash: '#generos', short: 'Por gênero' }, { path: '/listas/', hash: '#anos', short: 'Por ano' }];
+}
 
 let lists: ReturnType<typeof buildLists> | undefined;
 export const getLists = () => {
@@ -75,12 +80,17 @@ export async function getListCards() {
     ...(await getLists()).map(({ path, label, games, total }) => ({ path, label, total, covers: games.slice(0, 60).map(({ title, smallCover }) => ({ name: title, cover: smallCover })) })),
     ...(await getTops()).map(({ path, label, games }) => ({ path, label, total: games.length, covers: games.flatMap(({ name, cover }) => cover ? [{ name, cover }] : []) })),
   ];
-  const used = new Set<string>();
+  const kinds = new Map(tops.map(({ path, kind }) => [path, kind]));
+  // Cada grupo fica em um quadro próprio: a capa não se repete dentro do quadro.
+  const usedIn = { geral: new Set<string>(), genero: new Set<string>(), ano: new Set<string>() };
   const cards = all.map(({ covers, ...card }) => {
+    const kind = kinds.get(card.path) ?? 'geral';
+    const used = usedIn[kind];
     const chosen = covers.filter(({ name }, index) => !used.has(name) && covers.findIndex(other => other.name === name) === index).slice(0, 3);
     for (const { name } of chosen) used.add(name);
-    return { ...card, covers: chosen.map(({ cover }) => cover) };
+    return { ...card, kind, covers: chosen.map(({ cover }) => cover) };
   });
   // As listas são mais procuradas que as séries e vêm primeiro, mas quem tem poucas capas para escolher escolhe antes.
-  return [...cards.filter(({ path }) => path.startsWith('/listas/')), ...cards.filter(({ path }) => path.startsWith('/series/'))];
+  return [...cards.filter(({ path }) => path.startsWith('/listas/')), ...cards.filter(({ path }) => path.startsWith('/series/'))]
+    .sort((a, b) => a.kind === 'ano' && b.kind === 'ano' ? b.path.localeCompare(a.path) : a.kind === 'genero' && b.kind === 'genero' ? a.label.localeCompare(b.label, 'pt-BR') : 0);
 }

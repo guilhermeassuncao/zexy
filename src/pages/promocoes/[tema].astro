@@ -7,6 +7,7 @@ import Portal from '../../layouts/Portal.astro';
 import { pageSize } from '../../lib/busca.js';
 import { editions } from '../../lib/edicoes';
 import { saleQuestions } from '../../lib/perguntas-eshop.js';
+import { tops } from '../../lib/melhores';
 import { breadcrumbSchema, listDescription, listSchema, siteTitle } from '../../lib/seo.js';
 import { saleThemes, themeOffers, themeOrder } from '../../lib/temas.js';
 import { getMemberOffers, getOffers, updatedAt } from '../../lib/vitrine';
@@ -28,6 +29,8 @@ const range = games.length === 1 ? `por ${lowest} e com ${biggest}% de desconto.
 const amount = `${count} ${games.length === 1 ? 'oferta' : 'ofertas'}`;
 const summary = games.length ? `${amount} na ${theme.store.inText}, ${range}` : 'Nenhuma promoção confirmada na última coleta. Veja as outras promoções.';
 const description = games.length ? listDescription(`${theme.title}: ${amount} ${range}`, games.map(game => game.title)) : `${theme.title}. ${summary}`;
+/** O gênero que tem lista dos melhores. */
+const best = tops.find(({ kind, short }) => kind === 'genero' && short === theme.genre);
 // Na eShop e no Xbox, quem quer pagar com Pix compra o cartão. A Steam aceita Pix, e o que ajuda ali é saber pôr saldo.
 const gift = { nintendo: 'Pague com Pix: gift card da eShop', xbox: 'Pague com Pix: gift card do Xbox', steam: 'Como pôr saldo na Steam com Pix' }[theme.store.key];
 ---
@@ -38,7 +41,7 @@ const gift = { nintendo: 'Pague com Pix: gift card da eShop', xbox: 'Pague com P
       <p class="list-lead" data-on-sale={games.length ? '' : undefined}>{summary}</p>
       <a href={`../../gift-cards/${theme.store.key}/index.html`}><Icon name="bag" size={17} />{gift}</a>
     </div>
-    <Fragment slot="note">{' '}<a href="../../guias/proximas-promocoes/index.html">Quando é a próxima promoção?</a></Fragment>
+    <Fragment slot="note">{' '}<a href="../../guias/proximas-promocoes/index.html">Quando é a próxima promoção?</a>{best && <>{' '}<a href={`../..${best.path}index.html`}>{best.label}</a></>}</Fragment>
   </Vitrine>
   {theme.slug === 'eshop' && <section class="frame about-store" aria-labelledby="sobre-eshop">
     <div><h2 id="sobre-eshop">Antes de comprar na eShop</h2><p><a href="../../guias/nintendo-eshop/index.html">O que é a eShop e como funciona</a><a href="../../gift-cards/nintendo/index.html">Gift card da Nintendo</a></p></div>

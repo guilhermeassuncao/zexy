@@ -61,7 +61,7 @@ const pages: Shortcut[] = [
   { path: 'listas/melhores-jogos-switch/', icon: 'star', label: 'Top 10 de Switch', art: games, words: ['top 10', 'top 100', 'melhores jogos', 'melhores jogos de switch', 'top 10 switch', 'top 10 nintendo'] },
   { path: 'listas/melhores-jogos-xbox/', icon: 'star', label: 'Top 10 de Xbox', art: games, words: ['top 10', 'melhores jogos', 'melhores jogos de xbox', 'top 10 xbox'] },
   { path: 'listas/melhores-jogos-steam/', icon: 'star', label: 'Top 10 da Steam', art: games, words: ['top 10', 'melhores jogos', 'melhores jogos de pc', 'top 10 steam', 'top 10 pc'] },
-  ...tops.map(({ path, label, short }) => ({ path: path.slice(1), icon: 'star' as const, label, art: short === 'PS5' ? box : games, words: ['top 10', 'melhores jogos', label, `top 10 ${short}`] })),
+  ...tops.map(({ path, label, short, kind }) => ({ path: path.slice(1), icon: 'star' as const, label, art: short === 'PS5' ? box : games, words: kind ? [label, `melhores ${short}`, `top 10 ${short}`, ...kind === 'ano' ? [`jogos de ${short}`, `jogo do ano ${short}`] : []] : ['top 10', 'melhores jogos', label, `top 10 ${short}`] })),
   ...definitions.map(({ slug, path, label }) => ({ path: path.slice(1), icon: 'star' as const, label, art: games, words: [slug.replaceAll('-', ' '), ...extra[slug] ?? []] })),
 ];
 const links = await Promise.all(pages.map(async page => {

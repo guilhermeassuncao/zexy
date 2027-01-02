@@ -9,13 +9,13 @@ import { pageSize } from '../../lib/busca.js';
 import { pageLink } from '../../lib/enderecos.js';
 import { mostBest } from '../../lib/listas.js';
 import { firstTen } from '../../lib/melhores';
-import { bestPages, getLists } from '../../lib/montar-listas';
+import { bestTabs, getLists } from '../../lib/montar-listas';
 import { breadcrumbSchema, listSchema, siteTitle } from '../../lib/seo.js';
 import { oldestUpdate, updatedAt } from '../../lib/vitrine';
 
 export async function getStaticPaths() {
   const lists = await getLists();
-  return lists.map(list => ({ params: { lista: list.slug }, props: { list, siblings: list.group === 'melhores' ? bestPages : lists.filter(({ group }) => group === list.group) } }));
+  return lists.map(list => ({ params: { lista: list.slug }, props: { list, siblings: list.group === 'melhores' ? bestTabs(list.path) : lists.filter(({ group }) => group === list.group) } }));
 }
 
 const { list, siblings } = Astro.props;
@@ -35,7 +35,7 @@ const top = list.group === 'melhores' ? await firstTen(games) : [];
         {list.tabs.options.map(([value, label]) => <button type="button" data-quick-mode={value} aria-pressed="false">{label}</button>)}
       </div>}
       {siblings.length > 1 && <nav class="list-tabs" aria-label="Listas parecidas">
-        {siblings.map(({ path: other, short }) => <a href={pageLink('../../', other.slice(1))} aria-current={other === path ? 'page' : undefined}>{short}</a>)}
+        {siblings.map(({ path: other, short, hash = '' }: { path: string; short: string; hash?: string }) => <a href={pageLink('../../', other.slice(1)) + hash} aria-current={other === path ? 'page' : undefined}>{short}</a>)}
       </nav>}
     </Fragment>
     {top.length > 0 && <div slot="top" class="top-ten">
