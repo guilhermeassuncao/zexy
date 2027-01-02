@@ -11,7 +11,7 @@ import Rodape from './Rodape.astro';
 import Seo from './Seo.astro';
 import Topo from './Topo.astro';
 import { pageSize } from '../lib/busca.js';
-import { boxCards, boxConsoles, boxFilters, boxPath } from '../lib/midia-fisica.js';
+import { boxCards, boxConsoles, boxFilters, boxLimits, boxPath, boxUpTo } from '../lib/midia-fisica.js';
 import { getBoxGames } from '../lib/montar-midia-fisica';
 import type { Question } from '../lib/perguntas-eshop.js';
 import { breadcrumbSchema, siteTitle } from '../lib/seo.js';
@@ -19,21 +19,25 @@ import { versioned } from '../lib/versao.js';
 
 // A lista de jogos em mídia física, de todos os consoles ou de um só, com os cartões e os filtros da página inicial.
 // A lista de lá é das lojas digitais, com promoção e prazo. Esta é de caixas, da Shopee e da KaBuM!, e por isso tem roteiro próprio.
-interface Props { /** O `slug` de um dos consoles de lib/midia-fisica.js. */ only?: string }
-const { only } = Astro.props;
+interface Props { /** O `slug` de um dos consoles de lib/midia-fisica.js. */ only?: string; /** O preço máximo, uma das faixas de boxLimits. */ limit?: number }
+const { only, limit } = Astro.props;
 const everyGame = await getBoxGames();
 const device = boxConsoles.find(({ slug }) => slug === only);
-const games = device ? everyGame.filter(game => game.console === device.name) : everyGame;
+const ofDevice = device ? everyGame.filter(game => game.console === device.name) : everyGame;
+const games = limit ? boxUpTo(ofDevice, limit) : ofDevice;
 const number = (value: number) => value.toLocaleString('pt-BR');
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Sao_Paulo' });
 const count = `${number(games.length)} ${games.length === 1 ? 'jogo' : 'jogos'}`;
 const lowest = games.length ? money.format(Math.min(...games.map(({ offers }) => offers[0].price))) : null;
-const heading = device ? `Jogos de ${device.name} em mídia física` : 'Jogos em mídia física';
-const path = boxPath(only);
-const lead = games.length ? `${count} com a caixa à venda hoje na Shopee ou na KaBuM!, a partir de ${lowest}.` : 'Nenhuma caixa de loja confiável hoje. A gente procura de novo todo dia.';
-const description = games.length ? `${count} ${device ? `de ${device.long} ` : 'de PS5, PS4, Switch e Xbox '}em mídia física à venda hoje, a partir de ${lowest}. Compare o preço na Shopee e na KaBuM!.` : `${heading}: compare o preço na Shopee e na KaBuM!.`;
-const groups = boxFilters(games);
+const cut = limit ? ` até R$ ${limit}` : '';
+const heading = device ? `Jogos de ${device.name}${cut.replace('R$ ', 'R$\u00a0')} em mídia física` : 'Jogos em mídia física';
+const path = boxPath(only, limit);
+/** As outras faixas de preço do mesmo console. */
+const cuts = (boxLimits[only ?? ''] ?? []).filter(other => other !== limit);
+const lead = games.length ? `${count} com a caixa à venda hoje na Shopee ou na KaBuM!, a partir de ${lowest}.` : `Nenhuma caixa${cut} de loja confiável hoje. A gente procura de novo todo dia.`;
+const description = games.length ? `${count} ${device ? `de ${device.long}${cut} ` : 'de PS5, PS4, Switch e Xbox '}em mídia física à venda hoje, a partir de ${lowest}. Compare o preço na Shopee e na KaBuM!.` : `${heading}: compare o preço na Shopee e na KaBuM!.`;
+const groups = boxFilters(games, limit);
 const cards = boxCards(games);
 const total = `${number(cards.length)} ${cards.length === 1 ? 'oferta' : 'ofertas'}`;
 const first = cards.slice(0, pageSize);
@@ -49,12 +53,13 @@ const works: Record<string, Question> = {
   xbox: { icon: 'pad', question: 'Funciona em qualquer Xbox?', answer: 'Só no que tem leitor de disco', note: 'O Xbox Series S e os modelos digitais não leem disco. O Series X com leitor e o Xbox One com leitor leem.' },
 };
 const questions: Question[] = [
+  ...(limit && only === 'ps5' ? [{ icon: 'bag', question: 'Dá para gastar menos no PS5?', answer: 'Sim, com jogo de PS4', note: 'Quase todos rodam no PS5 que tem leitor de disco, e a caixa costuma custar menos. Veja a aba PS4.' } as Question] : []),
   ...(device ? [works[device.slug]] : [{ icon: 'pad', question: 'Funciona em qualquer console?', answer: 'Precisa ter leitor', note: 'O PS5 Digital e o Xbox Series S não leem disco. O Switch e o Switch 2 têm entrada para cartucho.' } as Question]),
   { icon: 'star', question: 'Por que mídia física?', answer: 'Dá para passar adiante', note: 'Você pode emprestar, trocar ou vender quando terminar. O jogo digital fica preso na sua conta, mas baixa na hora e entra mais em promoção.' },
   { icon: 'chat', question: 'Quais lojas aparecem?', answer: 'Só as confiáveis', note: 'A KaBuM! e, na Shopee, loja oficial, loja indicada ou anúncio com vendas e nota boa. O resto fica de fora.' },
   { icon: 'clock', question: 'O preço é esse mesmo?', answer: 'Sem o frete', note: 'O da KaBuM! é à vista no Pix. Os preços mudam todo dia e valem enquanto durar o estoque. Confira na loja antes de pagar.' },
 ];
-const steps: [string, string][] = [['Mídia física', boxPath()], ...(device ? [[device.name, path] as [string, string]] : [])];
+const steps: [string, string][] = [['Mídia física', boxPath()], ...(device ? [[device.name, boxPath(only)] as [string, string]] : []), ...(limit ? [[`Até R$ ${limit}`, path] as [string, string]] : [])];
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -62,7 +67,7 @@ const steps: [string, string][] = [['Mídia física', boxPath()], ...(device ? [
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#100b1d" />
-  <Seo path={path} title={siteTitle(device ? `Jogos de ${device.long} em mídia física` : 'Jogos em mídia física: PS5, PS4, Switch e Xbox')} description={description} schema={breadcrumbSchema(steps)} />
+  <Seo path={path} title={siteTitle(device ? `Jogos de ${device.long}${cut} em mídia física` : 'Jogos em mídia física: PS5, PS4, Switch e Xbox')} description={description} schema={breadcrumbSchema(steps)} />
   <Icones />
   <link rel="stylesheet" href={`/${versioned('portal.css')}`} is:inline />
   <script src={`/${versioned('seguindo.js')}`} is:inline defer></script>
@@ -75,7 +80,7 @@ const steps: [string, string][] = [['Mídia física', boxPath()], ...(device ? [
   <a class="skip" href="#ofertas">Ir para a lista</a>
   <Topo><a href="/#ofertas">Ofertas digitais</a></Topo>
   <main>
-    <section class="frame offers" id="ofertas" aria-labelledby="offers-title" data-source={source} data-console={device?.name} data-size={pageSize} data-total={cards.length}>
+    <section class="frame offers" id="ofertas" aria-labelledby="offers-title" data-source={source} data-console={device?.name} data-limit={limit} data-size={pageSize} data-total={cards.length}>
       <div class="offer-heading">
         <h1 id="offers-title"><Icon name="disc" size={34} /><span>{heading}</span></h1>
         <form role="search" id="search-form" aria-label="Jogos em mídia física">
@@ -85,7 +90,7 @@ const steps: [string, string][] = [['Mídia física', boxPath()], ...(device ? [
           </label>
         </form>
       </div>
-      <p class="list-lead">{lead}</p>
+      <p class="list-lead">{lead}{cuts.length > 0 && <>{' '}Veja também {cuts.map((other, index) => <>{index > 0 && ' e '}<a href={boxPath(only, other)}>os de até R$ {other}</a></>)}{limit && <>{' ou '}<a href={boxPath(only)}>todos de {device?.name}</a></>}.</>}{limit && !cuts.length && <>{' '}<a href={boxPath(only)}>Ver todos de {device?.name}</a></>}</p>
       <nav class="list-tabs" aria-label="Console">
         {[{ slug: '', name: 'Todos' }, ...boxConsoles].map(({ slug, name }) => <a href={boxPath(slug)} aria-current={slug === (only ?? '') ? 'page' : undefined}>{name}</a>)}
       </nav>

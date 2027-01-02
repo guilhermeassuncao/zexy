@@ -43,3 +43,4 @@
   .pagina-midia header .top > a:not(.brand, .conta) { display: none }
   .pagina-midia .sort { flex-shrink: 1; width: 138px }
 }
+.pagina-midia .list-lead a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px }

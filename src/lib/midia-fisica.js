@@ -9,7 +9,14 @@ export const boxConsoles = [
   { slug: 'ps5', name: 'PS5', long: 'PS5' }, { slug: 'ps4', name: 'PS4', long: 'PS4' }, { slug: 'switch', name: 'Switch', long: 'Nintendo Switch' },
   { slug: 'switch-2', name: 'Switch 2', long: 'Nintendo Switch 2' }, { slug: 'xbox', name: 'Xbox', long: 'Xbox' },
 ];
-export const boxPath = (slug = '') => slug ? `/midia-fisica/${slug}/` : '/midia-fisica/';
+/** As faixas de preço com página própria. Caixa custa mais que jogo digital: de PS5, quase nada sai por menos de R$ 100. @type {Record<string, number[]>} */
+export const boxLimits = { ps5: [150, 200], xbox: [100] };
+/** @param {string} [slug] @param {number} [limit] */
+export const boxPath = (slug = '', limit) => slug ? `/midia-fisica/${slug}${limit ? `-ate-${limit}-reais` : ''}/` : '/midia-fisica/';
+/** Cada página da mídia física, menos a de todos os consoles. */
+export const boxPages = boxConsoles.flatMap(({ slug }) => [undefined, ...boxLimits[slug] ?? []].map(limit => ({ slug, limit, path: boxPath(slug, limit) })));
+/** Só as ofertas que cabem no preço. @param {BoxGame[]} games @param {number} limit @returns {BoxGame[]} */
+export const boxUpTo = (games, limit) => games.map(game => ({ ...game, offers: game.offers.filter(({ price }) => price <= limit) })).filter(({ offers }) => offers.length > 0);
 
 /** @typedef {import('./shopee.js').Box} Box */
 /** @typedef {{ store: import('./shopee.js').Store, seller: string, price: number, card: number | null, url: string, expiresAt: number, seenAt: number, note: string }} BoxPrice */
@@ -113,13 +120,13 @@ const known = /\b(?:animal crossing|donkey kong|fire emblem|kirby|luigi['’]s|m
 /** Quantas análises o jogo teria. @param {string} title @param {number} reviews */
 export const fameOf = (title, reviews) => Math.max(reviews, famous.test(title) ? 450_000 : known.test(title) ? 150_000 : 0);
 
-/** Os filtros da lista, no formato de components/OfferFilters.astro. @param {BoxGame[]} games */
-export const boxFilters = games => {
+/** Os filtros da lista, no formato de components/OfferFilters.astro. @param {BoxGame[]} games @param {number} [limit] o preço máximo da página */
+export const boxFilters = (games, limit = Infinity) => {
   if (!games.length) return [];
   const genres = [...new Set(games.flatMap(game => game.genres))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
   return [
     { key: 'store', param: 'loja', label: 'Loja', options: [['', 'Todas as lojas'], ['KaBuM!', 'KaBuM!'], ['Shopee', 'Shopee']] },
-    { key: 'price', param: 'preco', label: 'Preço', options: [['', 'Qualquer preço'], ['100', 'Até R$ 100'], ['150', 'Até R$ 150'], ['200', 'Até R$ 200'], ['300', 'Até R$ 300'], ['300+', 'Acima de R$ 300']] },
+    { key: 'price', param: 'preco', label: 'Preço', options: [['', 'Qualquer preço'], ['100', 'Até R$ 100'], ['150', 'Até R$ 150'], ['200', 'Até R$ 200'], ['300', 'Até R$ 300'], ['300+', 'Acima de R$ 300']].filter(([value]) => limit === Infinity || !value || Number(value) < limit) },
     { key: 'genre', param: 'genero', label: 'Gênero', options: [['', 'Todos os gêneros'], ...genres.map(genre => [genre, genre])] },
   ].filter(({ options }) => options.length > 2);
 };

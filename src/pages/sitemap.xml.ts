@@ -10,7 +10,7 @@ import { devices } from '../lib/controles';
 import { byInitial } from '../lib/indice.js';
 import { lists } from '../lib/listas.js';
 import { tops } from '../lib/melhores';
-import { boxConsoles, boxPath } from '../lib/midia-fisica.js';
+import { boxPages, boxPath } from '../lib/midia-fisica.js';
 import { getSeries } from '../lib/series';
 import { eshopGuide, saleThemes, switchGuide } from '../lib/temas.js';
 import { checkedAt } from '../lib/vitrine';
@@ -22,7 +22,7 @@ export const GET: APIRoute = async ({ site }) => {
   const pages: [path: string, changedAt?: number][] = [
     ['/', checkedAt], ['/jogos/', checkedAt], [switchGuide, collected.nintendo], ['/guias/proximas-promocoes/', checkedAt], [eshopGuide], ['/como-funciona/'], ['/sobre/'], ['/privacidade/'],
     ['/consoles/'], ...guides.map((guide): [string] => [`/consoles/${guide.slug}/`]),
-    [boxPath()], ...boxConsoles.map(({ slug }): [string] => [boxPath(slug)]),
+    [boxPath()], ...boxPages.map((page): [string] => [page.path]),
     ['/controles/'], ...devices.map((device): [string] => [`/controles/${device.slug}/`]),
     ['/acessorios/'], ...gearPages.map((page): [string] => [`/acessorios/${page.slug}/`]),
     ['/assinaturas/'], ...subscriptions.map((sub): [string] => [`/assinaturas/${sub.slug}/`]),

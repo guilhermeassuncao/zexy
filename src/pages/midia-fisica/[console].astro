@@ -1,7 +1,8 @@
 ---
 import MidiaFisica from '../../components/MidiaFisica.astro';
-import { boxConsoles } from '../../lib/midia-fisica.js';
+import { boxPages } from '../../lib/midia-fisica.js';
 
-export const getStaticPaths = () => boxConsoles.map(({ slug }) => ({ params: { console: slug } }));
+export const getStaticPaths = () => boxPages.map(({ slug, limit, path }) => ({ params: { console: path.split('/')[2] }, props: { slug, limit } }));
+const { slug, limit } = Astro.props;
 ---
-<MidiaFisica only={Astro.params.console} />
+<MidiaFisica only={slug} limit={limit} />

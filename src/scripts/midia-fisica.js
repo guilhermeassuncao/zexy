@@ -3,7 +3,7 @@
 const find = selector => document.querySelector(selector);
 const root = find('#ofertas'), grid = find('#grid'), template = find('#offer-card'), pages = find('#offer-pages'), drawer = find('#offer-filter-drawer');
 const search = find('#search'), sort = find('#sort'), sidebar = find('#offer-sidebar'), summary = find('#summary');
-const pageSize = Number(root.dataset.size), device = root.dataset.console;
+const pageSize = Number(root.dataset.size), device = root.dataset.console, limit = Number(root.dataset.limit) || Infinity;
 const money = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const number = new Intl.NumberFormat('pt-BR');
 const params = { store: 'loja', price: 'preco', genre: 'genero' };
@@ -116,7 +116,7 @@ function load() {
     if (!response.ok) throw new Error(String(response.status));
     return response.json();
   }).then(list => {
-    games = list.filter(game => !device || game.console === device).map(game => ({ ...game, search: fullName(searchText(game.title)) }));
+    games = list.filter(game => (!device || game.console === device) && game.price <= limit).map(game => ({ ...game, search: fullName(searchText(game.title)) }));
   }).catch(() => {
     loading = null;
     summary.textContent = 'Não foi possível carregar a lista inteira. Tente de novo.';

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { boxCards, boxFilters, boxGames, boxOrder, fameOf } from '../src/lib/midia-fisica.js';
+import { boxCards, boxFilters, boxGames, boxOrder, boxPages, boxUpTo, fameOf } from '../src/lib/midia-fisica.js';
 
 const now = Date.UTC(2026, 11, 30);
 /** Um jogo pronto para a ordem e os filtros. */
@@ -41,4 +41,15 @@ test('o filtro de gênero sai da lista, e a loja aparece sempre com as duas', ()
   const [first, second] = [game('A', 'PS5', 1), game('B', 'PS5', 1)];
   second.genres = ['RPG'];
   assert.ok(boxFilters([first, second]).some(({ key }) => key === 'genre'));
+});
+
+test('a página por preço só mostra a oferta que cabe nele, e o filtro não oferece mais que isso', () => {
+  const game = { title: 'Jogo', console: 'PS5', genres: [], offers: [{ store: 'KaBuM!', price: 150 }, { store: 'Shopee', price: 150.01 }] };
+  const games = boxUpTo([game, { ...game, title: 'Caro', offers: [{ store: 'Shopee', price: 300 }] }], 150);
+  assert.deepEqual(boxCards(games).map(({ title, offer }) => [title, offer.price]), [['Jogo', 150]]);
+  assert.equal(game.offers.length, 2, 'a lista de todos os preços continua inteira');
+  assert.deepEqual(boxFilters([game], 200).find(({ key }) => key === 'price').options.map(([value]) => value), ['', '100', '150']);
+  const paths = boxPages.map(({ path }) => path);
+  assert.equal(new Set(paths).size, paths.length);
+  assert.ok(paths.includes('/midia-fisica/ps5/') && paths.includes('/midia-fisica/ps5-ate-150-reais/'));
 });
